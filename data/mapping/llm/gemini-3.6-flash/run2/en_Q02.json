@@ -1,0 +1,35 @@
+{
+  "id": "Q02",
+  "lang": "en",
+  "backend": "gemini",
+  "llm": "gemini-3.6-flash",
+  "temperature": 0,
+  "prompt_version": "map-v0.1",
+  "called_at": "2026-11-28T09:11:47+00:00",
+  "input_sha256": "36f7838dd9729fb1",
+  "input": "From a delivery order, users should be able to see the related invoices",
+  "output": {
+    "normalized_en": "Users must be able to view and access all related invoices directly from the delivery order interface.",
+    "low_level_keywords": [
+      "delivery order",
+      "invoice",
+      "related invoices",
+      "outbound shipment"
+    ],
+    "high_level_keywords": [
+      "inventory management",
+      "invoicing",
+      "document traceability"
+    ],
+    "objects": [
+      {
+        "mention": "delivery order",
+        "odoo_model": "stock.picking"
+      },
+      {
+        "mention": "invoice",
+        "odoo_model": "account.move"
+      }
+    ]
+  }
+}

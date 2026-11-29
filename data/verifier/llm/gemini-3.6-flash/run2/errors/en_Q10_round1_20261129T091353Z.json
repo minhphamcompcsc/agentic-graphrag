@@ -1,0 +1,59 @@
+{
+  "name": "en_Q10_round1",
+  "recovered": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "LLM returned no structured output (finish_reason STOP, 1 tool call(s), 0 text chars, parsing error 1 validation error for Judgement\nverdict\n  Field required [type=missing, input_value={'models': [], 'missing':...ntents.', 'fit': 'no'}]}, input_type=dict]\n    For further information visit https://er)",
+      "finish_reason": "STOP",
+      "safety_ratings": [],
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "Judgement",
+          "args": {
+            "models": [],
+            "missing": [
+              "Automatically populating an internal transfer with all products and quantities currently stored in a selected source location/shelf."
+            ],
+            "evidence": [],
+            "reason": "None of the provided candidate modules support automatically populating an internal transfer with all products currently stored in a selected source location. The candidates only cover disallowing negative stock, handling product stock requests, and accounting valuation for stock moves.",
+            "chosen_module": null,
+            "candidates": [
+              {
+                "module": "stock_no_negative",
+                "reason": "Focuses on preventing negative stock levels rather than populating internal transfers from a source location.",
+                "fit": "no"
+              },
+              {
+                "module": "stock_request",
+                "reason": "Allows requesting specific products for transfer, but does not automatically populate transfers with all stock currently residing in a source location.",
+                "fit": "no"
+              },
+              {
+                "module": "stock_account",
+                "reason": "Handles inventory valuation and accounting entries for stock movements, not transfer creation logic based on location contents.",
+                "fit": "no"
+              }
+            ]
+          },
+          "id": "1a4adfb4-0b35-4587-ac8d-45f734cf00ff",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage": {
+        "input_tokens": 4689,
+        "output_tokens": 928,
+        "total_tokens": 5617,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 709
+        }
+      },
+      "parsing_error": "1 validation error for Judgement\nverdict\n  Field required [type=missing, input_value={'models': [], 'missing':...ntents.', 'fit': 'no'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+    }
+  ]
+}

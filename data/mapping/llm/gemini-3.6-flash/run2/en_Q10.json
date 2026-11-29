@@ -1,0 +1,44 @@
+{
+  "id": "Q10",
+  "lang": "en",
+  "backend": "gemini",
+  "llm": "gemini-3.6-flash",
+  "temperature": 0,
+  "prompt_version": "map-v0.1",
+  "called_at": "2026-11-29T09:10:58+00:00",
+  "input_sha256": "190e27b0f2a7c67f",
+  "input": "When emptying a shelf for maintenance, the storekeeper wants to create an internal transfer without typing each product: pick the source shelf and the system fills the transfer with everything currently stored there.",
+  "output": {
+    "normalized_en": "When creating an internal transfer to empty a location for maintenance, selecting the source location should automatically populate the transfer with all products and quantities currently stored in that location.",
+    "low_level_keywords": [
+      "internal transfer",
+      "source location",
+      "shelf maintenance",
+      "transfer lines",
+      "stock on hand"
+    ],
+    "high_level_keywords": [
+      "transfer management",
+      "inventory control",
+      "warehouse management"
+    ],
+    "objects": [
+      {
+        "mention": "internal transfer",
+        "odoo_model": "stock.picking"
+      },
+      {
+        "mention": "source location",
+        "odoo_model": "stock.location"
+      },
+      {
+        "mention": "product",
+        "odoo_model": "product.product"
+      },
+      {
+        "mention": "stock on hand",
+        "odoo_model": "stock.quant"
+      }
+    ]
+  }
+}

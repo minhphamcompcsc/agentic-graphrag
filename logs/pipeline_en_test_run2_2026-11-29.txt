@@ -1,0 +1,22 @@
+Pipeline pipe-v0.1 = Mapping map-v0.1 + Verifier ver-v0.1 (en, split test, run 2, tau 1.0): graph from neo4j {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1729}
+  Q01: stock_no_negative | models: stock.quant, stock.location, product.template, product.category | supported, 1 round(s), 0 new call(s)
+  Q02: stock_picking_invoice_link | models: stock.picking, account.move | supported, 1 round(s), 0 new call(s)
+  Q03: stock_picking_auto_create_lot | models: stock.picking, stock.picking.type, product.template, stock.move.line | supported, 1 round(s), 0 new call(s)
+  Q04: stock_move_location | models: wiz.stock.move.location, wiz.stock.move.location.line, stock.picking, stock.picking.type | supported, 1 round(s), 1 new call(s) | CHANGED from Mapping
+  Q05: stock_picking_back2draft | models: stock.picking, stock.move | supported, 1 round(s), 1 new call(s)
+    model overloaded or timeout (DeadlineExceeded('Deadline expired before operation could complete.')...), waiting 30 s and trying once more
+  Q06: stock_picking_invoice_link | models: account.move, stock.picking, stock.move, account.move.line | supported, 1 round(s), 1 new call(s)
+    model overloaded or timeout (ServiceUnavailable('This model is currently experiencing high demand. Spikes in ...), waiting 30 s and trying once more
+  Q07: stock_no_negative | models: stock.location, stock.quant, product.category, product.template | supported, 1 round(s), 1 new call(s) | CHANGED from Mapping
+  Q09: stock_picking_invoice_link | models: stock.move, stock.picking, account.move.line, account.move | supported, 1 round(s), 1 new call(s)
+    LLM returned no structured output (finish_reason STOP, 1 tool call(s), 0 text chars, parsing error 1 validation error for Judgement
+verdict
+  Field required [ty; trying once more in 15 s
+  Q10: stock_move_location | models: wiz.stock.move.location, wiz.stock.move.location.line, stock.picking, stock.picking.type | supported, 2 round(s), 2 new call(s) | CHANGED from Mapping
+  Q12: stock_move_location | models: wiz.stock.move.location, wiz.stock.move.location.line, stock.move, stock.picking | supported, 1 round(s), 1 new call(s) | CHANGED from Mapping
+  Q14: stock_picking_back2draft | models: stock.picking, stock.move | supported, 1 round(s), 1 new call(s)
+New LLM calls: Mapping 8, Verifier 9, Collector 0; 11 requirements; module changed by the Verifier 4; unverified 0; 1552.3 s
+STOPPED early at requirement 12/16: DailyQuotaExceeded: ResourceExhausted('You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 22h42m29.542730324s.')
+  Rerun the same command (after the quota resets if the daily quota is exhausted); answers already received are cached and are not called again. The files below hold only the finished requirements.
+Saved: data/runs/pfull_en_20261129_test_run2/predictions.json (P), data/runs/pv_en_20261129_test_run2/predictions.json (P-V)
+Next: python src/evaluation/evaluate.py data/runs/pfull_en_20261129_test_run2/predictions.json --split test

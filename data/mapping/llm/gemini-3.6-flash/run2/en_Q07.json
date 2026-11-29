@@ -1,0 +1,41 @@
+{
+  "id": "Q07",
+  "lang": "en",
+  "backend": "gemini",
+  "llm": "gemini-3.6-flash",
+  "temperature": 0,
+  "prompt_version": "map-v0.1",
+  "called_at": "2026-11-29T09:03:10+00:00",
+  "input_sha256": "49816321a30ef1b6",
+  "input": "The main warehouse must never ship more than it has on hand, but one consignment location should still allow outgoing moves even when its quantities are not yet reconciled.",
+  "output": {
+    "normalized_en": "The main warehouse must strictly prevent shipping quantities that exceed the available on-hand stock, whereas a specific consignment location must allow outgoing stock moves to proceed even if its inventory quantities are not yet reconciled.",
+    "low_level_keywords": [
+      "main warehouse",
+      "consignment location",
+      "outgoing move",
+      "on-hand quantity",
+      "negative stock",
+      "quantity reconciliation"
+    ],
+    "high_level_keywords": [
+      "inventory control",
+      "warehouse management",
+      "stock availability control"
+    ],
+    "objects": [
+      {
+        "mention": "main warehouse",
+        "odoo_model": "stock.warehouse"
+      },
+      {
+        "mention": "consignment location",
+        "odoo_model": "stock.location"
+      },
+      {
+        "mention": "outgoing moves",
+        "odoo_model": "stock.move"
+      }
+    ]
+  }
+}
