@@ -1,0 +1,2 @@
+kind,where,detail
+field_added_by_setattr,base/models/ir_rule.py:275,IrRule.global

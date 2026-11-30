@@ -51,6 +51,7 @@ KG layers:
 | `src/evaluation/report_tables.py` | Report tables (LaTeX, Vietnamese and English) and bar chart (vector PDF) generated from `data/runs` in one command; output in `reports/tt1/` |
 | `src/evaluation/compare.py` | Paired Wilcoxon signed-rank comparison of configurations (exact p-values, effect size) |
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
+| `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
 | `src/experiments/test_lightrag_neo4j.py` | Experiment: LightRAG with the project's Neo4j |
 | `queries/` | Cypher queries for checks and analysis (results written as comments) |
 | `data/collected/`, `data/collected_v1/` | Collector outputs |
@@ -62,6 +63,7 @@ KG layers:
 | `data/baselines/` | Parameters of the baselines chosen on dev (`params_b1_dev.json`) |
 | `data/verifier/` | Verifier LLM cache (`llm/<model>/run<r>/`, prompt included) and prompts of dry runs |
 | `data/runs/` | Predictions and scores of each configuration (B1, P, ...) |
+| `data/quality/` | KG correctness checks (`kg_source_<date>/`: summary, metrics, mismatches, reasons, parse warnings) |
 | `tests/` | Offline tests (incremental update, Mapping Agent and Verifier against a mock Odoo catalog; scoring rules) |
 | `logs/` | Run logs (see `logs/README.md`) |
 
@@ -238,6 +240,43 @@ python src/extractor/extract_schema.py                  # consistency check: a f
 Each structural run writes `data/snapshots/kg_update_YYYYMMDD_<mode>.json` (rows read, nodes and relationships created,
 time, graph statistics before and after, SHA-256 fingerprint of the structural layer). The incremental update is
 consistent when the full run after it creates nothing and both runs end with the same fingerprint.
+
+### KG correctness check against the source code (G6)
+
+The structural layer is read from Odoo's tables. To check it with an independent source, the checker reads the
+code of the installed modules (no import of Odoo, no database, no LLM) and compares:
+
+| Relation | Truth from the source code |
+|---|---|
+| DEPENDS_ON | `depends` in `__manifest__.py` |
+| DEFINES | module whose class creates the model (`_name` not in `_inherit`) |
+| EXTENDS | other modules with a class for the model, including modules that only change logic |
+| ADDS_FIELD | first module, in Odoo load order, that Odoo 18 gives the field xmlid to |
+| HAS_FIELD, RELATES_TO | fields of each model after inheritance, comodel of relational fields |
+
+ADDS_FIELD is measured on two levels. `resolved` (main) simulates the Odoo 18 rules of `odoo/models.py` and
+`IrModelFields._reflect_fields`: mixins, `_inherits` and `delegate=True`, magic fields (`_auto`, `_log_access`),
+fields redeclared with `inherited=True`, fields added to a parent by a later module, load order by dependency depth.
+`literal` keeps only fields written in the module's own class for that model; every KG edge gets the reason Odoo
+creates it (`adds_field_reasons.csv`), so the gap between the two levels is explained. When two candidate owners do
+not depend on each other, the owner depends on the install order and both are accepted.
+
+```bash
+# Odoo source of the installed version, copied once from the container (outside the repository)
+mkdir -p ~/odoo_src/addons
+docker compose exec -T odoo odoo --version > ~/odoo_src/VERSION
+MODS=$(docker compose exec -T db psql -U odoo -d kg_demo -Atc "SELECT name FROM ir_module_module WHERE state = 'installed'" | tr '\n' ' ')
+docker compose exec -T odoo bash -c "cd /usr/lib/python3/dist-packages/odoo/addons && tar -cf - \$(ls -d $MODS 2>/dev/null)" \
+    | tar -C ~/odoo_src/addons -xf -        # the installed Odoo modules only (OCA modules are in oca/)
+python src/quality/check_kg_source.py --src ~/odoo_src/addons oca/stock-logistics-workflow \
+    oca/stock-logistics-warehouse oca/stock-logistics-request --odoo-version "$(cat ~/odoo_src/VERSION)"
+python tests/test_kg_source_offline.py      # fake modules covering the hard cases, no database
+```
+
+Output in `data/quality/kg_source_<YYYYMMDD>[_<tag>]/`: `summary.json`, `metrics.csv` (P, R, F1 per relation, level,
+group odoo/oca), `mismatches.csv` (kg_only, source_only, owner_differs, with file:line), `adds_field_reasons.csv`,
+`parse_warnings.csv`. `--kg snapshot --snapshot data/snapshots/schema_YYYYMMDD.json` checks a snapshot instead of
+Neo4j. When a snapshot is available the summary also compares every xmlid (not only the first owner).
 
 ## Language
 

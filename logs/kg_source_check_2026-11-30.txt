@@ -1,0 +1,29 @@
+KG (neo4j): 67 modules, 443 models, 7912 ADDS_FIELD
+Source: 67/67 modules found
+
+relation    level     group     KG  truth       P       R      F1
+DEPENDS_ON  resolved  all      129    129  1.0000  1.0000  1.0000
+DEPENDS_ON  resolved  odoo     121    121  1.0000  1.0000  1.0000
+DEPENDS_ON  resolved  oca        8      8  1.0000  1.0000  1.0000
+DEFINES     resolved  all      443    443  1.0000  1.0000  1.0000
+DEFINES     resolved  odoo     437    437  1.0000  1.0000  1.0000
+DEFINES     resolved  oca        6      6  1.0000  1.0000  1.0000
+EXTENDS     resolved  all      335    335  1.0000  1.0000  1.0000
+EXTENDS     resolved  odoo     302    302  1.0000  1.0000  1.0000
+EXTENDS     resolved  oca       33     33  1.0000  1.0000  1.0000
+ADDS_FIELD  resolved  all     7912   7912  1.0000  1.0000  1.0000
+ADDS_FIELD  resolved  odoo    7696   7696  1.0000  1.0000  1.0000
+ADDS_FIELD  resolved  oca      216    216  1.0000  1.0000  1.0000
+ADDS_FIELD  literal   all     7912   4686  0.5923  1.0000  0.7439
+ADDS_FIELD  literal   odoo    7696   4574  0.5943  1.0000  0.7456
+ADDS_FIELD  literal   oca      216    112  0.5185  1.0000  0.6829
+HAS_FIELD   resolved  all     7917   7917  1.0000  1.0000  1.0000
+RELATES_TO  resolved  all     2580   2579  0.9996  1.0000  0.9998
+
+Mismatches: 1 {'RELATES_TO:kg_only': 1}
+ADDS_FIELD reasons: {'literal': 4686, 'magic_field': 1961, 'inherited_from_parent_at_definition': 587, 'delegated_inherits_at_definition': 403, 'delegated_inherits_parent_field': 161, 'parent_introduced_by_module': 49, 'declared_on_parent_model': 65}
+ADDS_FIELD with install-order dependent owner: 11
+xmlid diagnostic (snapshot schema_20261124.json): models P 1.0000 R 1.0000; fields P 1.0000 R 1.0000
+Parse warnings: {'field_added_by_setattr': 1}
+Time: 13.83 s, LLM calls: 0
+Saved to: data/quality/kg_source_20261130

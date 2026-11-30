@@ -1,0 +1,45 @@
+1) Source simulation
+  ok   all modules found
+  ok   load order follows dependency depth
+  ok   files that are never imported (unused.py, tests/) are ignored
+  ok   DEFINES core, EXTENDS by every module with a class for stock.picking (logic-only included)
+  ok   _name == _inherit with a mixin is EXTENDS
+  ok   multiple _inherit: mixin is a parent
+  ok   mixin field owned by the defining module
+  ok   magic fields owned by the defining module
+  ok   _auto = False: no log access fields
+  ok   _log_access = False: no log access fields
+  ok   abstract model has no magic fields
+  ok   _inherits: field added to the parent is owned on the child by the same module
+  ok   _inherits: delegated field at definition
+  ok   delegate=True is treated as _inherits
+  ok   inherited=True redeclaration keeps the delegated modules
+  ok   redeclared field: xmlid in both modules, owner = first
+  ok   field from a Python base class
+  ok   field added to a mixin later is owned by that module on every child model
+  ok   ...but a model defined after that owns all its fields
+  ok   parent introduced by a later module
+  ok   field added with setattr after the class
+  ok   related field gets the comodel of its target
+  ok   Many2oneReference has no comodel
+  ok   two independent modules: both accepted as owner
+2) Checker on a correct KG
+  ok   P = R = 1 for every relation, 0 mismatches (got 0)
+  ok   1 owner depends on install order
+  ok   literal level: P < 1 (Odoo-made fields), R = 1
+  ok   every non-literal KG edge gets its Odoo reason
+  ok   the other install order (ext_b first) is also accepted
+3) Checker finds injected faults
+  ok   spurious DEPENDS_ON found
+  ok   missing EXTENDS (logic-only module) found
+  ok   wrong DEFINES found
+  ok   wrong ADDS_FIELD owner found
+  ok   missing ADDS_FIELD found
+  ok   spurious field found
+  ok   relation on a non-relational field found
+  ok   ADDS_FIELD counts: 1 wrong KG edge, 2 truth pairs not found
+4) Neo4j reader (fake driver, no server)
+  ok   refuses to run without NEO4J_USERNAME / NEO4J_PASSWORD (no default password)
+  ok   Neo4j reader returns the same KG sets
+
+ALL OK

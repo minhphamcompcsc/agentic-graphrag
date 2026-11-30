@@ -1,0 +1,2 @@
+relation,level,kind,module,model,field,detail,evidence
+RELATES_TO,resolved,kg_only,,account.bank.statement,first_line_index,account.bank.statement.line,
