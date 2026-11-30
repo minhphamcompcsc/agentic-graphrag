@@ -1,0 +1,20 @@
+1) Linking rules on a small catalog
+  ok   current: the LLM guess wins (exact_name)
+  ok   no_llm: guess ignored, unique label
+  ok   embedding over all models
+  ok   scope = own + models of the dependencies
+  ok   scope: a model outside the scope cannot be chosen
+  ok   below the threshold: new
+  ok   gold NONE rule
+2) Real labelled mentions and query objects (repository data)
+  ok   33 mentions, 1 gold NONE, 4 ambiguous (R-25, R-30)
+  ok   32 stored links via exact_name
+  ok   query objects of the 20 requirements (61)
+3) main() with the fake embedding (temporary cache)
+  ok   4 files, 0 LLM calls
+  ok   current pipeline: 32/33 correct (R-25, R-30); stored links reproduced 33/33
+  ok   summary and printout
+  ok   thresholds.csv: 4 variants x 9 thresholds
+  ok   no em dash in the code
+
+ALL OK

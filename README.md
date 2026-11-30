@@ -38,6 +38,7 @@ KG layers:
 | `check_env.py`, `src/test_env.py` | Environment checks |
 | `src/extractor/extract_schema.py` | Structural layer: Odoo ORM schema -> Neo4j (full, incremental, check, prune; v0.3) |
 | `src/extractor/extract_semantic.py` | Semantic layer: LLM function extraction + entity linking |
+| `src/extractor/eval_embedding_linking.py` | Entity linking without the model names guessed by the LLM (label and embedding only, all models or the structural scope of the module), on the BA-labelled mentions; no LLM |
 | `src/extractor/eval_entity_links.py` | Entity linking accuracy from a labeled CSV |
 | `src/collector/collect_modules.py` | Collector v0: manifest + readme |
 | `src/collector/collect_modules_v1.py` | Collector v1: + GitHub issues/PRs selected by an LLM |
@@ -418,6 +419,25 @@ python tests/test_dynamic_models.py             # unit checks; end to end with t
 
 Output in `data/quality/dynamic_models_<YYYYMMDD>[_<tag>]/`: `grid.csv` (every rule, mean P, R, F1 lenient and
 strict, number of models), `per_question.csv`, `summary.json`.
+
+### Entity linking without the LLM guesses
+
+In the semantic layer every mention was linked through the technical model name written by the LLM (`exact_name`),
+so the embedding step was never used. `src/extractor/eval_embedding_linking.py` removes the guess and links the 33
+BA-labelled mentions (`data/semantic/links_20261123.csv`, `links_20261124.csv`) with the unique label and the
+embedding (best cosine above the threshold, as the iText2KG Matcher), over all models or only over the models the
+module touches or its dependencies define (structural scope). It reports the accuracy at the Extractor threshold
+(0.7, unchanged), a threshold sweep (0.50 to 0.90), the rank of the gold model in the cosine ranking, and, for the
+objects the LLM named in the 20 requirements (Mapping cache), how often the link without the guess agrees with the
+guess. No LLM; embeddings from `data/cache` (Ollama only for new texts).
+
+```bash
+python src/extractor/eval_embedding_linking.py
+python tests/test_eval_embedding_linking.py     # fake embedding, no Ollama
+```
+
+Output in `data/quality/embedding_linking_<YYYYMMDD>[_<tag>]/`: `mentions.csv`, `thresholds.csv`,
+`query_objects.csv`, `summary.json`.
 
 ## Language
 
