@@ -23,6 +23,7 @@ from pathlib import Path
 
 AUDIT_FIELDS = ["create_uid", "write_uid"]            # same criteria as extract_schema.py
 TECH_MIXINS = ["mail.thread", "mail.activity.mixin"]
+RELATIONAL_TTYPES = {"many2one", "one2many", "many2many"}  # extract_schema.py v0.3: only these get LINKS_TO
 SYSTEM_FIELDS = {"id", "display_name", "create_uid", "create_date", "write_uid", "write_date", "__last_update"}
 
 Q_MODULES = "MATCH (m:Module) RETURN m.name AS name, m.label AS label, m.summary AS summary, m.source AS source"
@@ -135,9 +136,10 @@ class GraphView:
         for (x, f), m in owner.items():
             g._touch(m, x, "ADDS_FIELD")
             g.added.setdefault(m, {}).setdefault(x, []).append((f, labels.get((x, f), f)))
-        tech = set(AUDIT_FIELDS) | {f["name"] for f in d["fields"] if f["model"] in TECH_MIXINS and f["relation"]}
-        for f in d["fields"]:
-            if f["relation"] and f["relation"] in g.models and f["name"] not in tech:
+        rel = [f for f in d["fields"] if f["relation"] and f["ttype"] in RELATIONAL_TTYPES]  # Extractor v0.3
+        tech = set(AUDIT_FIELDS) | {f["name"] for f in rel if f["model"] in TECH_MIXINS}
+        for f in rel:
+            if f["relation"] in g.models and f["name"] not in tech:
                 g._link(f["model"], f["relation"], f["name"])
         if semantic_dir:
             import re

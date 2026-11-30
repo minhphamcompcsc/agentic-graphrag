@@ -1,4 +1,4 @@
-"""Offline test of the incremental mode of extract_schema.py (v0.2), without Neo4j.
+"""Offline test of the incremental mode of extract_schema.py (v0.2, rules of v0.3), without Neo4j.
 
 The real SQL queries run against a mock Odoo catalog (tests/load_mock_catalog.py); graph writes are
 emulated in Python with the same MATCH/MERGE rules as the Cypher queries.
@@ -44,8 +44,9 @@ def apply(G, data, defines, extends, adds):
         if r["model"] in G["Model"]:
             G["Field"][r["key"]] = (r["label"], r["ttype"], r["relation"], r["store"], r["required"])
             G["HAS_FIELD"].add((r["model"], r["key"]))
+    rel_keys = {r["key"] for r in es.relation_rows(data["fields"])}  # same filter as the Extractor (v0.3: relational ttypes only)
     for r in data["fields"]:
-        if r["relation"] and r["key"] in G["Field"] and r["model"] in G["Model"] and r["relation"] in G["Model"]:
+        if r["key"] in rel_keys and r["key"] in G["Field"] and r["model"] in G["Model"] and r["relation"] in G["Model"]:
             G["RELATES_TO"].add((r["key"], r["relation"])); G["LINKS_TO"].add((r["model"], r["relation"], r["name"]))
     for r in adds:
         if r["module"] in G["Module"] and r["key"] in G["Field"]: G["ADDS_FIELD"].add((r["module"], r["key"]))
@@ -74,7 +75,9 @@ conn = psycopg2.connect(**es.PG); cur = conn.cursor(cursor_factory=psycopg2.extr
 full = es.read_full(cur)
 G_full = apply(empty(), *prepare(full))
 print("full graph:", {k: len(v) for k, v in G_full.items()})
-ok_all = True
+nonrel = sorted(k for k, _ in G_full["RELATES_TO"] if G_full["Field"][k][1] not in es.RELATIONAL_TTYPES)
+ok_all = not nonrel
+print(f"{'OK  ' if not nonrel else 'FAIL'} RELATES_TO only from relational fields (non-relational: {nonrel or 'none'})")
 for mods in (["stock_no_negative"], ["stock_move_location"], ["stock_picking_back2draft"],
              ["stock_picking_auto_create_lot"], ["sale_stock_picking_invoice_link"],
              ["stock_picking_invoice_link", "sale_stock_picking_invoice_link"]):

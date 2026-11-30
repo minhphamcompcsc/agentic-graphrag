@@ -188,15 +188,23 @@ def write_modules(root):
                 init_p.write_text("".join(f"from . import {m}\n" for m in mods if m != "unused"))
 
 
+def ttype_of(odoo_type):
+    """Field class name -> ir_model_fields.ttype (Many2oneReference -> many2one_reference)."""
+    return {"Many2oneReference": "many2one_reference"}.get(odoo_type, odoo_type.lower())
+
+
 def snapshot_from_sim(src):
-    """A KG snapshot exactly as Odoo + extract_schema.py would produce it, per the simulation."""
+    """A KG snapshot exactly as Odoo + extract_schema.py would produce it, per the simulation.
+    Like Odoo, ir_model_fields.relation is also kept for a non-relational field declared with comodel_name;
+    the snapshot readers (Extractor v0.3 rules) must not turn it into an edge."""
     sim = src["sim"]
     return {
         "modules": [{"name": m, "version": "18.0.1.0", "is_oca": m.startswith("ext_")} for m in src["dirs"]],
         "deps": [{"module": m, "depends_on": d} for m, man in src["manifests"].items() for d in man["depends"]],
         "models": [{"name": x} for x in sim["registry"].models],
         "model_owners": [{"model": x, "module": m} for x, mods in sorted(sim["model_xmlids"].items()) for m in mods],
-        "fields": [{"model": x, "name": f, "relation": i["comodel"] if i["type"] in osrc.RELATIONAL else None}
+        "fields": [{"model": x, "name": f, "ttype": ttype_of(i["type"]),
+                    "relation": i["comodel"] if i["type"] in osrc.RELATIONAL else i.get("comodel_kw")}
                    for x, fs in sim["fields"].items() for f, i in fs.items()],
         "field_owners": [{"model": x, "name": f, "module": m}
                          for (x, f), mods in sorted(sim["field_xmlids"].items()) for m in mods],

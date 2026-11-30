@@ -1,0 +1,912 @@
+{
+  "date": "20261130",
+  "runner_version": "kgprobe-v0.1",
+  "probe_set": "data/quality/kg_probes/probes_v1.jsonl",
+  "probe_set_sha256": "951c0fdc9b2ede9d26e504385f22fdc84564eb76b805d4ae9964ee9ab7ef351a",
+  "probe_set_odoo_source_version": "Odoo Server 18.0-20261015",
+  "kg_source": "neo4j",
+  "kg_counts": {
+    "modules": 67,
+    "models": 443,
+    "fields": 7917
+  },
+  "known_issues_file": "data/quality/kg_probes/known_issues.csv",
+  "status_counts": {
+    "pass": 1294,
+    "known_issue_resolved": 2
+  },
+  "known_issues_matched": [],
+  "known_issues_resolved": [
+    "field_target:account.bank.statement.first_line_index",
+    "link_target:account.bank.statement.first_line_index"
+  ],
+  "known_issues_not_in_probe_set": [],
+  "failing_probes": [],
+  "metrics": {
+    "overall": {
+      "n": 1296,
+      "pass": 1296,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "overall_without_magic_fields": {
+      "n": 1236,
+      "pass": 1236,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "group:odoo": {
+      "n": 801,
+      "pass": 801,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "group:oca": {
+      "n": 495,
+      "pass": 495,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_direct": {
+      "n": 67,
+      "pass": 67,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_direct|group:odoo": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_direct|group:oca": {
+      "n": 7,
+      "pass": 7,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_direct|stratum:empty": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_direct|stratum:nonempty": {
+      "n": 66,
+      "pass": 66,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_closure": {
+      "n": 67,
+      "pass": 67,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_closure|group:odoo": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_closure|group:oca": {
+      "n": 7,
+      "pass": 7,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_closure|stratum:empty": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:depends_closure|stratum:nonempty": {
+      "n": 66,
+      "pass": 66,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer": {
+      "n": 66,
+      "pass": 66,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|group:odoo": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|group:oca": {
+      "n": 6,
+      "pass": 6,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:account": {
+      "n": 6,
+      "pass": 6,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:account_edi_ubl_cii": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:account_payment": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:analytic": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:auth_totp": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:barcodes": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:base": {
+      "n": 6,
+      "pass": 6,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:base_import": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:base_import_module": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:base_install_request": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:base_setup": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:bus": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:digest": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:google_gmail": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:iap": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:mail": {
+      "n": 5,
+      "pass": 5,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:mail_bot": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:onboarding": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:partner_autocomplete": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:payment": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:phone_validation": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:portal": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:privacy_lookup": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:product": {
+      "n": 5,
+      "pass": 5,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:resource": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sale": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sale_edi_ubl": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sale_management": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sale_pdf_quote_builder": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sales_team": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:sms": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:snailmail": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:spreadsheet": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:spreadsheet_dashboard": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:stock": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:stock_account": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:stock_move_location": {
+      "n": 2,
+      "pass": 2,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:stock_request": {
+      "n": 4,
+      "pass": 4,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:stock_sms": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:uom": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:utm": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:web": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:web_editor": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_definer|stratum:web_tour": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_defines": {
+      "n": 67,
+      "pass": 67,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_defines|group:odoo": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_defines|group:oca": {
+      "n": 7,
+      "pass": 7,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_defines|stratum:empty": {
+      "n": 23,
+      "pass": 23,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_defines|stratum:nonempty": {
+      "n": 44,
+      "pass": 44,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_extends": {
+      "n": 67,
+      "pass": 67,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_extends|group:odoo": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_extends|group:oca": {
+      "n": 7,
+      "pass": 7,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_extends|stratum:empty": {
+      "n": 9,
+      "pass": 9,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_extends|stratum:nonempty": {
+      "n": 58,
+      "pass": 58,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_extenders": {
+      "n": 39,
+      "pass": 39,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_extenders|group:odoo": {
+      "n": 20,
+      "pass": 20,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_extenders|group:oca": {
+      "n": 19,
+      "pass": 19,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_extenders|stratum:extended": {
+      "n": 20,
+      "pass": 20,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:model_extenders|stratum:extended_by_oca": {
+      "n": 19,
+      "pass": 19,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner": {
+      "n": 437,
+      "pass": 437,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|group:odoo": {
+      "n": 221,
+      "pass": 221,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|group:oca": {
+      "n": 216,
+      "pass": 216,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:declared_on_parent_model": {
+      "n": 30,
+      "pass": 30,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:delegated_inherits_at_definition": {
+      "n": 30,
+      "pass": 30,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:delegated_inherits_parent_field": {
+      "n": 34,
+      "pass": 34,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:inherited_from_parent_at_definition": {
+      "n": 100,
+      "pass": 100,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:literal": {
+      "n": 142,
+      "pass": 142,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:magic_field": {
+      "n": 60,
+      "pass": 60,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:order_dependent": {
+      "n": 11,
+      "pass": 11,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_owner|stratum:parent_introduced_by_module": {
+      "n": 30,
+      "pass": 30,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields": {
+      "n": 82,
+      "pass": 82,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|group:odoo": {
+      "n": 40,
+      "pass": 40,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|group:oca": {
+      "n": 42,
+      "pass": 42,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|stratum:defines": {
+      "n": 16,
+      "pass": 16,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|stratum:extends": {
+      "n": 26,
+      "pass": 26,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|stratum:extends_no_field": {
+      "n": 27,
+      "pass": 27,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:module_model_fields|stratum:fields_only": {
+      "n": 13,
+      "pass": 13,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target": {
+      "n": 202,
+      "pass": 202,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|group:odoo": {
+      "n": 110,
+      "pass": 110,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|group:oca": {
+      "n": 92,
+      "pass": 92,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|stratum:many2many": {
+      "n": 41,
+      "pass": 41,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|stratum:many2one": {
+      "n": 88,
+      "pass": 88,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|stratum:none": {
+      "n": 20,
+      "pass": 20,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|stratum:none_declared_comodel": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:field_target|stratum:one2many": {
+      "n": 52,
+      "pass": 52,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target": {
+      "n": 202,
+      "pass": 202,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|group:odoo": {
+      "n": 110,
+      "pass": 110,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|group:oca": {
+      "n": 92,
+      "pass": 92,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|stratum:many2many": {
+      "n": 41,
+      "pass": 41,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|stratum:many2one": {
+      "n": 88,
+      "pass": 88,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|stratum:none": {
+      "n": 20,
+      "pass": 20,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|stratum:none_declared_comodel": {
+      "n": 1,
+      "pass": 1,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    },
+    "type:link_target|stratum:one2many": {
+      "n": 52,
+      "pass": 52,
+      "known_issue": 0,
+      "fail": 0,
+      "error": 0,
+      "accuracy": 1.0
+    }
+  },
+  "compared_to": "data/quality/kg_probes/run_20261130",
+  "changed_vs_previous": 2,
+  "exit_code": 0,
+  "seconds": 1.18,
+  "llm_calls": 0
+}

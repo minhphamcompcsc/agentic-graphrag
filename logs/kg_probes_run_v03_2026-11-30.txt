@@ -1,0 +1,21 @@
+Probes: 1296 (data/quality/kg_probes/probes_v1.jsonl, sha256 951c0fdc9b2e); KG: neo4j
+
+type                     n  pass known  fail     acc   odoo acc   oca acc
+depends_direct          67    67     0     0  1.0000     1.0000    1.0000
+depends_closure         67    67     0     0  1.0000     1.0000    1.0000
+model_definer           66    66     0     0  1.0000     1.0000    1.0000
+module_defines          67    67     0     0  1.0000     1.0000    1.0000
+module_extends          67    67     0     0  1.0000     1.0000    1.0000
+model_extenders         39    39     0     0  1.0000     1.0000    1.0000
+field_owner            437   437     0     0  1.0000     1.0000    1.0000
+module_model_fields     82    82     0     0  1.0000     1.0000    1.0000
+field_target           202   202     0     0  1.0000     1.0000    1.0000
+link_target            202   202     0     0  1.0000     1.0000    1.0000
+all                   1296  1296     0     0  1.0000
+Without magic fields: 1.0000; odoo 1.0, oca 1.0
+  KNOWN_ISSUE_RESOLVED  field_target:account.bank.statement.first_line_index: expected (none), KG (none) (Char field declared with comodel_name gets RELATES_TO: the Extractor reads ir_model_fields.relation for every field, not only relational ones)
+  KNOWN_ISSUE_RESOLVED  link_target:account.bank.statement.first_line_index: expected (none), KG (none) (Same cause: LINKS_TO {via: first_line_index} is created for the Char field)
+Known issues now resolved: remove these lines from the known issues file.
+Changed vs data/quality/kg_probes/run_20261130: 2 probes (changes_vs_previous.csv)
+Gate: PASS, exit code 0. Time: 1.18 s, LLM calls: 0
+Saved to: data/quality/kg_probes/run_20261130_v03

@@ -18,6 +18,8 @@ Reproducibility and quota saving (free tier):
     a rerun makes 0 calls (unless --refresh-llm).
   - No LLM call when no candidate is left after filtering.
   - Stops on daily quota errors and keeps the cache. Hard limit --max-llm-calls (default 8).
+  - No silent retries of the Google client (decision D27, December 2026): the LLM is wrapped with
+    no_hidden_retry() from src/mapping/analyze.py, so 1 call = 1 request even on 503 errors.
 
 Usage (in ~/agentic-graphrag, venv activated):
   python src/collector/collect_modules_v1.py --no-llm     # dry run: GitHub + filter, 0 LLM calls
@@ -45,6 +47,8 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mapping"))
+from analyze import no_hidden_retry  # noqa: E402  (D27: no silent retries of the Google client)
 from collect_modules import SEEN_MODULES, find_module, git_info, read_manifest, read_readme  # noqa: E402
 
 load_dotenv(override=True)   # .env wins over stale variables left in the terminal
@@ -193,7 +197,8 @@ def build_prompt(module, label, repo, doc, candidates):
 
 def call_llm(prompt: str) -> Selection:
     from langchain_google_genai import ChatGoogleGenerativeAI
-    llm = ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=0, max_retries=0, timeout=LLM_TIMEOUT)
+    llm = no_hidden_retry(ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=0, max_retries=0,
+                                                 timeout=LLM_TIMEOUT))   # 1 request per call (D27)
     try:
         out = llm.with_structured_output(Selection).invoke(prompt)
     except Exception as e:

@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import odoo_source as osrc  # noqa: E402
 
-VERSION = "kgsrc-v0.1"
+VERSION = "kgsrc-v0.2"   # v0.2: snapshot reader follows Extractor v0.3 (RELATES_TO only for relational ttypes)
 REL_TYPES = ["DEPENDS_ON", "DEFINES", "EXTENDS", "ADDS_FIELD", "HAS_FIELD", "RELATES_TO"]
 
 
@@ -59,8 +59,12 @@ def split_owners(rows, key_fn):
     return owners, extenders
 
 
+KG_RELATIONAL_TTYPES = {"many2one", "one2many", "many2many"}  # same as extract_schema.RELATIONAL_TTYPES (v0.3)
+
+
 def kg_from_snapshot(snap):
-    """Rebuild the structural relations exactly as extract_schema.py v0.2 writes them."""
+    """Rebuild the structural relations exactly as extract_schema.py v0.3 writes them
+    (v0.2 also linked non-relational fields that have ir_model_fields.relation, open question 25)."""
     defines, extends = split_owners(snap["model_owners"], lambda r: r["model"])
     adds, _ = split_owners(snap["field_owners"], lambda r: (r["model"], r["name"]))
     return {
@@ -72,7 +76,8 @@ def kg_from_snapshot(snap):
         "EXTENDS": {(r["module"], r["model"]) for r in extends},
         "ADDS_FIELD": {(r["module"], r["model"], r["name"]) for r in adds},
         "HAS_FIELD": {(f["model"], f["name"]) for f in snap["fields"]},
-        "RELATES_TO": {(f["model"], f["name"], f["relation"]) for f in snap["fields"] if f.get("relation")},
+        "RELATES_TO": {(f["model"], f["name"], f["relation"]) for f in snap["fields"]
+                       if f.get("relation") and f.get("ttype") in KG_RELATIONAL_TTYPES},
     }
 
 

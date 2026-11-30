@@ -40,7 +40,7 @@ os.environ.setdefault("NEO4J_DATABASE", "neo4j")     # Community edition has onl
 os.environ.setdefault("NEO4J_WORKSPACE", WORKSPACE)  # some LightRAG versions read this variable
 
 NEO4J_URI = os.getenv("NEO4J_URI", "neo4j://localhost:7687")
-NEO4J_AUTH = (os.getenv("NEO4J_USERNAME", "neo4j"), os.getenv("NEO4J_PASSWORD", "thesis12345"))
+NEO4J_AUTH = (os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD"))   # from .env only, no default
 EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
 MAX_CALLS = int(os.getenv("LIGHTRAG_MAX_CALLS", "8"))
 WORK_DIR = Path("data/lightrag_test")
@@ -56,6 +56,8 @@ CALLS = {"llm": 0}
 # ============ Neo4j: counts and checks ============
 def neo4j_driver():
     from neo4j import GraphDatabase
+    if not all(NEO4J_AUTH):
+        raise SystemExit("NEO4J_USERNAME and NEO4J_PASSWORD must be set in .env (no default in the code)")
     d = GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH, notifications_min_severity="OFF")
     d.verify_connectivity()
     return d

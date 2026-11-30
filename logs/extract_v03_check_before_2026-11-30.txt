@@ -1,0 +1,25 @@
+Graph statistics:
+  ADDS_FIELD       7912
+  Concept             1
+  DEFINES           443
+  DEPENDS_ON        129
+  EXTENDS           335
+  Field            7917
+  Function           14
+  HAS_FIELD        7917
+  INVOLVES           32
+  INVOLVES_FIELD     11
+  LINKS_TO         2580
+  MENTIONS            1
+  Model             443
+  Module             67
+  PROVIDES           14
+  RELATES_TO       2580
+Structural fingerprint: 40dec9c306f60cd7c792be2968b406119ccfa876b88aa9d715e60678ca8875a1 (30323 items)
+Installed in Odoo: 67 modules; in the graph: 67 modules
+Installed but not in the graph: none
+In the graph but not installed: none
+Edges the v0.3 rules would not create: 2
+  RELATES_TO  account.bank.statement:first_line_index (char) -> account.bank.statement.line
+  LINKS_TO    account.bank.statement:first_line_index (char) -> account.bank.statement.line
+  -> remove them with: python src/extractor/extract_schema.py --prune

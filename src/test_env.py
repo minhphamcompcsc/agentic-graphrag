@@ -4,7 +4,8 @@ load_dotenv()
 
 print("1. PostgreSQL (Odoo schema)")
 import psycopg2
-conn = psycopg2.connect(host="localhost", port=5432, dbname="kg_demo", user="odoo", password="odoo")
+conn = psycopg2.connect(host="localhost", port=5432, dbname="kg_demo", user=os.getenv("PG_USER", "odoo"),
+                        password=os.getenv("PG_PASSWORD"))   # password from .env only, no default
 cur = conn.cursor()
 cur.execute("SELECT count(*) FROM ir_model")
 print("   Models:", cur.fetchone()[0])

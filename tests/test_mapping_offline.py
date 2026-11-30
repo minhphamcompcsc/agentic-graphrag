@@ -77,7 +77,10 @@ stats = json.loads(Path("data/snapshots/kg_stats_20261124.json").read_text())["g
 s = g0.stats()
 check(s["modules"] == stats["Module"] and s["models"] == stats["Model"] and s["functions"] == stats["Function"],
       f"graph view: {s['modules']} modules, {s['models']} models, {s['functions']} functions as in the KG")
-check(s["links_non_technical"] == stats["LINKS_TO"] - 851, f"non-technical LINKS_TO {s['links_non_technical']} = 2580 - 851")
+# KG of 2026-11-24 was built by Extractor v0.2 (2,580 LINKS_TO); the snapshot view follows v0.3, which drops the
+# LINKS_TO of the Char field account.bank.statement.first_line_index (open question 25): 2,579 - 851 technical
+check(s["links_non_technical"] == stats["LINKS_TO"] - 1 - 851,
+      f"non-technical LINKS_TO {s['links_non_technical']} = 2580 - 1 (Extractor v0.3) - 851")
 inv = sum(len(f["involves"]) for f in g0.functions.values())
 check(inv == stats["INVOLVES"], f"INVOLVES {inv} = {stats['INVOLVES']}")
 check(sum(len(g0.code_models(m)) for m in g0.modules) == stats["DEFINES"] + stats["EXTENDS"],

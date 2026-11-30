@@ -1,0 +1,176 @@
+== test_extractor_v03_offline
+1) relation_rows()
+  ok   2,579 relational fields kept, dropped ['account.bank.statement:first_line_index']
+  ok   every many2one / one2many / many2many field with a target model is kept
+2) Emulated v0.2 graph = recorded graph
+  ok   fingerprint 40dec9c306f6 (30323 items) = recorded 40dec9c306f6 (30323 items)
+3) --prune
+  ok   graph built from scratch with v0.3 rules: 1ef7f9638223 (30321 items)
+  ok   --check lists 1 RELATES_TO and 1 LINKS_TO, both first_line_index
+  ok   deleted {'RELATES_TO': 1, 'LINKS_TO': 1}, stale edges left 0
+  ok   fingerprint before = recorded 40dec9c306f6, after = v0.3 from scratch 1ef7f9638223 (prune = rebuild)
+  ok   no node deleted, semantic layer kept, 0 LLM calls
+  ok   RELATES_TO 2,580 -> 2,579, LINKS_TO 2,580 -> 2,579
+  ok   LINKS_TO flags unchanged: oca 91, technical 851
+  ok   prune queries delete relationships only (no DETACH DELETE of nodes)
+  ok   graph built with v0.3 rules has no stale edge
+4) Snapshot readers and Mapping
+  ok   check_kg_source.kg_from_snapshot: RELATES_TO 2,579, no first_line_index
+  ok   same relational ttypes in extract_schema, check_kg_source, graph_view
+  ok   Mapping graph: only the 2 directions of first_line_index removed (2 adjacency entries)
+  ok   same model pairs connected (account.bank.statement still linked by line_ids)
+  ok   Mapping distances from each of the 443 models equal (context weight 1 and 2): prox unchanged
+5) kg_probes on the committed probe set, snapshot with the v0.3 reader
+  ok   exit 0; 2 known_issue_resolved, 0 fail, reminder to remove the lines printed
+  ok   1,296 probes correct ({'pass': 1294, 'known_issue_resolved': 2})
+6) Secrets and options
+  ok   no non-empty default for a password or API key in check_env.py and src/ (none)
+  ok   missing secrets: stops before connecting and names them
+  ok   --prune --reset refused by argparse
+  ok   --prune --incremental refused by argparse
+  ok   --prune --check refused by argparse
+  ok   no em dash in extract_schema.py
+
+ALL OK
+EXIT test_extractor_v03_offline 0
+== test_llm_retry
+    model overloaded or timeout (Exception("DeadlineExceeded('Deadline expired before operation could complete.')...), waiting 0 s and trying once more
+    model overloaded or timeout (Exception('504 Deadline')...), waiting 0 s and trying once more
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    without the fix: 7 requests, still retrying after 8 s; with no_hidden_retry: 1 request(s), ServiceUnavailable
+    async client: without the fix: 9 requests, still retrying after 8 s; with no_hidden_retry: 1 request(s), ServiceUnavailable
+    semantic Extractor (itext2kg, 3 attempts): 3 request(s), RuntimeError
+    Collector v1 call_llm: 1 request(s), ServiceUnavailable
+OK   504 then success: 2 attempts
+OK   2 transient errors raise TransientLLMError
+OK   daily quota: full message, no retry
+OK   other error: no retry
+OK   Mapping, no structured output once: retried, answer cached, raw answer saved
+OK   Mapping, no structured output twice: TransientLLMError, nothing cached, raw saved
+OK   Verifier, no structured output twice: TransientLLMError (clean stop), raw saved
+OK   Verifier, no structured output once: retried and cached
+OK   no hidden retries: 1 request per call on 503
+OK   no hidden retries, async client (itext2kg path): 1 request per call on 503
+OK   semantic Extractor: at most 3 requests per module on 503 (3 itext2kg attempts, no hidden retry)
+OK   Collector v1: 1 request per call on 503
+ALL OK
+EXIT test_llm_retry 0
+== test_kg_source_offline
+1) Source simulation
+  ok   all modules found
+  ok   load order follows dependency depth
+  ok   files that are never imported (unused.py, tests/) are ignored
+  ok   DEFINES core, EXTENDS by every module with a class for stock.picking (logic-only included)
+  ok   _name == _inherit with a mixin is EXTENDS
+  ok   multiple _inherit: mixin is a parent
+  ok   mixin field owned by the defining module
+  ok   magic fields owned by the defining module
+  ok   _auto = False: no log access fields
+  ok   _log_access = False: no log access fields
+  ok   abstract model has no magic fields
+  ok   _inherits: field added to the parent is owned on the child by the same module
+  ok   _inherits: delegated field at definition
+  ok   delegate=True is treated as _inherits
+  ok   inherited=True redeclaration keeps the delegated modules
+  ok   redeclared field: xmlid in both modules, owner = first
+  ok   field from a Python base class
+  ok   field added to a mixin later is owned by that module on every child model
+  ok   ...but a model defined after that owns all its fields
+  ok   parent introduced by a later module
+  ok   field added with setattr after the class
+  ok   related field gets the comodel of its target
+  ok   Many2oneReference has no comodel
+  ok   two independent modules: both accepted as owner
+2) Checker on a correct KG
+  ok   P = R = 1 for every relation, 0 mismatches (got 0)
+  ok   1 owner depends on install order
+  ok   literal level: P < 1 (Odoo-made fields), R = 1
+  ok   every non-literal KG edge gets its Odoo reason
+  ok   the other install order (ext_b first) is also accepted
+3) Checker finds injected faults
+  ok   spurious DEPENDS_ON found
+  ok   missing EXTENDS (logic-only module) found
+  ok   wrong DEFINES found
+  ok   wrong ADDS_FIELD owner found
+  ok   missing ADDS_FIELD found
+  ok   spurious field found
+  ok   relation on a non-relational field found
+  ok   ADDS_FIELD counts: 1 wrong KG edge, 2 truth pairs not found
+4) Neo4j reader (fake driver, no server)
+  ok   refuses to run without NEO4J_USERNAME / NEO4J_PASSWORD (no default password)
+  ok   Neo4j reader returns the same KG sets
+
+ALL OK
+EXIT test_kg_source_offline 0
+== test_kg_probes_offline
+1) Generation
+  ok   probe set and meta written
+  ok   every probe type is generated
+  ok   field_owner: field written in the module
+  ok   _inherits: field received by the child is owned by the module that added it to the parent
+  ok   install-order dependent owner: both modules accepted
+  ok   order dependent field is optional in sets
+  ok   logic-only module: empty field set ('none' probe)
+  ok   module without new model: empty answer
+  ok   magic fields owned by the definer, Odoo quota applied (30 probes)
+  ok   Char with comodel_name: expected answer is none (hard negative)
+  ok   related Many2one: comodel of the related target
+  ok   transitive dependencies
+  ok   questions are filled in
+  ok   deterministic: same sha256 when generated twice
+  ok   refuses to overwrite a fixed probe set
+2) Correct KG
+  ok   100% pass, exit code 0 ({'n': 250, 'pass': 250, 'known_issue': 0, 'fail': 0, 'error': 0, 'accuracy': 1.0})
+  ok   results and failures files
+3) Injected faults
+  ok   missing DEPENDS_ON -> depends_direct and depends_closure fail (fail:set_differs, fail:set_differs)
+  ok   spurious indirect dependency -> depends_closure fails (fail:set_differs)
+  ok   wrong DEFINES -> model_definer and module_defines fail (fail:wrong_answer, fail:set_differs, fail:set_differs)
+  ok   missing EXTENDS of a logic-only module -> module_extends and model_extenders fail (fail:set_differs, fail:set_differs)
+  ok   wrong ADDS_FIELD owner -> field_owner and module_model_fields fail (fail:wrong_answer, fail:set_differs)
+  ok   two owners for one field -> several_answers (fail:several_answers)
+  ok   other install order (ext_b owns priority_flag) is accepted ()
+  ok   RELATES_TO on a non-relational field (ir.cron.email) -> field_target fails, link_target still passes (fail:answer_should_be_none)
+  ok   missing LINKS_TO -> link_target fails, field_target still passes (fail:no_answer)
+  ok   missing Module node -> empty answer is not counted as correct (fail:missing_subject: Module ext_logic)
+4) Known issues and the gate
+  ok   new fault, no known issue -> exit 1, 2 failing probes
+  ok   same wrong answer as recorded -> known_issue, exit 0
+  ok   recorded with another wrong answer -> still fails
+  ok   fixed in the KG -> known_issue_resolved, exit 0, reminder printed
+  ok   repository known_issues.csv: 2 row(s), the 2 first_line_index probes before the Extractor v0.3 run on Neo4j, none after
+5) Cannot run -> exit code 2
+  ok   run folder already exists -> 2 (use --tag)
+  ok   probe file changed after generation -> 2
+  ok   no Neo4j credentials in .env -> 2 (no default password)
+6) Neo4j path (fake driver)
+  ok   same answers and subjects as the snapshot path
+  ok   one batched query per type, parameters read from the item (10 queries)
+  ok   run on (fake) Neo4j: exit 0
+  ok   single-probe Cypher for the Browser
+7) Append-only update with a new module
+  ok   changed answers of old probes need review (['model_extenders:stock.picking'])
+  ok   every v1 probe is kept in v2
+  ok   probes added for the new module
+  ok   changed probe keeps its id and origin
+  ok   meta records the base and changes
+8) Compare with a previous run
+  ok   changed probes listed
+
+ALL OK
+EXIT test_kg_probes_offline 0
+== test_error_attribution
+  ok   correct answer: no error
+  ok   Mapping wrong, Verifier fixed the module
+  ok   right module, gold model missing: model selection (agent)
+  ok   main module outside the Verifier candidates: Mapping ranking, decided by cov
+  ok   main module among the candidates but not chosen: Verifier
+  ok   gold model missing from the module footprint: KG issue
+  ok   function names shared with another module are reported
+  ok   cov needed for top 3 = (score of 3rd - score of main) / beta
+
+ALL OK
+EXIT test_error_attribution 0

@@ -7,6 +7,8 @@ Offline check of the error handling of the Mapping Agent LLM call (src/mapping/a
      saved in <cache>/errors/; a second failure raises TransientLLMError (clean stop); Mapping and Verifier
   4. no hidden retries: through LangChain and the real Google client (fake key, no network), a 503 reaches
      our code after exactly 1 request (the client alone retries 503 for up to 600 s, each retry uses quota)
+  6. the same for the async client (used by itext2kg), the semantic Extractor (at most 3 requests per module:
+     the 3 attempts of itext2kg) and Collector v1 (1 request per call)
 Usage: python tests/test_llm_retry.py
 """
 import os
@@ -177,6 +179,124 @@ req0, out0 = count_requests(fix=False)
 req1, out1 = count_requests(fix=True)
 print(f"    without the fix: {req0} requests, {out0}; with no_hidden_retry: {req1} request(s), {out1}")
 results.append(("no hidden retries: 1 request per call on 503", req1 == 1 and req0 > 1))
+
+# 6. async client (itext2kg in the semantic Extractor calls abatch -> async_client), and the callers of
+#    no_hidden_retry() outside the Mapping Agent: semantic Extractor (async) and Collector v1 (sync)
+import asyncio  # noqa: E402
+from google.api_core import gapic_v1 as gapic, retry_async  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "extractor"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "collector"))
+
+
+class Tiny(BaseModel):
+    a: str
+
+
+def replace_async_rpc(llm, n):
+    """Inside a running loop: the async client is created, its RPC replaced (default retry kept)."""
+    async def rpc(request, **kw):
+        n["requests"] += 1
+        raise gexc.ServiceUnavailable("This model is currently experiencing high demand")
+    tr = llm.async_client._client._transport
+    tr._wrapped_methods[tr.generate_content] = gapic.method_async.wrap_method(
+        rpc, default_retry=retry_async.AsyncRetry(initial=1.0, maximum=10.0, multiplier=1.3,
+                                                  predicate=retry_async.if_exception_type(gexc.ServiceUnavailable),
+                                                  deadline=600.0), default_timeout=600.0)
+
+
+def count_async(fix, seconds=8):
+    async def go():
+        llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", google_api_key="offline-test", max_retries=0,
+                                     timeout=300)
+        n = {"requests": 0}
+        replace_async_rpc(llm, n)
+        if fix:
+            analyze.no_hidden_retry(llm)      # called inside the coroutine, as extract_semantic does
+        try:
+            await asyncio.wait_for(llm.with_structured_output(Tiny).abatch(["Reply"]), seconds)
+            return n["requests"], "answer"
+        except asyncio.TimeoutError:
+            return n["requests"], f"still retrying after {seconds} s"
+        except Exception as e:  # noqa: BLE001
+            return n["requests"], type(e).__name__
+    return asyncio.run(go())
+
+
+a0, ao0 = count_async(fix=False)
+a1, ao1 = count_async(fix=True)
+print(f"    async client: without the fix: {a0} requests, {ao0}; with no_hidden_retry: {a1} request(s), {ao1}")
+results.append(("no hidden retries, async client (itext2kg path): 1 request per call on 503", a1 == 1 and a0 > 1))
+
+os.environ.setdefault("GOOGLE_API_KEY", "offline-test")
+import extract_semantic as sem  # noqa: E402
+from itext2kg.llm_output_parsing.langchain_output_parser import LangchainOutputParser  # noqa: E402
+
+# itext2kg counts tokens with tiktoken (downloads its encoding once); not needed here: 1 prompt = 1 batch
+LangchainOutputParser.split_prompts_into_batches = lambda self, prompts: [prompts]
+
+
+def semantic_requests():
+    """distill_module() of the semantic Extractor with its own make_llm(): itext2kg makes up to 3 attempts,
+    each must be exactly 1 request (before: each attempt could retry for 600 s)."""
+    async def go():
+        llm = sem.make_llm()
+        n = {"requests": 0}
+        replace_async_rpc(llm, n)
+        try:
+            await asyncio.wait_for(sem.distill_module(llm, "m", "M", "some text", tries=1), 60)
+            return n["requests"], "answer"
+        except asyncio.TimeoutError:
+            return n["requests"], "still retrying after 60 s"
+        except Exception as e:  # noqa: BLE001
+            return n["requests"], type(e).__name__
+    return asyncio.run(go())
+
+
+import logging  # noqa: E402
+logging.getLogger("itext2kg").setLevel(logging.CRITICAL)
+s_req, s_out = semantic_requests()
+print(f"    semantic Extractor (itext2kg, 3 attempts): {s_req} request(s), {s_out}")
+results.append(("semantic Extractor: at most 3 requests per module on 503 (3 itext2kg attempts, no hidden retry)",
+                 1 <= s_req <= 3 and s_out == "RuntimeError"))
+
+import langchain_google_genai as lgg  # noqa: E402
+import collect_modules_v1 as col  # noqa: E402
+
+col_n = {"requests": 0}
+
+
+class CountingChat(lgg.ChatGoogleGenerativeAI):
+    """The Collector creates its own LLM: replace the sync RPC right after construction."""
+    def __init__(self, **kw):
+        super().__init__(**kw)
+
+        def rpc(request, **kw):
+            col_n["requests"] += 1
+            raise gexc.ServiceUnavailable("This model is currently experiencing high demand")
+        tr = self.client._transport
+        tr._wrapped_methods[tr.generate_content] = gapic_v1.method.wrap_method(
+            rpc, default_retry=gretry.Retry(initial=1.0, maximum=10.0, multiplier=1.3,
+                                            predicate=gretry.if_exception_type(gexc.ServiceUnavailable),
+                                            deadline=600.0), default_timeout=600.0)
+
+
+saved_cls, lgg.ChatGoogleGenerativeAI = lgg.ChatGoogleGenerativeAI, CountingChat
+signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimeoutError()))
+signal.alarm(8)
+try:
+    col.call_llm("Select items")
+    col_out = "answer"
+except TimeoutError:
+    col_out = "still retrying after 8 s"
+except Exception as e:  # noqa: BLE001
+    col_out = type(e).__name__
+finally:
+    signal.alarm(0)
+    lgg.ChatGoogleGenerativeAI = saved_cls
+print(f"    Collector v1 call_llm: {col_n['requests']} request(s), {col_out}")
+results.append(("Collector v1: 1 request per call on 503", col_n["requests"] == 1 and col_out == "ServiceUnavailable"))
 
 for name, ok in results:
     print(f"{'OK  ' if ok else 'FAIL'} {name}")

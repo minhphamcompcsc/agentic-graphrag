@@ -1,0 +1,25 @@
+Extractor v0.3, mode: prune
+Edges the v0.3 rules would not create: 2
+  RELATES_TO  account.bank.statement:first_line_index (char) -> account.bank.statement.line
+  LINKS_TO    account.bank.statement:first_line_index (char) -> account.bank.statement.line
+  Deleted: RELATES_TO 1, LINKS_TO 1 (1.19 s)
+  ADDS_FIELD       7912
+  Concept             1
+  DEFINES           443
+  DEPENDS_ON        129
+  EXTENDS           335
+  Field            7917
+  Function           14
+  HAS_FIELD        7917
+  INVOLVES           32
+  INVOLVES_FIELD     11
+  LINKS_TO         2579  (-1)
+  MENTIONS            1
+  Model             443
+  Module             67
+  PROVIDES           14
+  RELATES_TO       2579  (-1)
+  Structural fingerprint: before 40dec9c306f6, after 1ef7f9638223 (30321 items)
+  Stale edges left: 0
+  Run report saved to: data/snapshots/kg_update_20261130_prune.json
+Done.

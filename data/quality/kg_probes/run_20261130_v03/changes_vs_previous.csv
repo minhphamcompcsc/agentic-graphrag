@@ -1,0 +1,3 @@
+id,before,after,kg_answer_before,kg_answer_after
+field_target:account.bank.statement.first_line_index,known_issue,known_issue_resolved,account.bank.statement.line,(none)
+link_target:account.bank.statement.first_line_index,known_issue,known_issue_resolved,account.bank.statement.line,(none)

@@ -11,10 +11,14 @@ except ImportError:
 
 OK, WARN, FAIL = "OK  ", "WARN", "FAIL"
 
+# Secrets come from .env only (no default value in the code). ODOO_PASSWORD is optional: without it the
+# Odoo check only reads the server version (no login).
 PG = dict(host="localhost", port=5432, dbname="kg_demo",
-          user=os.getenv("PG_USER", "odoo"), password=os.getenv("PG_PASSWORD", "odoo"))
-ODOO_URL, ODOO_DB, ODOO_USER, ODOO_PWD = "http://localhost:8069", "kg_demo", "admin", "admin"
-NEO4J_URI, NEO4J_AUTH = "bolt://localhost:7687", ("neo4j", "thesis12345")
+          user=os.getenv("PG_USER", "odoo"), password=os.getenv("PG_PASSWORD"))
+ODOO_URL, ODOO_DB = "http://localhost:8069", "kg_demo"
+ODOO_USER, ODOO_PWD = os.getenv("ODOO_USER", "admin"), os.getenv("ODOO_PASSWORD")
+NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
+NEO4J_AUTH = (os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD"))
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 EMBED_MODEL, EMBED_DIM = "bge-m3", 1024
 
@@ -50,6 +54,8 @@ def check_packages():
 
 def check_postgres():
     import psycopg2
+    if PG["password"] is None:
+        return FAIL, "PG_PASSWORD is not set in .env"
     with psycopg2.connect(**PG) as conn, conn.cursor() as cur:
         cur.execute("SELECT count(*) FROM ir_model")
         models = cur.fetchone()[0]
@@ -68,6 +74,8 @@ def check_postgres():
 def check_odoo():
     common = xmlrpc.client.ServerProxy(f"{ODOO_URL}/xmlrpc/2/common")
     ver = common.version()["server_version"]
+    if not ODOO_PWD:
+        return WARN, f"Odoo {ver} is running; set ODOO_PASSWORD in .env to also check the installed modules"
     uid = common.authenticate(ODOO_DB, ODOO_USER, ODOO_PWD, {})
     if not uid:
         return FAIL, f"Odoo {ver} is running but login of {ODOO_USER} to {ODOO_DB} failed"
@@ -88,6 +96,8 @@ def check_odoo():
 
 def check_neo4j():
     from neo4j import GraphDatabase
+    if not all(NEO4J_AUTH):
+        return FAIL, "NEO4J_USERNAME and NEO4J_PASSWORD must be set in .env"
     with GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH) as drv:
         drv.verify_connectivity()
         apoc = drv.execute_query("RETURN apoc.version() AS v").records[0]["v"]

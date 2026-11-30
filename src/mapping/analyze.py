@@ -136,18 +136,41 @@ def no_hidden_retry(llm):
     is a request counted in the free-tier daily quota (20 per day): one "slow" call that ends in 504 after
     300 s can use the whole day (checked offline: 19 attempts in 40 s). With retry=None the client makes one
     attempt and the 503 reaches our own handling (1 visible retry, then a clean stop).
+
+    Two clients: `client` (sync: invoke, used by Mapping, Verifier, Collector v1) and `async_client` (ainvoke,
+    abatch: used by itext2kg in the semantic Extractor). The async client is created lazily and only inside a
+    running event loop, so call this function again inside the coroutine that uses the LLM: it then creates
+    the async client and patches it the same way. Outside an event loop only the sync client is patched
+    (same behaviour as before). Safe to call several times.
     """
-    client = getattr(llm, "client", None)
-    if client is not None and not getattr(client, "_no_hidden_retry", False):
-        original = client.generate_content
-
-        def generate_content(*args, **kwargs):
-            kwargs["retry"] = None
-            return original(*args, **kwargs)
-
-        client.generate_content = generate_content
-        client._no_hidden_retry = True
+    _patch_generate_content(getattr(llm, "client", None))
+    if _event_loop_running() and "async_client" in dir(type(llm)):
+        _patch_generate_content(llm.async_client)   # the property creates the async client in this loop
     return llm
+
+
+def _event_loop_running():
+    import asyncio
+    try:
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+
+
+def _patch_generate_content(client):
+    """Wrap client.generate_content to always pass retry=None (works for the sync and the async client:
+    the wrapper returns the coroutine of the async method unchanged)."""
+    if client is None or getattr(client, "_no_hidden_retry", False):
+        return
+    original = client.generate_content
+
+    def generate_content(*args, **kwargs):
+        kwargs["retry"] = None
+        return original(*args, **kwargs)
+
+    client.generate_content = generate_content
+    client._no_hidden_retry = True
 
 
 def make_llm(backend: str, model: str):

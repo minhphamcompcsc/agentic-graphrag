@@ -36,7 +36,7 @@ KG layers:
 |---|---|
 | `docker-compose.yml` | PostgreSQL 16, Odoo 18.0, Neo4j 5 + APOC |
 | `check_env.py`, `src/test_env.py` | Environment checks |
-| `src/extractor/extract_schema.py` | Structural layer: Odoo ORM schema -> Neo4j (full or incremental, v0.2) |
+| `src/extractor/extract_schema.py` | Structural layer: Odoo ORM schema -> Neo4j (full, incremental, check, prune; v0.3) |
 | `src/extractor/extract_semantic.py` | Semantic layer: LLM function extraction + entity linking |
 | `src/extractor/eval_entity_links.py` | Entity linking accuracy from a labeled CSV |
 | `src/collector/collect_modules.py` | Collector v0: manifest + readme |
@@ -66,7 +66,7 @@ KG layers:
 | `data/verifier/` | Verifier LLM cache (`llm/<model>/run<r>/`, prompt included) and prompts of dry runs |
 | `data/runs/` | Predictions and scores of each configuration (B1, P, ...) |
 | `data/quality/` | KG correctness checks (`kg_source_<date>/`: summary, metrics, mismatches, reasons, parse warnings); KG probes (`kg_probes/`: probe set, known issues, runs) |
-| `tests/` | Offline tests (incremental update, Mapping Agent and Verifier against a mock Odoo catalog; scoring rules) |
+| `tests/` | Offline tests (incremental update, Extractor v0.3, Mapping Agent and Verifier against a mock Odoo catalog; scoring rules; LLM retries) |
 | `logs/` | Run logs (see `logs/README.md`) |
 
 ## Setup (summary)
@@ -75,6 +75,8 @@ KG layers:
 2. Clone OCA repositories (branch 18.0) into `oca/` and start the services: `docker compose up -d`.
 3. Create the Odoo database `kg_demo` (no demo data) and install the seen modules.
 4. Ollama with `bge-m3` for embeddings; a Gemini API key (`GOOGLE_API_KEY`, `GEMINI_MODEL`) in `.env`.
+   Secrets are read from `.env` only, with no default value in the code: `PG_PASSWORD`, `NEO4J_USERNAME`,
+   `NEO4J_PASSWORD`, `GOOGLE_API_KEY` (and `ODOO_PASSWORD`, optional, for the module check of `check_env.py`).
 5. `python check_env.py` should report "Environment ready".
 
 ## Pipeline
@@ -90,6 +92,10 @@ python src/extractor/eval_entity_links.py data/semantic/links_YYYYMMDD.csv
 ```
 
 All LLM results are cached; reruns make no new LLM calls unless `--refresh` options are used.
+Every LLM call is 1 request per attempt: the silent retries of the Google client under LangChain (up to 600 s on
+503 errors, each retry counted in the daily quota) are turned off by `no_hidden_retry()` in `src/mapping/analyze.py`,
+for the sync client (Mapping, Verifier, Collector v1) and the async client used by itext2kg (semantic layer: at most
+3 requests per module, the 3 attempts of itext2kg). Checked offline in `tests/test_llm_retry.py`.
 
 ### Baseline B1 and scoring
 
@@ -242,6 +248,29 @@ python src/extractor/extract_schema.py                  # consistency check: a f
 Each structural run writes `data/snapshots/kg_update_YYYYMMDD_<mode>.json` (rows read, nodes and relationships created,
 time, graph statistics before and after, SHA-256 fingerprint of the structural layer). The incremental update is
 consistent when the full run after it creates nothing and both runs end with the same fingerprint.
+
+### Extractor v0.3: relations only for relational fields
+
+Odoo keeps `ir_model_fields.relation` for any field declared with `comodel_name`, also when the field is not
+relational. v0.2 created RELATES_TO and LINKS_TO for every field with a relation, so one Char field
+(`account.bank.statement.first_line_index`) got both edges; the G6 check found it as the only mismatch. v0.3 creates
+them only for `many2one`, `one2many`, `many2many` fields (`RELATIONAL_TTYPES`, `relation_rows()`); the Field node
+keeps its properties. Since MERGE never deletes, an existing graph is cleaned with `--prune`, which deletes exactly
+the edges the v0.3 rules would not create and keeps every node and the semantic layer.
+
+```bash
+python src/extractor/extract_schema.py --check     # read only: also lists the stale edges (expected: 2, first_line_index)
+python src/extractor/extract_schema.py --prune     # delete them; fingerprint before/after; kg_update_YYYYMMDD_prune.json
+python src/extractor/extract_schema.py --check     # stale edges: none
+python src/extractor/extract_schema.py             # consistency: a full run creates 0 nodes, 0 relationships, same fingerprint
+python tests/test_extractor_v03_offline.py         # no database, no Neo4j (fake driver), no LLM
+```
+
+On the KG of 2026-11-24 the fingerprint goes from `40dec9c306f6` (30,323 items) to `1ef7f9638223` (30,321 items),
+the same as a graph built from scratch with the v0.3 rules (checked offline on `schema_20261124.json`). The snapshot
+readers follow the same rule (`check_kg_source.kg_from_snapshot`, `graph_view.from_snapshot`). Mapping is not
+affected: `account.bank.statement` and `account.bank.statement.line` stay linked through `line_ids`, so every
+distance (prox) is unchanged.
 
 ### KG correctness check against the source code (G6)
 

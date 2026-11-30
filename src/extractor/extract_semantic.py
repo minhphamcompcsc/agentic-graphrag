@@ -43,6 +43,13 @@ Changes in sem-v0.3 (2026-11-24):
     the same name, e.g. "location" -> stock.location.location_id (parent location) for stock_request.
   - --tag adds a suffix to the output files, so a rerun on the same day does not overwrite
     links_YYYYMMDD.csv files that already carry BA labels.
+
+Changes in December 2026 (Internship 2, week 2; same outputs, so the version stays sem-v0.3):
+  - No silent retries of the Google client (decision D27): itext2kg calls the LLM through the async client
+    (abatch), which retried 503 errors for up to 600 s, each retry counted in the daily quota. The shared
+    no_hidden_retry() of the Mapping Agent (src/mapping/analyze.py) now also patches the async client and
+    is called inside the coroutine. At most 3 requests per module remain (the 3 attempts of itext2kg).
+  - Neo4j credentials only from .env (NEO4J_USERNAME, NEO4J_PASSWORD), no default value in the code.
 """
 import argparse
 import asyncio
@@ -61,13 +68,17 @@ import numpy as np
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mapping"))
+from analyze import no_hidden_retry  # noqa: E402  (D27, shared with Mapping, Verifier, Collector v1)
+
 load_dotenv(override=True)   # .env wins over stale environment variables in the terminal
 
 EXTRACTOR_VERSION = "sem-v0.3"
 LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")   # changed from gemini-3.8-flash on 2026-11-23 (3.8 was overloaded)
 EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
-NEO4J_AUTH = (os.getenv("NEO4J_USERNAME", "neo4j"), os.getenv("NEO4J_PASSWORD", "thesis12345"))
+NEO4J_AUTH = (os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD"))   # from .env only, no default
 
 # readme sections given to the LLM. Skip ROADMAP (planned features) and INSTALL (technical)
 SECTIONS_FOR_LLM = ["DESCRIPTION", "CONTEXT", "USAGE", "CONFIGURE"]
@@ -167,11 +178,13 @@ class DailyQuotaExceeded(RuntimeError):
 
 def make_llm():
     from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=0, max_retries=0, timeout=LLM_TIMEOUT)
+    return no_hidden_retry(ChatGoogleGenerativeAI(model=LLM_MODEL, temperature=0, max_retries=0,
+                                                  timeout=LLM_TIMEOUT))
 
 
 async def distill_module(llm, module: str, label: str, text: str, tries: int = LLM_TRIES) -> ModuleFunctions:
     from itext2kg import DocumentsDistiller
+    no_hidden_retry(llm)   # inside the event loop: also patches the async client used by itext2kg (D27)
     distiller = DocumentsDistiller(llm_model=llm)
     query = PROMPT.format(module=module, label=label)
     last_err = None
@@ -448,6 +461,8 @@ def main():
     driver = None
     if catalog_src == "neo4j" or not args.dry_run:
         from neo4j import GraphDatabase
+        if not all(NEO4J_AUTH):
+            raise SystemExit("NEO4J_USERNAME and NEO4J_PASSWORD must be set in .env (no default in the code)")
         driver = GraphDatabase.driver(NEO4J_URI, auth=NEO4J_AUTH)
         driver.verify_connectivity()
     cat = (catalog_from_neo4j(driver, modules) if catalog_src == "neo4j"

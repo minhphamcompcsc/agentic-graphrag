@@ -1,0 +1,17 @@
+Probes: 1296 (data/quality/kg_probes/probes_v1.jsonl, sha256 951c0fdc9b2e); KG: neo4j
+
+type                     n  pass known  fail     acc   odoo acc   oca acc
+depends_direct          67    67     0     0  1.0000     1.0000    1.0000
+depends_closure         67    67     0     0  1.0000     1.0000    1.0000
+model_definer           66    66     0     0  1.0000     1.0000    1.0000
+module_defines          67    67     0     0  1.0000     1.0000    1.0000
+module_extends          67    67     0     0  1.0000     1.0000    1.0000
+model_extenders         39    39     0     0  1.0000     1.0000    1.0000
+field_owner            437   437     0     0  1.0000     1.0000    1.0000
+module_model_fields     82    82     0     0  1.0000     1.0000    1.0000
+field_target           202   202     0     0  1.0000     1.0000    1.0000
+link_target            202   202     0     0  1.0000     1.0000    1.0000
+all                   1296  1296     0     0  1.0000
+Without magic fields: 1.0000; odoo 1.0, oca 1.0
+Gate: PASS, exit code 0. Time: 1.12 s, LLM calls: 0
+Saved to: data/quality/kg_probes/run_20261130_v03clean

@@ -1,0 +1,77 @@
+{
+  "date": "20261130",
+  "extractor_version": "v0.3",
+  "mode": "prune",
+  "relational_ttypes": [
+    "many2one",
+    "one2many",
+    "many2many"
+  ],
+  "stale_edges": {
+    "RELATES_TO": [
+      {
+        "field": "account.bank.statement:first_line_index",
+        "ttype": "char",
+        "target": "account.bank.statement.line"
+      }
+    ],
+    "LINKS_TO": [
+      {
+        "field": "account.bank.statement:first_line_index",
+        "ttype": "char",
+        "target": "account.bank.statement.line"
+      }
+    ]
+  },
+  "deleted": {
+    "RELATES_TO": 1,
+    "LINKS_TO": 1
+  },
+  "seconds": 1.19,
+  "llm_calls": 0,
+  "graph_before": {
+    "ADDS_FIELD": 7912,
+    "Concept": 1,
+    "DEFINES": 443,
+    "DEPENDS_ON": 129,
+    "EXTENDS": 335,
+    "Field": 7917,
+    "Function": 14,
+    "HAS_FIELD": 7917,
+    "INVOLVES": 32,
+    "INVOLVES_FIELD": 11,
+    "LINKS_TO": 2580,
+    "MENTIONS": 1,
+    "Model": 443,
+    "Module": 67,
+    "PROVIDES": 14,
+    "RELATES_TO": 2580
+  },
+  "graph_after": {
+    "ADDS_FIELD": 7912,
+    "Concept": 1,
+    "DEFINES": 443,
+    "DEPENDS_ON": 129,
+    "EXTENDS": 335,
+    "Field": 7917,
+    "Function": 14,
+    "HAS_FIELD": 7917,
+    "INVOLVES": 32,
+    "INVOLVES_FIELD": 11,
+    "LINKS_TO": 2579,
+    "MENTIONS": 1,
+    "Model": 443,
+    "Module": 67,
+    "PROVIDES": 14,
+    "RELATES_TO": 2579
+  },
+  "fingerprint_before": {
+    "sha256": "40dec9c306f60cd7c792be2968b406119ccfa876b88aa9d715e60678ca8875a1",
+    "items": 30323
+  },
+  "fingerprint_after": {
+    "sha256": "1ef7f96382239806f7f90f99d7c3988ecdf0386348aa0ab3efa7ff5bd60a9b88",
+    "items": 30321
+  },
+  "stale_edges_left": 0
+}

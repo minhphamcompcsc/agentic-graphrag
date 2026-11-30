@@ -50,7 +50,7 @@ PG = dict(
     port=int(os.getenv("PG_PORT", "5432")),
     dbname=os.getenv("PG_DB", "kg_demo"),
     user=os.getenv("PG_USER", "odoo"),
-    password=os.getenv("PG_PASSWORD", "odoo"),
+    password=os.getenv("PG_PASSWORD"),   # from .env only, no default
 )
 MAX_CHARS = 4000   # long core descriptions are cut (bge-m3 accepts more, but keeps documents comparable)
 

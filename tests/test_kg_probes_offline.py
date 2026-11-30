@@ -254,7 +254,9 @@ def main():
         bad = copy.deepcopy(snap)
         for f in bad["fields"]:
             if f["model"] == "stock.picking" and f["name"] == "first_ref":
-                f["relation"] = "stock.picking"  # what the Extractor does for first_line_index
+                # the snapshot keeps relation for this Char field (as Odoo does); typing it as many2one makes the
+                # v0.3 reader create the edge, i.e. the same wrong answer Extractor v0.2 gave for first_line_index
+                f["relation"], f["ttype"] = "stock.picking", "many2one"
         bad_path = tmp / "schema_bad.json"
         bad_path.write_text(json.dumps(bad))
         known = tmp / "known.csv"
@@ -281,10 +283,11 @@ def main():
               "fixed in the KG -> known_issue_resolved, exit 0, reminder printed")
         real_known = ROOT / "data" / "quality" / "kg_probes" / "known_issues.csv"
         rk = kp.read_known(real_known)
-        check(sorted(rk) == ["field_target:account.bank.statement.first_line_index",
-                             "link_target:account.bank.statement.first_line_index"]
-              and all(r["kg_answer"] == "account.bank.statement.line" for r in rk.values()),
-              "repository known_issues.csv holds the 2 first_line_index probes")
+        fli = ["field_target:account.bank.statement.first_line_index",
+               "link_target:account.bank.statement.first_line_index"]
+        check(sorted(rk) in ([], fli) and all(r["kg_answer"] == "account.bank.statement.line" for r in rk.values()),
+              f"repository known_issues.csv: {len(rk)} row(s), the 2 first_line_index probes before the "
+              f"Extractor v0.3 run on Neo4j, none after")
 
         print("5) Cannot run -> exit code 2")
         code, _, _ = run("ok", snap_path, "")
