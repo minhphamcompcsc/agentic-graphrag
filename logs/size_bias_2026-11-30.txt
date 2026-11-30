@@ -1,0 +1,14 @@
+sizebias-v0.1: 67 modules, snapshot data/snapshots/schema_20261130.json; recomputed cov/prox vs stored top 10: 0 mismatches in 400 entries
+Footprint size: median 4, max 120; main modules of the 20 requirements: oca only
+[P-V] rho(rank, size): all median -0.4082 (20/20 negative, sign test p 1.9e-06); non-gold median -0.4229; main first 14/20; errors: winner larger 4, smaller 2
+    rho(size, prox) median 0.5049; among modules hit by the query: rho(size, Ochiai) -0.7088, rho(size, ratio) 0.5242; top 10 non-gold rho(size, score) 0.1077; OCA share 0.5257 (of all modules 0.1045)
+[P-noLLM] rho(rank, size): all median -0.3921 (20/20 negative, sign test p 1.9e-06); non-gold median -0.3987; main first 14/20; errors: winner larger 1, smaller 4
+    rho(size, prox) median 0.4927; among modules hit by the query: rho(size, Ochiai) n/a (no query models), rho(size, ratio) n/a (no query models); top 10 non-gold rho(size, score) 0.0724; OCA share 0.4629 (of all modules 0.1045)
+[B1] rho(rank, size): all median -0.2151 (20/20 negative, sign test p 1.9e-06); non-gold median -0.2223; main first 10/20; errors: winner larger 5, smaller 4
+[P] rho(rank, size): all median -0.4079 (20/20 negative, sign test p 1.9e-06); non-gold median -0.4229; main first 18/20; errors: winner larger 2, smaller 0
+  what-if P-V top 10, current (Ochiai)  main first 14/20, main or accepted 16/20, winner size median 6.0
+  what-if P-V top 10, cov ratio         main first 8/20, main or accepted 8/20, winner size median 23.0
+  what-if P-V top 10, no prox           main first 14/20, main or accepted 16/20, winner size median 6.0
+  what-if P-V top 10, no cov            main first 16/20, main or accepted 18/20, winner size median 5.0
+  what-if P-V top 10, sim only          main first 16/20, main or accepted 18/20, winner size median 5.0
+Saved to: data/quality/size_bias_20261130 (LLM calls: 0)

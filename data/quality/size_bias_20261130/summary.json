@@ -1,0 +1,574 @@
+{
+  "modules": {
+    "n": 67,
+    "footprint": {
+      "n": 67,
+      "median": 4,
+      "mean": 12.3433,
+      "min": 0,
+      "max": 120
+    },
+    "with_functions": [
+      "sale_stock_picking_invoice_link",
+      "stock_move_location",
+      "stock_no_negative",
+      "stock_picking_auto_create_lot",
+      "stock_picking_back2draft",
+      "stock_picking_invoice_link",
+      "stock_request"
+    ],
+    "gold_main_modules": [
+      "sale_stock_picking_invoice_link",
+      "stock_move_location",
+      "stock_no_negative",
+      "stock_picking_auto_create_lot",
+      "stock_picking_back2draft",
+      "stock_picking_invoice_link",
+      "stock_request"
+    ],
+    "gold_main_sources": [
+      "oca"
+    ]
+  },
+  "checks": {
+    "recomputed_vs_stored_mismatches": 0,
+    "compared_entries": 400
+  },
+  "configs": {
+    "P-V": {
+      "n_requirements": 20,
+      "rho_rank_size_all": {
+        "n": 20,
+        "median": -0.4082,
+        "mean": -0.3987,
+        "min": -0.4595,
+        "max": -0.3114,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_rank_size_nongold": {
+        "n": 20,
+        "median": -0.4229,
+        "mean": -0.4105,
+        "min": -0.4947,
+        "max": -0.2933,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "main_first": 14,
+      "errors": [
+        {
+          "id": "Q04",
+          "winner": "stock_request",
+          "winner_size": 14,
+          "main": "stock_move_location",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q06",
+          "winner": "stock_picking_invoice_link",
+          "winner_size": 6,
+          "main": "sale_stock_picking_invoice_link",
+          "main_size": 2,
+          "main_rank": 6,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q07",
+          "winner": "stock_request",
+          "winner_size": 14,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 3,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q10",
+          "winner": "stock_picking_back2draft",
+          "winner_size": 2,
+          "main": "stock_move_location",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q15",
+          "winner": "stock_picking_invoice_link",
+          "winner_size": 6,
+          "main": "sale_stock_picking_invoice_link",
+          "main_size": 2,
+          "main_rank": 4,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q20",
+          "winner": "stock_picking_back2draft",
+          "winner_size": 2,
+          "main": "stock_request",
+          "main_size": 14,
+          "main_rank": 3,
+          "winner_in_gold": false
+        }
+      ],
+      "errors_winner_larger": 4,
+      "errors_winner_smaller": 2,
+      "rho_size_prox": {
+        "n": 20,
+        "median": 0.5049,
+        "mean": 0.4929,
+        "min": 0.3978,
+        "max": 0.5804,
+        "sign_test": {
+          "n": 20,
+          "positive": 20,
+          "negative": 0,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_size_cov_ochiai_hit": {
+        "n": 20,
+        "median": -0.7088,
+        "mean": -0.6987,
+        "min": -1.0,
+        "max": -0.2883,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_size_cov_ratio_hit": {
+        "n": 17,
+        "median": 0.5242,
+        "mean": 0.4546,
+        "min": -0.2416,
+        "max": 0.8482,
+        "sign_test": {
+          "n": 17,
+          "positive": 16,
+          "negative": 1,
+          "p_value": 0.000274658203125
+        }
+      },
+      "rho_size_score_top10_nongold": {
+        "n": 20,
+        "median": 0.1077,
+        "mean": 0.0292,
+        "min": -0.6946,
+        "max": 0.437,
+        "sign_test": {
+          "n": 20,
+          "positive": 12,
+          "negative": 8,
+          "p_value": 0.5034446716308594
+        }
+      },
+      "top10_nongold_oca_share": 0.5257,
+      "top10_sim_from_function_share": 0.505
+    },
+    "P-noLLM": {
+      "n_requirements": 20,
+      "rho_rank_size_all": {
+        "n": 20,
+        "median": -0.3921,
+        "mean": -0.3987,
+        "min": -0.4667,
+        "max": -0.3337,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_rank_size_nongold": {
+        "n": 20,
+        "median": -0.3987,
+        "mean": -0.4113,
+        "min": -0.4971,
+        "max": -0.3449,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "main_first": 14,
+      "errors": [
+        {
+          "id": "Q02",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 2,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q07",
+          "winner": "stock_move_location",
+          "winner_size": 5,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q08",
+          "winner": "stock_picking_back2draft",
+          "winner_size": 2,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q09",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 2,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q10",
+          "winner": "stock_request",
+          "winner_size": 14,
+          "main": "stock_move_location",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q16",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 2,
+          "winner_in_gold": true
+        }
+      ],
+      "errors_winner_larger": 1,
+      "errors_winner_smaller": 4,
+      "rho_size_prox": {
+        "n": 20,
+        "median": 0.4927,
+        "mean": 0.4977,
+        "min": 0.4669,
+        "max": 0.5581,
+        "sign_test": {
+          "n": 20,
+          "positive": 20,
+          "negative": 0,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_size_cov_ochiai_hit": {
+        "n": 0
+      },
+      "rho_size_cov_ratio_hit": {
+        "n": 0
+      },
+      "rho_size_score_top10_nongold": {
+        "n": 20,
+        "median": 0.0724,
+        "mean": 0.0554,
+        "min": -0.6946,
+        "max": 0.6347,
+        "sign_test": {
+          "n": 20,
+          "positive": 11,
+          "negative": 9,
+          "p_value": 0.8238029479980469
+        }
+      },
+      "top10_nongold_oca_share": 0.4629,
+      "top10_sim_from_function_share": 0.365
+    },
+    "B1": {
+      "n_requirements": 20,
+      "rho_rank_size_all": {
+        "n": 20,
+        "median": -0.2151,
+        "mean": -0.2335,
+        "min": -0.3629,
+        "max": -0.0957,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_rank_size_nongold": {
+        "n": 20,
+        "median": -0.2223,
+        "mean": -0.2396,
+        "min": -0.3621,
+        "max": -0.1273,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "main_first": 10,
+      "errors": [
+        {
+          "id": "Q01",
+          "winner": "stock_picking_auto_create_lot",
+          "winner_size": 8,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 3,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q02",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 4,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q07",
+          "winner": "stock_move_location",
+          "winner_size": 5,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 9,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q08",
+          "winner": "sale_stock",
+          "winner_size": 23,
+          "main": "stock_no_negative",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q09",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 2,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q10",
+          "winner": "stock_request",
+          "winner_size": 14,
+          "main": "stock_move_location",
+          "main_size": 5,
+          "main_rank": 2,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q14",
+          "winner": "stock_request",
+          "winner_size": 14,
+          "main": "stock_picking_back2draft",
+          "main_size": 2,
+          "main_rank": 3,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q16",
+          "winner": "sale_stock_picking_invoice_link",
+          "winner_size": 2,
+          "main": "stock_picking_invoice_link",
+          "main_size": 6,
+          "main_rank": 2,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q18",
+          "winner": "sale_management",
+          "winner_size": 9,
+          "main": "stock_request",
+          "main_size": 14,
+          "main_rank": 3,
+          "winner_in_gold": false
+        },
+        {
+          "id": "Q20",
+          "winner": "sale_stock",
+          "winner_size": 23,
+          "main": "stock_request",
+          "main_size": 14,
+          "main_rank": 3,
+          "winner_in_gold": false
+        }
+      ],
+      "errors_winner_larger": 5,
+      "errors_winner_smaller": 4
+    },
+    "P": {
+      "n_requirements": 20,
+      "rho_rank_size_all": {
+        "n": 20,
+        "median": -0.4079,
+        "mean": -0.3988,
+        "min": -0.4595,
+        "max": -0.3114,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "rho_rank_size_nongold": {
+        "n": 20,
+        "median": -0.4229,
+        "mean": -0.4105,
+        "min": -0.4947,
+        "max": -0.2933,
+        "sign_test": {
+          "n": 20,
+          "positive": 0,
+          "negative": 20,
+          "p_value": 1.9073486328125e-06
+        }
+      },
+      "main_first": 18,
+      "errors": [
+        {
+          "id": "Q06",
+          "winner": "stock_picking_invoice_link",
+          "winner_size": 6,
+          "main": "sale_stock_picking_invoice_link",
+          "main_size": 2,
+          "main_rank": 6,
+          "winner_in_gold": true
+        },
+        {
+          "id": "Q15",
+          "winner": "stock_picking_invoice_link",
+          "winner_size": 6,
+          "main": "sale_stock_picking_invoice_link",
+          "main_size": 2,
+          "main_rank": 4,
+          "winner_in_gold": true
+        }
+      ],
+      "errors_winner_larger": 2,
+      "errors_winner_smaller": 0
+    }
+  },
+  "what_if_pv_top10": {
+    "current (Ochiai)": {
+      "main_first": 14,
+      "gold_first": 16,
+      "n": 20,
+      "wrong": [
+        "Q04:stock_request",
+        "Q06:stock_picking_invoice_link",
+        "Q07:stock_request",
+        "Q10:stock_picking_back2draft",
+        "Q15:stock_picking_invoice_link",
+        "Q20:stock_picking_back2draft"
+      ],
+      "winner_size_median": 6.0
+    },
+    "cov ratio": {
+      "main_first": 8,
+      "gold_first": 8,
+      "n": 20,
+      "wrong": [
+        "Q01:stock",
+        "Q03:stock",
+        "Q04:stock",
+        "Q06:sale_stock",
+        "Q07:stock",
+        "Q08:stock",
+        "Q10:stock_request",
+        "Q12:stock",
+        "Q13:stock",
+        "Q15:sale_stock",
+        "Q17:stock",
+        "Q19:stock"
+      ],
+      "winner_size_median": 23.0
+    },
+    "no prox": {
+      "main_first": 14,
+      "gold_first": 16,
+      "n": 20,
+      "wrong": [
+        "Q04:stock_request",
+        "Q06:stock_picking_invoice_link",
+        "Q07:stock_request",
+        "Q10:stock_picking_back2draft",
+        "Q15:stock_picking_invoice_link",
+        "Q20:stock_picking_back2draft"
+      ],
+      "winner_size_median": 6.0
+    },
+    "no cov": {
+      "main_first": 16,
+      "gold_first": 18,
+      "n": 20,
+      "wrong": [
+        "Q02:sale_stock_picking_invoice_link",
+        "Q04:stock_request",
+        "Q07:stock",
+        "Q16:sale_stock_picking_invoice_link"
+      ],
+      "winner_size_median": 5.0
+    },
+    "sim only": {
+      "main_first": 16,
+      "gold_first": 18,
+      "n": 20,
+      "wrong": [
+        "Q02:sale_stock_picking_invoice_link",
+        "Q04:stock_request",
+        "Q07:stock",
+        "Q16:sale_stock_picking_invoice_link"
+      ],
+      "winner_size_median": 5.0
+    }
+  },
+  "oca_share_of_modules": 0.1045,
+  "version": "sizebias-v0.1",
+  "date": "20261130",
+  "snapshot": "data/snapshots/schema_20261130.json",
+  "runs": {
+    "P-V": [
+      "data/runs/pv_en_20261128_test_run1/predictions.json",
+      "data/runs/pv_en_20261126_dev_run1/predictions.json"
+    ],
+    "P-noLLM": [
+      "data/runs/pnollm_en_20261126_all_run1/predictions.json"
+    ],
+    "B1": [
+      "data/runs/b1_en_20261126/predictions.json"
+    ],
+    "P": [
+      "data/runs/pfull_en_20261128_test_run1/predictions.json",
+      "data/runs/pfull_en_20261126_dev_run1/predictions.json"
+    ]
+  },
+  "llm_calls": 0
+}

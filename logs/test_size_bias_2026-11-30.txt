@@ -1,0 +1,25 @@
+1) Statistics
+  ok   spearman: perfect positive = 1
+  ok   spearman: perfect negative = -1
+  ok   spearman: None for a constant variable or n < 3
+  ok   spearman with ties = scipy (0.5273)
+  ok   sign test 20/20 negative: p = 2/2^20
+  ok   sign test: balanced -> p 1; zeros dropped
+  ok   mean ranks for ties
+2) Components on a small graph (Ochiai penalises size, ratio rewards it, prox from the footprint)
+  ok   same intersection (1 model)
+  ok   Ochiai: smaller footprint, higher cov (1/sqrt(2) vs 1/sqrt(8))
+  ok   ratio: 0.5 for both (independent of |T|)
+  ok   prox: d = 1 + distance, 1/(1+d)
+3) Real predictions (repository data)
+  ok   4 configurations x 20 requirements loaded
+  ok   cov and prox recomputed for all modules = stored top 10 (400 entries, 0 mismatches)
+  ok   what-if 'current' re-ranking of the top 10 gives the stored winner for 20/20
+  ok   module table: back2draft footprint 2, stock_request 14, stock_no_negative 4 functions
+  ok   main module first: P-V 14/20, P 18/20 (R-42)
+  ok   all main modules of the 20 requirements are OCA modules
+4) main() writes the outputs
+  ok   4 files, 0 LLM calls
+  ok   printed summary; no em dash in the code
+
+ALL OK

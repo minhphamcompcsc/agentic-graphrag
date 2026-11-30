@@ -53,6 +53,7 @@ KG layers:
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
 | `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
 | `src/quality/kg_probes.py` | KG probes (G6): fixed set of questions with answers from the source code, answered by Cypher on the KG; regression test and quality gate (exit code) |
+| `src/evaluation/size_bias.py` | Module size bias of the Mapping score (G1): rank and score components against the footprint size of the 67 modules, from stored predictions; no LLM |
 | `src/evaluation/error_attribution.py` | Error attribution on the evaluation set: is an error caused by the KG (checked against the source code, G6 results, KG probes) or by an agent (Mapping ranking, Verifier, model selection); no LLM |
 | `src/experiments/test_lightrag_neo4j.py` | Experiment: LightRAG with the project's Neo4j |
 | `queries/` | Cypher queries for checks and analysis (results written as comments) |
@@ -375,6 +376,26 @@ python tests/test_error_attribution.py
 ```
 
 Output in `data/quality/error_attribution_<YYYYMMDD>[_<tag>]/`: `per_question.csv`, `mapping_errors.csv`,
+`summary.json`.
+
+### Module size bias of the Mapping score (G1)
+
+Does a module get a better rank only because it is large? `src/evaluation/size_bias.py` takes the stored predictions
+(P-V, P-noLLM, B1, P on the 20 requirements) and the footprint size of every module (models it defines, extends or
+adds fields to), and reports per requirement the Spearman correlation between the module rank and the size (all 67
+modules, and without the main and accepted modules), with a sign test over the requirements. cov (Ochiai and ratio)
+and prox are recomputed for all modules from the stored entry models and entry functions with the Mapping code and
+checked against the stored top 10; sim is only stored for the top 10. It also lists the size of the module ranked
+first when it is wrong, the share of OCA modules (the only ones with Function nodes) among non-gold top 10 modules,
+and a what-if inside the stored top 10 (cov ratio, no prox, no cov, sim only), as a diagnostic only: the frozen
+parameters are not changed. No LLM, no database.
+
+```bash
+python src/evaluation/size_bias.py
+python tests/test_size_bias.py
+```
+
+Output in `data/quality/size_bias_<YYYYMMDD>[_<tag>]/`: `modules.csv`, `per_question.csv`, `what_if.csv`,
 `summary.json`.
 
 ## Language
