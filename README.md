@@ -53,6 +53,7 @@ KG layers:
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
 | `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
 | `src/quality/kg_probes.py` | KG probes (G6): fixed set of questions with answers from the source code, answered by Cypher on the KG; regression test and quality gate (exit code) |
+| `src/mapping/dynamic_models.py` | Dynamic number of returned models (G1): relative cut on the Mapping model score, chosen on the 20 requirements with leave-one-out; 0 LLM calls |
 | `src/evaluation/size_bias.py` | Module size bias of the Mapping score (G1): rank and score components against the footprint size of the 67 modules, from stored predictions; no LLM |
 | `src/evaluation/error_attribution.py` | Error attribution on the evaluation set: is an error caused by the KG (checked against the source code, G6 results, KG probes) or by an agent (Mapping ranking, Verifier, model selection); no LLM |
 | `src/experiments/test_lightrag_neo4j.py` | Experiment: LightRAG with the project's Neo4j |
@@ -397,6 +398,26 @@ python tests/test_size_bias.py
 
 Output in `data/quality/size_bias_<YYYYMMDD>[_<tag>]/`: `modules.csv`, `per_question.csv`, `what_if.csv`,
 `summary.json`.
+
+### Dynamic number of returned models (G1)
+
+The Mapping Agent returns a fixed number of models (m = 4). `src/mapping/dynamic_models.py` tests a relative cut
+instead: keep the best model, then every model with rel >= r * rel(best), at most m_max models. rel is recomputed for
+every model of the footprint from the cached LLM analyses and the embedding cache (0 LLM calls); a check reports
+whether the fixed m = 4 reproduces the stored P-V predictions. The 20 requirements of Internship 1 are used as the
+dev set of Internship 2 (the new test set comes later): the rule is chosen on the 20 requirements and leave-one-out
+shows how stable the choice is. Two configurations: P-V (module chosen by Mapping) and P-module (module chosen by P
+after the Verifier, models cut by the Mapping rel, compared with the models the Verifier chose). The rule is chosen
+with the lenient model F1 (main metric) and, separately, with the strict model F1 (extra acceptable models count as
+wrong). Nothing in the frozen pipeline is changed.
+
+```bash
+python src/mapping/dynamic_models.py            # Neo4j + data/cache + data/mapping/llm; 0 LLM calls
+python tests/test_dynamic_models.py             # unit checks; end to end with the mock catalog (PG_DB=kg_mock)
+```
+
+Output in `data/quality/dynamic_models_<YYYYMMDD>[_<tag>]/`: `grid.csv` (every rule, mean P, R, F1 lenient and
+strict, number of models), `per_question.csv`, `summary.json`.
 
 ## Language
 

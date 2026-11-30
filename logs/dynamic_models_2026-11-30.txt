@@ -1,0 +1,12 @@
+dynmodels-v0.1: graph neo4j, params data/mapping/params_final_en.json, LLM calls 0 (cache only)
+Fixed m = 4 reproduces the stored P-V predictions: 20/20
+[P-V] fixed m=4: F1 0.7395 (strict 0.4733), P 0.8625, R 0.725, models 3.6
+    best r=0.75, m_max=8: F1 0.7686 (strict 0.5079), P 0.8562, R 0.8, models 4.5 (1 rules tie)
+    leave-one-out: F1 0.7344 (strict 0.4756), models 4.5; vs fixed m=4: W+ 25.5, W- 29.5, n 10, p 0.8672
+    strict objective: best r=0.9, m_max=8: strict F1 0.5547 (lenient 0.7111), models 2.9; leave-one-out strict F1 0.4967, models 2.75; vs fixed m=4: n 15, p 0.3950
+[P-module] fixed m=4: F1 0.8824 (strict 0.56), P 0.9375, R 0.875, models 3.8
+    best r=0.65, m_max=5: F1 0.9116 (strict 0.5548), P 0.8975, R 0.95, models 4.45 (1 rules tie)
+    leave-one-out: F1 0.8782 (strict 0.5331), models 4.3; vs fixed m=4: W+ 33.0, W- 45.0, n 12, p 0.6631
+    strict objective: best r=0.8, m_max=5: strict F1 0.6093 (lenient 0.8881), models 3.65; leave-one-out strict F1 0.5431, models 3.25; vs fixed m=4: n 15, p 0.7942
+    models chosen by the Verifier (P): F1 0.9562 (strict 0.685), models 3.3
+Saved to: data/quality/dynamic_models_20261130
