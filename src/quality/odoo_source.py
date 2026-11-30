@@ -173,10 +173,15 @@ def _comodel(call, ftype):
 def _field_info(call, ftype, line, module):
     kw = {k.arg: k.value for k in call.keywords if k.arg}
     related = _literal(kw["related"]) if "related" in kw else None
-    return {"type": ftype, "comodel": _comodel(call, ftype), "line": line, "module": module,
+    info = {"type": ftype, "comodel": _comodel(call, ftype), "line": line, "module": module,
             "delegate": _literal(kw.get("delegate", ast.Constant(False))) is True,
             "inherited": _literal(kw.get("inherited", ast.Constant(False))) is True,
             "related": related if isinstance(related, str) else None}
+    # comodel_name given to a non-relational field (e.g. a Char): Odoo stores it in
+    # ir_model_fields.relation, but the field is not a relation (used by kg_probes for "none" probes)
+    if ftype not in RELATIONAL and isinstance(kw.get("comodel_name"), ast.Constant):
+        info["comodel_kw"] = kw["comodel_name"].value
+    return info
 
 
 def parse_module_classes(module, module_dir, warnings):

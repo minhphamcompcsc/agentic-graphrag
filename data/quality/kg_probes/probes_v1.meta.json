@@ -1,0 +1,310 @@
+{
+  "probe_set": "probes_v1",
+  "generator_version": "kgprobe-v0.1",
+  "seed": "kgprobe-v1",
+  "quotas": {
+    "depends_direct": null,
+    "depends_closure": null,
+    "module_defines": null,
+    "module_extends": null,
+    "model_definer": {
+      "per_module": 1,
+      "total": 60
+    },
+    "model_extenders": {
+      "total": 20
+    },
+    "field_owner": {
+      "per_stratum": 30
+    },
+    "module_model_fields": {
+      "per_stratum": 10
+    },
+    "field_target": {
+      "per_stratum": 30,
+      "strata_all": [
+        "none_declared_comodel"
+      ],
+      "none_total": 20
+    },
+    "link_target": {
+      "per_stratum": 30,
+      "strata_all": [
+        "none_declared_comodel"
+      ],
+      "none_total": 20
+    }
+  },
+  "created": "20261130",
+  "base": null,
+  "changes_accepted": 0,
+  "kg_module_list_from": "neo4j",
+  "odoo_source_version": "Odoo Server 18.0-20261015",
+  "source_roots": [
+    {
+      "path": "/home/minhpham/odoo_src/addons",
+      "git_head": null
+    },
+    {
+      "path": "oca/stock-logistics-workflow",
+      "git_head": "5294fea02fd83db850c4c6244bdbce156cadc92d"
+    },
+    {
+      "path": "oca/stock-logistics-warehouse",
+      "git_head": "6e16bc1f6f96d71e0f008cd39f359232a0a9290e"
+    },
+    {
+      "path": "oca/stock-logistics-request",
+      "git_head": "e03457881a0aca9aba3bd61219024b10d2bb969f"
+    }
+  ],
+  "modules": [
+    "account",
+    "account_add_gln",
+    "account_edi_ubl_cii",
+    "account_payment",
+    "analytic",
+    "auth_signup",
+    "auth_totp",
+    "auth_totp_mail",
+    "auth_totp_portal",
+    "barcodes",
+    "barcodes_gs1_nomenclature",
+    "base",
+    "base_import",
+    "base_import_module",
+    "base_install_request",
+    "base_setup",
+    "bus",
+    "digest",
+    "google_gmail",
+    "html_editor",
+    "http_routing",
+    "iap",
+    "iap_mail",
+    "mail",
+    "mail_bot",
+    "onboarding",
+    "partner_autocomplete",
+    "payment",
+    "phone_validation",
+    "portal",
+    "privacy_lookup",
+    "product",
+    "resource",
+    "resource_mail",
+    "sale",
+    "sale_async_emails",
+    "sale_edi_ubl",
+    "sale_management",
+    "sale_pdf_quote_builder",
+    "sale_sms",
+    "sale_stock",
+    "sale_stock_picking_invoice_link",
+    "sales_team",
+    "sms",
+    "snailmail",
+    "snailmail_account",
+    "spreadsheet",
+    "spreadsheet_account",
+    "spreadsheet_dashboard",
+    "spreadsheet_dashboard_account",
+    "spreadsheet_dashboard_sale",
+    "spreadsheet_dashboard_stock_account",
+    "stock",
+    "stock_account",
+    "stock_move_location",
+    "stock_no_negative",
+    "stock_picking_auto_create_lot",
+    "stock_picking_back2draft",
+    "stock_picking_invoice_link",
+    "stock_request",
+    "stock_sms",
+    "uom",
+    "utm",
+    "web",
+    "web_editor",
+    "web_tour",
+    "web_unsplash"
+  ],
+  "modules_missing_in_source": [],
+  "candidates": 25409,
+  "probes": 1296,
+  "by_type": {
+    "depends_direct": 67,
+    "depends_closure": 67,
+    "model_definer": 66,
+    "module_defines": 67,
+    "module_extends": 67,
+    "model_extenders": 39,
+    "field_owner": 437,
+    "module_model_fields": 82,
+    "field_target": 202,
+    "link_target": 202
+  },
+  "by_type_group_stratum": {
+    "depends_direct": {
+      "odoo": {
+        "nonempty": 59,
+        "empty": 1
+      },
+      "oca": {
+        "nonempty": 7
+      }
+    },
+    "depends_closure": {
+      "odoo": {
+        "nonempty": 59,
+        "empty": 1
+      },
+      "oca": {
+        "nonempty": 7
+      }
+    },
+    "model_definer": {
+      "odoo": {
+        "account_edi_ubl_cii": 1,
+        "account": 6,
+        "analytic": 1,
+        "auth_totp": 1,
+        "barcodes": 1,
+        "web": 1,
+        "base_import_module": 1,
+        "base_install_request": 1,
+        "base_import": 1,
+        "bus": 1,
+        "stock_sms": 1,
+        "sales_team": 1,
+        "digest": 1,
+        "mail": 5,
+        "google_gmail": 1,
+        "web_editor": 1,
+        "partner_autocomplete": 1,
+        "iap": 1,
+        "base": 6,
+        "base_setup": 1,
+        "mail_bot": 1,
+        "onboarding": 1,
+        "payment": 1,
+        "account_payment": 1,
+        "phone_validation": 1,
+        "portal": 1,
+        "privacy_lookup": 1,
+        "product": 5,
+        "resource": 1,
+        "sale_edi_ubl": 1,
+        "sale": 1,
+        "sale_management": 1,
+        "sale_pdf_quote_builder": 1,
+        "sms": 1,
+        "snailmail": 1,
+        "spreadsheet_dashboard": 1,
+        "spreadsheet": 1,
+        "stock": 1,
+        "stock_account": 1,
+        "uom": 1,
+        "utm": 1,
+        "web_tour": 1
+      },
+      "oca": {
+        "stock_request": 4,
+        "stock_move_location": 2
+      }
+    },
+    "module_defines": {
+      "odoo": {
+        "nonempty": 42,
+        "empty": 18
+      },
+      "oca": {
+        "empty": 5,
+        "nonempty": 2
+      }
+    },
+    "module_extends": {
+      "odoo": {
+        "nonempty": 51,
+        "empty": 9
+      },
+      "oca": {
+        "nonempty": 7
+      }
+    },
+    "model_extenders": {
+      "oca": {
+        "extended_by_oca": 19
+      },
+      "odoo": {
+        "extended": 20
+      }
+    },
+    "field_owner": {
+      "odoo": {
+        "inherited_from_parent_at_definition": 30,
+        "magic_field": 30,
+        "literal": 30,
+        "delegated_inherits_at_definition": 30,
+        "delegated_inherits_parent_field": 30,
+        "declared_on_parent_model": 30,
+        "parent_introduced_by_module": 30,
+        "order_dependent": 11
+      },
+      "oca": {
+        "delegated_inherits_parent_field": 4,
+        "literal": 112,
+        "inherited_from_parent_at_definition": 70,
+        "magic_field": 30
+      }
+    },
+    "module_model_fields": {
+      "odoo": {
+        "fields_only": 10,
+        "extends": 10,
+        "defines": 10,
+        "extends_no_field": 10
+      },
+      "oca": {
+        "extends_no_field": 17,
+        "extends": 16,
+        "defines": 6,
+        "fields_only": 3
+      }
+    },
+    "field_target": {
+      "odoo": {
+        "none": 19,
+        "many2one": 30,
+        "one2many": 30,
+        "none_declared_comodel": 1,
+        "many2many": 30
+      },
+      "oca": {
+        "many2many": 11,
+        "one2many": 22,
+        "many2one": 58,
+        "none": 1
+      }
+    },
+    "link_target": {
+      "odoo": {
+        "none": 19,
+        "many2one": 30,
+        "one2many": 30,
+        "none_declared_comodel": 1,
+        "many2many": 30
+      },
+      "oca": {
+        "many2many": 11,
+        "one2many": 22,
+        "many2one": 58,
+        "none": 1
+      }
+    }
+  },
+  "parse_warnings": {
+    "field_added_by_setattr": 1
+  },
+  "sha256": "951c0fdc9b2ede9d26e504385f22fdc84564eb76b805d4ae9964ee9ab7ef351a",
+  "seconds": 16.72,
+  "llm_calls": 0
+}

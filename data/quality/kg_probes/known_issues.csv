@@ -1,0 +1,3 @@
+probe_id,kg_answer,issue,ref,added_on,expected_fix
+field_target:account.bank.statement.first_line_index,account.bank.statement.line,"Char field declared with comodel_name gets RELATES_TO: the Extractor reads ir_model_fields.relation for every field, not only relational ones",G6 run 2026-11-30 (kg_source_20261130 mismatches.csv),2026-11-30,Extractor v0.3: relations only for many2one / one2many / many2many
+link_target:account.bank.statement.first_line_index,account.bank.statement.line,"Same cause: LINKS_TO {via: first_line_index} is created for the Char field",G6 run 2026-11-30 (kg_source_20261130 mismatches.csv),2026-11-30,Extractor v0.3: relations only for many2one / one2many / many2many

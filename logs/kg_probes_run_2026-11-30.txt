@@ -1,0 +1,19 @@
+Probes: 1296 (data/quality/kg_probes/probes_v1.jsonl, sha256 951c0fdc9b2e); KG: neo4j
+
+type                     n  pass known  fail     acc   odoo acc   oca acc
+depends_direct          67    67     0     0  1.0000     1.0000    1.0000
+depends_closure         67    67     0     0  1.0000     1.0000    1.0000
+model_definer           66    66     0     0  1.0000     1.0000    1.0000
+module_defines          67    67     0     0  1.0000     1.0000    1.0000
+module_extends          67    67     0     0  1.0000     1.0000    1.0000
+model_extenders         39    39     0     0  1.0000     1.0000    1.0000
+field_owner            437   437     0     0  1.0000     1.0000    1.0000
+module_model_fields     82    82     0     0  1.0000     1.0000    1.0000
+field_target           202   201     1     0  0.9950     0.9909    1.0000
+link_target            202   201     1     0  0.9950     0.9909    1.0000
+all                   1296  1294     2     0  0.9985
+Without magic fields: 0.9984; odoo 0.9975, oca 1.0
+  KNOWN_ISSUE           field_target:account.bank.statement.first_line_index: expected (none), KG account.bank.statement.line [answer_should_be_none] (Char field declared with comodel_name gets RELATES_TO: the Extractor reads ir_model_fields.relation for every field, not only relational ones)
+  KNOWN_ISSUE           link_target:account.bank.statement.first_line_index: expected (none), KG account.bank.statement.line [answer_should_be_none] (Same cause: LINKS_TO {via: first_line_index} is created for the Char field)
+Gate: PASS, exit code 0. Time: 4.02 s, LLM calls: 0
+Saved to: data/quality/kg_probes/run_20261130

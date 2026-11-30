@@ -1,0 +1,17 @@
+KG (neo4j): 67 modules; source: 67 found
+
+type                   odoo    oca  total
+depends_direct           60      7     67
+depends_closure          60      7     67
+model_definer            60      6     66
+module_defines           60      7     67
+module_extends           60      7     67
+model_extenders          20     19     39
+field_owner             221    216    437
+module_model_fields      40     42     82
+field_target            110     92    202
+link_target             110     92    202
+all                     801    495   1296
+
+Candidates: 25409; probes: 1296; sha256 951c0fdc9b2e
+Saved: data/quality/kg_probes/probes_v1.jsonl, data/quality/kg_probes/probes_v1.meta.json  (16.72 s, LLM calls: 0)

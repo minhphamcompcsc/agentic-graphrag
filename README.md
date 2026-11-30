@@ -52,6 +52,7 @@ KG layers:
 | `src/evaluation/compare.py` | Paired Wilcoxon signed-rank comparison of configurations (exact p-values, effect size) |
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
 | `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
+| `src/quality/kg_probes.py` | KG probes (G6): fixed set of questions with answers from the source code, answered by Cypher on the KG; regression test and quality gate (exit code) |
 | `src/experiments/test_lightrag_neo4j.py` | Experiment: LightRAG with the project's Neo4j |
 | `queries/` | Cypher queries for checks and analysis (results written as comments) |
 | `data/collected/`, `data/collected_v1/` | Collector outputs |
@@ -63,7 +64,7 @@ KG layers:
 | `data/baselines/` | Parameters of the baselines chosen on dev (`params_b1_dev.json`) |
 | `data/verifier/` | Verifier LLM cache (`llm/<model>/run<r>/`, prompt included) and prompts of dry runs |
 | `data/runs/` | Predictions and scores of each configuration (B1, P, ...) |
-| `data/quality/` | KG correctness checks (`kg_source_<date>/`: summary, metrics, mismatches, reasons, parse warnings) |
+| `data/quality/` | KG correctness checks (`kg_source_<date>/`: summary, metrics, mismatches, reasons, parse warnings); KG probes (`kg_probes/`: probe set, known issues, runs) |
 | `tests/` | Offline tests (incremental update, Mapping Agent and Verifier against a mock Odoo catalog; scoring rules) |
 | `logs/` | Run logs (see `logs/README.md`) |
 
@@ -277,6 +278,54 @@ Output in `data/quality/kg_source_<YYYYMMDD>[_<tag>]/`: `summary.json`, `metrics
 group odoo/oca), `mismatches.csv` (kg_only, source_only, owner_differs, with file:line), `adds_field_reasons.csv`,
 `parse_warnings.csv`. `--kg snapshot --snapshot data/snapshots/schema_YYYYMMDD.json` checks a snapshot instead of
 Neo4j. When a snapshot is available the summary also compares every xmlid (not only the first owner).
+
+### KG probes: regression test and quality gate (G6)
+
+`src/quality/kg_probes.py` turns the source-code truth of the checker (`check_kg_source.build_truth`) into a fixed
+set of questions with answers, and answers each question with the Cypher pattern the agents use. It is run after
+every KG update and as a gate in the automated update chain: exit code 0 = pass (known issues only),
+1 = at least one failing probe, 2 = cannot run.
+
+| Probe type | Relation | Question (example) | Answer |
+|---|---|---|---|
+| `depends_direct` | DEPENDS_ON | Which modules does `stock_picking_invoice_link` depend on directly? | set |
+| `depends_closure` | DEPENDS_ON* | Which modules must be installed for `stock_request` (direct and indirect)? | set |
+| `model_definer` | DEFINES | Which module defines the model `stock.request`? | one |
+| `module_defines` | DEFINES | Which new models does `stock_move_location` define? | set, may be empty |
+| `module_extends` | EXTENDS | Which existing models does `stock_no_negative` extend? | set, may be empty |
+| `model_extenders` | EXTENDS | Which modules extend the model `stock.quant`? | set |
+| `field_owner` | ADDS_FIELD | Which module adds the field `allow_negative_stock` to `product.template`? | one |
+| `module_model_fields` | ADDS_FIELD | Which fields does `stock_picking_back2draft` add to `stock.picking`? | set, may be empty |
+| `field_target` | RELATES_TO | Which model does the field `stock.picking.invoice_ids` point to? | one, or none |
+| `link_target` | LINKS_TO | Which model can `stock.picking` reach directly through the field `invoice_ids`? | one, or none |
+
+Selection: every OCA item; Odoo items by stratum (one model per defining module up to 60, 30 fields per xmlid reason
+for `field_owner`, 30 per field type for `field_target` / `link_target`, ...), plus every install-order dependent
+owner and every non-relational field declared with `comodel_name`. Items are ranked inside each stratum by
+`sha256(seed | probe id)`, so the selection is stable. A probe is correct when the KG answer equals the expected
+one (one: exactly one value, from the accepted list when the owner depends on the install order; set: equal,
+install-order dependent fields optional; none: empty), and its subject node (module, model, field) exists.
+
+```bash
+# once, from the source of the installed version (same sources as check_kg_source.py)
+python src/quality/kg_probes.py generate --src ~/odoo_src/addons oca/stock-logistics-workflow \
+    oca/stock-logistics-warehouse oca/stock-logistics-request --odoo-version "$(cat ~/odoo_src/VERSION)"
+# after every KG update (Neo4j; password only from .env)
+python src/quality/kg_probes.py run [--tag <x>] [--compare-to data/quality/kg_probes/run_<date>]
+python src/quality/kg_probes.py run --kg snapshot --snapshot data/snapshots/schema_YYYYMMDD.json --tag snap
+# new modules installed: keep every old probe, re-check their answers, add probes for the new modules
+python src/quality/kg_probes.py generate --src ... --base data/quality/kg_probes/probes_v1.jsonl \
+    --out data/quality/kg_probes/probes_v2.jsonl            # then --accept-changes after review
+python tests/test_kg_probes_offline.py      # no database, no Neo4j (fake driver), no LLM
+```
+
+Files in `data/quality/kg_probes/`: `probes_v<N>.jsonl` (fixed probe set) and `probes_v<N>.meta.json` (seed, quotas,
+source roots and git heads, Odoo version, counts, sha256; `run` refuses a probe file that was changed),
+`known_issues.csv` (probe id + the exact wrong KG answer: reported as `known_issue` and not failing the gate; when the
+KG is fixed the probe is reported as `known_issue_resolved` and the line should be removed), and one folder per run
+`run_<YYYYMMDD>[_<tag>]/` with `summary.json` (accuracy per type, group odoo/oca, stratum), `results.csv`,
+`failures.csv` (with a Cypher query to paste in Neo4j Browser) and `changes_vs_previous.csv` (with `--compare-to`).
+The Cypher patterns are also in `queries/kg_probes.cypher`.
 
 ## Language
 

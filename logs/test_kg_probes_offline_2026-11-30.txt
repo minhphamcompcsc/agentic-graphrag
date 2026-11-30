@@ -1,0 +1,55 @@
+1) Generation
+  ok   probe set and meta written
+  ok   every probe type is generated
+  ok   field_owner: field written in the module
+  ok   _inherits: field received by the child is owned by the module that added it to the parent
+  ok   install-order dependent owner: both modules accepted
+  ok   order dependent field is optional in sets
+  ok   logic-only module: empty field set ('none' probe)
+  ok   module without new model: empty answer
+  ok   magic fields owned by the definer, Odoo quota applied (30 probes)
+  ok   Char with comodel_name: expected answer is none (hard negative)
+  ok   related Many2one: comodel of the related target
+  ok   transitive dependencies
+  ok   questions are filled in
+  ok   deterministic: same sha256 when generated twice
+  ok   refuses to overwrite a fixed probe set
+2) Correct KG
+  ok   100% pass, exit code 0 ({'n': 250, 'pass': 250, 'known_issue': 0, 'fail': 0, 'error': 0, 'accuracy': 1.0})
+  ok   results and failures files
+3) Injected faults
+  ok   missing DEPENDS_ON -> depends_direct and depends_closure fail (fail:set_differs, fail:set_differs)
+  ok   spurious indirect dependency -> depends_closure fails (fail:set_differs)
+  ok   wrong DEFINES -> model_definer and module_defines fail (fail:wrong_answer, fail:set_differs, fail:set_differs)
+  ok   missing EXTENDS of a logic-only module -> module_extends and model_extenders fail (fail:set_differs, fail:set_differs)
+  ok   wrong ADDS_FIELD owner -> field_owner and module_model_fields fail (fail:wrong_answer, fail:set_differs)
+  ok   two owners for one field -> several_answers (fail:several_answers)
+  ok   other install order (ext_b owns priority_flag) is accepted ()
+  ok   RELATES_TO on a non-relational field (ir.cron.email) -> field_target fails, link_target still passes (fail:answer_should_be_none)
+  ok   missing LINKS_TO -> link_target fails, field_target still passes (fail:no_answer)
+  ok   missing Module node -> empty answer is not counted as correct (fail:missing_subject: Module ext_logic)
+4) Known issues and the gate
+  ok   new fault, no known issue -> exit 1, 2 failing probes
+  ok   same wrong answer as recorded -> known_issue, exit 0
+  ok   recorded with another wrong answer -> still fails
+  ok   fixed in the KG -> known_issue_resolved, exit 0, reminder printed
+  ok   repository known_issues.csv holds the 2 first_line_index probes
+5) Cannot run -> exit code 2
+  ok   run folder already exists -> 2 (use --tag)
+  ok   probe file changed after generation -> 2
+  ok   no Neo4j credentials in .env -> 2 (no default password)
+6) Neo4j path (fake driver)
+  ok   same answers and subjects as the snapshot path
+  ok   one batched query per type, parameters read from the item (10 queries)
+  ok   run on (fake) Neo4j: exit 0
+  ok   single-probe Cypher for the Browser
+7) Append-only update with a new module
+  ok   changed answers of old probes need review (['model_extenders:stock.picking'])
+  ok   every v1 probe is kept in v2
+  ok   probes added for the new module
+  ok   changed probe keeps its id and origin
+  ok   meta records the base and changes
+8) Compare with a previous run
+  ok   changed probes listed
+
+ALL OK
