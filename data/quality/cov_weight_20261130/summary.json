@@ -1,0 +1,150 @@
+{
+  "n_requirements": 20,
+  "betas": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "current_beta": 0.5,
+  "best_beta_on_20": 0.0,
+  "leave_one_out": {
+    "betas_chosen": {
+      "0": 19,
+      "0.25": 1,
+      "0.5": 0
+    },
+    "sum_hit@1": 17.0,
+    "sum_main_first": 15.0,
+    "hit@1": 0.85,
+    "mrr": 0.925,
+    "model_f1": 0.7107,
+    "model_f1_strict": 0.4767,
+    "regressions_vs_current": [
+      "Q06"
+    ],
+    "gains_vs_current": [
+      "Q10",
+      "Q20"
+    ],
+    "wilcoxon_hit@1_vs_current": {
+      "n_nonzero": 3,
+      "w_plus": 4.0,
+      "w_minus": 2.0,
+      "p_value": 1.0,
+      "method": "exact (2^3 sign assignments)",
+      "rank_biserial": 0.3333333333333333
+    },
+    "wilcoxon_model_f1_vs_current": {
+      "n_nonzero": 5,
+      "w_plus": 6.0,
+      "w_minus": 9.0,
+      "p_value": 0.8125,
+      "method": "exact (2^5 sign assignments)",
+      "rank_biserial": -0.2
+    }
+  },
+  "decision_rule": "change beta only if leave-one-out gains >= 2 requirements on module Hit@1 over beta = 0.5 and the leave-one-out mean model F1 (lenient) is not lower",
+  "decision": {
+    "hit@1_gain": 1.0,
+    "model_f1_not_lower": false,
+    "change_beta": false,
+    "beta_for_internship2": 0.5
+  },
+  "version": "covweight-v0.1",
+  "date": "20261130",
+  "params": "data/mapping/params_final_en.json",
+  "fixed_params": {
+    "alpha": 1.0,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "tau": 1.0
+  },
+  "graph_source": "neo4j",
+  "llm_cache_run": 1,
+  "llm_calls": 0,
+  "new_embeddings": 0,
+  "reproduces_stored_pv": {
+    "reproduced": 20,
+    "compared": 20
+  },
+  "note": "20 requirements of Internship 1 used as dev set of Internship 2 (D36); not test results",
+  "variants": [
+    {
+      "beta": 0.0,
+      "n": 20,
+      "sum_hit@1": 18.0,
+      "sum_main_first": 16.0,
+      "sum_main_top3": 20.0,
+      "sum_main_top5": 20.0,
+      "sum_below_tau": 20.0,
+      "hit@1": 0.9,
+      "hit@3": 1.0,
+      "mrr": 0.95,
+      "model_p": 0.8125,
+      "model_r": 0.75,
+      "model_f1": 0.7357,
+      "model_f1_strict": 0.51,
+      "regressions_vs_current": "",
+      "gains_vs_current": "Q10;Q20",
+      "module_changed": 7,
+      "candidates_changed": 18,
+      "tau_rule_20": 0.75,
+      "wilcoxon_f1_n": 5,
+      "wilcoxon_f1_wplus": 7.0,
+      "wilcoxon_f1_wminus": 8.0,
+      "wilcoxon_f1_p": 1.0
+    },
+    {
+      "beta": 0.25,
+      "n": 20,
+      "sum_hit@1": 17.0,
+      "sum_main_first": 16.0,
+      "sum_main_top3": 20.0,
+      "sum_main_top5": 20.0,
+      "sum_below_tau": 17.0,
+      "hit@1": 0.85,
+      "hit@3": 1.0,
+      "mrr": 0.925,
+      "model_p": 0.8375,
+      "model_r": 0.775,
+      "model_f1": 0.7774,
+      "model_f1_strict": 0.4933,
+      "regressions_vs_current": "Q06",
+      "gains_vs_current": "Q10;Q20",
+      "module_changed": 4,
+      "candidates_changed": 17,
+      "tau_rule_20": 0.8500000000000001,
+      "wilcoxon_f1_n": 2,
+      "wilcoxon_f1_wplus": 2.0,
+      "wilcoxon_f1_wminus": 1.0,
+      "wilcoxon_f1_p": 1.0
+    },
+    {
+      "beta": 0.5,
+      "n": 20,
+      "sum_hit@1": 16.0,
+      "sum_main_first": 14.0,
+      "sum_main_top3": 18.0,
+      "sum_main_top5": 19.0,
+      "sum_below_tau": 6.0,
+      "hit@1": 0.8,
+      "hit@3": 1.0,
+      "mrr": 0.8833,
+      "model_p": 0.8625,
+      "model_r": 0.725,
+      "model_f1": 0.7395,
+      "model_f1_strict": 0.4733,
+      "regressions_vs_current": "",
+      "gains_vs_current": "",
+      "module_changed": 0,
+      "candidates_changed": 0,
+      "tau_rule_20": 0.9500000000000001,
+      "wilcoxon_f1_n": 0,
+      "wilcoxon_f1_wplus": 0.0,
+      "wilcoxon_f1_wminus": 0.0,
+      "wilcoxon_f1_p": 1.0
+    }
+  ]
+}

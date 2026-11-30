@@ -1,0 +1,27 @@
+1) Scores of one decision
+  ok   main module third: Hit@1 0, in the top 3 (Verifier candidates)
+  ok   top 3 candidates, below tau, top score kept
+  ok   model F1 of the answer
+  ok   accepted module first: Hit@1 1, main_first 0
+2) Choice of beta (Hit@1, then model F1, then the current beta)
+  ok   all variants tie: keep the current beta 0.5
+  ok   same Hit@1: the higher model F1 wins
+  ok   Hit@1 comes before model F1
+3) Leave-one-out and the decision rule
+  ok   beta 0 chosen on all requirements and on every leave-one-out fold
+  ok   gain 3 - 1 = 2 with model F1 not lower: change to beta 0
+  ok   regressions and gains listed per requirement
+  ok   variants.csv: regressions, changed module, changed top 3
+  ok   per_question.csv: one row per requirement, one column block per beta
+  ok   gain -1.0 < 2: keep beta 0.5
+  ok   Hit@1 gain but lower model F1: keep beta 0.5
+4) tau rule (D26) on 20 requirements
+  ok   lowest correct top score 0.9719 -> 0.95
+  ok   no correct answer: None
+5) Stored predictions
+  ok   20 stored P-V predictions (16 test run 1 + 4 dev)
+  ok   the frozen beta is the current variant 0.5
+6) skipped: no mock catalog (set PG_HOST, PG_PORT, PG_DB)
+  ok   no em dash in the code
+
+ALL OK

@@ -1,0 +1,4 @@
+beta,n,sum_hit@1,sum_main_first,sum_main_top3,sum_main_top5,sum_below_tau,hit@1,hit@3,mrr,model_p,model_r,model_f1,model_f1_strict,regressions_vs_current,gains_vs_current,module_changed,candidates_changed,tau_rule_20,wilcoxon_f1_n,wilcoxon_f1_wplus,wilcoxon_f1_wminus,wilcoxon_f1_p
+0.0,20,18.0,16.0,20.0,20.0,20.0,0.9,1.0,0.95,0.8125,0.75,0.7357,0.51,,Q10;Q20,7,18,0.75,5,7.0,8.0,1.0
+0.25,20,17.0,16.0,20.0,20.0,17.0,0.85,1.0,0.925,0.8375,0.775,0.7774,0.4933,Q06,Q10;Q20,4,17,0.8500000000000001,2,2.0,1.0,1.0
+0.5,20,16.0,14.0,18.0,19.0,6.0,0.8,1.0,0.8833,0.8625,0.725,0.7395,0.4733,,,0,0,0.9500000000000001,0,0.0,0.0,1.0

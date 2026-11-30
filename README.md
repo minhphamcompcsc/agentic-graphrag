@@ -55,6 +55,7 @@ KG layers:
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
 | `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
 | `src/quality/kg_probes.py` | KG probes (G6): fixed set of questions with answers from the source code, answered by Cypher on the KG; regression test and quality gate (exit code) |
+| `src/mapping/cov_weight.py` | Weight of the coverage term in the Mapping score (T3a): beta 0, 0.25, 0.5 on the 20 requirements with leave-one-out and a decision rule fixed before the run; 0 LLM calls |
 | `src/mapping/dynamic_models.py` | Dynamic number of returned models (G1): relative cut on the Mapping model score, chosen on the 20 requirements with leave-one-out; 0 LLM calls |
 | `src/evaluation/size_bias.py` | Module size bias of the Mapping score (G1): rank and score components against the footprint size of the 67 modules, from stored predictions; no LLM |
 | `src/evaluation/error_attribution.py` | Error attribution on the evaluation set: is an error caused by the KG (checked against the source code, G6 results, KG probes) or by an agent (Mapping ranking, Verifier, model selection); no LLM |
@@ -420,6 +421,26 @@ python tests/test_dynamic_models.py             # unit checks; end to end with t
 
 Output in `data/quality/dynamic_models_<YYYYMMDD>[_<tag>]/`: `grid.csv` (every rule, mean P, R, F1 lenient and
 strict, number of models), `per_question.csv`, `summary.json`.
+
+### Weight of the coverage term (T3a)
+
+Does the coverage term help the module ranking? `src/mapping/cov_weight.py` recomputes the Mapping features of all 67
+modules from the cached LLM analyses and the embedding cache (0 LLM calls) and applies beta in {0, 0.25, 0.5}
+(0.5 is the frozen value; Ochiai, gamma 0.25 and m = 4 unchanged). A check reports whether beta = 0.5 reproduces the
+stored P-V predictions. The 20 requirements of Internship 1 are the dev set of Internship 2. Selection rule, fixed
+before the run: most module Hit@1, then the highest mean model F1 (lenient), then the current beta; leave-one-out
+scores each requirement with the beta chosen on the 19 others; beta changes only if leave-one-out gains at least 2
+requirements on Hit@1 and the mean model F1 is not lower. Also reported: main module first, in the top 3 and top 5
+(Verifier candidates), requirements below tau, changed Verifier candidate sets, regressions per requirement,
+Wilcoxon against beta = 0.5.
+
+```bash
+python src/mapping/cov_weight.py                # Neo4j + Odoo database + data/cache + data/mapping/llm; 0 LLM calls
+python tests/test_cov_weight.py                 # unit checks; end to end with the mock catalog (PG_DB=kg_mock)
+```
+
+Output in `data/quality/cov_weight_<YYYYMMDD>[_<tag>]/`: `per_question.csv` (one block of columns per beta),
+`variants.csv` (one row per beta), `summary.json` (leave-one-out, decision).
 
 ### Entity linking without the LLM guesses
 
