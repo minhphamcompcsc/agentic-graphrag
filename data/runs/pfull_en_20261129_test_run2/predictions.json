@@ -1,0 +1,3450 @@
+{
+  "config": "P",
+  "lang": "en",
+  "date": "20261129",
+  "run": 2,
+  "mapping_version": "map-v0.1",
+  "mapping_prompt": "map-v0.1",
+  "llm": "gemini-3.6-flash",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 14,
+    "module_model_pairs": 827,
+    "links_non_technical": 1729
+  },
+  "graph_source": "neo4j",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/requirements_v0.csv",
+  "split": "test",
+  "new_embeddings": 24,
+  "stopped": "DailyQuotaExceeded: ResourceExhausted('You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h42m29.542730324s.')",
+  "pipeline_version": "pipe-v0.1",
+  "verifier_version": "ver-v0.1",
+  "verifier_prompt": "ver-v0.1",
+  "verifier_backend": "gemini",
+  "candidates": 3,
+  "max_rounds": 2,
+  "llm_calls_mapping": 8,
+  "llm_calls_verifier": 9,
+  "llm_calls_collector": 0,
+  "seconds": 1552.3,
+  "items": [
+    {
+      "id": "Q01",
+      "query": "Block outgoing shipments when there is not enough stock on hand",
+      "analysis": {
+        "normalized_en": "Prevent the validation or processing of outgoing shipments whenever the stock on hand is insufficient to cover the required quantities.",
+        "low_level_keywords": [
+          "outgoing shipment",
+          "stock on hand",
+          "insufficient stock",
+          "delivery order",
+          "available quantity"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "delivery management",
+          "stock availability check"
+        ],
+        "objects": [
+          {
+            "mention": "outgoing shipment",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "stock on hand",
+            "odoo_model": "stock.quant"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.6895
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5782
+        },
+        {
+          "key": "stock_request:control_stock_request_access_permissions",
+          "module": "stock_request",
+          "name": "Control stock request access permissions",
+          "score": 0.5535
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5534
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5485
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "outgoing shipment",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock on hand",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock",
+        "stock_picking_back2draft",
+        "sale_stock",
+        "stock_account",
+        "stock_picking_auto_create_lot",
+        "stock_move_location",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "stock_sms",
+        "sale_management",
+        "sale_stock_picking_invoice_link",
+        "product",
+        "account",
+        "sale_async_emails",
+        "sale",
+        "utm",
+        "sale_edi_ubl",
+        "account_payment",
+        "account_add_gln",
+        "resource",
+        "base_import",
+        "phone_validation",
+        "digest",
+        "uom",
+        "portal",
+        "mail",
+        "auth_signup",
+        "sales_team",
+        "account_edi_ubl_cii",
+        "base_setup",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "bus",
+        "onboarding",
+        "privacy_lookup",
+        "snailmail",
+        "payment",
+        "sms",
+        "auth_totp",
+        "base",
+        "barcodes",
+        "spreadsheet",
+        "partner_autocomplete",
+        "html_editor",
+        "analytic",
+        "google_gmail",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_sale",
+        "http_routing",
+        "barcodes_gs1_nomenclature",
+        "sale_sms",
+        "base_import_module",
+        "web_tour",
+        "auth_totp_portal",
+        "auth_totp_mail",
+        "iap",
+        "base_install_request",
+        "web",
+        "mail_bot",
+        "resource_mail",
+        "iap_mail",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_account",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "stock.quant",
+        "stock.location",
+        "product.template",
+        "product.category"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "models": [
+            {
+              "model": "stock.quant",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.location",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.quant",
+              "stock.location",
+              "product.template",
+              "product.category"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_no_negative",
+            "-[EXTENDS]-",
+            "stock.quant"
+          ],
+          "functions": [
+            "stock_no_negative:allow_negative_stock_for_individual_locations",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "If you disallow negative stock in Odoo with this module, you will be blocked when trying to validate a stock operation that will set the stock level of a product and/or location as negative.",
+            "Prevents stock operations such as stock moves, pickings, or manufacturing orders from being validated if they would result in a negative stock level for stockable products or locations."
+          ],
+          "reason": "The stock_no_negative module prevents users from validating outgoing transfers or stock moves if the available stock on hand is insufficient, thereby blocking negative inventory levels. Standard Odoo stock functionality displays warnings or creates negative quants upon validation rather than disallowing the operation outright."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_no_negative",
+              "stock",
+              "stock_picking_back2draft"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 13127,
+            "with_issues": [
+              "stock_no_negative",
+              "stock_picking_back2draft"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_no_negative",
+            "models": [
+              "stock.quant",
+              "stock.location",
+              "product.template",
+              "product.category"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_no_negative",
+                "fit": "yes",
+                "reason": "Blocks stock operations such as pickings from being validated if they would result in negative stock."
+              },
+              {
+                "module": "stock",
+                "fit": "partly",
+                "reason": "Provides basic inventory management and insufficient quantity warnings, but allows negative stock by default upon validation."
+              },
+              {
+                "module": "stock_picking_back2draft",
+                "fit": "no",
+                "reason": "Allows resetting canceled transfers back to draft state, which is unrelated to blocking shipments due to stock levels."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "If you disallow negative stock in Odoo with this module, you will be blocked when trying to validate a stock operation that will set the stock level of a product and/or location as negative.",
+              "Prevents stock operations such as stock moves, pickings, or manufacturing orders from being validated if they would result in a negative stock level for stockable products or locations."
+            ],
+            "evidence_found": 2,
+            "reason": "The stock_no_negative module prevents users from validating outgoing transfers or stock moves if the available stock on hand is insufficient, thereby blocking negative inventory levels. Standard Odoo stock functionality displays warnings or creates negative quants upon validation rather than disallowing the operation outright."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_picking_back2draft",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 1
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_no_negative"
+        ],
+        "models": [
+          "stock.location",
+          "product.template",
+          "product.category",
+          "stock.quant"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q02",
+      "query": "From a delivery order, users should be able to see the related invoices",
+      "analysis": {
+        "normalized_en": "Users must be able to view and access all related invoices directly from the delivery order interface.",
+        "low_level_keywords": [
+          "delivery order",
+          "invoice",
+          "related invoices",
+          "outbound shipment"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "invoicing",
+          "document traceability"
+        ],
+        "objects": [
+          {
+            "mention": "delivery order",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6959
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6315
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5547
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.4957
+        },
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.4887
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "delivery order",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "account_payment",
+        "sale_stock",
+        "stock_picking_back2draft",
+        "stock_account",
+        "account",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "stock_request",
+        "stock",
+        "account_edi_ubl_cii",
+        "stock_picking_auto_create_lot",
+        "snailmail_account",
+        "stock_sms",
+        "sale_management",
+        "sale",
+        "utm",
+        "sale_edi_ubl",
+        "account_add_gln",
+        "portal",
+        "sale_async_emails",
+        "base_import",
+        "product",
+        "digest",
+        "snailmail",
+        "resource",
+        "mail",
+        "payment",
+        "auth_totp_mail",
+        "google_gmail",
+        "base",
+        "iap",
+        "bus",
+        "base_install_request",
+        "spreadsheet",
+        "base_setup",
+        "web",
+        "privacy_lookup",
+        "sms",
+        "phone_validation",
+        "html_editor",
+        "resource_mail",
+        "sale_pdf_quote_builder",
+        "iap_mail",
+        "uom",
+        "analytic",
+        "web_tour",
+        "sales_team",
+        "barcodes",
+        "auth_signup",
+        "auth_totp",
+        "partner_autocomplete",
+        "base_import_module",
+        "stock_no_negative",
+        "spreadsheet_account",
+        "web_unsplash",
+        "auth_totp_portal",
+        "web_editor",
+        "onboarding",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_account",
+        "mail_bot",
+        "spreadsheet_dashboard_sale",
+        "sale_sms",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.picking",
+        "account.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "account.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Adds link between pickings and invoices",
+            "stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds invoice_count, invoice_ids"
+          ],
+          "reason": "The module stock_picking_invoice_link directly fulfills the requirement by adding invoice_ids and invoice_count fields to stock.picking. This enables users to view all related invoices directly from the delivery order form interface."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "account_payment",
+              "sale_stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 7707,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_invoice_link",
+            "models": [
+              "stock.picking",
+              "account.move"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "yes",
+                "reason": "Adds invoice_ids and invoice_count fields to stock.picking, enabling users to see related invoices directly from delivery orders."
+              },
+              {
+                "module": "account_payment",
+                "fit": "no",
+                "reason": "Focuses on online payments and portal transactions rather than linking delivery orders to invoices."
+              },
+              {
+                "module": "sale_stock",
+                "fit": "no",
+                "reason": "Links sales orders to delivery pickings, but does not add direct invoice links on delivery orders."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Adds link between pickings and invoices",
+              "stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds invoice_count, invoice_ids"
+            ],
+            "evidence_found": 2,
+            "reason": "The module stock_picking_invoice_link directly fulfills the requirement by adding invoice_ids and invoice_count fields to stock.picking. This enables users to view all related invoices directly from the delivery order form interface."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q03",
+      "query": "Lot numbers should be generated automatically when receiving goods",
+      "analysis": {
+        "normalized_en": "Lot numbers should be generated automatically whenever goods are received into the warehouse.",
+        "low_level_keywords": [
+          "lot number",
+          "automatic generation",
+          "goods receipt",
+          "receipt",
+          "traceability"
+        ],
+        "high_level_keywords": [
+          "Inventory Traceability",
+          "Warehouse Management",
+          "Goods Receipt"
+        ],
+        "objects": [
+          {
+            "mention": "lot number",
+            "odoo_model": "stock.lot"
+          },
+          {
+            "mention": "goods receipt",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.7635
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5532
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5466
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5272
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5123
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "lot number",
+          "model": "stock.lot",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "goods receipt",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "sale_stock",
+        "stock_account",
+        "stock",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "stock_sms",
+        "sale_management",
+        "stock_no_negative",
+        "sale_stock_picking_invoice_link",
+        "account",
+        "sale",
+        "sale_async_emails",
+        "utm",
+        "account_add_gln",
+        "sale_edi_ubl",
+        "account_payment",
+        "digest",
+        "product",
+        "resource",
+        "uom",
+        "sale_pdf_quote_builder",
+        "mail",
+        "sales_team",
+        "phone_validation",
+        "account_edi_ubl_cii",
+        "auth_signup",
+        "spreadsheet",
+        "base_import",
+        "snailmail_account",
+        "payment",
+        "bus",
+        "barcodes",
+        "portal",
+        "onboarding",
+        "partner_autocomplete",
+        "base_setup",
+        "privacy_lookup",
+        "sms",
+        "snailmail",
+        "analytic",
+        "mail_bot",
+        "base",
+        "auth_totp",
+        "spreadsheet_dashboard_sale",
+        "barcodes_gs1_nomenclature",
+        "auth_totp_portal",
+        "base_import_module",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_account",
+        "html_editor",
+        "sale_sms",
+        "resource_mail",
+        "web_unsplash",
+        "iap",
+        "spreadsheet_dashboard",
+        "google_gmail",
+        "base_install_request",
+        "auth_totp_mail",
+        "web",
+        "web_tour",
+        "iap_mail",
+        "http_routing",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.picking.type",
+        "product.template",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move.line",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.picking.type",
+              "product.template",
+              "stock.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Auto create lots for incoming pickings",
+            "Automatically generates lot numbers when validating incoming stock pickings for tracked products configured with auto lot creation, removing the need for manual lot entry."
+          ],
+          "reason": "The module stock_picking_auto_create_lot extends inventory picking functionality to automatically generate lot numbers when validating incoming receipts for tracked products. Operation types and products can be configured to enable this auto lot creation behavior."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_auto_create_lot",
+              "sale_stock",
+              "stock_account"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 10161,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_auto_create_lot",
+            "models": [
+              "stock.picking",
+              "stock.picking.type",
+              "product.template",
+              "stock.move.line"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_auto_create_lot",
+                "fit": "yes",
+                "reason": "Automatically creates lot numbers for incoming stock pickings when receiving goods."
+              },
+              {
+                "module": "sale_stock",
+                "fit": "no",
+                "reason": "Integrates sales orders with inventory transfers, not automatic lot creation."
+              },
+              {
+                "module": "stock_account",
+                "fit": "no",
+                "reason": "Handles inventory valuation and accounting entries rather than lot creation."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Auto create lots for incoming pickings",
+              "Automatically generates lot numbers when validating incoming stock pickings for tracked products configured with auto lot creation, removing the need for manual lot entry."
+            ],
+            "evidence_found": 2,
+            "reason": "The module stock_picking_auto_create_lot extends inventory picking functionality to automatically generate lot numbers when validating incoming receipts for tracked products. Operation types and products can be configured to enable this auto lot creation behavior."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_auto_create_lot"
+        ],
+        "models": [
+          "product.template",
+          "stock.picking.type",
+          "product.category",
+          "stock.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q04",
+      "query": "Move all products from shelf A to shelf B in one operation",
+      "analysis": {
+        "normalized_en": "Transfer all products currently located at a specific source location (shelf A) to a target destination location (shelf B) within a single internal transfer operation.",
+        "low_level_keywords": [
+          "internal transfer",
+          "source location",
+          "destination location",
+          "stock location",
+          "inventory move"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "warehouse operations"
+        ],
+        "objects": [
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "shelf",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "operation",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.7162
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.6779
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6441
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.6159
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5639
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "shelf",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "operation",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_move_location",
+        "stock_request",
+        "stock_no_negative",
+        "stock",
+        "stock_picking_back2draft",
+        "stock_account",
+        "stock_picking_auto_create_lot",
+        "sale_stock",
+        "stock_picking_invoice_link",
+        "stock_sms",
+        "sale",
+        "sale_stock_picking_invoice_link",
+        "product",
+        "sale_management",
+        "sms",
+        "account",
+        "resource",
+        "account_payment",
+        "portal",
+        "sale_async_emails",
+        "base_import",
+        "base_install_request",
+        "sale_edi_ubl",
+        "account_add_gln",
+        "iap",
+        "bus",
+        "sales_team",
+        "base_setup",
+        "snailmail",
+        "analytic",
+        "snailmail_account",
+        "auth_totp_mail",
+        "mail",
+        "utm",
+        "digest",
+        "resource_mail",
+        "base_import_module",
+        "payment",
+        "base",
+        "google_gmail",
+        "account_edi_ubl_cii",
+        "uom",
+        "auth_signup",
+        "iap_mail",
+        "spreadsheet",
+        "web_tour",
+        "onboarding",
+        "auth_totp",
+        "auth_totp_portal",
+        "privacy_lookup",
+        "partner_autocomplete",
+        "web",
+        "sale_pdf_quote_builder",
+        "sale_sms",
+        "barcodes",
+        "phone_validation",
+        "spreadsheet_account",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "web_unsplash",
+        "barcodes_gs1_nomenclature",
+        "mail_bot",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "html_editor",
+        "web_editor",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock_move_location"
+      ],
+      "models": [
+        "wiz.stock.move.location",
+        "wiz.stock.move.location.line",
+        "stock.picking",
+        "stock.picking.type"
+      ],
+      "answer": [
+        {
+          "module": "stock_move_location",
+          "models": [
+            {
+              "model": "wiz.stock.move.location",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "wiz.stock.move.location.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.picking",
+              "stock.picking.type"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_move_location",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_move_location:fill_draft_picking_with_products_from_source_location",
+            "stock_move_location:move_specific_stock_quants",
+            "stock_move_location:move_stock_between_locations_via_wizard"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "This module allows to move all stock in a stock location to an other one.",
+            "Select origin and destination locations and press \"IMMEDIATE TRANSFER\" or \"PLANNED TRANSFER\""
+          ],
+          "reason": "The stock_move_location module provides a wizard that enables users to select an origin and destination location to transfer all stock from shelf A to shelf B in one operation. It supports both immediate and planned transfers for the move."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": true,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock_move_location",
+              "stock_no_negative"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 19307,
+            "with_issues": [
+              "stock_request",
+              "stock_move_location",
+              "stock_no_negative"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_move_location",
+            "models": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.picking",
+              "stock.picking.type"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_request",
+                "fit": "no",
+                "reason": "Allows requesting specific products and quantities to be transferred, not moving all stock from a location at once."
+              },
+              {
+                "module": "stock_move_location",
+                "fit": "yes",
+                "reason": "Allows moving all stock from a source location to a target location in a single transfer operation using a wizard."
+              },
+              {
+                "module": "stock_no_negative",
+                "fit": "no",
+                "reason": "Prevents negative stock levels instead of moving stock between locations."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "This module allows to move all stock in a stock location to an other one.",
+              "Select origin and destination locations and press \"IMMEDIATE TRANSFER\" or \"PLANNED TRANSFER\""
+            ],
+            "evidence_found": 2,
+            "reason": "The stock_move_location module provides a wizard that enables users to select an origin and destination location to transfer all stock from shelf A to shelf B in one operation. It supports both immediate and planned transfers for the move."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_move_location",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.location",
+          "stock.request.order",
+          "stock.picking",
+          "stock.request"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q05",
+      "query": "Reopen a cancelled transfer so it can be edited and processed again",
+      "analysis": {
+        "normalized_en": "Allow a user to reopen a cancelled inventory transfer so that its details can be edited and the transfer can be processed again.",
+        "low_level_keywords": [
+          "cancelled transfer",
+          "reopen transfer",
+          "edit transfer",
+          "stock picking",
+          "transfer state"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "transfer management",
+          "warehouse operations"
+        ],
+        "objects": [
+          {
+            "mention": "cancelled transfer",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.8471
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6784
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6642
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6086
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.608
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "cancelled transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "sale_stock",
+        "stock_sms",
+        "stock",
+        "stock_picking_auto_create_lot",
+        "stock_account",
+        "sale_stock_picking_invoice_link",
+        "auth_signup",
+        "account_payment",
+        "sale_management",
+        "stock_no_negative",
+        "snailmail_account",
+        "snailmail",
+        "account",
+        "sale_edi_ubl",
+        "base_setup",
+        "base_import",
+        "utm",
+        "portal",
+        "sale_async_emails",
+        "product",
+        "sale",
+        "auth_totp_mail",
+        "base_install_request",
+        "base_import_module",
+        "account_add_gln",
+        "onboarding",
+        "mail",
+        "resource",
+        "digest",
+        "payment",
+        "bus",
+        "sales_team",
+        "html_editor",
+        "base",
+        "privacy_lookup",
+        "analytic",
+        "phone_validation",
+        "partner_autocomplete",
+        "sms",
+        "spreadsheet",
+        "uom",
+        "sale_pdf_quote_builder",
+        "account_edi_ubl_cii",
+        "sale_sms",
+        "barcodes",
+        "mail_bot",
+        "web",
+        "auth_totp",
+        "iap_mail",
+        "iap",
+        "web_tour",
+        "resource_mail",
+        "auth_totp_portal",
+        "http_routing",
+        "web_unsplash",
+        "web_editor",
+        "spreadsheet_dashboard_sale",
+        "google_gmail",
+        "spreadsheet_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "barcodes_gs1_nomenclature"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Reopen canceled transfers",
+            "This module allows to bring canceled transfers back to draft",
+            "Just open a canceled transfer and click on the 'back to draft' button"
+          ],
+          "reason": "The stock_picking_back2draft module directly fulfills the requirement by providing a button on canceled transfers to set them back to draft. Once in draft state, the transfer can be modified and processed again through the standard inventory workflow."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_move_location",
+              "stock_picking_invoice_link"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 7012,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_back2draft",
+            "models": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_back2draft",
+                "fit": "yes",
+                "reason": "It allows users to reset canceled transfers back to draft state so they can be edited and processed again."
+              },
+              {
+                "module": "stock_move_location",
+                "fit": "no",
+                "reason": "It moves stock between locations and does not deal with reopening canceled transfers."
+              },
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "no",
+                "reason": "It links stock pickings to invoices and does not support resetting canceled pickings."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Reopen canceled transfers",
+              "This module allows to bring canceled transfers back to draft",
+              "Just open a canceled transfer and click on the 'back to draft' button"
+            ],
+            "evidence_found": 3,
+            "reason": "The stock_picking_back2draft module directly fulfills the requirement by providing a button on canceled transfers to set them back to draft. Once in draft state, the transfer can be modified and processed again through the standard inventory workflow."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q06",
+      "query": "When invoicing a sales order based on delivered quantities, each invoice must be traceable to the delivery it covers",
+      "analysis": {
+        "normalized_en": "When invoicing a sales order based on delivered quantities, each created customer invoice must be directly traceable to the specific delivery order that it covers.",
+        "low_level_keywords": [
+          "sales order",
+          "delivered quantities",
+          "customer invoice",
+          "delivery order",
+          "invoicing policy",
+          "traceability"
+        ],
+        "high_level_keywords": [
+          "Sales Invoicing",
+          "Inventory Management",
+          "Document Traceability"
+        ],
+        "objects": [
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6879
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6031
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5778
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5286
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5181
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "sale_async_emails",
+        "sale_management",
+        "stock_account",
+        "account_payment",
+        "sale_stock_picking_invoice_link",
+        "sale_edi_ubl",
+        "sale",
+        "account",
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_request",
+        "stock",
+        "stock_picking_auto_create_lot",
+        "sale_pdf_quote_builder",
+        "account_edi_ubl_cii",
+        "stock_sms",
+        "snailmail_account",
+        "utm",
+        "product",
+        "account_add_gln",
+        "sales_team",
+        "resource",
+        "spreadsheet",
+        "portal",
+        "digest",
+        "base_import",
+        "phone_validation",
+        "iap",
+        "barcodes",
+        "uom",
+        "spreadsheet_account",
+        "mail",
+        "spreadsheet_dashboard_sale",
+        "payment",
+        "base_setup",
+        "privacy_lookup",
+        "snailmail",
+        "stock_no_negative",
+        "analytic",
+        "base_import_module",
+        "partner_autocomplete",
+        "html_editor",
+        "sms",
+        "resource_mail",
+        "base_install_request",
+        "auth_signup",
+        "sale_sms",
+        "auth_totp_mail",
+        "bus",
+        "spreadsheet_dashboard_account",
+        "base",
+        "auth_totp_portal",
+        "google_gmail",
+        "barcodes_gs1_nomenclature",
+        "web_tour",
+        "onboarding",
+        "spreadsheet_dashboard_stock_account",
+        "mail_bot",
+        "spreadsheet_dashboard",
+        "web",
+        "auth_totp",
+        "web_unsplash",
+        "iap_mail",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "account.move",
+        "stock.picking",
+        "stock.move",
+        "account.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "account.move",
+              "stock.picking",
+              "stock.move",
+              "account.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Adds link between pickings and invoices",
+            "to adds a link between pickings and invoices as well as on the lines.",
+            "If you open invoice form, you must see a new Pickings tab with information about them."
+          ],
+          "reason": "The stock_picking_invoice_link module establishes a direct link between stock pickings (deliveries) and customer invoices at both header and line levels. This ensures each customer invoice created from delivered goods is fully traceable back to its corresponding delivery order."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock",
+              "sale_async_emails"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 8519,
+            "with_issues": [
+              "stock_picking_invoice_link"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_invoice_link",
+            "models": [
+              "account.move",
+              "stock.picking",
+              "stock.move",
+              "account.move.line"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "yes",
+                "reason": "Directly links stock pickings and invoices at header and line levels, adding a Pickings tab on the invoice form."
+              },
+              {
+                "module": "sale_stock",
+                "fit": "partly",
+                "reason": "Manages sales orders, delivery, and invoicing based on delivered quantities, but does not provide direct header/line links between invoices and pickings."
+              },
+              {
+                "module": "sale_async_emails",
+                "fit": "no",
+                "reason": "Sends order status emails asynchronously and is unrelated to invoicing or delivery traceability."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Adds link between pickings and invoices",
+              "to adds a link between pickings and invoices as well as on the lines.",
+              "If you open invoice form, you must see a new Pickings tab with information about them."
+            ],
+            "evidence_found": 3,
+            "reason": "The stock_picking_invoice_link module establishes a direct link between stock pickings (deliveries) and customer invoices at both header and line levels. This ensures each customer invoice created from delivered goods is fully traceable back to its corresponding delivery order."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_picking_invoice_link",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "sale_stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "sale_async_emails",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          }
+        ],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q07",
+      "query": "The main warehouse must never ship more than it has on hand, but one consignment location should still allow outgoing moves even when its quantities are not yet reconciled.",
+      "analysis": {
+        "normalized_en": "The main warehouse must strictly prevent shipping quantities that exceed the available on-hand stock, whereas a specific consignment location must allow outgoing stock moves to proceed even if its inventory quantities are not yet reconciled.",
+        "low_level_keywords": [
+          "main warehouse",
+          "consignment location",
+          "outgoing move",
+          "on-hand quantity",
+          "negative stock",
+          "quantity reconciliation"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "warehouse management",
+          "stock availability control"
+        ],
+        "objects": [
+          {
+            "mention": "main warehouse",
+            "odoo_model": "stock.warehouse"
+          },
+          {
+            "mention": "consignment location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "outgoing moves",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.6189
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.584
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5575
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5518
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5391
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "main warehouse",
+          "model": "stock.warehouse",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "consignment location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "outgoing moves",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock",
+        "stock_request",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "stock_account",
+        "stock_picking_back2draft",
+        "stock_picking_auto_create_lot",
+        "stock_picking_invoice_link",
+        "sale_management",
+        "resource",
+        "product",
+        "sale",
+        "account_add_gln",
+        "sale_async_emails",
+        "utm",
+        "base_import",
+        "account",
+        "account_payment",
+        "sales_team",
+        "uom",
+        "sale_edi_ubl",
+        "base_setup",
+        "auth_signup",
+        "digest",
+        "barcodes",
+        "portal",
+        "payment",
+        "stock_sms",
+        "google_gmail",
+        "sale_pdf_quote_builder",
+        "onboarding",
+        "account_edi_ubl_cii",
+        "iap_mail",
+        "privacy_lookup",
+        "base_import_module",
+        "analytic",
+        "base_install_request",
+        "resource_mail",
+        "mail",
+        "iap",
+        "bus",
+        "partner_autocomplete",
+        "snailmail_account",
+        "spreadsheet",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_stock_account",
+        "base",
+        "http_routing",
+        "phone_validation",
+        "snailmail",
+        "auth_totp",
+        "sms",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "sale_sms",
+        "barcodes_gs1_nomenclature",
+        "web_unsplash",
+        "spreadsheet_account",
+        "html_editor",
+        "auth_totp_mail",
+        "web_tour",
+        "spreadsheet_dashboard_account",
+        "web",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "stock.location",
+        "stock.quant",
+        "product.category",
+        "product.template"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "models": [
+            {
+              "model": "stock.location",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.quant",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.location",
+              "stock.quant",
+              "product.category",
+              "product.template"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_no_negative",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_no_negative:allow_negative_stock_for_individual_locations",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Disallow negative stock levels by default",
+            "Allow negative stock for individual locations: Enables negative stock levels for individual inventory locations by setting the Allow Negative Stock flag on the selected locations.",
+            "If you disallow negative stock in Odoo with this module, you will be blocked when trying to validate a stock operation that will set the stock level of a product and/or location as negative."
+          ],
+          "reason": "The `stock_no_negative` module blocks stock operations by default if they would result in negative stock, fulfilling the requirement for the main warehouse. It also supports setting the 'Allow Negative Stock' flag on individual locations, allowing the consignment location to execute outgoing moves without strict stock reconciliation."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": true,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock",
+              "stock_request",
+              "stock_no_negative"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 18779,
+            "with_issues": [
+              "stock_request",
+              "stock_no_negative"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_no_negative",
+            "models": [
+              "stock.location",
+              "stock.quant",
+              "product.category",
+              "product.template"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock",
+                "fit": "no",
+                "reason": "Standard Odoo stock allows negative stock by default and does not strictly prevent shipping more than on-hand stock."
+              },
+              {
+                "module": "stock_request",
+                "fit": "no",
+                "reason": "Manages internal stock requests and procurements, not negative stock rules or location exceptions."
+              },
+              {
+                "module": "stock_no_negative",
+                "fit": "yes",
+                "reason": "Disallows negative stock by default to prevent over-shipping while allowing negative stock exceptions per location."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Disallow negative stock levels by default",
+              "Allow negative stock for individual locations: Enables negative stock levels for individual inventory locations by setting the Allow Negative Stock flag on the selected locations.",
+              "If you disallow negative stock in Odoo with this module, you will be blocked when trying to validate a stock operation that will set the stock level of a product and/or location as negative."
+            ],
+            "evidence_found": 3,
+            "reason": "The `stock_no_negative` module blocks stock operations by default if they would result in negative stock, fulfilling the requirement for the main warehouse. It also supports setting the 'Allow Negative Stock' flag on individual locations, allowing the consignment location to execute outgoing moves without strict stock reconciliation."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock"
+        ],
+        "models": [
+          "stock.warehouse",
+          "stock.warehouse.orderpoint",
+          "stock.location",
+          "stock.replenishment.option"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q09",
+      "query": "When opening an invoice, accounting needs to see which stock transfers it covers and which stock moves each invoice line corresponds to.",
+      "analysis": {
+        "normalized_en": "When viewing an invoice, accountants need to see the related stock transfers linked to the overall invoice and the specific stock moves corresponding to each invoice line.",
+        "low_level_keywords": [
+          "invoice",
+          "invoice line",
+          "stock transfer",
+          "stock move",
+          "picking line"
+        ],
+        "high_level_keywords": [
+          "invoicing",
+          "inventory traceability",
+          "stock transfer tracking"
+        ],
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "invoice line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "stock transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "stock move",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7143
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7133
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.619
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6132
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.6013
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock move",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_back2draft",
+        "stock_account",
+        "stock_move_location",
+        "sale_stock",
+        "stock_request",
+        "stock_picking_auto_create_lot",
+        "account",
+        "account_payment",
+        "stock",
+        "stock_sms",
+        "account_edi_ubl_cii",
+        "sale_management",
+        "sale",
+        "utm",
+        "analytic",
+        "snailmail_account",
+        "account_add_gln",
+        "stock_no_negative",
+        "sale_edi_ubl",
+        "base_setup",
+        "spreadsheet_account",
+        "product",
+        "sale_async_emails",
+        "digest",
+        "resource",
+        "base_import",
+        "iap_mail",
+        "privacy_lookup",
+        "sales_team",
+        "payment",
+        "uom",
+        "mail",
+        "spreadsheet",
+        "portal",
+        "google_gmail",
+        "iap",
+        "phone_validation",
+        "sms",
+        "partner_autocomplete",
+        "barcodes",
+        "auth_totp_mail",
+        "snailmail",
+        "onboarding",
+        "base_import_module",
+        "auth_signup",
+        "sale_pdf_quote_builder",
+        "auth_totp",
+        "bus",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "base",
+        "web_tour",
+        "base_install_request",
+        "barcodes_gs1_nomenclature",
+        "resource_mail",
+        "mail_bot",
+        "spreadsheet_dashboard_sale",
+        "html_editor",
+        "sale_sms",
+        "web",
+        "web_unsplash",
+        "spreadsheet_dashboard",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.move",
+        "stock.picking",
+        "account.move.line",
+        "account.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.move",
+              "stock.picking",
+              "account.move.line",
+              "account.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Adds link between pickings and invoices as well as on the lines.",
+            "If you open invoice form, you must see a new Pickings tab with information about them.",
+            "Establishes a link between stock pickings and invoices at both the header and line levels, providing visibility of related pickings in a dedicated tab on the invoice."
+          ],
+          "reason": "The `stock_picking_invoice_link` module fully covers the requirement by establishing relationships between stock pickings and invoices as well as stock moves and invoice lines. It adds `picking_ids` to the invoice (`account.move`) and `move_line_ids` to invoice lines (`account.move.line`), allowing accountants to see related transfers and moves directly on the invoice form."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock_picking_invoice_link",
+              "stock_picking_back2draft"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 5702,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_invoice_link",
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [
+              "account.move (Journal Entry)",
+              "account.move.line (Journal Item)",
+              "stock.picking (Transfer)",
+              "stock.move (Stock Move)"
+            ],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "yes",
+                "reason": "It links stock pickings (transfers) to invoices and stock moves to invoice lines at both header and line levels."
+              },
+              {
+                "module": "sale_stock_picking_invoice_link",
+                "fit": "partly",
+                "reason": "It extends picking-invoice linking specifically for sales order deliveries rather than general invoices."
+              },
+              {
+                "module": "stock_picking_back2draft",
+                "fit": "no",
+                "reason": "It allows bringing canceled transfers back to draft, which is unrelated to invoice linking."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Adds link between pickings and invoices as well as on the lines.",
+              "If you open invoice form, you must see a new Pickings tab with information about them.",
+              "Establishes a link between stock pickings and invoices at both the header and line levels, providing visibility of related pickings in a dedicated tab on the invoice."
+            ],
+            "evidence_found": 2,
+            "reason": "The `stock_picking_invoice_link` module fully covers the requirement by establishing relationships between stock pickings and invoices as well as stock moves and invoice lines. It adds `picking_ids` to the invoice (`account.move`) and `move_line_ids` to invoice lines (`account.move.line`), allowing accountants to see related transfers and moves directly on the invoice form."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "stock.picking",
+          "account.move.line",
+          "account.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q10",
+      "query": "When emptying a shelf for maintenance, the storekeeper wants to create an internal transfer without typing each product: pick the source shelf and the system fills the transfer with everything currently stored there.",
+      "analysis": {
+        "normalized_en": "When creating an internal transfer to empty a location for maintenance, selecting the source location should automatically populate the transfer with all products and quantities currently stored in that location.",
+        "low_level_keywords": [
+          "internal transfer",
+          "source location",
+          "shelf maintenance",
+          "transfer lines",
+          "stock on hand"
+        ],
+        "high_level_keywords": [
+          "transfer management",
+          "inventory control",
+          "warehouse management"
+        ],
+        "objects": [
+          {
+            "mention": "internal transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "source location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "stock on hand",
+            "odoo_model": "stock.quant"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.6706
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6692
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.6074
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.5947
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5886
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "internal transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "source location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock on hand",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_move_location",
+        "stock_no_negative",
+        "stock_request",
+        "stock_account",
+        "stock_picking_auto_create_lot",
+        "stock_picking_back2draft",
+        "stock",
+        "sale_stock",
+        "stock_picking_invoice_link",
+        "account",
+        "sale_management",
+        "stock_sms",
+        "sale",
+        "sale_stock_picking_invoice_link",
+        "portal",
+        "product",
+        "sms",
+        "account_payment",
+        "resource",
+        "base_import",
+        "account_add_gln",
+        "base_setup",
+        "utm",
+        "base_install_request",
+        "digest",
+        "auth_signup",
+        "payment",
+        "sale_async_emails",
+        "base_import_module",
+        "sales_team",
+        "resource_mail",
+        "sale_edi_ubl",
+        "iap",
+        "snailmail_account",
+        "mail",
+        "uom",
+        "bus",
+        "snailmail",
+        "analytic",
+        "partner_autocomplete",
+        "auth_totp",
+        "google_gmail",
+        "base",
+        "auth_totp_mail",
+        "onboarding",
+        "phone_validation",
+        "account_edi_ubl_cii",
+        "iap_mail",
+        "spreadsheet",
+        "web_unsplash",
+        "sale_pdf_quote_builder",
+        "privacy_lookup",
+        "auth_totp_portal",
+        "barcodes",
+        "web_tour",
+        "html_editor",
+        "web",
+        "sale_sms",
+        "mail_bot",
+        "spreadsheet_account",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_stock_account",
+        "web_editor",
+        "spreadsheet_dashboard_account",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_move_location"
+      ],
+      "models": [
+        "wiz.stock.move.location",
+        "wiz.stock.move.location.line",
+        "stock.picking",
+        "stock.picking.type"
+      ],
+      "answer": [
+        {
+          "module": "stock_move_location",
+          "models": [
+            {
+              "model": "wiz.stock.move.location",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "wiz.stock.move.location.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.picking",
+              "stock.picking.type"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_move_location",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_move_location:fill_draft_picking_with_products_from_source_location",
+            "stock_move_location:move_specific_stock_quants",
+            "stock_move_location:move_stock_between_locations_via_wizard"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "This module allows to move all stock in a stock location to an other one.",
+            "Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location."
+          ],
+          "reason": "The `stock_move_location` module allows selecting a source and destination location to automatically populate a transfer with all available products currently in the source location. It supports both planned and immediate transfers without requiring manual entry of individual products."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": true,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_no_negative",
+              "stock_request",
+              "stock_account"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 17497,
+            "with_issues": [
+              "stock_no_negative",
+              "stock_request"
+            ],
+            "verdict": "not_supported",
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_no_negative",
+                "fit": "no",
+                "reason": "Prevents negative stock levels and does not assist with populating internal transfers."
+              },
+              {
+                "module": "stock_request",
+                "fit": "no",
+                "reason": "Allows manual product requests to trigger procurements rather than automatically populating transfers with all stock at a location."
+              },
+              {
+                "module": "stock_account",
+                "fit": "no",
+                "reason": "Handles stock valuation and accounting entries, unrelated to auto-populating stock transfers."
+              }
+            ],
+            "missing": [
+              "Automatically populating an internal transfer with all products and quantities currently present in a selected source location."
+            ],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": "None of the candidate modules provide a feature to create or populate internal transfers automatically based on the contents of a selected location. `stock_no_negative` restricts negative stock, `stock_request` manages manual product requisition workflows, and `stock_account` handles inventory accounting."
+          },
+          {
+            "round": 2,
+            "candidates": [
+              "stock_picking_auto_create_lot",
+              "stock_move_location",
+              "stock_picking_back2draft"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 14102,
+            "with_issues": [
+              "stock_picking_auto_create_lot",
+              "stock_move_location",
+              "stock_picking_back2draft"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_move_location",
+            "models": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.picking",
+              "stock.picking.type"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_auto_create_lot",
+                "fit": "no",
+                "reason": "Auto-creates lots for incoming pickings for tracked products."
+              },
+              {
+                "module": "stock_move_location",
+                "fit": "yes",
+                "reason": "Allows moving all stock from a selected origin location to a destination location via a transfer wizard."
+              },
+              {
+                "module": "stock_picking_back2draft",
+                "fit": "no",
+                "reason": "Reopens canceled transfers back to draft state."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "This module allows to move all stock in a stock location to an other one.",
+              "Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location."
+            ],
+            "evidence_found": 2,
+            "reason": "The `stock_move_location` module allows selecting a source and destination location to automatically populate a transfer with all available products currently in the source location. It supports both planned and immediate transfers without requiring manual entry of individual products."
+          }
+        ],
+        "rejected": [
+          "stock_account",
+          "stock_no_negative",
+          "stock_request"
+        ],
+        "collector": [
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_picking_auto_create_lot",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_move_location",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_picking_back2draft",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 1
+          }
+        ],
+        "llm_calls": 2
+      },
+      "mapping": {
+        "modules": [
+          "stock_no_negative"
+        ],
+        "models": [
+          "stock.location",
+          "product.template",
+          "product.category",
+          "stock.quant"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q12",
+      "query": "From the on-hand stock list, the storekeeper wants to select a few stock lines and move only those quantities to another location right away.",
+      "analysis": {
+        "normalized_en": "The storekeeper needs to select specific stock lines directly from the on-hand inventory list and immediately move those designated quantities to a different location.",
+        "low_level_keywords": [
+          "on-hand stock",
+          "stock line",
+          "location move",
+          "quant",
+          "destination location"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "internal transfer",
+          "warehouse operations"
+        ],
+        "objects": [
+          {
+            "mention": "on-hand stock list",
+            "odoo_model": "stock.quant"
+          },
+          {
+            "mention": "location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "stock move",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6746
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.6426
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.6181
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6136
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6068
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "on-hand stock list",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock move",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_move_location",
+        "stock_no_negative",
+        "stock_request",
+        "stock_account",
+        "stock",
+        "sale_stock",
+        "stock_picking_back2draft",
+        "stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "sale",
+        "product",
+        "account",
+        "account_payment",
+        "sale_edi_ubl",
+        "account_add_gln",
+        "resource",
+        "base_setup",
+        "sales_team",
+        "base_import",
+        "sale_async_emails",
+        "base_install_request",
+        "bus",
+        "utm",
+        "account_edi_ubl_cii",
+        "uom",
+        "digest",
+        "auth_signup",
+        "mail",
+        "base_import_module",
+        "sale_pdf_quote_builder",
+        "portal",
+        "onboarding",
+        "iap",
+        "payment",
+        "snailmail_account",
+        "privacy_lookup",
+        "barcodes",
+        "resource_mail",
+        "auth_totp_portal",
+        "analytic",
+        "sms",
+        "snailmail",
+        "iap_mail",
+        "auth_totp_mail",
+        "phone_validation",
+        "google_gmail",
+        "spreadsheet",
+        "auth_totp",
+        "base",
+        "web_tour",
+        "partner_autocomplete",
+        "mail_bot",
+        "sale_sms",
+        "html_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_stock_account",
+        "web_editor",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_account",
+        "http_routing",
+        "web",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_move_location"
+      ],
+      "models": [
+        "wiz.stock.move.location",
+        "wiz.stock.move.location.line",
+        "stock.move",
+        "stock.picking"
+      ],
+      "answer": [
+        {
+          "module": "stock_move_location",
+          "models": [
+            {
+              "model": "wiz.stock.move.location",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "wiz.stock.move.location.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.move",
+              "stock.picking"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_move_location",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_move_location:fill_draft_picking_with_products_from_source_location",
+            "stock_move_location:move_specific_stock_quants",
+            "stock_move_location:move_stock_between_locations_via_wizard"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Go to Inventory > Products > Products and click \"On hand\" smart button or Inventory > Reporting > Inventory, the quants view will be opened.",
+            "Select the quantities which you want move to another location",
+            "Select origin and destination locations and press \"IMMEDIATE TRANSFER\" or \"PLANNED TRANSFER\""
+          ],
+          "reason": "The stock_move_location module enables storekeepers to select specific quants directly from the on-hand inventory view and move the designated quantities to another location right away via an immediate transfer wizard. Neither stock_no_negative nor stock_request supports moving selected stock lines directly from the on-hand view."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": true,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_no_negative",
+              "stock_move_location",
+              "stock_request"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 19390,
+            "with_issues": [
+              "stock_no_negative",
+              "stock_move_location",
+              "stock_request"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_move_location",
+            "models": [
+              "wiz.stock.move.location",
+              "wiz.stock.move.location.line",
+              "stock.move",
+              "stock.picking"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_no_negative",
+                "fit": "no",
+                "reason": "It prevents negative stock levels rather than moving stock lines between locations."
+              },
+              {
+                "module": "stock_move_location",
+                "fit": "yes",
+                "reason": "It allows selecting specific stock quants directly from the on-hand stock view and transferring designated quantities to another location immediately."
+              },
+              {
+                "module": "stock_request",
+                "fit": "no",
+                "reason": "It manages internal stock request workflows instead of direct stock line transfers from the on-hand list."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Go to Inventory > Products > Products and click \"On hand\" smart button or Inventory > Reporting > Inventory, the quants view will be opened.",
+              "Select the quantities which you want move to another location",
+              "Select origin and destination locations and press \"IMMEDIATE TRANSFER\" or \"PLANNED TRANSFER\""
+            ],
+            "evidence_found": 3,
+            "reason": "The stock_move_location module enables storekeepers to select specific quants directly from the on-hand inventory view and move the designated quantities to another location right away via an immediate transfer wizard. Neither stock_no_negative nor stock_request supports moving selected stock lines directly from the on-hand view."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_move_location",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_no_negative"
+        ],
+        "models": [
+          "stock.location",
+          "product.category",
+          "product.template",
+          "stock.quant"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q14",
+      "query": "A user cancelled a customer delivery by mistake; we need to bring that same delivery back and process it instead of creating a new one with a different reference.",
+      "analysis": {
+        "normalized_en": "The user needs the ability to reset or reactivate a cancelled customer delivery order back to an executable state and process it directly, rather than creating a duplicate delivery with a new reference number.",
+        "low_level_keywords": [
+          "cancelled delivery",
+          "delivery order",
+          "reopen transfer",
+          "cancelled state",
+          "reference number"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "delivery processing",
+          "picking workflow"
+        ],
+        "objects": [
+          {
+            "mention": "customer delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": false,
+      "entry_functions": [
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.6809
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6428
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6023
+        },
+        {
+          "key": "stock_request:cancel_stock_requests_and_related_moves",
+          "module": "stock_request",
+          "name": "Cancel stock requests and related moves",
+          "score": 0.5748
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5696
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "customer delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "stock_picking_auto_create_lot",
+        "sale_stock",
+        "stock",
+        "stock_account",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "account_payment",
+        "auth_signup",
+        "sale_async_emails",
+        "stock_no_negative",
+        "base_import",
+        "account",
+        "snailmail_account",
+        "sale_edi_ubl",
+        "snailmail",
+        "product",
+        "portal",
+        "account_add_gln",
+        "resource",
+        "auth_totp_mail",
+        "digest",
+        "phone_validation",
+        "bus",
+        "mail",
+        "payment",
+        "sale_pdf_quote_builder",
+        "base_setup",
+        "sales_team",
+        "html_editor",
+        "utm",
+        "sale",
+        "web",
+        "base",
+        "http_routing",
+        "privacy_lookup",
+        "account_edi_ubl_cii",
+        "resource_mail",
+        "base_install_request",
+        "auth_totp",
+        "spreadsheet",
+        "sms",
+        "sale_sms",
+        "partner_autocomplete",
+        "analytic",
+        "uom",
+        "onboarding",
+        "base_import_module",
+        "barcodes",
+        "auth_totp_portal",
+        "iap_mail",
+        "google_gmail",
+        "web_tour",
+        "iap",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "mail_bot",
+        "web_editor",
+        "spreadsheet_account",
+        "barcodes_gs1_nomenclature"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "This module allows to bring canceled transfers back to draft",
+            "Just open a canceled transfer and click on the 'back to draft' button"
+          ],
+          "reason": "The module stock_picking_back2draft adds a button on canceled transfers to reset them back to draft state. This allows the user to reactivate and process the original delivery order directly rather than creating a new transfer with a different reference number."
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_move_location",
+              "stock_picking_invoice_link"
+            ],
+            "llm_cached": false,
+            "prompt_chars": 7188,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_back2draft",
+            "models": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_back2draft",
+                "fit": "yes",
+                "reason": "Allows bringing canceled transfers back to draft state so they can be processed again under the same reference."
+              },
+              {
+                "module": "stock_move_location",
+                "fit": "no",
+                "reason": "Moves stock between locations via wizard and does not support reopening canceled transfers."
+              },
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "no",
+                "reason": "Links stock pickings to invoices and does not handle resetting canceled transfers."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "This module allows to bring canceled transfers back to draft",
+              "Just open a canceled transfer and click on the 'back to draft' button"
+            ],
+            "evidence_found": 2,
+            "reason": "The module stock_picking_back2draft adds a button on canceled transfers to reset them back to draft state. This allows the user to reactivate and process the original delivery order directly rather than creating a new transfer with a different reference number."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 1
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    }
+  ]
+}
