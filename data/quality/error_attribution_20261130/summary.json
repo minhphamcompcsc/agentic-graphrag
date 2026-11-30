@@ -1,0 +1,82 @@
+{
+  "version": "errattr-v0.1",
+  "date": "20261130",
+  "snapshot": "data/snapshots/schema_20261124.json",
+  "source_truth_checked": true,
+  "requirements": 20,
+  "kg_verdict": {
+    "kg_correct_for_requirement": 20
+  },
+  "P_module_status": {
+    "main": 18,
+    "accepted": 2
+  },
+  "P_error_stage": {
+    "none": 14,
+    "none+verifier_fixed_module": 4,
+    "mapping_ranking (main module not in Verifier candidates)": 2
+  },
+  "cause": {
+    "none": 18,
+    "agent": 2
+  },
+  "mapping_errors_by_config_and_component": {
+    "P-noLLM:sim": 6,
+    "P-V:sim": 1,
+    "P-V:cov": 5
+  },
+  "requirements_with_agent_error": [
+    "Q06",
+    "Q15"
+  ],
+  "requirements_with_kg_error": [],
+  "what_if": {
+    "cov_one2many": {
+      "Q01": {
+        "main": "stock_no_negative",
+        "top1_before": "stock_no_negative",
+        "top1_after": "stock_picking_back2draft"
+      },
+      "Q06": {
+        "main": "sale_stock_picking_invoice_link",
+        "top1_before": "stock_picking_invoice_link",
+        "top1_after": "sale_stock"
+      },
+      "Q10": {
+        "main": "stock_move_location",
+        "top1_before": "stock_picking_back2draft",
+        "top1_after": "stock_request"
+      },
+      "Q12": {
+        "main": "stock_move_location",
+        "top1_before": "stock_move_location",
+        "top1_after": "stock_request"
+      },
+      "Q13": {
+        "main": "stock_move_location",
+        "top1_before": "stock_move_location",
+        "top1_after": "stock_request"
+      },
+      "Q20": {
+        "main": "stock_request",
+        "top1_before": "stock_picking_back2draft",
+        "top1_after": "stock_request"
+      },
+      "mapping_top1_is_main": {
+        "current": 14,
+        "with_one2many_cov": 12,
+        "of": 20
+      }
+    },
+    "candidates": {
+      "main_in_candidates": {
+        "top3": 18,
+        "top5": 19,
+        "top3_plus_dependents": 20,
+        "injected_questions": 4
+      },
+      "of": 20
+    }
+  },
+  "llm_calls": 0
+}

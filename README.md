@@ -53,6 +53,7 @@ KG layers:
 | `src/evaluation/tune_b1.py`, `src/mapping/finalize_params.py` | Parameter choice on the dev split before the test runs: m of B1; frozen parameters of P with tau |
 | `src/quality/check_kg_source.py`, `src/quality/odoo_source.py` | KG correctness check (G6): structural layer compared with the source code of the installed modules (manifests, model classes), Precision and Recall per relation type, list of mismatches; no LLM, read only |
 | `src/quality/kg_probes.py` | KG probes (G6): fixed set of questions with answers from the source code, answered by Cypher on the KG; regression test and quality gate (exit code) |
+| `src/evaluation/error_attribution.py` | Error attribution on the evaluation set: is an error caused by the KG (checked against the source code, G6 results, KG probes) or by an agent (Mapping ranking, Verifier, model selection); no LLM |
 | `src/experiments/test_lightrag_neo4j.py` | Experiment: LightRAG with the project's Neo4j |
 | `queries/` | Cypher queries for checks and analysis (results written as comments) |
 | `data/collected/`, `data/collected_v1/` | Collector outputs |
@@ -326,6 +327,26 @@ KG is fixed the probe is reported as `known_issue_resolved` and the line should 
 `run_<YYYYMMDD>[_<tag>]/` with `summary.json` (accuracy per type, group odoo/oca, stratum), `results.csv`,
 `failures.csv` (with a Cypher query to paste in Neo4j Browser) and `changes_vs_previous.csv` (with `--compare-to`).
 The Cypher patterns are also in `queries/kg_probes.cypher`.
+
+### Error attribution: KG errors and agent errors
+
+`src/evaluation/error_attribution.py` takes the official runs (P, P-V, P-noLLM, P run 2) and, for each of the 20
+requirements, checks the KG side (gold models in the footprint of the main module in the KG and in the source code,
+direct dependencies, G6 mismatches, KG probes about the main module, Function nodes of the main module) and the
+agent side (rank of the main module in Mapping, Verifier candidates, the score component, sim, cov or prox, that
+made the Mapping winner beat the main module, LLM query objects compared with the footprint). The final error of P
+is placed in a stage: Mapping ranking (main module not among the Verifier candidates), Verifier choice, or model
+selection. A what-if section re-ranks the stored Mapping features (cov with one2many targets of the query objects;
+Verifier candidates top 3, top 5, top 3 plus OCA modules that depend on an OCA candidate). No LLM, no database.
+
+```bash
+python src/evaluation/error_attribution.py --src ~/odoo_src/addons oca/stock-logistics-workflow \
+    oca/stock-logistics-warehouse oca/stock-logistics-request
+python tests/test_error_attribution.py
+```
+
+Output in `data/quality/error_attribution_<YYYYMMDD>[_<tag>]/`: `per_question.csv`, `mapping_errors.csv`,
+`summary.json`.
 
 ## Language
 

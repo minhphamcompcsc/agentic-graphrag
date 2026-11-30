@@ -1,0 +1,10 @@
+  ok   correct answer: no error
+  ok   Mapping wrong, Verifier fixed the module
+  ok   right module, gold model missing: model selection (agent)
+  ok   main module outside the Verifier candidates: Mapping ranking, decided by cov
+  ok   main module among the candidates but not chosen: Verifier
+  ok   gold model missing from the module footprint: KG issue
+  ok   function names shared with another module are reported
+  ok   cov needed for top 3 = (score of 3rd - score of main) / beta
+
+ALL OK

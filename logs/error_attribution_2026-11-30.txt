@@ -1,0 +1,42 @@
+Requirements: 20; source truth checked: True
+KG verdict: {'kg_correct_for_requirement': 20}
+P module: {'main': 18, 'accepted': 2}; error stage: {'none': 14, 'none+verifier_fixed_module': 4, 'mapping_ranking (main module not in Verifier candidates)': 2}
+Cause: {'none': 18, 'agent': 2}
+
+id   main module                      KG     P module                         stage                          map rank decisive  
+Q01  stock_no_negative                ok     stock_no_negative                none                                  1           
+Q02  stock_picking_invoice_link       ok     stock_picking_invoice_link       none                                  1           
+Q03  stock_picking_auto_create_lot    ok     stock_picking_auto_create_lot    none                                  1           
+Q04  stock_move_location              ok     stock_move_location              none+verifier_fixed_module            2 sim       
+Q05  stock_picking_back2draft         ok     stock_picking_back2draft         none                                  1           
+Q06  sale_stock_picking_invoice_link  ok     stock_picking_invoice_link       mapping_ranking (main module n        6 cov       
+Q07  stock_no_negative                ok     stock_no_negative                none+verifier_fixed_module            3 cov       
+Q08  stock_no_negative                ok     stock_no_negative                none                                  1           
+Q09  stock_picking_invoice_link       ok     stock_picking_invoice_link       none                                  1           
+Q10  stock_move_location              ok     stock_move_location              none+verifier_fixed_module            2 cov       
+Q11  stock_picking_auto_create_lot    ok     stock_picking_auto_create_lot    none                                  1           
+Q12  stock_move_location              ok     stock_move_location              none                                  1           
+Q13  stock_move_location              ok     stock_move_location              none                                  1           
+Q14  stock_picking_back2draft         ok     stock_picking_back2draft         none                                  1           
+Q15  sale_stock_picking_invoice_link  ok     stock_picking_invoice_link       mapping_ranking (main module n        4 cov       
+Q16  stock_picking_invoice_link       ok     stock_picking_invoice_link       none                                  1           
+Q17  stock_request                    ok     stock_request                    none                                  1           
+Q18  stock_request                    ok     stock_request                    none                                  1           
+Q19  stock_request                    ok     stock_request                    none                                  1           
+Q20  stock_request                    ok     stock_request                    none+verifier_fixed_module            3 cov       
+
+Mapping errors (top 1 is not the main module): 12
+  P-noLLM  Q02 winner sale_stock_picking_invoice_link (accepted), main rank 2, decisive sim {"sim": 0.0644, "cov": 0.0, "prox": 0.0}
+  P-V      Q04 winner stock_request (wrong), main rank 2, decisive sim {"sim": 0.0315, "cov": 0.0252, "prox": 0.0}
+  P-V      Q06 winner stock_picking_invoice_link (accepted), main rank 6, decisive cov {"sim": -0.0779, "cov": 0.2357, "prox": 0.0}, cov needed for top 3: 0.2838
+  P-V      Q07 winner stock_request (wrong), main rank 3, decisive cov {"sim": -0.0699, "cov": 0.1023, "prox": 0.0}
+  P-noLLM  Q07 winner stock_move_location (wrong), main rank 2, decisive sim {"sim": 0.0226, "cov": 0.0, "prox": 0.0}
+  P-noLLM  Q08 winner stock_picking_back2draft (wrong), main rank 2, decisive sim {"sim": 0.0081, "cov": 0.0, "prox": 0.0}
+  P-noLLM  Q09 winner sale_stock_picking_invoice_link (accepted), main rank 2, decisive sim {"sim": 0.0043, "cov": 0.0, "prox": 0.0}
+  P-V      Q10 winner stock_picking_back2draft (wrong), main rank 2, decisive cov {"sim": -0.1001, "cov": 0.1501, "prox": 0.0}
+  P-noLLM  Q10 winner stock_request (wrong), main rank 2, decisive sim {"sim": 0.054, "cov": 0.0, "prox": 0.0}
+  P-V      Q15 winner stock_picking_invoice_link (accepted), main rank 4, decisive cov {"sim": -0.0548, "cov": 0.3062, "prox": 0.0}, cov needed for top 3: 0.0248
+  P-noLLM  Q16 winner sale_stock_picking_invoice_link (accepted), main rank 2, decisive sim {"sim": 0.041, "cov": 0.0, "prox": 0.0}
+  P-V      Q20 winner stock_picking_back2draft (wrong), main rank 3, decisive cov {"sim": -0.1257, "cov": 0.2199, "prox": 0.0}
+What if (stored features): Mapping top 1 = main module {'current': 14, 'with_one2many_cov': 12, 'of': 20}; main module among Verifier candidates {'top3': 18, 'top5': 19, 'top3_plus_dependents': 20, 'injected_questions': 4} of 20
+Saved to: data/quality/error_attribution_20261130  (LLM calls: 0)
