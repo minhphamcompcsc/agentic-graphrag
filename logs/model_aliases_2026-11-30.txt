@@ -1,0 +1,13 @@
+aliases-v0.1: database kg_demo: 443 models, 330 window actions, 186 active menus on window actions
+  aliases: 269 texts on 183 models; dropped (equal to the label) 60, (empty) 0; actions on a model not in ir_model 0, menus on an unknown action 0
+  account.move (Journal Entry): Bills, Credit Notes, Entries, Invoices, Journal Entries, Receipts, Refunds, Vendor Bills
+  stock.picking (Transfer): All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer, Receipts, To Do, Transfers, Transfers for Groups, Waiting Transfers
+  stock.quant (Quants): Current Stock, Update Quantity
+  stock.move (Stock Move): Moves Analysis, Ready Moves
+  stock.move.line (Product Moves (Stock Move Line)): Moves History, Operations
+  product.product (Product Variant): Product Variants, Products, Stock
+  product.template (Product): Products
+  stock.lot (Lot/Serial): Lots / Serial Numbers, Lots/Serial Numbers
+  stock.request (Stock Request): Stock Requests
+  fingerprint e3eb49c96504; LLM calls 0
+Saved to: data/snapshots/model_aliases_20261130.json

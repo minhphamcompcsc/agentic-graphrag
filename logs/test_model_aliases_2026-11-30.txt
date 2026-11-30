@@ -1,0 +1,46 @@
+1) build_aliases (no database)
+  ok   account.move: action and menu names, sorted, duplicates merged
+  ok   sources kept for merged duplicates (xmlid, else id)
+  ok   name equal to the label dropped
+  ok   menu and action with the same text merged
+  ok   counters {'actions': 8, 'menus_on_window_actions': 3, 'actions_unknown_model': 1, 'menus_unknown_action': 1, 'dropped_equal_label': 1, 'dropped_empty': 1, 'models_with_alias': 2, 'alias_texts': 5}
+  ok   models without alias are absent
+  ok   fingerprint is stable
+  ok   no em dash in the code
+  ok   PG_PASSWORD read from the environment without a default
+2) SQL on a throwaway PostgreSQL (Odoo 18 column types: jsonb names, reference menu action)
+  skip (set PG_DB to a throwaway database to run this part)
+
+ALL OK
+1) Linking rules on a small catalog
+  ok   current: the LLM guess wins (exact_name)
+  ok   no_llm: guess ignored, unique label
+  ok   embedding over all models
+  ok   scope = own + models of the dependencies
+  ok   scope: a model outside the scope cannot be chosen
+  ok   below the threshold: new
+  ok   gold NONE rule
+2) Real labelled mentions and query objects (repository data)
+  ok   33 mentions, 1 gold NONE, 4 ambiguous (R-25, R-30)
+  ok   32 stored links via exact_name
+  ok   query objects of the 20 requirements (61)
+3) main() with the fake embedding (temporary cache)
+  ok   4 files, 0 LLM calls
+  ok   current pipeline: 32/33 correct (R-25, R-30); stored links reproduced 33/33
+  ok   summary and printout
+  ok   thresholds.csv: 4 variants x 9 thresholds
+  ok   no em dash in the code
+4) Model aliases (v0.2, R-47)
+  ok   max: one text per alias, unknown model ignored
+  ok   unique alias: exact_alias (before: embedding to account.invoice.report)
+  ok   a label keeps priority
+  ok   embedding: the model score is its best text (here the alias), higher than with the label only
+  ok   max mode never lowers a model score
+  ok   concat: one text per model, no exact_alias step
+  ok   an alias shared by 2 models is not an exact match
+5) main() with --aliases (fake embedding) and backward compatibility
+  ok   summary and mentions.csv carry the alias information
+  ok   the 2 mentions 'invoices' are linked by exact_alias
+  ok   without --aliases v0.2 gives exactly the v0.1 outputs (R-46)
+
+ALL OK

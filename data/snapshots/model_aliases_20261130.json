@@ -1,0 +1,2186 @@
+{
+ "version": "aliases-v0.1",
+ "date": "20261130",
+ "database": "kg_demo",
+ "fingerprint": "e3eb49c96504",
+ "stats": {
+  "actions": 330,
+  "menus_on_window_actions": 186,
+  "actions_unknown_model": 0,
+  "menus_unknown_action": 0,
+  "dropped_equal_label": 60,
+  "dropped_empty": 0,
+  "models_with_alias": 183,
+  "alias_texts": 269
+ },
+ "llm_calls": 0,
+ "models": {
+  "account.account": [
+   {
+    "text": "Chart of Accounts",
+    "sources": [
+     "action:account.action_account_form",
+     "menu:account.menu_action_account_form"
+    ]
+   }
+  ],
+  "account.accrued.orders.wizard": [
+   {
+    "text": "Accrued Revenue Entry",
+    "sources": [
+     "action:sale.action_accrued_revenue_entry"
+    ]
+   }
+  ],
+  "account.analytic.account": [
+   {
+    "text": "Analytic Accounts",
+    "sources": [
+     "action:analytic.action_account_analytic_account_form",
+     "menu:account.account_analytic_def_account"
+    ]
+   },
+   {
+    "text": "Chart of Analytic Accounts",
+    "sources": [
+     "action:analytic.action_analytic_account_form"
+    ]
+   }
+  ],
+  "account.analytic.distribution.model": [
+   {
+    "text": "Analytic Distribution Models",
+    "sources": [
+     "action:analytic.action_analytic_distribution_model",
+     "menu:account.menu_analytic__distribution_model"
+    ]
+   }
+  ],
+  "account.analytic.line": [
+   {
+    "text": "Analytic Items",
+    "sources": [
+     "action:analytic.account_analytic_line_action_entries",
+     "menu:account.menu_action_analytic_lines_tree"
+    ]
+   },
+   {
+    "text": "Analytic Report",
+    "sources": [
+     "menu:account.menu_action_analytic_reporting"
+    ]
+   },
+   {
+    "text": "Analytic Reporting",
+    "sources": [
+     "action:account.action_analytic_reporting"
+    ]
+   },
+   {
+    "text": "Gross Margin",
+    "sources": [
+     "action:analytic.account_analytic_line_action"
+    ]
+   }
+  ],
+  "account.automatic.entry.wizard": [
+   {
+    "text": "Transfer Journal Items",
+    "sources": [
+     "action:account.account_automatic_entry_wizard_action"
+    ]
+   }
+  ],
+  "account.bank.statement": [
+   {
+    "text": "Bank Statements",
+    "sources": [
+     "action:account.action_bank_statement_tree"
+    ]
+   },
+   {
+    "text": "Cash Registers",
+    "sources": [
+     "action:account.action_view_bank_statement_tree"
+    ]
+   },
+   {
+    "text": "Credit Statements",
+    "sources": [
+     "action:account.action_credit_statement_tree"
+    ]
+   }
+  ],
+  "account.cash.rounding": [
+   {
+    "text": "Cash Roundings",
+    "sources": [
+     "action:account.rounding_list_action",
+     "menu:account.menu_action_rounding_form_view"
+    ]
+   }
+  ],
+  "account.fiscal.position": [
+   {
+    "text": "Fiscal Positions",
+    "sources": [
+     "action:account.action_account_fiscal_position_form",
+     "menu:account.menu_action_account_fiscal_position_form"
+    ]
+   }
+  ],
+  "account.invoice.report": [
+   {
+    "text": "Invoice Analysis",
+    "sources": [
+     "menu:account.menu_action_account_invoice_report_all"
+    ]
+   },
+   {
+    "text": "Invoices Analysis",
+    "sources": [
+     "action:account.action_account_invoice_report_all",
+     "action:account.action_account_invoice_report_all_supp",
+     "action:sale.action_account_invoice_report_salesteam"
+    ]
+   }
+  ],
+  "account.journal": [
+   {
+    "text": "Dashboard",
+    "sources": [
+     "action:account.open_account_journal_dashboard_kanban",
+     "menu:account.menu_board_journal_1"
+    ]
+   },
+   {
+    "text": "Journals",
+    "sources": [
+     "action:account.action_account_journal_form",
+     "menu:account.menu_action_account_journal_form"
+    ]
+   }
+  ],
+  "account.journal.group": [
+   {
+    "text": "Multi-Ledger",
+    "sources": [
+     "menu:account.menu_action_account_journal_group_list",
+     "action:account.action_account_journal_group_list"
+    ]
+   }
+  ],
+  "account.merge.wizard": [
+   {
+    "text": "Merge accounts",
+    "sources": [
+     "action:account.account_merge_wizard_action"
+    ]
+   }
+  ],
+  "account.move": [
+   {
+    "text": "Bills",
+    "sources": [
+     "action:account.action_move_in_invoice",
+     "action:account.action_move_in_invoice_type",
+     "menu:account.menu_action_move_in_invoice_type"
+    ]
+   },
+   {
+    "text": "Credit Notes",
+    "sources": [
+     "action:account.action_move_out_refund_type",
+     "menu:account.menu_action_move_out_refund_type"
+    ]
+   },
+   {
+    "text": "Entries",
+    "sources": [
+     "action:account.action_move_line_form"
+    ]
+   },
+   {
+    "text": "Invoices",
+    "sources": [
+     "action:account.action_move_out_invoice",
+     "action:account.action_move_out_invoice_type",
+     "action:sale.action_invoice_salesteams",
+     "menu:account.menu_action_move_out_invoice_type"
+    ]
+   },
+   {
+    "text": "Journal Entries",
+    "sources": [
+     "action:account.action_move_journal_line",
+     "menu:account.menu_action_move_journal_line_form"
+    ]
+   },
+   {
+    "text": "Receipts",
+    "sources": [
+     "action:account.action_move_in_receipt_type",
+     "action:account.action_move_out_receipt_type",
+     "menu:account.menu_action_move_in_receipt_type",
+     "menu:account.menu_action_move_out_receipt_type"
+    ]
+   },
+   {
+    "text": "Refunds",
+    "sources": [
+     "action:account.action_move_in_refund_type",
+     "menu:account.menu_action_move_in_refund_type"
+    ]
+   },
+   {
+    "text": "Vendor Bills",
+    "sources": [
+     "action:account.res_partner_action_supplier_bills"
+    ]
+   }
+  ],
+  "account.move.line": [
+   {
+    "text": "Amounts to Settle",
+    "sources": [
+     "action:account.action_amounts_to_settle"
+    ]
+   },
+   {
+    "text": "Bank and Cash",
+    "sources": [
+     "action:account.action_account_moves_journal_bank_cash"
+    ]
+   },
+   {
+    "text": "Journal Items",
+    "sources": [
+     "action:account.action_account_moves_all",
+     "action:account.action_account_moves_all_a",
+     "action:account.action_account_moves_all_grouped_matching",
+     "action:account.action_account_moves_all_tree",
+     "action:account.action_move_line_select",
+     "menu:account.menu_action_account_moves_all"
+    ]
+   },
+   {
+    "text": "Miscellaneous",
+    "sources": [
+     "action:account.action_account_moves_journal_misc"
+    ]
+   },
+   {
+    "text": "Partner Ledger",
+    "sources": [
+     "action:account.action_account_moves_ledger_partner"
+    ]
+   },
+   {
+    "text": "Purchases",
+    "sources": [
+     "action:account.action_account_moves_journal_purchase"
+    ]
+   },
+   {
+    "text": "Sales",
+    "sources": [
+     "action:account.action_account_moves_journal_sales"
+    ]
+   }
+  ],
+  "account.move.reversal": [
+   {
+    "text": "Reverse",
+    "sources": [
+     "action:account.action_view_account_move_reversal"
+    ]
+   }
+  ],
+  "account.payment": [
+   {
+    "text": "Customer Payments",
+    "sources": [
+     "action:account.action_account_payments"
+    ]
+   },
+   {
+    "text": "Internal Transfers",
+    "sources": [
+     "action:account.action_account_payments_transfer"
+    ]
+   },
+   {
+    "text": "Vendor Payments",
+    "sources": [
+     "action:account.action_account_payments_payable"
+    ]
+   }
+  ],
+  "account.reconcile.model": [
+   {
+    "text": "Reconciliation Models",
+    "sources": [
+     "action:account.action_account_reconcile_model",
+     "menu:account.action_account_reconcile_model_menu"
+    ]
+   }
+  ],
+  "account.resequence.wizard": [
+   {
+    "text": "Resequence",
+    "sources": [
+     "action:account.action_account_resequence"
+    ]
+   }
+  ],
+  "account.secure.entries.wizard": [
+   {
+    "text": "Secure Entries",
+    "sources": [
+     "menu:account.menu_action_secure_entries"
+    ]
+   }
+  ],
+  "account.tax": [
+   {
+    "text": "Taxes",
+    "sources": [
+     "action:account.action_tax_form",
+     "menu:account.menu_action_tax_form"
+    ]
+   }
+  ],
+  "account.tax.group": [
+   {
+    "text": "Tax Groups",
+    "sources": [
+     "action:account.action_tax_group",
+     "menu:account.menu_action_tax_group"
+    ]
+   }
+  ],
+  "barcode.nomenclature": [
+   {
+    "text": "Barcode Nomenclatures",
+    "sources": [
+     "action:barcodes.action_barcode_nomenclature_form",
+     "menu:stock.menu_wms_barcode_nomenclature_all"
+    ]
+   }
+  ],
+  "base.document.layout": [
+   {
+    "text": "Configure your document layout",
+    "sources": [
+     "action:account.action_base_document_layout_configurator",
+     "action:web.action_base_document_layout_configurator"
+    ]
+   }
+  ],
+  "base.language.export": [
+   {
+    "text": "Export Translation",
+    "sources": [
+     "action:base.action_wizard_lang_export",
+     "menu:base.menu_wizard_lang_export"
+    ]
+   }
+  ],
+  "base.language.import": [
+   {
+    "text": "Import Translation",
+    "sources": [
+     "action:base.action_view_base_import_language",
+     "menu:base.menu_view_base_import_language"
+    ]
+   }
+  ],
+  "base.language.install": [
+   {
+    "text": "Add Languages",
+    "sources": [
+     "action:base.action_view_base_language_install"
+    ]
+   }
+  ],
+  "base.module.install.review": [
+   {
+    "text": "You are about to install an extra application",
+    "sources": [
+     "action:base_install_request.action_base_module_install_review"
+    ]
+   }
+  ],
+  "base.module.update": [
+   {
+    "text": "Module Update",
+    "sources": [
+     "action:base.action_view_base_module_update"
+    ]
+   },
+   {
+    "text": "Update Apps List",
+    "sources": [
+     "menu:base.menu_view_base_module_update"
+    ]
+   }
+  ],
+  "base.module.upgrade": [
+   {
+    "text": "Apply Schedule Upgrade",
+    "sources": [
+     "action:base.action_view_base_module_upgrade"
+    ]
+   },
+   {
+    "text": "Apply Scheduled Upgrades",
+    "sources": [
+     "menu:base.menu_view_base_module_upgrade"
+    ]
+   },
+   {
+    "text": "Module Upgrade Install",
+    "sources": [
+     "action:base.action_view_base_module_upgrade_install"
+    ]
+   }
+  ],
+  "base.partner.merge.automatic.wizard": [
+   {
+    "text": "Deduplicate Contacts",
+    "sources": [
+     "action:base.action_partner_deduplicate"
+    ]
+   },
+   {
+    "text": "Merge",
+    "sources": [
+     "action:base.action_partner_merge"
+    ]
+   }
+  ],
+  "change.password.wizard": [
+   {
+    "text": "Change Password",
+    "sources": [
+     "action:base.change_password_wizard_action"
+    ]
+   }
+  ],
+  "crm.tag": [
+   {
+    "text": "Tags",
+    "sources": [
+     "action:sales_team.sales_team_crm_tag_action",
+     "menu:sale.menu_tag_config"
+    ]
+   }
+  ],
+  "crm.team": [
+   {
+    "text": "Sales Teams",
+    "sources": [
+     "action:sales_team.crm_team_action_config",
+     "action:sales_team.crm_team_action_sales",
+     "menu:sale.report_sales_team",
+     "menu:sale.sales_team_config"
+    ]
+   },
+   {
+    "text": "Teams",
+    "sources": [
+     "action:sales_team.crm_team_action_pipeline"
+    ]
+   }
+  ],
+  "crm.team.member": [
+   {
+    "text": "Team Members",
+    "sources": [
+     "action:sales_team.crm_team_member_action"
+    ]
+   }
+  ],
+  "decimal.precision": [
+   {
+    "text": "Decimal Accuracy",
+    "sources": [
+     "action:base.action_decimal_precision_form",
+     "menu:base.menu_decimal_precision_form"
+    ]
+   }
+  ],
+  "digest.digest": [
+   {
+    "text": "Digest Emails",
+    "sources": [
+     "action:digest.digest_digest_action",
+     "menu:digest.digest_menu"
+    ]
+   }
+  ],
+  "discuss.channel": [
+   {
+    "text": "Channels",
+    "sources": [
+     "menu:mail.discuss_channel_menu_settings"
+    ]
+   },
+   {
+    "text": "Join a group",
+    "sources": [
+     "action:mail.discuss_channel_action_view"
+    ]
+   }
+  ],
+  "discuss.channel.member": [
+   {
+    "text": "Channels/Members",
+    "sources": [
+     "action:mail.discuss_channel_member_action",
+     "menu:mail.discuss_channel_member_menu"
+    ]
+   }
+  ],
+  "discuss.channel.rtc.session": [
+   {
+    "text": "RTC sessions",
+    "sources": [
+     "action:mail.discuss_channel_rtc_session_action",
+     "menu:mail.discuss_channel_rtc_session_menu"
+    ]
+   }
+  ],
+  "discuss.gif.favorite": [
+   {
+    "text": "GIF favorite",
+    "sources": [
+     "action:mail.discuss_gif_favorite_action",
+     "menu:mail.discuss_gif_favorite_menu"
+    ]
+   }
+  ],
+  "fetchmail.server": [
+   {
+    "text": "Incoming Mail Servers",
+    "sources": [
+     "action:mail.action_email_server_tree",
+     "menu:mail.menu_action_fetchmail_server_tree"
+    ]
+   }
+  ],
+  "iap.account": [
+   {
+    "text": "IAP Accounts",
+    "sources": [
+     "menu:iap.iap_account_menu"
+    ]
+   }
+  ],
+  "ir.actions.act_window": [
+   {
+    "text": "Window Actions",
+    "sources": [
+     "action:base.ir_action_window",
+     "menu:base.menu_ir_action_window"
+    ]
+   }
+  ],
+  "ir.actions.client": [
+   {
+    "text": "Client Actions",
+    "sources": [
+     "action:base.ir_client_actions_report",
+     "menu:base.menu_ir_client_actions_report"
+    ]
+   }
+  ],
+  "ir.actions.report": [
+   {
+    "text": "Reports",
+    "sources": [
+     "action:base.ir_action_report",
+     "action:base.reports_action",
+     "menu:base.menu_ir_action_report",
+     "menu:base.reports_menuitem"
+    ]
+   }
+  ],
+  "ir.actions.server": [
+   {
+    "text": "Server Actions",
+    "sources": [
+     "action:base.action_server_action",
+     "menu:base.menu_server_action"
+    ]
+   }
+  ],
+  "ir.asset": [
+   {
+    "text": "Assets",
+    "sources": [
+     "action:base.action_asset",
+     "menu:base.menu_action_asset"
+    ]
+   }
+  ],
+  "ir.attachment": [
+   {
+    "text": "Attachments",
+    "sources": [
+     "action:base.action_attachment",
+     "menu:base.menu_action_attachment"
+    ]
+   }
+  ],
+  "ir.config_parameter": [
+   {
+    "text": "System Parameters",
+    "sources": [
+     "action:base.ir_config_list_action",
+     "menu:base.ir_config_menu"
+    ]
+   }
+  ],
+  "ir.cron.trigger": [
+   {
+    "text": "Scheduled Actions Triggers",
+    "sources": [
+     "action:base.ir_cron_trigger_action",
+     "menu:base.ir_cron_trigger_menu"
+    ]
+   }
+  ],
+  "ir.default": [
+   {
+    "text": "User-defined Defaults",
+    "sources": [
+     "action:base.ir_default_menu_action",
+     "menu:base.ir_default_menu"
+    ]
+   }
+  ],
+  "ir.demo": [
+   {
+    "text": "Load demo data",
+    "sources": [
+     "action:base.demo_force_install_action"
+    ]
+   }
+  ],
+  "ir.filters": [
+   {
+    "text": "User-defined Filters",
+    "sources": [
+     "action:base.actions_ir_filters_view",
+     "menu:base.menu_ir_filters"
+    ]
+   }
+  ],
+  "ir.mail_server": [
+   {
+    "text": "Outgoing Mail Servers",
+    "sources": [
+     "action:base.action_ir_mail_server_list",
+     "menu:base.menu_mail_servers"
+    ]
+   }
+  ],
+  "ir.model.access": [
+   {
+    "text": "Access Rights",
+    "sources": [
+     "action:base.ir_access_act",
+     "menu:base.menu_ir_access_act"
+    ]
+   }
+  ],
+  "ir.model.constraint": [
+   {
+    "text": "Model Constraints",
+    "sources": [
+     "action:base.action_model_constraint",
+     "menu:base.ir_model_constraint_menu"
+    ]
+   }
+  ],
+  "ir.model.data": [
+   {
+    "text": "External Identifiers",
+    "sources": [
+     "action:base.action_model_data",
+     "menu:base.ir_model_data_menu"
+    ]
+   }
+  ],
+  "ir.model.relation": [
+   {
+    "text": "ManyToMany Relations",
+    "sources": [
+     "action:base.action_model_relation",
+     "menu:base.ir_model_relation_menu"
+    ]
+   }
+  ],
+  "ir.module.module": [
+   {
+    "text": "Apps",
+    "sources": [
+     "action:base.open_module_tree"
+    ]
+   },
+   {
+    "text": "Chart Templates",
+    "sources": [
+     "action:account.open_account_charts_modules"
+    ]
+   },
+   {
+    "text": "Main Apps",
+    "sources": [
+     "menu:base.menu_module_tree"
+    ]
+   }
+  ],
+  "ir.profile": [
+   {
+    "text": "Ir profile",
+    "sources": [
+     "action:base.action_menu_ir_profile"
+    ]
+   },
+   {
+    "text": "Profiling",
+    "sources": [
+     "menu:base.menu_ir_profile"
+    ]
+   }
+  ],
+  "ir.rule": [
+   {
+    "text": "Record Rules",
+    "sources": [
+     "action:base.action_rule",
+     "menu:base.menu_action_rule"
+    ]
+   }
+  ],
+  "ir.sequence": [
+   {
+    "text": "Sequences",
+    "sources": [
+     "action:base.ir_sequence_form",
+     "menu:base.menu_ir_sequence_form"
+    ]
+   }
+  ],
+  "ir.ui.menu": [
+   {
+    "text": "Menu Items",
+    "sources": [
+     "action:base.grant_menu_access",
+     "menu:base.menu_grant_menu_access"
+    ]
+   }
+  ],
+  "ir.ui.view": [
+   {
+    "text": "Views",
+    "sources": [
+     "action:base.action_ui_view",
+     "menu:base.menu_action_ui_view"
+    ]
+   }
+  ],
+  "ir.ui.view.custom": [
+   {
+    "text": "Customized Views",
+    "sources": [
+     "action:base.action_ui_view_custom",
+     "menu:base.menu_action_ui_view_custom"
+    ]
+   }
+  ],
+  "mail.activity": [
+   {
+    "text": "Activity Overview",
+    "sources": [
+     "action:mail.mail_activity_action",
+     "menu:mail.menu_mail_activities"
+    ]
+   },
+   {
+    "text": "My Activities",
+    "sources": [
+     "action:mail.mail_activity_action_my"
+    ]
+   },
+   {
+    "text": "Other activities",
+    "sources": [
+     "action:mail.mail_activity_without_access_action"
+    ]
+   }
+  ],
+  "mail.activity.plan": [
+   {
+    "text": "Activity Plans",
+    "sources": [
+     "action:mail.mail_activity_plan_action",
+     "menu:mail.menu_mail_activity_plan",
+     "menu:sale.sale_menu_config_activity_plan"
+    ]
+   },
+   {
+    "text": "Sale Order Plans",
+    "sources": [
+     "action:sale.mail_activity_plan_action_sale_order"
+    ]
+   }
+  ],
+  "mail.activity.type": [
+   {
+    "text": "Activity Types",
+    "sources": [
+     "action:mail.mail_activity_type_action",
+     "action:sale.mail_activity_type_action_config_sale",
+     "action:sales_team.mail_activity_type_action_config_sales",
+     "menu:mail.menu_mail_activity_type",
+     "menu:sale.sale_menu_config_activity_type"
+    ]
+   }
+  ],
+  "mail.alias": [
+   {
+    "text": "Aliases",
+    "sources": [
+     "action:mail.mail_alias_action",
+     "menu:mail.mail_alias_menu"
+    ]
+   }
+  ],
+  "mail.alias.domain": [
+   {
+    "text": "Alias Domains",
+    "sources": [
+     "action:mail.mail_alias_domain_action",
+     "menu:mail.mail_alias_domain_menu"
+    ]
+   }
+  ],
+  "mail.blacklist": [
+   {
+    "text": "Blacklisted Email Addresses",
+    "sources": [
+     "action:mail.mail_blacklist_action"
+    ]
+   },
+   {
+    "text": "Email Blacklist",
+    "sources": [
+     "menu:mail.mail_blacklist_menu"
+    ]
+   }
+  ],
+  "mail.canned.response": [
+   {
+    "text": "Canned Responses",
+    "sources": [
+     "action:mail.mail_canned_response_action",
+     "menu:mail.menu_canned_responses"
+    ]
+   }
+  ],
+  "mail.compose.message": [
+   {
+    "text": "Compose Email",
+    "sources": [
+     "action:mail.action_email_compose_message_wizard"
+    ]
+   },
+   {
+    "text": "Send email",
+    "sources": [
+     "action:mail.action_partner_mass_mail",
+     "action:stock.action_lead_mass_mail"
+    ]
+   },
+   {
+    "text": "Send receipt by email",
+    "sources": [
+     "action:account.account_send_payment_receipt_by_email_action"
+    ]
+   },
+   {
+    "text": "Send receipts by email",
+    "sources": [
+     "action:account.account_send_payment_receipt_by_email_action_multi"
+    ]
+   }
+  ],
+  "mail.followers": [
+   {
+    "text": "Followers",
+    "sources": [
+     "action:mail.action_view_followers",
+     "menu:mail.menu_email_followers"
+    ]
+   }
+  ],
+  "mail.guest": [
+   {
+    "text": "Guests",
+    "sources": [
+     "action:mail.mail_guest_action",
+     "menu:mail.mail_guest_menu"
+    ]
+   }
+  ],
+  "mail.ice.server": [
+   {
+    "text": "ICE servers",
+    "sources": [
+     "action:mail.action_ice_servers",
+     "menu:mail.ice_servers_menu"
+    ]
+   }
+  ],
+  "mail.link.preview": [
+   {
+    "text": "Link Previews",
+    "sources": [
+     "action:mail.mail_link_preview_action",
+     "menu:mail.mail_link_preview_menu"
+    ]
+   }
+  ],
+  "mail.mail": [
+   {
+    "text": "Emails",
+    "sources": [
+     "action:mail.action_view_mail_mail",
+     "menu:mail.menu_mail_mail"
+    ]
+   },
+   {
+    "text": "Messages",
+    "sources": [
+     "action:mail.act_server_history"
+    ]
+   }
+  ],
+  "mail.message": [
+   {
+    "text": "Audit Trail",
+    "sources": [
+     "action:account.action_account_audit_trail_report",
+     "menu:account.account_audit_trail_menu"
+    ]
+   },
+   {
+    "text": "Messages",
+    "sources": [
+     "action:mail.action_view_mail_message",
+     "menu:mail.menu_mail_message"
+    ]
+   }
+  ],
+  "mail.message.reaction": [
+   {
+    "text": "Message Reactions",
+    "sources": [
+     "action:mail.mail_message_reaction_action",
+     "menu:mail.mail_message_reaction_menu"
+    ]
+   }
+  ],
+  "mail.message.subtype": [
+   {
+    "text": "Subtypes",
+    "sources": [
+     "action:mail.action_view_message_subtype",
+     "menu:mail.menu_message_subtype"
+    ]
+   }
+  ],
+  "mail.notification": [
+   {
+    "text": "Notifications",
+    "sources": [
+     "action:mail.mail_notification_action",
+     "menu:mail.mail_notification_menu"
+    ]
+   }
+  ],
+  "mail.resend.message": [
+   {
+    "text": "Sending Failures",
+    "sources": [
+     "action:mail.mail_resend_message_action"
+    ]
+   }
+  ],
+  "mail.resend.partner": [
+   {
+    "text": "Resend Email",
+    "sources": [
+     "action:mail.mail_resend_partner_action"
+    ]
+   }
+  ],
+  "mail.template.preview": [
+   {
+    "text": "Template Preview",
+    "sources": [
+     "action:mail.mail_template_preview_action"
+    ]
+   }
+  ],
+  "mail.template.reset": [
+   {
+    "text": "Reset Mail Template",
+    "sources": [
+     "action:mail.mail_template_reset_action"
+    ]
+   }
+  ],
+  "mail.tracking.value": [
+   {
+    "text": "Tracking Values",
+    "sources": [
+     "action:mail.action_view_mail_tracking_value",
+     "menu:mail.menu_mail_tracking_value"
+    ]
+   }
+  ],
+  "onboarding.onboarding": [
+   {
+    "text": "Onboardings",
+    "sources": [
+     "action:onboarding.action_view_onboarding_onboarding",
+     "menu:onboarding.menu_onboarding"
+    ]
+   }
+  ],
+  "onboarding.onboarding.step": [
+   {
+    "text": "Onboarding Steps",
+    "sources": [
+     "action:onboarding.action_view_onboarding_step"
+    ]
+   },
+   {
+    "text": "Onboardings Steps",
+    "sources": [
+     "menu:onboarding.menu_onboarding_step"
+    ]
+   }
+  ],
+  "payment.link.wizard": [
+   {
+    "text": "Generate a Payment Link",
+    "sources": [
+     "action:account_payment.action_invoice_order_generate_link",
+     "action:sale.action_sale_order_generate_link"
+    ]
+   }
+  ],
+  "payment.method": [
+   {
+    "text": "Payment Methods",
+    "sources": [
+     "action:payment.action_payment_method",
+     "menu:account_payment.payment_method_menu",
+     "menu:sale.payment_method_menu"
+    ]
+   }
+  ],
+  "payment.provider": [
+   {
+    "text": "Payment Providers",
+    "sources": [
+     "action:payment.action_payment_provider",
+     "menu:account_payment.payment_provider_menu",
+     "menu:sale.payment_provider_menu"
+    ]
+   }
+  ],
+  "payment.token": [
+   {
+    "text": "Payment Tokens",
+    "sources": [
+     "action:payment.action_payment_token",
+     "menu:account_payment.payment_token_menu",
+     "menu:sale.payment_token_menu"
+    ]
+   }
+  ],
+  "payment.transaction": [
+   {
+    "text": "Payment Transactions",
+    "sources": [
+     "action:payment.action_payment_transaction",
+     "menu:account_payment.payment_transaction_menu",
+     "menu:sale.payment_transaction_menu"
+    ]
+   },
+   {
+    "text": "Payment Transactions Linked To Token",
+    "sources": [
+     "action:payment.action_payment_transaction_linked_to_token"
+    ]
+   }
+  ],
+  "phone.blacklist": [
+   {
+    "text": "Blacklisted Phone Numbers",
+    "sources": [
+     "action:phone_validation.phone_blacklist_action"
+    ]
+   }
+  ],
+  "portal.share": [
+   {
+    "text": "Share Document",
+    "sources": [
+     "action:portal.portal_share_action"
+    ]
+   }
+  ],
+  "privacy.log": [
+   {
+    "text": "Privacy Logs",
+    "sources": [
+     "action:privacy_lookup.privacy_log_action",
+     "action:privacy_lookup.privacy_log_form_action",
+     "menu:privacy_lookup.pricacy_log_menu"
+    ]
+   }
+  ],
+  "privacy.lookup.wizard": [
+   {
+    "text": "Privacy Lookup",
+    "sources": [
+     "action:privacy_lookup.action_privacy_lookup_wizard"
+    ]
+   }
+  ],
+  "privacy.lookup.wizard.line": [
+   {
+    "text": "Privacy Lookup Line",
+    "sources": [
+     "action:privacy_lookup.action_privacy_lookup_wizard_line"
+    ]
+   }
+  ],
+  "product.attribute": [
+   {
+    "text": "Attributes",
+    "sources": [
+     "action:product.attribute_action",
+     "menu:sale.menu_product_attribute_action",
+     "menu:stock.menu_attribute_action"
+    ]
+   }
+  ],
+  "product.category": [
+   {
+    "text": "Product Categories",
+    "sources": [
+     "action:product.product_category_action_form",
+     "menu:account.menu_product_product_categories",
+     "menu:sale.menu_product_categories",
+     "menu:stock.menu_product_category_config_stock"
+    ]
+   }
+  ],
+  "product.combo": [
+   {
+    "text": "Combo Choices",
+    "sources": [
+     "action:product.product_combo_action",
+     "menu:sale.menu_product_combos"
+    ]
+   }
+  ],
+  "product.label.layout": [
+   {
+    "text": "Choose Labels Layout",
+    "sources": [
+     "action:product.action_open_label_layout"
+    ]
+   }
+  ],
+  "product.packaging": [
+   {
+    "text": "Product Packagings",
+    "sources": [
+     "action:product.action_packaging_view",
+     "menu:stock.menu_product_packagings"
+    ]
+   }
+  ],
+  "product.pricelist": [
+   {
+    "text": "Pricelists",
+    "sources": [
+     "action:product.product_pricelist_action2",
+     "menu:sale.menu_product_pricelist_main"
+    ]
+   }
+  ],
+  "product.pricelist.item": [
+   {
+    "text": "Price Rules",
+    "sources": [
+     "action:product.product_pricelist_item_action"
+    ]
+   }
+  ],
+  "product.product": [
+   {
+    "text": "Product Variants",
+    "sources": [
+     "action:product.product_normal_action",
+     "action:product.product_normal_action_sell",
+     "action:product.product_variant_action",
+     "action:stock.stock_product_normal_action",
+     "menu:sale.menu_products",
+     "menu:stock.product_product_menu"
+    ]
+   },
+   {
+    "text": "Products",
+    "sources": [
+     "action:stock.act_product_location_open"
+    ]
+   },
+   {
+    "text": "Stock",
+    "sources": [
+     "action:stock.action_product_stock_view",
+     "menu:stock.menu_product_stock"
+    ]
+   }
+  ],
+  "product.replenish": [
+   {
+    "text": "Low on stock? Let's replenish.",
+    "sources": [
+     "action:stock.action_product_replenish"
+    ]
+   }
+  ],
+  "product.supplierinfo": [
+   {
+    "text": "Vendor Pricelists",
+    "sources": [
+     "action:product.product_supplierinfo_type_action"
+    ]
+   }
+  ],
+  "product.tag": [
+   {
+    "text": "Product Tags",
+    "sources": [
+     "action:product.product_tag_action",
+     "menu:sale.menu_product_tags"
+    ]
+   }
+  ],
+  "product.template": [
+   {
+    "text": "Products",
+    "sources": [
+     "action:account.product_product_action_purchasable",
+     "action:account.product_product_action_sellable",
+     "action:product.product_template_action",
+     "action:product.product_template_action_all",
+     "action:sale.product_template_action",
+     "action:stock.product_template_action_product",
+     "menu:account.product_product_menu_purchasable",
+     "menu:account.product_product_menu_sellable",
+     "menu:sale.menu_product_template_action",
+     "menu:stock.menu_product_variant_config_stock"
+    ]
+   }
+  ],
+  "quotation.document": [
+   {
+    "text": "Headers/Footers",
+    "sources": [
+     "action:sale_pdf_quote_builder.quotation_document_action",
+     "menu:sale_pdf_quote_builder.sale_menu_quotation_document_action"
+    ]
+   }
+  ],
+  "report.paperformat": [
+   {
+    "text": "Paper Format",
+    "sources": [
+     "menu:base.paper_format_menuitem"
+    ]
+   },
+   {
+    "text": "Paper Format General Configuration",
+    "sources": [
+     "action:base.paper_format_action"
+    ]
+   }
+  ],
+  "res.bank": [
+   {
+    "text": "Banks",
+    "sources": [
+     "action:base.action_res_bank_form"
+    ]
+   }
+  ],
+  "res.config.settings": [
+   {
+    "text": "General Settings",
+    "sources": [
+     "menu:base_setup.menu_config"
+    ]
+   },
+   {
+    "text": "Settings",
+    "sources": [
+     "action:account.action_account_config",
+     "action:account.action_open_settings",
+     "action:base.res_config_setting_act_window",
+     "action:base_setup.action_general_configuration",
+     "action:sale.action_sale_config_settings",
+     "action:stock.action_stock_config_settings",
+     "action:stock_request.action_stock_request_config",
+     "menu:account.menu_account_config",
+     "menu:sale.menu_sale_general_settings",
+     "menu:stock.menu_stock_general_settings",
+     "menu:stock_request.menu_stock_request_config"
+    ]
+   }
+  ],
+  "res.country": [
+   {
+    "text": "Countries",
+    "sources": [
+     "action:base.action_country"
+    ]
+   }
+  ],
+  "res.country.state": [
+   {
+    "text": "Fed. States",
+    "sources": [
+     "action:base.action_country_state"
+    ]
+   }
+  ],
+  "res.currency": [
+   {
+    "text": "Currencies",
+    "sources": [
+     "action:base.action_currency_form",
+     "menu:account.menu_action_currency_form"
+    ]
+   }
+  ],
+  "res.currency.rate": [
+   {
+    "text": "Show Currency Rates",
+    "sources": [
+     "action:base.act_view_currency_rates"
+    ]
+   }
+  ],
+  "res.device": [
+   {
+    "text": "User Devices",
+    "sources": [
+     "action:base.action_user_device",
+     "menu:base.menu_action_user_device"
+    ]
+   }
+  ],
+  "res.groups": [
+   {
+    "text": "Groups",
+    "sources": [
+     "action:base.action_res_groups",
+     "menu:base.menu_action_res_groups"
+    ]
+   }
+  ],
+  "res.partner": [
+   {
+    "text": "Customers",
+    "sources": [
+     "action:account.res_partner_action_customer",
+     "action:base.action_partner_customer_form",
+     "action:base.action_partner_form",
+     "menu:account.menu_account_customer",
+     "menu:sale.res_partner_menu"
+    ]
+   },
+   {
+    "text": "Vendors",
+    "sources": [
+     "action:account.res_partner_action_supplier",
+     "action:base.action_partner_supplier_form",
+     "menu:account.menu_account_supplier"
+    ]
+   }
+  ],
+  "res.partner.category": [
+   {
+    "text": "Contact Tags",
+    "sources": [
+     "action:base.action_partner_category_form"
+    ]
+   }
+  ],
+  "res.partner.industry": [
+   {
+    "text": "Industries",
+    "sources": [
+     "action:base.res_partner_industry_action"
+    ]
+   }
+  ],
+  "res.partner.title": [
+   {
+    "text": "Contact Titles",
+    "sources": [
+     "action:base.action_partner_title_contact"
+    ]
+   }
+  ],
+  "res.users": [
+   {
+    "text": "Change My Preferences",
+    "sources": [
+     "action:base.action_res_users_my"
+    ]
+   },
+   {
+    "text": "Users",
+    "sources": [
+     "action:base.action_res_users",
+     "menu:base.menu_action_res_users"
+    ]
+   }
+  ],
+  "res.users.apikeys": [
+   {
+    "text": "API Keys Listing",
+    "sources": [
+     "action:base.action_apikeys_admin"
+    ]
+   }
+  ],
+  "res.users.apikeys.description": [
+   {
+    "text": "API Key: description input wizard",
+    "sources": [
+     "action:base.action_res_users_keys_description"
+    ]
+   }
+  ],
+  "reset.view.arch.wizard": [
+   {
+    "text": "Compare/Reset",
+    "sources": [
+     "action:base.reset_view_arch_wizard_action"
+    ]
+   }
+  ],
+  "resource.calendar": [
+   {
+    "text": "Working Schedules",
+    "sources": [
+     "action:resource.action_resource_calendar_form",
+     "menu:resource.menu_resource_calendar"
+    ]
+   }
+  ],
+  "resource.calendar.leaves": [
+   {
+    "text": "Closing Days",
+    "sources": [
+     "action:resource.resource_calendar_closing_days"
+    ]
+   },
+   {
+    "text": "Resource Time Off",
+    "sources": [
+     "action:resource.action_resource_calendar_leave_tree",
+     "action:resource.resource_calendar_leaves_action_from_calendar",
+     "menu:resource.menu_view_resource_calendar_leaves_search"
+    ]
+   },
+   {
+    "text": "Resources Time Off",
+    "sources": [
+     "action:resource.resource_calendar_resources_leaves"
+    ]
+   }
+  ],
+  "sale.advance.payment.inv": [
+   {
+    "text": "Create invoice(s)",
+    "sources": [
+     "action:sale.action_view_sale_advance_payment_inv"
+    ]
+   }
+  ],
+  "sale.mass.cancel.orders": [
+   {
+    "text": "Cancel",
+    "sources": [
+     "action:sale.action_mass_cancel_orders"
+    ]
+   }
+  ],
+  "sale.order": [
+   {
+    "text": "New Quotation",
+    "sources": [
+     "action:sale.action_quotation_form"
+    ]
+   },
+   {
+    "text": "Orders",
+    "sources": [
+     "menu:sale.menu_sale_order"
+    ]
+   },
+   {
+    "text": "Orders to Invoice",
+    "sources": [
+     "action:sale.action_orders_to_invoice",
+     "menu:sale.menu_sale_order_invoice"
+    ]
+   },
+   {
+    "text": "Orders to Upsell",
+    "sources": [
+     "action:sale.action_orders_upselling",
+     "menu:sale.menu_sale_order_upselling"
+    ]
+   },
+   {
+    "text": "Quotations",
+    "sources": [
+     "action:sale.action_quotations",
+     "action:sale.action_quotations_salesteams",
+     "action:sale.action_quotations_with_onboarding",
+     "menu:sale.menu_sale_quotations"
+    ]
+   },
+   {
+    "text": "Quotations and Sales",
+    "sources": [
+     "action:sale.act_res_partner_2_sale_order"
+    ]
+   },
+   {
+    "text": "Sales Orders",
+    "sources": [
+     "action:sale.action_orders",
+     "action:sale.action_orders_salesteams",
+     "action:sale.action_orders_to_invoice_salesteams"
+    ]
+   }
+  ],
+  "sale.order.template": [
+   {
+    "text": "Quotation Templates",
+    "sources": [
+     "action:sale_management.sale_order_template_action",
+     "menu:sale_management.sale_order_template_menu"
+    ]
+   }
+  ],
+  "sale.report": [
+   {
+    "text": "Customers",
+    "sources": [
+     "menu:sale.menu_reporting_customer"
+    ]
+   },
+   {
+    "text": "Products",
+    "sources": [
+     "menu:sale.menu_reporting_product"
+    ]
+   },
+   {
+    "text": "Quotations Analysis",
+    "sources": [
+     "action:sale.action_order_report_quotation_salesteam"
+    ]
+   },
+   {
+    "text": "Sales",
+    "sources": [
+     "menu:sale.menu_reporting_sales"
+    ]
+   },
+   {
+    "text": "Sales Analysis",
+    "sources": [
+     "action:sale.action_order_report_all",
+     "action:sale.action_order_report_so_salesteam",
+     "action:sale.report_all_channels_sales_action"
+    ]
+   },
+   {
+    "text": "Sales Analysis By Customers",
+    "sources": [
+     "action:sale.action_order_report_customers"
+    ]
+   },
+   {
+    "text": "Sales Analysis By Products",
+    "sources": [
+     "action:sale.action_order_report_products"
+    ]
+   },
+   {
+    "text": "Sales Analysis By Salespersons",
+    "sources": [
+     "action:sale.action_order_report_salesperson"
+    ]
+   },
+   {
+    "text": "Salespersons",
+    "sources": [
+     "menu:sale.menu_reporting_salespeople"
+    ]
+   }
+  ],
+  "sms.composer": [
+   {
+    "text": "Send SMS",
+    "sources": [
+     "action:sms.res_partner_act_window_sms_composer_multi",
+     "action:sms.res_partner_act_window_sms_composer_single",
+     "action:sms.sms_composer_action_form"
+    ]
+   }
+  ],
+  "sms.resend": [
+   {
+    "text": "Sending Failures",
+    "sources": [
+     "action:sms.sms_resend_action"
+    ]
+   }
+  ],
+  "sms.sms": [
+   {
+    "text": "SMS",
+    "sources": [
+     "action:sms.sms_sms_action",
+     "menu:sms.sms_sms_menu"
+    ]
+   }
+  ],
+  "sms.template": [
+   {
+    "text": "Templates",
+    "sources": [
+     "action:sms.sms_template_action"
+    ]
+   }
+  ],
+  "sms.template.preview": [
+   {
+    "text": "Template Preview",
+    "sources": [
+     "action:sms.sms_template_preview_action"
+    ]
+   }
+  ],
+  "sms.template.reset": [
+   {
+    "text": "Reset SMS Template",
+    "sources": [
+     "action:sms.sms_template_reset_action"
+    ]
+   }
+  ],
+  "snailmail.letter": [
+   {
+    "text": "Snailmail Letters",
+    "sources": [
+     "action:snailmail.action_mail_letters",
+     "menu:snailmail.menu_snailmail_letters"
+    ]
+   }
+  ],
+  "snailmail.letter.format.error": [
+   {
+    "text": "Format Error",
+    "sources": [
+     "action:snailmail.snailmail_letter_format_error_action"
+    ]
+   }
+  ],
+  "snailmail.letter.missing.required.fields": [
+   {
+    "text": "Failed letter",
+    "sources": [
+     "action:snailmail.snailmail_letter_missing_required_fields_action"
+    ]
+   }
+  ],
+  "spreadsheet.dashboard.group": [
+   {
+    "text": "Dashboards",
+    "sources": [
+     "action:spreadsheet_dashboard.spreadsheet_dashboard_action_configuration_dashboards",
+     "menu:spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_dashboards"
+    ]
+   }
+  ],
+  "stock.inventory.adjustment.name": [
+   {
+    "text": "Inventory Adjustment",
+    "sources": [
+     "action:stock.action_stock_inventory_adjustement_name"
+    ]
+   }
+  ],
+  "stock.location": [
+   {
+    "text": "Locations",
+    "sources": [
+     "action:stock.action_location_form",
+     "action:stock.action_prod_inv_location_form",
+     "action:stock.action_storage_category_locations",
+     "menu:stock.menu_action_location_form"
+    ]
+   }
+  ],
+  "stock.lot": [
+   {
+    "text": "Lots / Serial Numbers",
+    "sources": [
+     "action:stock.action_production_lot_form",
+     "menu:stock.menu_action_production_lot_form"
+    ]
+   },
+   {
+    "text": "Lots/Serial Numbers",
+    "sources": [
+     "action:stock.action_product_production_lot_form"
+    ]
+   }
+  ],
+  "stock.lot.report": [
+   {
+    "text": "Customer lots",
+    "sources": [
+     "action:stock.action_lot_report"
+    ]
+   }
+  ],
+  "stock.move": [
+   {
+    "text": "Moves Analysis",
+    "sources": [
+     "action:stock.stock_move_action",
+     "menu:stock.stock_move_menu"
+    ]
+   },
+   {
+    "text": "Ready Moves",
+    "sources": [
+     "action:stock.action_get_picking_type_ready_moves"
+    ]
+   }
+  ],
+  "stock.move.line": [
+   {
+    "text": "Moves History",
+    "sources": [
+     "action:stock.stock_move_line_action",
+     "menu:stock.stock_move_line_menu"
+    ]
+   },
+   {
+    "text": "Operations",
+    "sources": [
+     "action:stock.action_get_picking_type_operations"
+    ]
+   }
+  ],
+  "stock.orderpoint.snooze": [
+   {
+    "text": "Snooze",
+    "sources": [
+     "action:stock.action_orderpoint_snooze"
+    ]
+   }
+  ],
+  "stock.package.type": [
+   {
+    "text": "Package Types",
+    "sources": [
+     "action:stock.action_package_type_view",
+     "menu:stock.menu_packaging_types"
+    ]
+   }
+  ],
+  "stock.picking": [
+   {
+    "text": "All Transfers",
+    "sources": [
+     "action:stock.stock_picking_action_picking_type"
+    ]
+   },
+   {
+    "text": "Backorders",
+    "sources": [
+     "action:stock.action_picking_tree_backorder"
+    ]
+   },
+   {
+    "text": "Deliveries",
+    "sources": [
+     "action:stock.action_picking_tree_outgoing"
+    ]
+   },
+   {
+    "text": "Internal Transfers",
+    "sources": [
+     "action:stock.action_picking_tree_internal"
+    ]
+   },
+   {
+    "text": "Late Transfers",
+    "sources": [
+     "action:stock.action_picking_tree_late"
+    ]
+   },
+   {
+    "text": "New Transfer",
+    "sources": [
+     "action:stock.action_picking_form"
+    ]
+   },
+   {
+    "text": "Receipts",
+    "sources": [
+     "action:stock.action_picking_tree_incoming"
+    ]
+   },
+   {
+    "text": "To Do",
+    "sources": [
+     "action:stock.action_picking_tree_graph",
+     "action:stock.action_picking_tree_ready"
+    ]
+   },
+   {
+    "text": "Transfers",
+    "sources": [
+     "action:stock.action_picking_tree_all"
+    ]
+   },
+   {
+    "text": "Transfers for Groups",
+    "sources": [
+     "action:stock.do_view_pickings"
+    ]
+   },
+   {
+    "text": "Waiting Transfers",
+    "sources": [
+     "action:stock.action_picking_tree_waiting"
+    ]
+   }
+  ],
+  "stock.picking.type": [
+   {
+    "text": "Inventory Overview",
+    "sources": [
+     "action:stock.stock_picking_type_action"
+    ]
+   },
+   {
+    "text": "Operations Types",
+    "sources": [
+     "action:stock.action_picking_type_list",
+     "menu:stock.menu_pickingtype"
+    ]
+   },
+   {
+    "text": "Overview",
+    "sources": [
+     "menu:stock.stock_picking_type_menu"
+    ]
+   }
+  ],
+  "stock.putaway.rule": [
+   {
+    "text": "Putaway Rules",
+    "sources": [
+     "action:stock.category_open_putaway",
+     "action:stock.location_open_putaway",
+     "menu:stock.menu_putaway"
+    ]
+   },
+   {
+    "text": "Putaways Rules",
+    "sources": [
+     "action:stock.action_putaway_tree"
+    ]
+   }
+  ],
+  "stock.quant": [
+   {
+    "text": "Current Stock",
+    "sources": [
+     "action:stock.location_open_quants"
+    ]
+   },
+   {
+    "text": "Update Quantity",
+    "sources": [
+     "action:stock.dashboard_open_quants"
+    ]
+   }
+  ],
+  "stock.quantity.history": [
+   {
+    "text": "Inventory at Date",
+    "sources": [
+     "action:stock.action_inventory_at_date"
+    ]
+   }
+  ],
+  "stock.replenishment.info": [
+   {
+    "text": "Replenishment Information",
+    "sources": [
+     "action:stock.action_stock_replenishment_info"
+    ]
+   }
+  ],
+  "stock.request": [
+   {
+    "text": "Stock Requests",
+    "sources": [
+     "action:stock_request.action_stock_request_form",
+     "menu:stock_request.menu_stock_request"
+    ]
+   }
+  ],
+  "stock.request.count": [
+   {
+    "text": "Request a Count",
+    "sources": [
+     "action:stock.action_stock_request_count"
+    ]
+   }
+  ],
+  "stock.request.order": [
+   {
+    "text": "Stock Request Orders",
+    "sources": [
+     "action:stock_request.stock_request_order_action",
+     "menu:stock_request.stock_request_order_menu"
+    ]
+   }
+  ],
+  "stock.return.picking": [
+   {
+    "text": "Return",
+    "sources": [
+     "action:stock.act_stock_return_picking"
+    ]
+   }
+  ],
+  "stock.route": [
+   {
+    "text": "Routes",
+    "sources": [
+     "action:stock.action_routes_form",
+     "menu:stock.menu_routes_config"
+    ]
+   }
+  ],
+  "stock.rule": [
+   {
+    "text": "Rules",
+    "sources": [
+     "action:stock.action_rules_form",
+     "menu:stock.menu_action_rules_form"
+    ]
+   }
+  ],
+  "stock.scrap": [
+   {
+    "text": "Scrap Orders",
+    "sources": [
+     "action:stock.action_stock_scrap"
+    ]
+   }
+  ],
+  "stock.storage.category": [
+   {
+    "text": "Storage Categories",
+    "sources": [
+     "action:stock.action_storage_category",
+     "menu:stock.menu_storage_categoty_config"
+    ]
+   }
+  ],
+  "stock.valuation.layer": [
+   {
+    "text": "Stock Valuation",
+    "sources": [
+     "action:stock_account.stock_valuation_layer_action",
+     "action:stock_account.stock_valuation_layer_report_action"
+    ]
+   },
+   {
+    "text": "Valuation",
+    "sources": [
+     "menu:stock_account.menu_valuation"
+    ]
+   }
+  ],
+  "stock.valuation.layer.revaluation": [
+   {
+    "text": "Adjust Valuation",
+    "sources": [
+     "action:stock_account.action_revalue_layers"
+    ]
+   }
+  ],
+  "stock.warehouse": [
+   {
+    "text": "Warehouses",
+    "sources": [
+     "action:stock.action_warehouse_form",
+     "menu:stock.menu_action_warehouse_form"
+    ]
+   }
+  ],
+  "stock.warehouse.orderpoint": [
+   {
+    "text": "Reordering Rules",
+    "sources": [
+     "action:stock.action_orderpoint"
+    ]
+   },
+   {
+    "text": "Replenishment",
+    "sources": [
+     "action:stock.action_orderpoint_replenish"
+    ]
+   }
+  ],
+  "uom.category": [
+   {
+    "text": "Units of Measure Categories",
+    "sources": [
+     "action:uom.product_uom_categ_form_action",
+     "menu:sale.menu_product_uom_categ_form_action"
+    ]
+   },
+   {
+    "text": "UoM Categories",
+    "sources": [
+     "menu:stock.menu_stock_uom_categ_form_action"
+    ]
+   }
+  ],
+  "uom.uom": [
+   {
+    "text": "Units of Measure",
+    "sources": [
+     "action:uom.product_uom_form_action",
+     "menu:sale.menu_product_uom_form_action"
+    ]
+   }
+  ],
+  "utm.campaign": [
+   {
+    "text": "Campaigns",
+    "sources": [
+     "action:utm.utm_campaign_action",
+     "menu:utm.menu_utm_campaign_act"
+    ]
+   }
+  ],
+  "utm.medium": [
+   {
+    "text": "Mediums",
+    "sources": [
+     "action:utm.utm_medium_action",
+     "menu:utm.menu_utm_medium"
+    ]
+   }
+  ],
+  "utm.source": [
+   {
+    "text": "Sources",
+    "sources": [
+     "action:utm.utm_source_action",
+     "menu:utm.menu_utm_source"
+    ]
+   }
+  ],
+  "utm.stage": [
+   {
+    "text": "UTM Stages",
+    "sources": [
+     "action:utm.action_view_utm_stage"
+    ]
+   }
+  ],
+  "utm.tag": [
+   {
+    "text": "Campaign Tags",
+    "sources": [
+     "action:utm.action_view_utm_tag"
+    ]
+   }
+  ],
+  "validate.account.move": [
+   {
+    "text": "Confirm Entries",
+    "sources": [
+     "action:account.action_validate_account_move"
+    ]
+   }
+  ],
+  "wiz.stock.move.location": [
+   {
+    "text": "Move from location...",
+    "sources": [
+     "action:stock_move_location.wiz_stock_move_location_action",
+     "menu:stock_move_location.menuitem_move_location"
+    ]
+   },
+   {
+    "text": "Move to location...",
+    "sources": [
+     "action:stock_move_location.wiz_stock_quant_location_action"
+    ]
+   }
+  ],
+  "wizard.ir.model.menu.create": [
+   {
+    "text": "Create Menu",
+    "sources": [
+     "action:base.act_menu_create"
+    ]
+   }
+  ]
+ }
+}

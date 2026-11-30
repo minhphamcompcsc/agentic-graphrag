@@ -1,0 +1,62 @@
+id,mention,llm_guess,guess_in_kg,no_llm_model,no_llm_method,no_llm_score,agrees,guess_rank_all,top3
+Q01,outgoing shipment,stock.picking,True,,new,0.6196,False,25,ir.mail_server:0.620;sms.sms:0.584;mail.mail:0.579
+Q01,stock on hand,stock.quant,True,,new,0.5885,False,2,stock.track.line:0.588;stock.quant:0.584;confirm.stock.sms:0.581
+Q02,delivery order,stock.picking,True,,new,0.5932,False,15,sale.order.line:0.593;stock.scrap:0.576;sale.order.option:0.559
+Q02,invoice,account.move,True,,new,0.6378,False,7,report.account.report_invoice_with_payments:0.638;account.invoice.report:0.637;sale.advance.payment.inv:0.615
+Q03,lot number,stock.lot,True,,new,0.5833,False,2,lot.label.layout:0.583;stock.lot:0.566;report.stock.label_lot_template_view:0.521
+Q03,goods receipt,stock.picking,True,,new,0.6061,False,28,sms.resend.recipient:0.606;report.stock.report_reception:0.564;stock.scrap:0.554
+Q04,product,product.product,True,product.template,exact_label,1.0,False,3,product.document:0.688;product.combo.item:0.645;product.product:0.626
+Q04,shelf,stock.location,True,,new,0.5097,False,44,lot.label.layout:0.510;spreadsheet.dashboard.share:0.495;stock.scrap:0.492
+Q04,operation,stock.picking,True,,new,0.4974,False,37,sale.order.option:0.497;ir.actions.actions:0.497;stock.picking.type:0.486
+Q05,cancelled transfer,stock.picking,True,,new,0.6,False,13,sale.order.cancel:0.600;snailmail.letter.missing.required.fields:0.582;account.move.reversal:0.564
+Q06,sales order,sale.order,True,sale.order,exact_label,1.0,True,7,sale.order.line:0.682;sale.order.option:0.677;sale.order.cancel:0.627
+Q06,invoice,account.move,True,,new,0.6378,False,7,report.account.report_invoice_with_payments:0.638;account.invoice.report:0.637;sale.advance.payment.inv:0.615
+Q06,delivery,stock.picking,True,,new,0.5254,False,3,fetchmail.server:0.525;digest.digest:0.517;stock.picking:0.517
+Q07,main warehouse,stock.warehouse,True,,new,0.5801,False,1,stock.warehouse:0.580;stock.replenishment.option:0.502;stock.warehouse.orderpoint:0.489
+Q07,consignment location,stock.location,True,,new,0.6209,False,1,stock.location:0.621;stock.inventory.conflict:0.528;stock.scrap:0.528
+Q07,outgoing move,stock.move,True,,new,0.5631,False,1,stock.move:0.563;ir.mail_server:0.560;account.move.send:0.552
+Q08,transfer,stock.picking,True,stock.picking,exact_label,1.0,True,2,account.move.send:0.609;stock.picking:0.596;account.automatic.entry.wizard:0.595
+Q08,product category,product.category,True,product.category,exact_label,1.0,True,1,product.category:0.696;product.document:0.631;product.combo.item:0.613
+Q08,product,product.product,True,product.template,exact_label,1.0,False,3,product.document:0.688;product.combo.item:0.645;product.product:0.626
+Q09,invoice,account.move,True,,new,0.6378,False,7,report.account.report_invoice_with_payments:0.638;account.invoice.report:0.637;sale.advance.payment.inv:0.615
+Q09,invoice line,account.move.line,True,,new,0.6907,False,16,report.account.report_invoice_with_payments:0.691;report.account.report_invoice:0.649;account.payment.term.line:0.600
+Q09,stock transfer,stock.picking,True,,new,0.614,False,5,stock.quant.relocate:0.614;confirm.stock.sms:0.600;stock.track.confirmation:0.579
+Q09,stock move,stock.move,True,stock.move,exact_label,1.0,True,1,stock.move:0.699;stock.move.line:0.634;wiz.stock.move.location.line:0.620
+Q10,internal transfer,stock.picking,True,,new,0.5268,False,2,account.automatic.entry.wizard:0.527;stock.picking:0.525;ir.binary:0.522
+Q10,source shelf,stock.location,True,,new,0.5611,False,25,resource.resource:0.561;resource.mixin:0.525;resource.calendar:0.512
+Q10,transfer line,stock.move,True,,new,0.5523,False,77,account.bank.statement.line:0.552;account.tax.repartition.line:0.543;sale.order.line:0.525
+Q11,product category,product.category,True,product.category,exact_label,1.0,True,1,product.category:0.696;product.document:0.631;product.combo.item:0.613
+Q11,product,product.product,True,product.template,exact_label,1.0,False,3,product.document:0.688;product.combo.item:0.645;product.product:0.626
+Q11,lot number,stock.lot,True,,new,0.5833,False,2,lot.label.layout:0.583;stock.lot:0.566;report.stock.label_lot_template_view:0.521
+Q11,vendor receipt,stock.picking,True,,new,0.5975,False,78,sms.resend.recipient:0.598;res.partner:0.569;account.accrued.orders.wizard:0.534
+Q11,operation type,stock.picking.type,True,,new,0.5921,False,1,stock.picking.type:0.592;mail.activity.type:0.519;ir.actions.actions:0.501
+Q12,on-hand stock line,stock.quant,True,,new,0.6782,False,53,stock.track.line:0.678;stock.backorder.confirmation.line:0.629;stock.return.picking.line:0.615
+Q12,location,stock.location,True,,new,0.6029,False,1,stock.location:0.603;wiz.stock.move.location.line:0.551;wiz.stock.move.location:0.532
+Q12,stock transfer,stock.picking,True,,new,0.614,False,5,stock.quant.relocate:0.614;confirm.stock.sms:0.600;stock.track.confirmation:0.579
+Q13,operation type,stock.picking.type,True,,new,0.5921,False,1,stock.picking.type:0.592;mail.activity.type:0.519;ir.actions.actions:0.501
+Q13,internal transfer,stock.picking,True,,new,0.5268,False,2,account.automatic.entry.wizard:0.527;stock.picking:0.525;ir.binary:0.522
+Q13,location,stock.location,True,,new,0.6029,False,1,stock.location:0.603;wiz.stock.move.location.line:0.551;wiz.stock.move.location:0.532
+Q13,on-hand stock,stock.quant,True,,new,0.5769,False,16,stock.forecasted_product_product:0.577;stock.track.line:0.573;stock.replenishment.option:0.564
+Q14,customer delivery order,stock.picking,True,,new,0.6187,False,25,sale.order.line:0.619;sale.order.cancel:0.576;stock.scrap:0.574
+Q15,invoice,account.move,True,,new,0.6378,False,7,report.account.report_invoice_with_payments:0.638;account.invoice.report:0.637;sale.advance.payment.inv:0.615
+Q15,invoice line,account.move.line,True,,new,0.6907,False,16,report.account.report_invoice_with_payments:0.691;report.account.report_invoice:0.649;account.payment.term.line:0.600
+Q15,sales order,sale.order,True,sale.order,exact_label,1.0,True,7,sale.order.line:0.682;sale.order.option:0.677;sale.order.cancel:0.627
+Q15,delivery,stock.picking,True,,new,0.5254,False,3,fetchmail.server:0.525;digest.digest:0.517;stock.picking:0.517
+Q16,credit note,account.move,True,,new,0.529,False,2,report.account.report_invoice_with_payments:0.529;account.move:0.516;account.payment.term.line:0.511
+Q16,credit note line,account.move.line,True,,new,0.6067,False,11,account.bank.statement.line:0.607;account.report.line:0.584;account.payment.term.line:0.578
+Q16,original invoice,account.move,True,,new,0.5847,False,15,report.account.report_invoice_with_payments:0.585;sale.advance.payment.inv:0.568;report.account.report_invoice:0.563
+Q16,return stock move,stock.move,True,,new,0.6342,False,2,stock.return.picking.line:0.634;stock.move:0.621;stock.return.picking:0.613
+Q17,material request,stock.picking,True,,new,0.5906,False,257,stock.request:0.591;stock.request.abstract:0.571;stock.request.count:0.558
+Q17,product,product.product,True,product.template,exact_label,1.0,False,3,product.document:0.688;product.combo.item:0.645;product.product:0.626
+Q17,delivery location,stock.location,True,,new,0.5407,False,1,stock.location:0.541;stock.package.destination:0.524;format.address.mixin:0.512
+Q17,transfer,stock.picking,True,stock.picking,exact_label,1.0,True,2,account.move.send:0.609;stock.picking:0.596;account.automatic.entry.wizard:0.595
+Q18,stock request,,False,stock.request,exact_label,1.0,False,,stock.request:0.707;stock.request.abstract:0.686;stock.request.allocation:0.679
+Q18,product,product.product,True,product.template,exact_label,1.0,False,3,product.document:0.688;product.combo.item:0.645;product.product:0.626
+Q18,warehouse,stock.warehouse,True,stock.warehouse,exact_label,1.0,True,1,stock.warehouse:0.686;stock.replenishment.option:0.602;stock.warehouse.orderpoint:0.547
+Q18,destination location,stock.location,True,,new,0.6102,False,3,stock.package.destination:0.610;wiz.stock.move.location.line:0.548;stock.location:0.525
+Q19,destination location,stock.location,True,,new,0.6102,False,3,stock.package.destination:0.610;wiz.stock.move.location.line:0.548;stock.location:0.525
+Q19,goods request,stock.picking,True,,new,0.6096,False,94,stock.request:0.610;stock.request.count:0.596;stock.request.order:0.591
+Q19,central warehouse,stock.warehouse,True,,new,0.5505,False,1,stock.warehouse:0.551;stock.replenishment.option:0.514;stock.warehouse.orderpoint:0.473
+Q19,replenishment rule,stock.warehouse.orderpoint,True,,new,0.6762,False,1,stock.warehouse.orderpoint:0.676;stock.replenishment.option:0.625;product.replenish:0.608
+Q20,transfer,stock.picking,True,stock.picking,exact_label,1.0,True,2,account.move.send:0.609;stock.picking:0.596;account.automatic.entry.wizard:0.595
+Q20,material request,,False,,new,0.5906,False,,stock.request:0.591;stock.request.abstract:0.571;stock.request.count:0.558

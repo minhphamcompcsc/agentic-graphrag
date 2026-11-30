@@ -38,7 +38,8 @@ KG layers:
 | `check_env.py`, `src/test_env.py` | Environment checks |
 | `src/extractor/extract_schema.py` | Structural layer: Odoo ORM schema -> Neo4j (full, incremental, check, prune; v0.3) |
 | `src/extractor/extract_semantic.py` | Semantic layer: LLM function extraction + entity linking |
-| `src/extractor/eval_embedding_linking.py` | Entity linking without the model names guessed by the LLM (label and embedding only, all models or the structural scope of the module), on the BA-labelled mentions; no LLM |
+| `src/extractor/eval_embedding_linking.py` | Entity linking without the model names guessed by the LLM (label and embedding only, all models or the structural scope of the module), on the BA-labelled mentions; optional model aliases from the Odoo UI (`--aliases`); no LLM |
+| `src/extractor/model_aliases.py` | Names of the Odoo window actions and menus per model (aliases such as "Invoices" for `account.move`), read only from the Odoo database; no LLM |
 | `src/extractor/eval_entity_links.py` | Entity linking accuracy from a labeled CSV |
 | `src/collector/collect_modules.py` | Collector v0: manifest + readme |
 | `src/collector/collect_modules_v1.py` | Collector v1: + GitHub issues/PRs selected by an LLM |
@@ -438,6 +439,24 @@ python tests/test_eval_embedding_linking.py     # fake embedding, no Ollama
 
 Output in `data/quality/embedding_linking_<YYYYMMDD>[_<tag>]/`: `mentions.csv`, `thresholds.csv`,
 `query_objects.csv`, `summary.json`.
+
+**Model aliases from the Odoo UI (v0.2).** The BA words often differ from the Odoo 18 model labels
+(`account.move` is "Journal Entry", `stock.picking` is "Transfer"), while the window actions and menus of the UI use
+the BA words ("Invoices", "Bills", "Receipts", "Deliveries"). `src/extractor/model_aliases.py` reads those names per
+model from the Odoo database (`ir_act_window` and the active `ir_ui_menu` entries that open a window action; read
+only, no LLM, nothing written to Neo4j) into `data/snapshots/model_aliases_<YYYYMMDD>.json` (names equal to the
+label dropped, duplicates merged with their xmlid sources, fingerprint). `eval_embedding_linking.py --aliases <file>`
+then enriches the model texts: `--alias-mode max` (default) embeds each alias as its own text and scores a model by
+its best text, and links a mention equal to a unique alias (and to no label) by `exact_alias`; `--alias-mode concat`
+appends the aliases to the label text. Without `--aliases` the outputs are exactly those of v0.1.
+
+```bash
+python src/extractor/model_aliases.py --dry-run     # counts and examples, writes nothing
+python src/extractor/model_aliases.py               # data/snapshots/model_aliases_<YYYYMMDD>.json
+python src/extractor/eval_embedding_linking.py --aliases data/snapshots/model_aliases_<YYYYMMDD>.json --tag aliases_max
+python src/extractor/eval_embedding_linking.py --aliases data/snapshots/model_aliases_<YYYYMMDD>.json --alias-mode concat --tag aliases_concat
+python tests/test_model_aliases_offline.py          # part 2 needs a throwaway PostgreSQL (PG_DB), else skipped
+```
 
 ## Language
 

@@ -1,0 +1,13 @@
+embedlink-v0.2: 33 labelled mentions (4 ambiguous, 1 gold NONE), 61 query objects; new embeddings 182; LLM calls 0
+Model aliases (concat): 269 alias texts on 183 models; 443 model texts embedded
+Current pipeline reproduces the stored links: 33/33; gold model inside the structural scope: 33/33
+  current       threshold 0.7: 32/33 (0.9697), non-ambiguous 29/29; methods {'exact_name': 32, 'new': 1}
+  no_llm_all    threshold 0.7: 9/33 (0.2727), non-ambiguous 9/29; methods {'embedding': 2, 'exact_label': 7, 'new': 24}
+  no_llm_scope  threshold 0.7: 9/33 (0.2727), non-ambiguous 9/29; methods {'embedding': 2, 'exact_label': 7, 'new': 24}
+  emb_all       threshold 0.7: 6/33 (0.1818), non-ambiguous 6/29; methods {'embedding': 5, 'new': 28}
+  emb_scope     threshold 0.7: 6/33 (0.1818), non-ambiguous 6/29; methods {'embedding': 5, 'new': 28}
+  embedding ranking over all  : gold top-1 16/32, top-3 20, top-5 22; median cosine of the gold model 0.6029
+  embedding ranking over scope: gold top-1 16/32, top-3 22, top-5 24; median cosine of the gold model 0.6029
+  best threshold on this set: {'no_llm_all': {'threshold': 0.55, 'accuracy': 0.5455, 'correct': 18}, 'no_llm_scope': {'threshold': 0.55, 'accuracy': 0.5455, 'correct': 18}, 'emb_all': {'threshold': 0.55, 'accuracy': 0.5152, 'correct': 17}, 'emb_scope': {'threshold': 0.55, 'accuracy': 0.5152, 'correct': 17}}
+Query objects: 61 (guess in KG 59); without the guess: agrees 9, unlinked 46, guess is the top-1 cosine 14, top-3 33; methods {'exact_label': 15, 'new': 46}
+Saved to: data/quality/embedding_linking_20261130_aliases_concat

@@ -85,6 +85,77 @@ finally:
     shutil.rmtree(tmp)
 check(chr(0x2014) not in (ROOT / "src/extractor/eval_embedding_linking.py").read_text(), "no em dash in the code")
 
+print("4) Model aliases (v0.2, R-47)")
+cat2 = Catalog({"account.move": "Journal Entry", "account.invoice.report": "Invoices Statistics",
+                "stock.picking": "Transfer", "sale.order": "Sales Order"}, {}, own={}, dep={})
+al = {"account.move": ["Invoices", "Bills", "Credit Notes"], "stock.picking": ["Receipts", "Deliveries", "Transfers"],
+      "ghost.model": ["Ghost"]}
+ixm = el.Index(cat2, fake_embed, al, "max")
+check(len(ixm.texts) == 4 + 6 and "ghost.model" not in ixm.aliases, "max: one text per alias, unknown model ignored")
+check(el.link(ixm, "invoices", None, "no_llm_all", 0.7, None)[:2] == ("account.move", "exact_alias"),
+      "unique alias: exact_alias (before: embedding to account.invoice.report)")
+check(el.link(ixm, "Sales Order", None, "no_llm_all", 0.7, None)[1] == "exact_label", "a label keeps priority")
+r0 = el.Index(cat2, fake_embed)
+check(ixm.best_text("invoices", "account.move") == "Invoices (account.move)"
+      and ixm.sims("invoices")[ixm.pos["account.move"]] > r0.sims("invoices")[r0.pos["account.move"]],
+      "embedding: the model score is its best text (here the alias), higher than with the label only")
+check(all(ixm.sims(t)[i] >= r0.sims(t)[i] - 1e-12 for t in ("goods receipts", "delivery order", "bills")
+          for i in range(len(r0.names))), "max mode never lowers a model score")
+ixc = el.Index(cat2, fake_embed, al, "concat")
+check(len(ixc.texts) == 4 and ixc.texts[ixc.pos["account.move"]] ==
+      "Journal Entry (account.move): Invoices; Bills; Credit Notes" and not ixc.alias_index,
+      "concat: one text per model, no exact_alias step")
+dup = el.Index(cat2, fake_embed, {"account.move": ["Receipts"], "stock.picking": ["Receipts"]}, "max")
+check(dup.alias_hit("receipts") is None, "an alias shared by 2 models is not an exact match")
+
+print("5) main() with --aliases (fake embedding) and backward compatibility")
+tmp = Path(tempfile.mkdtemp())
+try:
+    af = tmp / "aliases.json"
+    af.write_text(json.dumps({"models": {"account.move": [{"text": "Invoices", "sources": ["action:x"]}],
+                                         "stock.picking": [{"text": "Receipts", "sources": ["menu:y"]}]}}))
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        s2 = el.main(["--cache-dir", str(tmp / "cache"), "--out-root", str(tmp / "q"), "--tag", "al",
+                      "--aliases", str(af)], fake_embed)
+    d2 = next((tmp / "q").glob("embedding_linking_*_al"))
+    head = (d2 / "mentions.csv").read_text().splitlines()[0]
+    check(s2["aliases"]["alias_texts"] == 2 and s2["aliases"]["mode"] == "max" and s2["llm_calls"] == 0
+          and "rank_all_top1_text" in head and "Model aliases (max)" in out.getvalue(),
+          "summary and mentions.csv carry the alias information")
+    inv = [r for r in el.read_mentions(el.LINK_FILES) if r["mention"] == "invoices"]
+    rows = (d2 / "mentions.csv").read_text().splitlines()
+    check(len(inv) == 2 and sum(",invoices," in x and "exact_alias" in x for x in rows) == 2,
+          "the 2 mentions 'invoices' are linked by exact_alias")
+    with contextlib.redirect_stdout(io.StringIO()):
+        s3 = el.main(["--cache-dir", str(tmp / "cache"), "--out-root", str(tmp / "q"), "--tag", "noal"], fake_embed)
+    d3 = next((tmp / "q").glob("embedding_linking_*_noal"))
+    old = None
+    try:
+        import subprocess
+        src = subprocess.run(["git", "-C", str(ROOT), "show", "3d9c7b8:src/extractor/eval_embedding_linking.py"],
+                             capture_output=True, text=True, check=True).stdout
+        (tmp / "el_v01.py").write_text(src)
+        sys.path.insert(0, str(tmp))
+        import importlib
+        old = importlib.import_module("el_v01")
+        old.ROOT = ROOT
+        old.read_mentions.__defaults__ = (ROOT,)
+    except Exception as e:  # no git history: skip the comparison
+        print(f"  skip comparison with v0.1 ({type(e).__name__})")
+    if old is not None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            s1 = old.main(["--cache-dir", str(tmp / "cache"), "--out-root", str(tmp / "q"), "--tag", "v01"],
+                          fake_embed)
+        d1 = next((tmp / "q").glob("embedding_linking_*_v01"))
+        same = all((d1 / f).read_text() == (d3 / f).read_text()
+                   for f in ("mentions.csv", "thresholds.csv", "query_objects.csv"))
+        drop = ("version", "aliases", "new_embeddings")
+        check(same and {k: v for k, v in s1.items() if k not in drop} == {k: v for k, v in s3.items()
+                                                                          if k not in drop},
+              "without --aliases v0.2 gives exactly the v0.1 outputs (R-46)")
+finally:
+    shutil.rmtree(tmp)
+
 print()
 print("ALL OK" if not FAILS else f"{len(FAILS)} CHECK(S) FAILED")
 sys.exit(1 if FAILS else 0)
