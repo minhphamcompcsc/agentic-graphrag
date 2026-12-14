@@ -500,6 +500,23 @@ python src/extractor/extract_semantic.py --collected-dir data/collected_core --c
     --dry-run --catalog neo4j --tag core                      # about 21 LLM calls (1 per module), resumable
 ```
 
+### Aspect-level coverage (G1)
+
+`src/evaluation/aspect_coverage.py` (aspects-v0.1, 0 LLM calls) scores the answers already saved for B1, P-noLLM,
+P-V and P against the aspects of each requirement (`data/eval/aspects_v1.csv`: 49 aspects drafted with an AI tool,
+47 approved by the BA on 2026-12-14). An aspect is covered when a proposed module (or a module installed with it)
+addresses it and a proposed model is one of its suggested models; "missing" = uncovered aspects, "extra" = proposed
+models that serve no aspect and are not gold or accepted models.
+
+```bash
+python tests/test_aspect_coverage.py
+python src/evaluation/aspect_coverage.py                 # data/quality/aspect_coverage_<date>/
+python src/evaluation/aspect_coverage.py --split test --out data/quality/aspect_coverage_<date>_test
+```
+
+`data/eval/requirements_std_v0.csv`: 14 requirements that standard Odoo already meets (S01 to S14, split
+`test_std`; answers checked against the structural snapshot, approved by the BA on 2026-12-14).
+
 ## Language
 
 Code, comments, commit messages and documentation are in English. Exceptions:

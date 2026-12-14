@@ -1,0 +1,104 @@
+{
+  "version": "aspects-v0.1",
+  "date": "2026-12-14",
+  "llm_calls": 0,
+  "split": "all",
+  "aspects_file": "data/eval/aspects_v1.csv",
+  "aspects_total": 49,
+  "aspects_approved": 47,
+  "configs": {
+    "B1": {
+      "files": [
+        "data/runs/b1_en_20261126/predictions.json"
+      ],
+      "n_requirements": 20,
+      "aspects": 47,
+      "covered": 7,
+      "coverage_macro": 0.1417,
+      "core_coverage_macro": 0.125,
+      "uncovered_aspects": 40,
+      "models": 80,
+      "extra_models": 69,
+      "usefulness_macro": 0.1375
+    },
+    "P-noLLM": {
+      "files": [
+        "data/runs/pnollm_en_20261126_all_run1/predictions.json"
+      ],
+      "n_requirements": 20,
+      "aspects": 47,
+      "covered": 34,
+      "coverage_macro": 0.7,
+      "core_coverage_macro": 0.675,
+      "uncovered_aspects": 13,
+      "models": 64,
+      "extra_models": 16,
+      "usefulness_macro": 0.7375
+    },
+    "P-V": {
+      "files": [
+        "data/runs/pv_en_20261126_dev_run1/predictions.json",
+        "data/runs/pv_en_20261128_test_run1/predictions.json"
+      ],
+      "n_requirements": 20,
+      "aspects": 47,
+      "covered": 33,
+      "coverage_macro": 0.7,
+      "core_coverage_macro": 0.675,
+      "uncovered_aspects": 14,
+      "models": 72,
+      "extra_models": 11,
+      "usefulness_macro": 0.8625
+    },
+    "P": {
+      "files": [
+        "data/runs/pfull_en_20261126_dev_run1/predictions.json",
+        "data/runs/pfull_en_20261128_test_run1/predictions.json"
+      ],
+      "n_requirements": 20,
+      "aspects": 47,
+      "covered": 41,
+      "coverage_macro": 0.9,
+      "core_coverage_macro": 0.875,
+      "uncovered_aspects": 6,
+      "models": 66,
+      "extra_models": 2,
+      "usefulness_macro": 0.975
+    }
+  },
+  "wilcoxon_coverage": {
+    "P vs B1": {
+      "wins": 18,
+      "ties": 1,
+      "losses": 1,
+      "n_nonzero": 19,
+      "w_plus": 188.0,
+      "w_minus": 2.0,
+      "p_value": 1.52587890625e-05,
+      "method": "exact (2^19 sign assignments)",
+      "rank_biserial": 0.9789473684210527
+    },
+    "P-noLLM vs B1": {
+      "wins": 13,
+      "ties": 7,
+      "losses": 0,
+      "n_nonzero": 13,
+      "w_plus": 91.0,
+      "w_minus": 0,
+      "p_value": 0.000244140625,
+      "method": "exact (2^13 sign assignments)",
+      "rank_biserial": 1.0
+    },
+    "P vs P-V": {
+      "wins": 5,
+      "ties": 14,
+      "losses": 1,
+      "n_nonzero": 6,
+      "w_plus": 19.5,
+      "w_minus": 1.5,
+      "p_value": 0.09375,
+      "method": "exact (2^6 sign assignments)",
+      "rank_biserial": 0.8571428571428571
+    }
+  }
+}
