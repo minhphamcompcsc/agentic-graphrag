@@ -44,6 +44,18 @@ Changes in sem-v0.3 (2026-11-24):
   - --tag adds a suffix to the output files, so a rerun on the same day does not overwrite
     links_YYYYMMDD.csv files that already carry BA labels.
 
+Changes in sem-v0.4 (2026-12-13, G3: semantic layer for standard Odoo modules):
+  - Records collected from the Odoo source code (src/collector/collect_core_modules.py, source.kind =
+    odoo_core_source) use PROMPT_CORE: the text lists settings, objects, options and menus instead of a
+    readme, and a large module may give up to 15 functions. OCA modules keep PROMPT (outputs unchanged).
+  - The cache records the prompt id ("oca-v0" or "core-v0.1"); caches written before v0.4 count as "oca-v0",
+    so the 7 OCA modules are read from the cache with 0 LLM calls.
+  --llm-model <name> overrides GEMINI_MODEL for one run (.env is loaded with override=True, so an
+    environment variable on the command line would not work).
+  Run (separate collected and cache folders, so the OCA files are not touched):
+    python src/extractor/extract_semantic.py --collected-dir data/collected_core --cache-dir data/semantic_core \
+        --dry-run --catalog neo4j --tag core
+
 Changes in December 2026 (Internship 2, week 2; same outputs, so the version stays sem-v0.3):
   - No silent retries of the Google client (decision D27): itext2kg calls the LLM through the async client
     (abatch), which retried 503 errors for up to 600 s, each retry counted in the daily quota. The shared
@@ -74,7 +86,7 @@ from analyze import no_hidden_retry  # noqa: E402  (D27, shared with Mapping, Ve
 
 load_dotenv(override=True)   # .env wins over stale environment variables in the terminal
 
-EXTRACTOR_VERSION = "sem-v0.3"
+EXTRACTOR_VERSION = "sem-v0.4"   # v0.4: prompt for standard Odoo modules (G3); OCA modules unchanged
 LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")   # changed from gemini-3.8-flash on 2026-11-23 (3.8 was overloaded)
 EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
@@ -126,6 +138,31 @@ PROMPT = """
   fields (options or fields explicitly named in the context; technical names only if confident).
 - Do not invent capabilities that are not stated in the context.
 """
+
+
+PROMPT_CORE = """
+# DIRECTIVES
+- You are an Odoo 18 functional consultant building a knowledge graph of module capabilities.
+- The context was generated from the SOURCE CODE of ONE standard Odoo module: {module} ("{label}").
+  It lists the settings an administrator can turn on, the business objects the module defines,
+  the options and rules it adds (object > field: help text) and its menus.
+- Extract the BUSINESS FUNCTIONS the module provides: a capability, business rule or automation
+  that a business user could ask for in a requirement (e.g. "Track products by lot or serial number").
+- One function per distinct capability. Group the options that serve the same capability into one function.
+  Ignore purely technical items (access rights, technical identifiers, report layouts, internal flags).
+- A large module may give up to 15 functions; a small one may give only 1.
+- For each function fill: name, description, evidence (copy one line VERBATIM from the context, without the
+  leading dash), section (CONFIGURE, CONTEXT, USAGE, SUMMARY or DESCRIPTION), objects (business objects
+  + the Odoo 18 technical model, which is written in the context in parentheses or before ">"),
+  fields (options or fields named in the context; technical names only if confident).
+- Do not invent capabilities that are not stated in the context.
+"""
+PROMPT_IDS = {"oca": "oca-v0", "core": "core-v0.1"}
+
+
+def prompt_kind(rec: dict) -> str:
+    """Standard Odoo modules collected from the source code use PROMPT_CORE (sem-v0.4)."""
+    return "core" if (rec.get("source") or {}).get("kind") == "odoo_core_source" else "oca"
 
 
 # ============ 2. Text preparation ============
@@ -182,11 +219,12 @@ def make_llm():
                                                   timeout=LLM_TIMEOUT))
 
 
-async def distill_module(llm, module: str, label: str, text: str, tries: int = LLM_TRIES) -> ModuleFunctions:
+async def distill_module(llm, module: str, label: str, text: str, tries: int = LLM_TRIES,
+                         prompt: str = PROMPT) -> ModuleFunctions:
     from itext2kg import DocumentsDistiller
     no_hidden_retry(llm)   # inside the event loop: also patches the async client used by itext2kg (D27)
     distiller = DocumentsDistiller(llm_model=llm)
-    query = PROMPT.format(module=module, label=label)
+    query = prompt.format(module=module, label=label)
     last_err = None
     for i in range(tries):
         try:
@@ -212,15 +250,19 @@ def get_functions(llm_factory, rec: dict, cache_dir: Path, refresh: bool):
     module = rec["module"]
     label = rec.get("manifest", {}).get("name", module)
     text = build_input_text(rec)
+    kind = prompt_kind(rec)
     cache = cache_dir / f"{module}.llm.json"
     if cache.exists() and not refresh:
         c = json.loads(cache.read_text(encoding="utf-8"))
-        if c.get("input_sha256") == sha(text) and c.get("llm") == LLM_MODEL:
+        same_prompt = c.get("prompt", PROMPT_IDS["oca"]) == PROMPT_IDS[kind]   # caches before v0.4: OCA prompt
+        if c.get("input_sha256") == sha(text) and c.get("llm") == LLM_MODEL and same_prompt:
             return ModuleFunctions(**c["output"]), c, True
-        why = "input text changed" if c.get("input_sha256") != sha(text) else f"cache from model {c.get('llm')}"
+        why = ("input text changed" if c.get("input_sha256") != sha(text)
+               else f"cache from model {c.get('llm')}" if c.get("llm") != LLM_MODEL else "prompt changed")
         print(f"  {module}: {why}, calling the LLM again with {LLM_MODEL}")
     print(f"  {module}: calling the LLM ...")
-    out = asyncio.run(distill_module(llm_factory(), module, label, text))
+    out = asyncio.run(distill_module(llm_factory(), module, label, text,
+                                     prompt=PROMPT_CORE if kind == "core" else PROMPT))
     time.sleep(LLM_PAUSE)
     c = {
         "module": module,
@@ -229,6 +271,7 @@ def get_functions(llm_factory, rec: dict, cache_dir: Path, refresh: bool):
         "itext2kg_version": pkg_version("itext2kg"),
         "extracted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": rec.get("source"),
+        "prompt": PROMPT_IDS[kind],
         "input_sha256": sha(text),
         "input_text": text,
         "output": out.model_dump(),
@@ -443,7 +486,14 @@ def main():
                     help="structural layer source; default neo4j, or snapshot with --dry-run")
     ap.add_argument("--snapshot", default="data/snapshots/schema_20261109.json")
     ap.add_argument("--tag", default="", help="suffix for the output files (e.g. v03 -> links_YYYYMMDD_v03.csv)")
+    ap.add_argument("--llm-model", default=None,
+                    help="Gemini model for this run only (default: GEMINI_MODEL in .env). Used for the standard "
+                         "modules on 2026-12-13 when gemini-3.6-flash refused long prompts (503); the cache records "
+                         "the model, so modules extracted with another model are not mixed up silently")
     args = ap.parse_args()
+    global LLM_MODEL
+    if args.llm_model:
+        LLM_MODEL = args.llm_model
 
     today = f"{date.today():%Y%m%d}"
     col_dir, cache_dir = Path(args.collected_dir), Path(args.cache_dir)

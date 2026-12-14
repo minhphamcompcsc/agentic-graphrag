@@ -1,0 +1,100 @@
+{
+  "module": "analytic",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:51:34+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/analytic",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "dedd1521f8ea9177",
+  "input_text": "# Analytic Accounting\n\n## DESCRIPTION (manifest)\nModule for defining analytic accounting object.\n\nIn Odoo, analytic accounts are linked to general accounts but are treated\ntotally independently. So, you can enter various different analytic operations\nthat have no counterpart in the general financial accounts.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Analytic Plans (account.analytic.plan)\n- Analytic Plan's Applicabilities (account.analytic.applicability)\n- Analytic Account (account.analytic.account)\n- Analytic Plan Fields (analytic.plan.fields.mixin)\n- Analytic Line (account.analytic.line)\n- Analytic Mixin (analytic.mixin)\n- Analytic Distribution Model (account.analytic.distribution.model)\n\nOptions and rules this module adds (object > field: help):\n- Analytic Plan's Applicabilities > Domain Options: Miscellaneous.\n- Analytic Plan's Applicabilities > Applicability Options: Optional; Mandatory; Unavailable.\n- Analytic Distribution Model > Partner: Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)\n- Analytic Distribution Model > Partner Category: Select a partner category for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)\n- Analytic Line > Category Options: Other.\n- Analytic Plans > Default Applicability Options: Optional; Mandatory; Unavailable.\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Analytic Accounting",
+  "output": {
+    "functions": [
+      {
+        "name": "Track independent analytic accounting operations",
+        "description": "Record and analyze operational transactions independently from general financial accounts. Businesses can track analytic lines and costs without requiring general ledger counterparts.",
+        "evidence": "In Odoo, analytic accounts are linked to general accounts but are treated totally independently.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Analytic Account",
+            "odoo_model": "account.analytic.account"
+          },
+          {
+            "mention": "Analytic Line",
+            "odoo_model": "account.analytic.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Category",
+            "odoo_model": "account.analytic.line",
+            "odoo_field": "category"
+          }
+        ]
+      },
+      {
+        "name": "Define analytic plans and applicability rules",
+        "description": "Structure analytic accounting dimensions using plans and define whether analytic entry is optional, mandatory, or unavailable across specific domains.",
+        "evidence": "Analytic Plans > Default Applicability Options: Optional; Mandatory; Unavailable.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Analytic Plans",
+            "odoo_model": "account.analytic.plan"
+          },
+          {
+            "mention": "Analytic Plan's Applicabilities",
+            "odoo_model": "account.analytic.applicability"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Default Applicability",
+            "odoo_model": "account.analytic.plan",
+            "odoo_field": "default_applicability"
+          },
+          {
+            "mention": "Applicability",
+            "odoo_model": "account.analytic.applicability",
+            "odoo_field": "applicability"
+          },
+          {
+            "mention": "Domain",
+            "odoo_model": "account.analytic.applicability",
+            "odoo_field": "domain"
+          }
+        ]
+      },
+      {
+        "name": "Automate analytic distribution by partner or category",
+        "description": "Automatically assign analytic accounts to sales orders, customer invoices, or other documents based on specific partners or partner categories.",
+        "evidence": "Analytic Distribution Model > Partner: Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Analytic Distribution Model",
+            "odoo_model": "account.analytic.distribution.model"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Partner",
+            "odoo_model": "account.analytic.distribution.model",
+            "odoo_field": "partner_id"
+          },
+          {
+            "mention": "Partner Category",
+            "odoo_model": "account.analytic.distribution.model",
+            "odoo_field": "partner_category_id"
+          }
+        ]
+      }
+    ]
+  }
+}

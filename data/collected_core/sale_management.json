@@ -1,0 +1,40 @@
+{
+  "module": "sale_management",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_management",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Sales",
+    "summary": "From quotations to invoices",
+    "category": "Sales/Sales",
+    "depends": [
+      "sale",
+      "digest"
+    ],
+    "version": "1.0",
+    "description": "Manage sales quotations and orders\n\nThis application allows you to manage your sales goals in an effective and efficient manner by keeping track of all sales orders and history.\n\nIt handles the full sales workflow:\n\n* **Quotation** -> **Sales order** -> **Invoice**\n\nPreferences (only with Warehouse Management installed)\n\nIf you also installed the Warehouse Management, you can deal with the following preferences:\n\n* Shipping: Choice of delivery at once or partial delivery\n* Invoicing: choose how invoices will be paid\n* Incoterms: International Commercial terms\n\nWith this module you can personnalize the sales order and invoice report with\ncategories, subtotals or page-breaks.\n\nThe Dashboard for the Sales Manager will include\n\n* My Quotations\n* Monthly Turnover (Graph)"
+  },
+  "readme": {
+    "CONFIGURE": {
+      "text": "Settings an administrator can turn on:\n- Quotation Templates: Create standardized offers with default products\n- Default Template"
+    },
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Sale Options (sale.order.option)\n- Quotation Template (sale.order.template)\n- Quotation Template Line (sale.order.template.line)\n- Quotation Template Option (sale.order.template.option)\n\nOptions and rules this module adds (object > field: help):\n- Digest > All Sales\n- Sale Options > Present on Quotation: This field will be checked if the option line's product is already present in the quotation.\n- Quotation Template > Confirmation Mail: This e-mail template will be sent on confirmation. Leave empty to send nothing.\n- Quotation Template > Quotation Duration: Number of days for the validity date computation of the quotation\n- Quotation Template > Online Signature: Request a online signature to the customer in order to confirm orders automatically.\n- Quotation Template > Online Payment: Request an online payment to the customer in order to confirm orders automatically.\n- Quotation Template > Prepayment percentage: The percentage of the amount needed to be paid to confirm quotations.\n- Quotation Template > Invoicing Journal: If set, SO with this template will invoice in this journal; otherwise the sales journal with the lowest sequence is used.\n- Quotation Template Line > Display type Options: Section; Note."
+    },
+    "USAGE": {
+      "text": "Menus of this module:\n- Quotation Templates"
+    }
+  },
+  "stats": {
+    "settings": 2,
+    "models_defined": 4,
+    "field_lines": 9,
+    "menus": 1,
+    "truncated": {},
+    "chars": 2214
+  }
+}

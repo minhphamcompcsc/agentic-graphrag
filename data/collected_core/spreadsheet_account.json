@@ -1,0 +1,30 @@
+{
+  "module": "spreadsheet_account",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/spreadsheet_account",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Spreadsheet Accounting Formulas",
+    "summary": "Spreadsheet Accounting formulas",
+    "category": "Accounting",
+    "depends": [
+      "spreadsheet",
+      "account"
+    ],
+    "version": "1.0",
+    "description": "Spreadsheet Accounting formulas"
+  },
+  "readme": {},
+  "stats": {
+    "settings": 0,
+    "models_defined": 0,
+    "field_lines": 0,
+    "menus": 0,
+    "truncated": {},
+    "chars": 31
+  }
+}

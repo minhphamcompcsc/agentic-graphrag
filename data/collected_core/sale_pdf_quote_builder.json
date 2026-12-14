@@ -1,0 +1,36 @@
+{
+  "module": "sale_pdf_quote_builder",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_pdf_quote_builder",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Sales PDF Quotation Builder",
+    "summary": null,
+    "category": "Sales/Sales",
+    "depends": [
+      "sale_management"
+    ],
+    "version": null,
+    "description": "Build nice quotations"
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Quotation's Headers & Footers (quotation.document)\n- Form fields of inside quotation documents. (sale.pdf.form.field)\n\nOptions and rules this module adds (object > field: help):\n- Product Document > Attached on sale: Allows you to share the document with your customers within a sale. Leave it empty if you don't want to share this document with sales customer. On quote: the document will be sent to and accessible by customers at any time. e.g. this option can be useful to share Product description files. On order confirmation: the document will be sent to and accessible by customers. e.g. this option can be useful to share User Manual or digital content bought on ecommerce. Inside quote: The document will be included in the pdf of the quotation and sale order between the header pages and the quote table. Options: Inside quote pdf.\n- Quotation's Headers & Footers > Document Type Options: Header; Footer.\n- Sales Order > Is pdf quote builder available\n- Sales Order Line > Product Documents: The product documents for this order line that will be merged in the PDF quote.\n- Form fields of inside quotation documents. > Form Field Name: The form field name as written in the PDF.\n- Form fields of inside quotation documents. > Document Type Options: Header/Footer; Product Document.\n- Form fields of inside quotation documents. > Path: The path to follow to dynamically fill the form field. Leave empty to be able to customized it in the quotation form."
+    },
+    "USAGE": {
+      "text": "Menus of this module:\n- Headers/Footers"
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 2,
+    "field_lines": 7,
+    "menus": 1,
+    "truncated": {},
+    "chars": 1565
+  }
+}

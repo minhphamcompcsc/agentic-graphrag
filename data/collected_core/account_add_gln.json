@@ -1,0 +1,33 @@
+{
+  "module": "account_add_gln",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/account_add_gln",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:32+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Add Partner GLN",
+    "summary": "This module adds the Global Location Number to the partner. Used on delivery addresses, it is used to identify stock locations and is mandatory on the UBL/CII eInvoices (but not only). The module is intended be merged with account, later on, in master",
+    "category": "Accounting/Accounting",
+    "depends": [
+      "account"
+    ],
+    "version": "1.0",
+    "description": ""
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Options and rules this module adds (object > field: help):\n- Contact > GLN: Global Location Number"
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 0,
+    "field_lines": 1,
+    "menus": 0,
+    "truncated": {},
+    "chars": 98
+  }
+}

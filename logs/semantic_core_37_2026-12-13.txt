@@ -1,0 +1,364 @@
+Extractor sem-v0.4: 21 module, LLM gemini-3.7-flash, embedding bge-m3, threshold 0.7, structural layer from neo4j, DRY RUN
+  Structural layer: 443 models, 7917 fields
+1) Embedding the model catalog ...
+2) Extracting functions with the LLM (DocumentsDistiller) ...
+  account: calling the LLM ...
+[2026-12-13 15:42:11] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:42:11] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:42:11] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:42:11] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:42:11] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:42:11] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:42:11] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:42:11] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:43:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  account                             14 functions
+    - Manage customer invoices and vendor bills | evidence found in the text
+      objects: Journal Entry->account.move[exact_name], Journal Item->account.move.line[exact_name]
+      field: account.move.invoice_vendor_bill_id, account.move.line.move_type, account.move.move_type, account.move.quick_edit_mode, account.move.quick_edit_total_amount, account.move.state
+    - Register and reconcile customer and vendor payments | evidence found in the text
+      objects: Payments->account.payment[exact_name], Pay->account.payment.register[exact_name], Payment Methods->account.payment.method[exact_name]
+      field: account.payment.method.payment_type, account.payment.partner_type, account.payment.payment_method_line_id, account.payment.payment_type, account.payment.register.group_payment, account.payment.register.partner_type, account.payment.register.payment_difference_handling, account.payment.register.payment_method_line_id, account.payment.register.payment_type
+    - Automate bank reconciliation with matching models | evidence found in the text
+      objects: Preset to create journal entries during a invoices and payments matching->account.reconcile.model[exact_name], Rules for the reconciliation model->account.reconcile.model.line[exact_name], Bank Statement->account.bank.statement[exact_name], Bank Statement Line->account.bank.statement.line[exact_name]
+      field: account.reconcile.model.allow_payment_tolerance, account.reconcile.model.auto_reconcile, account.reconcile.model.line.allow_payment_tolerance, account.reconcile.model.match_amount, account.reconcile.model.matching_order, account.reconcile.model.partner_mapping_line_ids
+    - Map taxes and accounts via fiscal positions | evidence found in the text
+      objects: Fiscal Position->account.fiscal.position[exact_name], Tax Mapping of Fiscal Position->account.fiscal.position.tax[exact_name], Accounts Mapping of Fiscal Position->account.fiscal.position.account[exact_name]
+      field: account.fiscal.position.auto_apply, account.fiscal.position.country_group_id, account.fiscal.position.country_id, account.fiscal.position.foreign_vat, account.fiscal.position.vat_required
+    - Manage taxes and cash basis accounting | evidence found in the text
+      objects: Tax->account.tax[exact_name], Tax Group->account.tax.group[exact_name], Tax Repartition Line->account.tax.repartition.line[exact_name]
+      field: account.tax.amount_type, account.tax.cash_basis_transition_account_id, account.tax.tax_exigibility, account.tax.type_tax_use, res.company.tax_calculation_rounding_method
+    - Enforce accounting lock dates and exceptions | evidence found in the text
+      objects: Account Lock Exception->account.lock_exception[exact_name], Companies->res.company[exact_name]
+      field: account.lock_exception.fiscalyear_lock_date, account.lock_exception.purchase_lock_date, account.lock_exception.sale_lock_date, account.lock_exception.tax_lock_date, res.company.fiscalyear_lock_date, res.company.hard_lock_date, res.company.purchase_lock_date, res.company.sale_lock_date, res.company.tax_lock_date
+    - Monitor customer credit limits and debtor risk | evidence found in the text
+      objects: Contact->res.partner[exact_name], Companies->res.company[exact_name]
+      field: res.company.account_use_credit_limit, res.partner.credit_limit, res.partner.days_sales_outstanding, res.partner.trust, res.partner.use_partner_credit_limit
+    - Configure cash rounding on invoices | evidence found in the text
+      objects: Account Cash Rounding->account.cash.rounding[exact_name], Journal Entry->account.move[exact_name]
+      field: account.cash.rounding.rounding, account.cash.rounding.rounding_method, account.cash.rounding.strategy, account.move.invoice_cash_rounding_id
+    - Manage payment terms and early payment discounts | evidence found in the text
+      objects: Payment Terms->account.payment.term[exact_name], Payment Terms Line->account.payment.term.line[exact_name]
+      field: account.payment.term.discount_days, account.payment.term.discount_percentage, account.payment.term.early_discount, account.payment.term.early_pay_discount_computation, account.payment.term.line.delay_type
+    - Secure journal entries with hash integrity | evidence found in the text
+      objects: Secure Journal Entries->account.secure.entries.wizard[exact_name], Journal->account.journal[exact_name], Journal Entry->account.move[exact_name]
+      field: account.journal.restrict_mode_hash_table, account.move.inalterable_hash, account.move.restrict_mode_hash_table, account.secure.entries.wizard.hash_date, account.secure.entries.wizard.max_hash_date, res.company.check_account_audit_trail
+    - Automate posting of recurring moves and bills | evidence found in the text
+      objects: Autopost Bills Wizard->account.autopost.bills.wizard[exact_name], Journal Entry->account.move[exact_name], Validate Account Move->validate.account.move[exact_name], Contact->res.partner[exact_name]
+      field: account.move.auto_post, account.move.auto_post_until, res.partner.autopost_bills, validate.account.move.force_post
+    - Resequence journal entries | evidence found in the text
+      objects: Remake the sequence of Journal Entries.->account.resequence.wizard[exact_name]
+      field: account.resequence.wizard.end_date, account.resequence.wizard.first_date, account.resequence.wizard.ordering
+    - Create automatic accrual and transfer entries | evidence found in the text
+      objects: Accrued Orders Wizard->account.accrued.orders.wizard[exact_name], Create Automatic Entries->account.automatic.entry.wizard[exact_name]
+      field: account.accrued.orders.wizard.amount, account.automatic.entry.wizard.action, account.automatic.entry.wizard.destination_account_id, account.automatic.entry.wizard.percentage, account.automatic.entry.wizard.total_amount
+    - Generate customizable accounting reports | evidence found in the text
+      objects: Accounting Report->account.report[exact_name], Accounting Report Line->account.report.line[exact_name], Accounting Report Expression->account.report.expression[exact_name]
+      field: account.report.expression.carryover_target, account.report.expression.date_scope, account.report.expression.engine, account.report.line.foldable, account.report.use_sections
+  account_add_gln: calling the LLM ...
+[2026-12-13 15:44:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:44:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:44:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:44:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:44:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:44:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:44:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:44:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:45:59] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  account_add_gln                     1 functions
+    - Add Global Location Number to partners | evidence found in the text
+      objects: partner->res.partner[exact_name], Contact->res.partner[exact_name]
+      field: res.partner.global_location_number
+  account_edi_ubl_cii: calling the LLM ...
+[2026-12-13 15:46:14] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:46:14] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:46:14] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:46:14] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:46:14] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:46:14] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:46:14] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:46:14] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:46:16] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Unexpected error in batch 1, attempt 1/3: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13 15:46:16] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Sleeping for 5 seconds before retry
+[2026-12-13 15:47:54] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+[2026-12-13 15:48:44] [    INFO] [itext2kg.itext2kg.itext2kg_star.graph_matching.matcher] Entity was matched --- [Invoice edi format:Model] --merged--> [eInvoice format (res.partner.invoice_edi_format):Model]
+  account_edi_ubl_cii                 4 functions
+    - Export and import electronic invoices | evidence found in the text
+      objects: invoice->account.move[exact_name], journal->account.journal[exact_name]
+    - Embed invoice PDF inside UBL XML | evidence found in the text
+      objects: invoice->account.move[exact_name]
+    - Validate invoices against Factur-X and Chorus Pro | evidence found in the text
+      objects: journal->account.journal[exact_name]
+    - Configure contact electronic invoicing and Peppol settings | evidence found in the text
+      objects: Contact->res.partner[exact_name]
+      field: res.partner.invoice_edi_format, res.partner.is_peppol_edi_format, res.partner.is_ubl_format, res.partner.peppol_eas, res.partner.peppol_endpoint
+  account_payment: calling the LLM ...
+[2026-12-13 15:48:44] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:48:44] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:48:44] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:48:44] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:48:44] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:48:44] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:48:44] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:48:44] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:48:46] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Unexpected error in batch 1, attempt 1/3: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13 15:48:46] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Sleeping for 5 seconds before retry
+[2026-12-13 15:50:15] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  account_payment                     5 functions
+    - Pay invoices online via customer portal | evidence found in the text
+      objects: invoices->account.move[exact_name], payments->account.payment[exact_name]
+      field: res.config.settings.pay_invoices_online
+    - Process payments using saved tokens and electronic methods | evidence found in the text
+      objects: Payments->account.payment[exact_name], Pay->account.payment.register[exact_name]
+      field: account.payment.payment_token_id, account.payment.register.payment_token_id, account.payment.register.use_electronic_payment_method, account.payment.use_electronic_payment_method
+    - Process payment refunds | evidence found in the text
+      objects: Payment Refund Wizard->payment.refund.wizard[exact_name], Payments->account.payment[exact_name]
+      field: account.payment.source_payment_id, payment.refund.wizard.has_pending_refund
+    - Generate payment links for sales with installments | evidence found in the text
+      objects: Generate Sales Payment Link->payment.link.wizard[exact_name]
+      field: payment.link.wizard.display_open_installments, payment.link.wizard.has_eligible_epd
+    - Assign payment provider journal | evidence found in the text
+      objects: Payment Provider->payment.provider[exact_name]
+      field: payment.provider.journal_id
+  analytic: calling the LLM ...
+[2026-12-13 15:50:46] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:50:46] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:50:46] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:50:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:50:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:50:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:50:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:50:46] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:50:48] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Unexpected error in batch 1, attempt 1/3: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13 15:50:48] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Sleeping for 5 seconds before retry
+[2026-12-13 15:51:19] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  analytic                            3 functions
+    - Track independent analytic accounting operations | evidence found in the text
+      objects: Analytic Account->account.analytic.account[exact_name], Analytic Line->account.analytic.line[exact_name]
+      field: account.analytic.line.category
+    - Define analytic plans and applicability rules | evidence found in the text
+      objects: Analytic Plans->account.analytic.plan[exact_name], Analytic Plan's Applicabilities->account.analytic.applicability[exact_name]
+      field: account.analytic.applicability.applicability, account.analytic.applicability.business_domain, account.analytic.plan.default_applicability
+    - Automate analytic distribution by partner or category | evidence found in the text
+      objects: Analytic Distribution Model->account.analytic.distribution.model[exact_name]
+      field: account.analytic.distribution.model.partner_category_id, account.analytic.distribution.model.partner_id
+  barcodes_gs1_nomenclature: calling the LLM ...
+[2026-12-13 15:51:34] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:51:34] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:51:34] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:51:34] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:51:34] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:51:34] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:51:34] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:51:34] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:52:26] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  barcodes_gs1_nomenclature           1 functions
+    - Parse barcodes according to GS1-128 specifications | evidence found in the text
+      objects: Barcode Nomenclature->barcode.nomenclature[exact_name], Barcode Rule->barcode.rule[exact_name]
+      field: barcode.nomenclature.gs1_separator_fnc1, barcode.nomenclature.is_gs1_nomenclature, barcode.rule.encoding, barcode.rule.gs1_content_type, barcode.rule.gs1_decimal_usage, barcode.rule.is_gs1_nomenclature, barcode.rule.type
+  payment: calling the LLM ...
+[2026-12-13 15:52:41] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:52:41] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:52:41] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:52:41] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:52:41] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:52:41] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:52:41] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:52:41] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:54:12] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  payment                             9 functions
+    - Configure payment providers | evidence found in the text
+      objects: Payment Provider->payment.provider[exact_name]
+      field: payment.provider.auth_msg, payment.provider.available_country_ids, payment.provider.available_currency_ids, payment.provider.cancel_msg, payment.provider.done_msg, payment.provider.is_published, payment.provider.maximum_amount, payment.provider.pending_msg, payment.provider.pre_msg, payment.provider.state
+    - Manage payment methods and brands | evidence found in the text
+      objects: Payment Method->payment.method[exact_name]
+      field: payment.method.brand_ids, payment.method.image, payment.method.is_primary, payment.method.primary_payment_method_id, payment.method.provider_ids, payment.method.supported_country_ids, payment.method.supported_currency_ids
+    - Save payment details via tokenization | evidence found in the text
+      objects: Payment Provider->payment.provider[exact_name], Payment Method->payment.method[exact_name], Payment Token->payment.token[exact_name], Payment Transaction->payment.transaction[exact_name]
+      field: payment.method.support_tokenization, payment.provider.allow_tokenization, payment.provider.support_tokenization, payment.token.payment_details, payment.token.provider_ref, payment.transaction.tokenize
+    - Enable express checkout | evidence found in the text
+      objects: Payment Provider->payment.provider[exact_name], Payment Method->payment.method[exact_name]
+      field: payment.method.support_express_checkout, payment.provider.allow_express_checkout, payment.provider.express_checkout_form_view_id, payment.provider.support_express_checkout
+    - Authorize and manually capture payments | evidence found in the text
+      objects: Payment Provider->payment.provider[exact_name], Payment Capture Wizard->payment.capture.wizard[exact_name]
+      field: payment.capture.wizard.is_amount_to_capture_valid, payment.capture.wizard.support_partial_capture, payment.capture.wizard.void_remaining_amount, payment.provider.capture_manually, payment.provider.support_manual_capture
+    - Process customer refunds | evidence found in the text
+      objects: Payment Method->payment.method[exact_name], Payment Provider->payment.provider[exact_name]
+      field: payment.method.support_refund, payment.provider.support_refund
+    - Track payment transactions | evidence found in the text
+      objects: Payment Transaction->payment.transaction[exact_name]
+      field: payment.transaction.child_transaction_ids, payment.transaction.landing_route, payment.transaction.operation, payment.transaction.provider_reference, payment.transaction.reference, payment.transaction.source_transaction_id, payment.transaction.state
+    - Generate sales payment links | evidence found in the text
+      objects: Generate Sales Payment Link->payment.link.wizard[exact_name]
+    - Onboard payment providers via wizard | evidence found in the text
+      objects: Payment provider onboarding wizard->payment.provider.onboarding.wizard[exact_name], Companies->res.company[exact_name]
+      field: payment.provider.onboarding.wizard.payment_method, res.company.payment_onboarding_payment_method
+  product: calling the LLM ...
+[2026-12-13 15:54:27] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:54:27] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:54:27] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:54:27] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:54:27] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:54:27] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:54:27] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:54:27] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:56:17] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  product                             8 functions
+    - Manage product templates and types | evidence found in the text
+      objects: Product->product.template[exact_name], Product Variant->product.product[exact_name]
+      field: product.product.description_sale, product.product.list_price, product.product.standard_price, product.product.type, product.template.description_sale, product.template.list_price, product.template.standard_price, product.template.type
+    - Configure product attributes and variants | evidence found in the text
+      objects: Product Attribute->product.attribute[exact_name], Attribute Value->product.attribute.value[exact_name], Product Template Attribute Value->product.template.attribute.value[exact_name], Product Template Attribute Line->product.template.attribute.line[exact_name], Product Template Attribute Exclusion->product.template.attribute.exclusion[exact_name], Product Variant->product.product[exact_name]
+      field: product.attribute.create_variant, product.attribute.display_type, product.attribute.value.display_type, product.attribute.value.is_custom, product.product.price_extra, product.template.attribute.value.display_type, product.template.attribute.value.exclude_for, product.template.attribute.value.is_custom, product.template.attribute.value.price_extra
+    - Configure product combos and combo pricing | evidence found in the text
+      objects: Product Combo->product.combo[exact_name], Product Combo Item->product.combo.item[exact_name]
+      field: product.combo.base_price
+    - Manage product packaging | evidence found in the text
+      objects: Product Packaging->product.packaging[exact_name], Product->product.template[exact_name], Product Variant->product.product[exact_name]
+      field: product.packaging.barcode, product.packaging.qty, product.product.barcode, product.product.packaging_ids, product.template.barcode, product.template.packaging_ids
+    - Maintain supplier pricelists and vendor information | evidence found in the text
+      objects: Supplier Pricelist->product.supplierinfo[exact_name]
+      field: product.supplierinfo.date_end, product.supplierinfo.date_start, product.supplierinfo.delay, product.supplierinfo.min_qty, product.supplierinfo.price, product.supplierinfo.product_code, product.supplierinfo.product_name
+    - Manage customer pricelists and pricing rules | evidence found in the text
+      objects: Pricelist->product.pricelist[exact_name], Pricelist Rule->product.pricelist.item[exact_name]
+      field: product.pricelist.item.applied_on, product.pricelist.item.base, product.pricelist.item.compute_price, product.pricelist.item.min_quantity, product.pricelist.item.price_discount, product.pricelist.item.price_max_margin, product.pricelist.item.price_min_margin, product.pricelist.item.price_round, product.pricelist.item.price_surcharge, res.partner.property_product_pricelist
+    - Print product barcode labels | evidence found in the text
+      objects: Choose the sheet layout to print the labels->product.label.layout[exact_name], Product Label Report 2x7->report.product.report_producttemplatelabel2x7[exact_name], Product Label Report 4x7->report.product.report_producttemplatelabel4x7[exact_name], Product Label Report 4x12->report.product.report_producttemplatelabel4x12[exact_name], Product Label Report->report.product.report_producttemplatelabel_dymo[exact_name]
+      field: product.label.layout.print_format
+    - Manage product units of measure | evidence found in the text
+      objects: Product->product.template[exact_name]
+      field: product.template.uom_id, product.template.uom_po_id
+  sale: calling the LLM ...
+[2026-12-13 15:56:35] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 15:56:35] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 15:56:35] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 15:56:35] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 15:56:35] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 15:56:35] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 15:56:35] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 15:56:35] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 15:58:12] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+[2026-12-13 16:00:33] [    INFO] [itext2kg.itext2kg.itext2kg_star.graph_matching.matcher] Entity was matched --- [Sale Order Warnings:Model] --merged--> [Access warning (sale.order.access_warning):Model]
+  sale                                15 functions
+    - Confirm sales orders via online signature | evidence found in the text
+      objects: Sales Order->sale.order[exact_name], Companies->res.company[exact_name]
+      field: sale.order.require_signature
+    - Require online payment and prepayments for order confirmation | evidence found in the text
+      objects: Sales Order->sale.order[exact_name], Companies->res.company[exact_name], Sale Payment provider onboarding wizard->sale.payment.provider.onboarding.wizard[exact_name]
+      field: res.company.prepayment_percent, sale.order.amount_paid, sale.order.prepayment_percent, sale.order.require_payment, sale.payment.provider.onboarding.wizard.payment_method
+    - Manage quotation expiration and validity periods | evidence found in the text
+      objects: Sales Order->sale.order[exact_name], Companies->res.company[exact_name]
+      field: res.company.quotation_validity_days, sale.order.is_expired, sale.order.validity_date
+    - Lock confirmed sales orders | evidence found in the text
+      objects: Sales Order->sale.order[exact_name]
+      field: sale.order.locked
+    - Automatically generate invoices upon payment confirmation | evidence NOT found in the text
+      objects: Sales Order->sale.order[exact_name]
+    - Apply discounts on sales orders | evidence found in the text
+      objects: Discount Wizard->sale.order.discount[exact_name], Sales Order Line->sale.order.line[exact_name], Companies->res.company[exact_name]
+      field: res.company.sale_discount_product_id, sale.order.discount.discount_type, sale.order.discount.tax_ids
+    - Send pro-forma invoices | evidence found in the text
+      objects: Sales Order->sale.order[exact_name]
+    - Control invoicing policy based on ordered or delivered quantities | evidence found in the text
+      objects: Product->product.template[exact_name], Sales Order Line->sale.order.line[exact_name]
+      field: product.template.invoice_policy, sale.order.line.invoice_status, sale.order.line.qty_delivered_method
+    - Invoice advance down payments on sales orders | evidence found in the text
+      objects: Sales Advance Payment Invoice->sale.advance.payment.inv[exact_name], Sales Order Line->sale.order.line[exact_name], Product Category->product.category[exact_name]
+      field: account.move.line.is_downpayment, product.category.property_account_downpayment_categ_id, sale.advance.payment.inv.advance_payment_method, sale.advance.payment.inv.amount, sale.advance.payment.inv.deduct_down_payments, sale.advance.payment.inv.fixed_amount, sale.order.line.is_downpayment
+    - Re-invoice expenses and purchase costs to customers | evidence found in the text
+      objects: Product->product.template[exact_name], Sales Order Line->sale.order.line[exact_name]
+      field: product.template.expense_policy, product.template.visible_expense_policy, sale.order.line.is_expense
+    - Share product documents on quotations and confirmed orders | evidence found in the text
+      objects: Product Document->product.document[exact_name]
+      field: product.document.attached_on_sale
+    - Cross-sell with optional products | evidence found in the text
+      objects: Product->product.template[exact_name]
+      field: product.template.optional_product_ids
+    - Track sales team revenue targets and performance | evidence found in the text
+      objects: Sales Team->crm.team[exact_name]
+      field: crm.team.invoiced, crm.team.invoiced_target
+    - Trigger warnings on customer and product orders | evidence found in the text
+      objects: Sales Order->sale.order[exact_name]
+      field: sale.order.access_warning
+    - Generate consolidated customer billing across sales orders | evidence found in the text
+      objects: Sales Advance Payment Invoice->sale.advance.payment.inv[exact_name], Sales Order->sale.order[exact_name]
+      field: sale.advance.payment.inv.consolidated_billing
+  sale_async_emails: calling the LLM ...
+[2026-12-13 16:00:33] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 16:00:33] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 16:00:33] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 16:00:33] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 16:00:33] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 16:00:33] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 16:00:33] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 16:00:33] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 16:01:17] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  sale_async_emails                   1 functions
+    - Send order status emails asynchronously | evidence found in the text
+      objects: Sales Order->sale.order[exact_name]
+      field: sale.order.pending_email_template_id
+  sale_edi_ubl: calling the LLM ...
+[2026-12-13 16:01:32] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-13 16:01:32] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-13 16:01:32] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-13 16:01:32] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-13 16:01:32] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-13 16:01:32] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-13 16:01:32] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-13 16:01:32] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-13 16:01:35] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Unexpected error in batch 1, attempt 1/3: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13 16:01:35] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Sleeping for 5 seconds before retry
+[2026-12-13 16:01:43] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Unexpected error in batch 1, attempt 2/3: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15h58m16.410168196s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.8-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 57496
+}
+]
+[2026-12-13 16:01:43] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Sleeping for 5 seconds before retry
+[2026-12-13 16:01:48] [   ERROR] [itext2kg.llm_output_parsing.langchain_output_parser] 💥 Final retry failed for batch 1 after 2 attempts: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 15h58m10.978157768s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.8-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 57490
+}
+]
+
+STOPPED: daily Gemini quota exhausted (gemini-3.7-flash).
+  Modules with a cache: ['account', 'account_add_gln', 'account_edi_ubl_cii', 'account_payment', 'analytic', 'barcodes_gs1_nomenclature', 'payment', 'product', 'sale', 'sale_async_emails']
+  Rerun this command after the quota resets; cached modules are not called again.
+  Details: ResourceExhausted('You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelangu

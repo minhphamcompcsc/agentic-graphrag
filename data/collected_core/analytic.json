@@ -1,0 +1,38 @@
+{
+  "module": "analytic",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/analytic",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:33+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Analytic Accounting",
+    "summary": null,
+    "category": "Accounting/Accounting",
+    "depends": [
+      "base",
+      "mail",
+      "uom"
+    ],
+    "version": "1.2",
+    "description": "Module for defining analytic accounting object.\n\nIn Odoo, analytic accounts are linked to general accounts but are treated\ntotally independently. So, you can enter various different analytic operations\nthat have no counterpart in the general financial accounts."
+  },
+  "readme": {
+    "CONFIGURE": {
+      "text": "Settings an administrator can turn on:\n- Analytic Accounting"
+    },
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Analytic Plans (account.analytic.plan)\n- Analytic Plan's Applicabilities (account.analytic.applicability)\n- Analytic Account (account.analytic.account)\n- Analytic Plan Fields (analytic.plan.fields.mixin)\n- Analytic Line (account.analytic.line)\n- Analytic Mixin (analytic.mixin)\n- Analytic Distribution Model (account.analytic.distribution.model)\n\nOptions and rules this module adds (object > field: help):\n- Analytic Plan's Applicabilities > Domain Options: Miscellaneous.\n- Analytic Plan's Applicabilities > Applicability Options: Optional; Mandatory; Unavailable.\n- Analytic Distribution Model > Partner: Select a partner for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)\n- Analytic Distribution Model > Partner Category: Select a partner category for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this partner, it will automatically take this as an analytic account)\n- Analytic Line > Category Options: Other.\n- Analytic Plans > Default Applicability Options: Optional; Mandatory; Unavailable."
+    }
+  },
+  "stats": {
+    "settings": 1,
+    "models_defined": 7,
+    "field_lines": 6,
+    "menus": 0,
+    "truncated": {},
+    "chars": 1552
+  }
+}

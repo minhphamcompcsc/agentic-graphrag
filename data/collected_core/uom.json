@@ -1,0 +1,33 @@
+{
+  "module": "uom",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/uom",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:35+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Units of measure",
+    "summary": null,
+    "category": "Sales/Sales",
+    "depends": [
+      "base"
+    ],
+    "version": "1.0",
+    "description": "This is the base module for managing Units of measure."
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Product UoM Categories (uom.category)\n- Product Unit of Measure (uom.uom)\n\nOptions and rules this module adds (object > field: help):\n- Product Unit of Measure > Category: Conversion between Units of Measure can only occur if they belong to the same category. The conversion will be made based on the ratios.\n- Product Unit of Measure > Ratio: How much bigger or smaller this unit is compared to the reference Unit of Measure for this category: 1 * (reference unit) = ratio * (this unit)\n- Product Unit of Measure > Bigger Ratio: How many times this Unit of Measure is bigger than the reference Unit of Measure in this category: 1 * (this unit) = ratio * (reference unit)\n- Product Unit of Measure > Rounding Precision: The computed quantity will be a multiple of this value. Use 1.0 for a Unit of Measure that cannot be further split, such as a piece.\n- Product Unit of Measure > Type Options: Bigger than the reference Unit of Measure; Reference Unit of Measure for this category; Smaller than the reference Unit of Measure."
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 2,
+    "field_lines": 5,
+    "menus": 0,
+    "truncated": {},
+    "chars": 1123
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "module": "sale_async_emails",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_async_emails",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Sales - Async Emails",
+    "summary": "Send order status emails asynchronously",
+    "category": "Sales/Sales",
+    "depends": [
+      "sale"
+    ],
+    "version": null,
+    "description": ""
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Options and rules this module adds (object > field: help):\n- Sales Order > Pending Email Template: The template of the pending email that must be sent asynchronously."
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 0,
+    "field_lines": 1,
+    "menus": 0,
+    "truncated": {},
+    "chars": 166
+  }
+}

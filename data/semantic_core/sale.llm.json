@@ -1,0 +1,464 @@
+{
+  "module": "sale",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:58:27+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "d70d7574f4ec08a3",
+  "input_text": "# Sales\n\n## SUMMARY\nSales internal machinery\n\n## DESCRIPTION (manifest)\nThis module contains all the common features of Sales Management and eCommerce.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Sales Order (sale.order)\n- Sales Order Line (sale.order.line)\n- Sales Analysis Report (sale.report)\n- Cancel multiple quotations (sale.mass.cancel.orders)\n- Sale Payment provider onboarding wizard (sale.payment.provider.onboarding.wizard)\n- Sales Advance Payment Invoice (sale.advance.payment.inv)\n- Sales Order Cancel (sale.order.cancel)\n- Discount Wizard (sale.order.discount)\n\nOptions and rules this module adds (object > field: help):\n- Analytic Plan's Applicabilities > Business domain Options: Sale Order.\n- Journal Item > Is downpayment\n- Sales Team > Invoiced This Month: Invoice revenue for the current month. This is the amount the sales channel has invoiced this month. It is used to compute the progression ratio of the current and target revenue on the kanban view.\n- Sales Team > Invoicing Target: Revenue Target for the current month (untaxed total of paid invoices).\n- Payment Provider > Communication: You can set here the communication type that will appear on sales orders.The communication will be given to the customer when they choose the payment method. Options: Based on Document Reference; Based on Customer ID.\n- Product Category > Downpayment Account: This account will be used on Downpayment invoices.\n- Product Document > Sale : Visible at: Allows you to share the document with your customers within a sale. On quote: the document will be sent to and accessible by customers at any time. e.g. this option can be useful to share Product description files. On order confirmation: the document will be sent to and accessible by customers. e.g. this option can be useful to share User Manual or digital content bought on ecommerce. Options: Hidden; On quote; On confirmed order.\n- Product Packaging > Sales: If true, the packaging can be used for sales orders\n- Product Variant > Product catalog product is in sale order\n- Product > Track Service: Manually set quantities on order: Invoice based on the manually entered quantity, without creating an analytic account. Timesheets on contract: Invoice based on the tracked hours on the related timesheet. Create a task and track hours: Create a task on the sales order validation and track the work hours. Options: Manually set quantities on order.\n- Product > Re-Invoice Costs: Validated expenses, vendor bills, or stock pickings (set up to track costs) can be invoiced to the customer at either cost or sales price. Options: No; At cost; Sales price.\n- Product > Re-Invoice Policy visible\n- Product > Invoicing Policy: Ordered Quantity: Invoice quantities ordered by the customer. Delivered Quantity: Invoice quantities delivered to the customer. Options: Ordered quantities; Delivered quantities.\n- Product > Optional Products: Optional Products are suggested whenever the customer hits *Add to Cart* (cross-sell strategy, e.g. for computers: warranty, software, etc.).\n- Companies > Online Signature\n- Companies > Online Payment\n- Companies > Prepayment percentage: The percentage of the amount needed to be paid to confirm quotations.\n- Companies > Default Quotation Validity: Days between quotation proposal and expiration. 0 days means automatic expiration is disabled\n- Companies > Discount Product: Default product used for discounts\n- Companies > Sale onboarding selected payment method Options: Sign online; PayPal; Stripe; Pay with another payment provider; Manual Payment.\n- Sales Advance Payment Invoice > Create Invoice: A standard invoice is issued with all the order lines ready for invoicing,according to their invoicing policy (based on ordered or delivered quantity). Options: Regular invoice; Down payment (percentage); Down payment (fixed amount).\n- Sales Advance Payment Invoice > Has down payments\n- Sales Advance Payment Invoice > Deduct down payments\n- Sales Advance Payment Invoice > Down Payment: The percentage of amount to be invoiced in advance.\n- Sales Advance Payment Invoice > Down Payment Amount (Fixed): The fixed amount to be invoiced in advance.\n- Sales Advance Payment Invoice > Already invoiced: Only confirmed down payments are considered.\n- Sales Advance Payment Invoice > Amount to invoice: The amount to invoice = Sale Order Total - Confirmed Down Payments.\n- Sales Advance Payment Invoice > Display draft invoice warning\n- Sales Advance Payment Invoice > Display invoice amount warning\n- Sales Advance Payment Invoice > Consolidated Billing: Create one invoice for all orders related to same customer and same invoicing address\n- Cancel multiple quotations > Has confirmed order\n- Sales Order > Locked: Locked orders cannot be modified.\n- Sales Order > Has archived products\n- Sales Order > Delivery Date: This is the delivery date promised to the customer. If set, the delivery order will be scheduled based on this date rather than product lead times.\n- Sales Order > Order Date: Creation date of draft/sent orders, Confirmation date of confirmed orders.\n- Sales Order > Source Document: Reference of the document that generated this sales order request\n- Sales Order > Payment Ref.: The payment communication of this sale order.\n- Sales Order > Online signature: Request a online signature from the customer to confirm the order.\n- Sales Order > Online payment: Request a online payment from the customer to confirm the order.\n- Sales Order > Prepayment percentage: The percentage of the amount needed that must be paid by the customer to confirm the order.\n- Sales Order > Expiration: Validity of the quotation. After this date, you will no longer be able to sign and pay it.\n- Sales Order > Invoicing Journal: If set, the SO will invoice in this journal; otherwise the sales journal with the lowest sequence is used.\n- Sales Order > Fiscal Position: Fiscal positions are used to adapt taxes and accounts for particular customers or sales orders/invoices.The default value comes from the customer.\n- Sales Order > Pricelist: If you change the pricelist, only newly added lines will be affected.\n- Sales Order > Payment Transactions Amount: Sum of transactions made in through the online payment form that are in the state 'done' or 'authorized' and linked to this order.\n- Sales Order > Expected Date: Delivery date you can promise to the customer, computed from the minimum lead time of the order lines.\n- Sales Order > Is Expired\n- Sales Order > Has Fiscal Position Changed\n- Sales Order > Has active pricelist\n- Sales Order > Has Pricelist Changed\n- Sales Order Cancel > Invoice Alert\n- Discount Wizard > Discount type Options: On All Order Lines; Global Discount; Fixed Amount.\n- Discount Wizard > Taxes: Taxes to add on the discount line.\n- Sales Order Line > Display type Options: Section; Note.\n- Sales Order Line > Is the product configurable?\n- Sales Order Line > Is a down payment: Down payments are made when creating invoices from a sales order. They are not copied when duplicating a sales order.\n- Sales Order Line > Is expense: Is true if the sales order line comes from an expense or a vendor bills\n- Sales Order Line > Is product archived\n- Sales Order Line > Lead Time: Number of days between the order confirmation and the shipping of the products to the customer\n- Sales Order Line > Method to update delivered qty: According to product configuration, the delivered quantity can be automatically computed by mechanism: - Manual: the quantity is set manually on the line - Analytic From expenses: the quantity is the quantity sum from posted expenses - Timesheet: the quantity is the sum of hours recorded on tasks linked to this sale line - Stock Moves: the quantity comes from confirmed pickings Options: Manual; Analytic From Expenses.\n- Sales Order Line > Invoice Status Options: Upselling Opportunity; Fully Invoiced; To Invoice; Nothing to Invoice.\n- Sales Order Line > Can Edit Product\n- Sales Order Line > Product uom readonly\n- Sale Payment provider onboarding wizard > Payment method Options: Electronic signature; Credit & Debit card (via Stripe); PayPal; Custom payment instructions.\n- Sales Analysis Report > Order Invoice Status Options: Upselling Opportunity; Fully Invoiced; To Invoice; Nothing to Invoice.\n- Sales Analysis Report > Invoice Status Options: Upselling Opportunity; Fully Invoiced; To Invoice; Nothing to Invoice.\n\n## USAGE\nMenus of this module:\n- Sales\n- Orders\n- Sales Teams\n- To Invoice\n- Products\n- Pricelists\n- Reporting\n- Salespersons\n- Customers\n- Configuration\n- Settings\n- Sales Orders\n- Tags\n- Combo Choices\n- Online Payments\n- Units of Measure\n- Activities\n- Activity Plans\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Invoicing Policy: Quantities to invoice from sales orders\n- Lock Confirmed Sales: No longer edit orders once confirmed\n- Discounts: Grant discounts on sales order lines\n- Pro-Forma Invoice: Allows you to send pro-forma invoice.\n- Sale Order Warnings: Get warnings in orders for products or customers\n- Automatic Invoice: The invoice is generated automatically and available in the customer portal when the transaction is confirmed by the payment provider. The invoice is marked as paid and the payment is registered in the payment journal defined in the configuration of the payment provider. This mode is advised if you issue the final invoice at the order and not after the delivery.\n- Invoice Email Template: Email sent to the customer once the invoice is available.\n- Default Quotation Validity: Days between quotation proposal and expiration. 0 days means automatic expiration is disabled\n- Online Signature: Request customers to sign quotations to validate orders. The default can be changed per order or template.\n- Online Payment: Request a payment to confirm orders, in full (100%) or partial. The default can be changed per order or template.\n- Prepayment percentage: The percentage of the amount needed to be paid to confirm quotations.",
+  "output": {
+    "functions": [
+      {
+        "name": "Confirm sales orders via online signature",
+        "description": "Allow customers to confirm sales orders electronically using an online signature.",
+        "evidence": "Online Signature: Request customers to sign quotations to validate orders. The default can be changed per order or template.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Online Signature",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Online signature",
+            "odoo_model": "sale.order",
+            "odoo_field": "require_signature"
+          }
+        ]
+      },
+      {
+        "name": "Require online payment and prepayments for order confirmation",
+        "description": "Require customers to make full or partial prepayments online to confirm quotations.",
+        "evidence": "Online Payment: Request a payment to confirm orders, in full (100%) or partial. The default can be changed per order or template.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          },
+          {
+            "mention": "Sale Payment provider onboarding wizard",
+            "odoo_model": "sale.payment.provider.onboarding.wizard"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Online Payment",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Online payment",
+            "odoo_model": "sale.order",
+            "odoo_field": "require_payment"
+          },
+          {
+            "mention": "Prepayment percentage",
+            "odoo_model": "sale.order",
+            "odoo_field": "prepayment_percent"
+          },
+          {
+            "mention": "Payment method",
+            "odoo_model": "sale.payment.provider.onboarding.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Payment Transactions Amount",
+            "odoo_model": "sale.order",
+            "odoo_field": "amount_paid"
+          }
+        ]
+      },
+      {
+        "name": "Manage quotation expiration and validity periods",
+        "description": "Define a standard validity duration for quotations and prevent signing or paying after the expiration date.",
+        "evidence": "Default Quotation Validity: Days between quotation proposal and expiration. 0 days means automatic expiration is disabled",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Default Quotation Validity",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Expiration",
+            "odoo_model": "sale.order",
+            "odoo_field": "validity_date"
+          },
+          {
+            "mention": "Is Expired",
+            "odoo_model": "sale.order",
+            "odoo_field": "is_expired"
+          }
+        ]
+      },
+      {
+        "name": "Lock confirmed sales orders",
+        "description": "Prevent further modifications to sales orders once they have been confirmed.",
+        "evidence": "Lock Confirmed Sales: No longer edit orders once confirmed",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Lock Confirmed Sales",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Locked",
+            "odoo_model": "sale.order",
+            "odoo_field": "locked"
+          }
+        ]
+      },
+      {
+        "name": "Automatically generate invoices upon payment confirmation",
+        "description": "Automatically generate and mark invoices as paid upon successful transaction confirmation through payment providers.",
+        "evidence": "Automatic Invoice: The invoice is generated automatically and available in the customer portal when the transaction is confirmed by the payment provider. This mode is advised if you issue the final invoice at the order and not after the delivery.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Automatic Invoice",
+            "odoo_model": null,
+            "odoo_field": "automatic_invoice"
+          },
+          {
+            "mention": "Invoice Email Template",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Apply discounts on sales orders",
+        "description": "Apply discounts across all lines, globally, or as a fixed amount on sales quotations and orders.",
+        "evidence": "Discounts: Grant discounts on sales order lines",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Discount Wizard",
+            "odoo_model": "sale.order.discount"
+          },
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Discounts",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Discount type",
+            "odoo_model": "sale.order.discount",
+            "odoo_field": "discount_type"
+          },
+          {
+            "mention": "Discount Product",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Taxes",
+            "odoo_model": "sale.order.discount",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Send pro-forma invoices",
+        "description": "Enable generation and transmission of pro-forma invoices to customers prior to official billing.",
+        "evidence": "Pro-Forma Invoice: Allows you to send pro-forma invoice.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Pro-Forma Invoice",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Control invoicing policy based on ordered or delivered quantities",
+        "description": "Configure whether products are invoiced based on quantities ordered by the customer or actual delivered quantities.",
+        "evidence": "Product > Invoicing Policy: Ordered Quantity: Invoice quantities ordered by the customer. Delivered Quantity: Invoice quantities delivered to the customer.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          },
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Invoicing Policy",
+            "odoo_model": "product.template",
+            "odoo_field": "invoice_policy"
+          },
+          {
+            "mention": "Method to update delivered qty",
+            "odoo_model": "sale.order.line",
+            "odoo_field": "qty_delivered_method"
+          },
+          {
+            "mention": "Invoice Status",
+            "odoo_model": "sale.order.line",
+            "odoo_field": "invoice_status"
+          }
+        ]
+      },
+      {
+        "name": "Invoice advance down payments on sales orders",
+        "description": "Create down payment invoices for a fixed amount or percentage of the order and deduct confirmed down payments on final invoices.",
+        "evidence": "Sales Advance Payment Invoice > Create Invoice: A standard invoice is issued with all the order lines ready for invoicing,according to their invoicing policy (based on ordered or delivered quantity).",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Advance Payment Invoice",
+            "odoo_model": "sale.advance.payment.inv"
+          },
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          },
+          {
+            "mention": "Product Category",
+            "odoo_model": "product.category"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Create Invoice",
+            "odoo_model": "sale.advance.payment.inv",
+            "odoo_field": null
+          },
+          {
+            "mention": "Down Payment",
+            "odoo_model": "sale.advance.payment.inv",
+            "odoo_field": null
+          },
+          {
+            "mention": "Down Payment Amount (Fixed)",
+            "odoo_model": "sale.advance.payment.inv",
+            "odoo_field": null
+          },
+          {
+            "mention": "Deduct down payments",
+            "odoo_model": "sale.advance.payment.inv",
+            "odoo_field": null
+          },
+          {
+            "mention": "Downpayment Account",
+            "odoo_model": "product.category",
+            "odoo_field": null
+          },
+          {
+            "mention": "Is a down payment",
+            "odoo_model": "sale.order.line",
+            "odoo_field": "is_downpayment"
+          },
+          {
+            "mention": "Is downpayment",
+            "odoo_model": "account.move.line",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Re-invoice expenses and purchase costs to customers",
+        "description": "Pass through vendor bills, expenses, or stock pickings to the customer at cost or at sales price.",
+        "evidence": "Product > Re-Invoice Costs: Validated expenses, vendor bills, or stock pickings (set up to track costs) can be invoiced to the customer at either cost or sales price.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          },
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Re-Invoice Costs",
+            "odoo_model": "product.template",
+            "odoo_field": "expense_policy"
+          },
+          {
+            "mention": "Re-Invoice Policy visible",
+            "odoo_model": "product.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Is expense",
+            "odoo_model": "sale.order.line",
+            "odoo_field": "is_expense"
+          }
+        ]
+      },
+      {
+        "name": "Share product documents on quotations and confirmed orders",
+        "description": "Share attachments and documentation with customers at quotation stage or upon order confirmation.",
+        "evidence": "Product Document > Sale : Visible at: Allows you to share the document with your customers within a sale.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Document",
+            "odoo_model": "product.document"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Sale : Visible at",
+            "odoo_model": "product.document",
+            "odoo_field": "attached_on_sale"
+          }
+        ]
+      },
+      {
+        "name": "Cross-sell with optional products",
+        "description": "Suggest related optional accessories or warranties to customers during product selection to boost cross-selling.",
+        "evidence": "Product > Optional Products: Optional Products are suggested whenever the customer hits *Add to Cart* (cross-sell strategy, e.g. for computers: warranty, software, etc.).",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Optional Products",
+            "odoo_model": "product.template",
+            "odoo_field": "optional_product_ids"
+          }
+        ]
+      },
+      {
+        "name": "Track sales team revenue targets and performance",
+        "description": "Set monthly invoicing targets for sales channels and monitor monthly invoiced progress against targets on dashboards.",
+        "evidence": "Sales Team > Invoiced This Month: Invoice revenue for the current month. This is the amount the sales channel has invoiced this month. It is used to compute the progression ratio of the current and target revenue on the kanban view.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Team",
+            "odoo_model": "crm.team"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Invoiced This Month",
+            "odoo_model": "crm.team",
+            "odoo_field": "invoiced"
+          },
+          {
+            "mention": "Invoicing Target",
+            "odoo_model": "crm.team",
+            "odoo_field": "invoiced_target"
+          }
+        ]
+      },
+      {
+        "name": "Trigger warnings on customer and product orders",
+        "description": "Configure alert warnings on products or customer records that pop up when preparing sales orders.",
+        "evidence": "Sale Order Warnings: Get warnings in orders for products or customers",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Sale Order Warnings",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Generate consolidated customer billing across sales orders",
+        "description": "Group multiple sales orders for the same customer and invoice address into a single consolidated invoice.",
+        "evidence": "Sales Advance Payment Invoice > Consolidated Billing: Create one invoice for all orders related to same customer and same invoicing address",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Advance Payment Invoice",
+            "odoo_model": "sale.advance.payment.inv"
+          },
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Consolidated Billing",
+            "odoo_model": "sale.advance.payment.inv",
+            "odoo_field": "consolidated_billing"
+          }
+        ]
+      }
+    ]
+  }
+}

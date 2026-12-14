@@ -1,0 +1,358 @@
+{
+  "module": "product",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:56:35+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/product",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "b29d84cd5408cb75",
+  "input_text": "# Products & Pricelists\n\n## DESCRIPTION (manifest)\nThis is the base module for managing products and pricelists in Odoo.\n\nProducts support variants, different pricing methods, vendors information,\nmake to stock/order, different units of measure, packaging and properties.\n\nPricelists support:\n\n    * Multiple-level of discount (by product, category, quantities)\n    * Compute price based on different criteria:\n        * Other pricelist\n        * Cost price\n        * List price\n        * Vendor price\n\nPricelists preferences by product and/or partners.\n\nPrint product labels with barcode.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Product (product.template)\n- Product Variant (product.product)\n- Product Attribute (product.attribute)\n- Product Attribute Custom Value (product.attribute.custom.value)\n- Attribute Value (product.attribute.value)\n- Product Catalog Mixin (product.catalog.mixin)\n- Product Category (product.category)\n- Product Combo (product.combo)\n- Product Combo Item (product.combo.item)\n- Product Document (product.document)\n- Product Packaging (product.packaging)\n- Pricelist (product.pricelist)\n- Pricelist Rule (product.pricelist.item)\n- Supplier Pricelist (product.supplierinfo)\n- Product Tag (product.tag)\n- Product Template Attribute Line (product.template.attribute.line)\n- Product Template Attribute Exclusion (product.template.attribute.exclusion)\n- Product Template Attribute Value (product.template.attribute.value)\n- Product Label Report 2x7 (report.product.report_producttemplatelabel2x7)\n- Product Label Report 4x7 (report.product.report_producttemplatelabel4x7)\n- Product Label Report 4x12 (report.product.report_producttemplatelabel4x12)\n- Product Label Report 4x12 No Price (report.product.report_producttemplatelabel4x12noprice)\n- Product Label Report (report.product.report_producttemplatelabel_dymo)\n- Pricelist Report (report.product.report_pricelist)\n- Choose the sheet layout to print the labels (product.label.layout)\n- Update product attribute value (update.product.attribute.value)\n\nOptions and rules this module adds (object > field: help):\n- Product Attribute > Variant Creation: - Instantly: All possible variants are created as soon as the attribute and its values are added to a product. - Dynamically: Each variant is created only when its corresponding attributes and values are added to a sales order. - Never: Variants are never created for the attribute. Note: this cannot be changed once the attribute is used on a product. Options: Instantly; Dynamically; Never.\n- Product Attribute > Display type: The display type used in the Product Configurator. Options: Radio; Pills; Select; Color; Multi-checkbox.\n- Attribute Value > Attribute: The attribute cannot be changed once the value is used on at least one product.\n- Attribute Value > Free text: Allow customers to set their own value\n- Attribute Value > Color: Here you can set a specific HTML color index (e.g. #ff0000) to display the color if the attribute type is 'Color'.\n- Attribute Value > Image: You can upload an image that will be used as the color of the attribute value.\n- Attribute Value > Used on Products\n- Attribute Value > Default extra price changed\n- Product Category > # Products: The number of products under this category (Does not consider the children categories)\n- Product Combo > Combo Price: The minimum price among the products in this combo. This value will be used to prorate the price of this combo with respect to the other combos in a combo product. This heuristic ensures that whatever product the user chooses in a combo, it will always be the same price.\n- Choose the sheet layout to print the labels > Format Options: Dymo; 2 x 7 with price; 4 x 7 with price; 4 x 12; 4 x 12 with price.\n- Product Packaging > Contained Quantity: Quantity of products contained in the packaging.\n- Product Packaging > Barcode: Barcode used for packaging identification. Scan this packaging barcode from a transfer in the Barcode app to move all the contained units\n- Pricelist Rule > Start Date: Starting datetime for the pricelist item validation The displayed value depends on the timezone set in your preferences.\n- Pricelist Rule > End Date: Ending datetime for the pricelist item validation The displayed value depends on the timezone set in your preferences.\n- Pricelist Rule > Min. Quantity: For the rule to apply, bought/sold quantity must be greater than or equal to the minimum quantity specified in this field. Expressed in the default unit of measure of the product.\n- Pricelist Rule > Apply On: Pricelist Item applicable on selected option Options: All Products; Product Category; Product; Product Variant.\n- Pricelist Rule > Display applied on: Pricelist Item applicable on selected option Options: Product; Category.\n- Pricelist Rule > Category: Specify a product category if this rule only applies to products belonging to this category or its children categories. Keep empty otherwise.\n- Pricelist Rule > Product: Specify a template if this rule only applies to one product template. Keep empty otherwise.\n- Pricelist Rule > Variant: Specify a product if this rule only applies to one product. Keep empty otherwise.\n- Pricelist Rule > Based on: Base price for computation. Sales Price: The base price will be the Sales Price. Cost Price: The base price will be the cost price. Other Pricelist: Computation of the base price based on another Pricelist. Options: Sales Price; Cost; Other Pricelist.\n- Pricelist Rule > Compute price: Use the discount rules and activate the discount settings in order to show discount to customer. Options: Discount; Formula; Fixed Price.\n- Pricelist Rule > Percentage Price: You can apply a mark-up by setting a negative discount.\n- Pricelist Rule > Price Discount: You can apply a mark-up by setting a negative discount.\n- Pricelist Rule > Price Rounding: Sets the price so that it is a multiple of this value. Rounding is applied after the discount and before the surcharge. To have prices that end in 9.99, round off to 10.00 and set an extra at -0.01\n- Pricelist Rule > Extra Fee: Specify the fixed amount to add or subtract (if negative) to the amount calculated with the discount.\n- Pricelist Rule > Markup: You can apply a mark-up on the cost\n- Pricelist Rule > Min. Price Margin: Specify the minimum amount of margin over the base price.\n- Pricelist Rule > Max. Price Margin: Specify the maximum amount of margin over the base price.\n- Pricelist Rule > Name: Explicit rule name for this pricelist line.\n- Pricelist Rule > Price: Explicit rule name for this pricelist line.\n- Product Variant > Variant Price Extra: This is the sum of the extra price of all attributes\n- Product Variant > Sales Price: The sale price is managed from the product template. Click on the 'Configure Variants' button to set the extra attribute prices.\n- Product Variant > Barcode: International Article Number used for product identification.\n- Product Variant > Is product variant\n- Product Variant > Cost: Value of the product (automatically computed in AVCO). Used to value the product when the purchase cost is not known (e.g. inventory adjustment). Used to compute margins on sale orders.\n- Product Variant > Product Packages: Gives the different ways to package the same product.\n- Product Variant > Can Variant Image 1024 be zoomed\n- Product Variant > Can Image 1024 be zoomed\n- Supplier Pricelist > Vendor Product Name: This vendor's product name will be used when printing a request for quotation. Keep empty to use the internal one.\n- Supplier Pricelist > Vendor Product Code: This vendor's product code will be used when printing a request for quotation. Keep empty to use the internal one.\n- Supplier Pricelist > Quantity: The quantity to purchase from this vendor to benefit from the price, expressed in the vendor Product Unit of Measure if not any, in the default unit of measure of the product otherwise.\n- Supplier Pricelist > Price: The price to purchase a product\n- Supplier Pricelist > Start Date: Start date for this vendor price\n- Supplier Pricelist > End Date: End date for this vendor price\n- Supplier Pricelist > Product Variant: If not set, the vendor price will apply to all variants of this product.\n- Supplier Pricelist > Delivery Lead Time: Lead time in days between the confirmation of the purchase order and the receipt of the products in your warehouse. Used by the scheduler for automatic computation of the purchase order planning.\n- Product > Sales Description: A description of the Product that you want to communicate to your customers. This description will be copied to every Sales Order, Delivery Order and Customer Invoice/Credit Note\n- Product > Product Type: Goods are tangible materials and merchandise you provide. A service is a non-material product you provide. Options: Goods; Service; Combo.\n- Product > Create on Order Options: Nothing.\n- Product > Sales Price: Price at which the product is sold to customers.\n- Product > Cost: Value of the product (automatically computed in AVCO). Used to value the product when the purchase cost is not known (e.g. inventory adjustment). Used to compute margins on sale orders.\n- Product > Sales\n- Product > Purchase\n- Product > Unit of Measure: Default unit of measure used for all stock operations.\n- Product > Purchase Unit: Default unit of measure used for purchase orders. It must be in the same category as the default unit of measure.\n- Product > Product Packages: Gives the different ways to package the same product.\n- Product > Is a product variant\n- Product > Can Image 1024 be zoomed\n- Product > Is a configurable product\n- Product > Favorite\n- Product Template Attribute Value > Active\n- Product Template Attribute Value > Extra Price: Extra price for the variant with this attribute value on sale price. eg. 200 price extra, 1000 + 200 = 1200.\n- Product Template Attribute Value > Exclude for: Make this attribute value not compatible with other values of the product or some attribute values of optional and accessory products.\n- Product Template Attribute Value > Is custom\n- Contact > Pricelist: This pricelist will be used, instead of the default one, for sales to the current partner\n- Update product attribute value > Mode Options: Add to existing products; Update the extra price on existing products.\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Units of Measure\n- Variants\n- Product Packagings\n- Pricelists\n- Weight unit of measure: Define your weight unit of measure\n- Volume unit of measure: Define your volume unit of measure",
+  "output": {
+    "functions": [
+      {
+        "name": "Manage product templates and types",
+        "description": "Define and manage base product records, specify their product types as goods, services, or combos, and set standard sales prices and costs.",
+        "evidence": "Product > Product Type: Goods are tangible materials and merchandise you provide. A service is a non-material product you provide. Options: Goods; Service; Combo.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          },
+          {
+            "mention": "Product Variant",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Product Type",
+            "odoo_model": "product.template",
+            "odoo_field": "type"
+          },
+          {
+            "mention": "Sales Price",
+            "odoo_model": "product.template",
+            "odoo_field": "list_price"
+          },
+          {
+            "mention": "Cost",
+            "odoo_model": "product.template",
+            "odoo_field": "standard_price"
+          },
+          {
+            "mention": "Sales Description",
+            "odoo_model": "product.template",
+            "odoo_field": "description_sale"
+          }
+        ]
+      },
+      {
+        "name": "Configure product attributes and variants",
+        "description": "Configure product attributes, attribute values, and display types to generate variants dynamically or instantly with price surcharges and attribute exclusions.",
+        "evidence": "Product Attribute > Variant Creation: - Instantly: All possible variants are created as soon as the attribute and its values are added to a product. - Dynamically: Each variant is created only when its corresponding attributes and values are added to a sales order. - Never: Variants are never created for the attribute. Note: this cannot be changed once the attribute is used on a product. Options: Instantly; Dynamically; Never.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Attribute",
+            "odoo_model": "product.attribute"
+          },
+          {
+            "mention": "Attribute Value",
+            "odoo_model": "product.attribute.value"
+          },
+          {
+            "mention": "Product Template Attribute Value",
+            "odoo_model": "product.template.attribute.value"
+          },
+          {
+            "mention": "Product Template Attribute Line",
+            "odoo_model": "product.template.attribute.line"
+          },
+          {
+            "mention": "Product Template Attribute Exclusion",
+            "odoo_model": "product.template.attribute.exclusion"
+          },
+          {
+            "mention": "Product Variant",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Variant Creation",
+            "odoo_model": "product.attribute",
+            "odoo_field": "create_variant"
+          },
+          {
+            "mention": "Display type",
+            "odoo_model": "product.attribute",
+            "odoo_field": "display_type"
+          },
+          {
+            "mention": "Free text",
+            "odoo_model": "product.attribute.value",
+            "odoo_field": null
+          },
+          {
+            "mention": "Extra Price",
+            "odoo_model": "product.template.attribute.value",
+            "odoo_field": "price_extra"
+          },
+          {
+            "mention": "Exclude for",
+            "odoo_model": "product.template.attribute.value",
+            "odoo_field": "exclude_for"
+          },
+          {
+            "mention": "Variant Price Extra",
+            "odoo_model": "product.product",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Configure product combos and combo pricing",
+        "description": "Group products into combo choices and prorate pricing to ensure consistent combo pricing regardless of user selection.",
+        "evidence": "Product Combo > Combo Price: The minimum price among the products in this combo. This value will be used to prorate the price of this combo with respect to the other combos in a combo product. This heuristic ensures that whatever product the user chooses in a combo, it will always be the same price.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Combo",
+            "odoo_model": "product.combo"
+          },
+          {
+            "mention": "Product Combo Item",
+            "odoo_model": "product.combo.item"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Combo Price",
+            "odoo_model": "product.combo",
+            "odoo_field": "base_price"
+          }
+        ]
+      },
+      {
+        "name": "Manage product packaging",
+        "description": "Define packaging configurations for products with contained quantities and specific barcodes for scanning in inventory transfers.",
+        "evidence": "Product Packaging > Barcode: Barcode used for packaging identification. Scan this packaging barcode from a transfer in the Barcode app to move all the contained units",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Packaging",
+            "odoo_model": "product.packaging"
+          },
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          },
+          {
+            "mention": "Product Variant",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Contained Quantity",
+            "odoo_model": "product.packaging",
+            "odoo_field": "qty"
+          },
+          {
+            "mention": "Barcode",
+            "odoo_model": "product.packaging",
+            "odoo_field": "barcode"
+          },
+          {
+            "mention": "Product Packages",
+            "odoo_model": "product.template",
+            "odoo_field": "packaging_ids"
+          }
+        ]
+      },
+      {
+        "name": "Maintain supplier pricelists and vendor information",
+        "description": "Maintain supplier pricelists with vendor product codes, names, minimum quantities, purchase prices, lead times, and validity dates.",
+        "evidence": "Supplier Pricelist > Quantity: The quantity to purchase from this vendor to benefit from the price, expressed in the vendor Product Unit of Measure if not any, in the default unit of measure of the product otherwise.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Supplier Pricelist",
+            "odoo_model": "product.supplierinfo"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Vendor Product Name",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "product_name"
+          },
+          {
+            "mention": "Vendor Product Code",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "product_code"
+          },
+          {
+            "mention": "Quantity",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "min_qty"
+          },
+          {
+            "mention": "Price",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "price"
+          },
+          {
+            "mention": "Start Date",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "date_start"
+          },
+          {
+            "mention": "End Date",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "date_end"
+          },
+          {
+            "mention": "Delivery Lead Time",
+            "odoo_model": "product.supplierinfo",
+            "odoo_field": "delay"
+          }
+        ]
+      },
+      {
+        "name": "Manage customer pricelists and pricing rules",
+        "description": "Set up dynamic pricing rules using discounts, formulas, or fixed prices based on list price, cost, or other pricelists, and assign default pricelists to partners.",
+        "evidence": "Pricelist Rule > Based on: Base price for computation. Sales Price: The base price will be the Sales Price. Cost Price: The base price will be the cost price. Other Pricelist: Computation of the base price based on another Pricelist. Options: Sales Price; Cost; Other Pricelist.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Pricelist",
+            "odoo_model": "product.pricelist"
+          },
+          {
+            "mention": "Pricelist Rule",
+            "odoo_model": "product.pricelist.item"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Based on",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "base"
+          },
+          {
+            "mention": "Compute price",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "compute_price"
+          },
+          {
+            "mention": "Apply On",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "applied_on"
+          },
+          {
+            "mention": "Min. Quantity",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "min_quantity"
+          },
+          {
+            "mention": "Price Discount",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "price_discount"
+          },
+          {
+            "mention": "Price Rounding",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "price_round"
+          },
+          {
+            "mention": "Extra Fee",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "price_surcharge"
+          },
+          {
+            "mention": "Min. Price Margin",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "price_min_margin"
+          },
+          {
+            "mention": "Max. Price Margin",
+            "odoo_model": "product.pricelist.item",
+            "odoo_field": "price_max_margin"
+          },
+          {
+            "mention": "Pricelist",
+            "odoo_model": "res.partner",
+            "odoo_field": "property_product_pricelist"
+          }
+        ]
+      },
+      {
+        "name": "Print product barcode labels",
+        "description": "Generate and print barcode labels for products and variants in multiple standard label sheet layouts or Dymo format.",
+        "evidence": "Print product labels with barcode.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Choose the sheet layout to print the labels",
+            "odoo_model": "product.label.layout"
+          },
+          {
+            "mention": "Product Label Report 2x7",
+            "odoo_model": "report.product.report_producttemplatelabel2x7"
+          },
+          {
+            "mention": "Product Label Report 4x7",
+            "odoo_model": "report.product.report_producttemplatelabel4x7"
+          },
+          {
+            "mention": "Product Label Report 4x12",
+            "odoo_model": "report.product.report_producttemplatelabel4x12"
+          },
+          {
+            "mention": "Product Label Report",
+            "odoo_model": "report.product.report_producttemplatelabel_dymo"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Format Options",
+            "odoo_model": "product.label.layout",
+            "odoo_field": "print_format"
+          }
+        ]
+      },
+      {
+        "name": "Manage product units of measure",
+        "description": "Assign distinct units of measure for inventory operations and purchasing to handle product procurement in different packaging or units.",
+        "evidence": "Product > Purchase Unit: Default unit of measure used for purchase orders. It must be in the same category as the default unit of measure.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Unit of Measure",
+            "odoo_model": "product.template",
+            "odoo_field": "uom_id"
+          },
+          {
+            "mention": "Purchase Unit",
+            "odoo_model": "product.template",
+            "odoo_field": "uom_po_id"
+          }
+        ]
+      }
+    ]
+  }
+}

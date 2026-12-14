@@ -43,6 +43,7 @@ KG layers:
 | `src/extractor/eval_entity_links.py` | Entity linking accuracy from a labeled CSV |
 | `src/collector/collect_modules.py` | Collector v0: manifest + readme |
 | `src/collector/collect_modules_v1.py` | Collector v1: + GitHub issues/PRs selected by an LLM |
+| `src/collector/collect_core_modules.py` | Collector for standard Odoo modules: settings, objects, options, menus read from the source code (G3) |
 | `src/baselines/b1_vector_rag.py` | Baseline B1: plain vector RAG over module and model descriptions (no graph, no LLM) |
 | `src/mapping/mapping_agent.py` | Mapping Agent (alone = configuration P-V): requirement analysis (1 LLM call), 2-level entry points, score = alpha sim + beta cov + gamma prox, models and KG path for the answer |
 | `src/mapping/graph_view.py`, `src/mapping/analyze.py`, `src/mapping/tune.py` | In-memory KG view (Cypher loaders), LLM requirement analysis with cache, parameter search on the dev split |
@@ -477,6 +478,26 @@ python src/extractor/model_aliases.py               # data/snapshots/model_alias
 python src/extractor/eval_embedding_linking.py --aliases data/snapshots/model_aliases_<YYYYMMDD>.json --tag aliases_max
 python src/extractor/eval_embedding_linking.py --aliases data/snapshots/model_aliases_<YYYYMMDD>.json --alias-mode concat --tag aliases_concat
 python tests/test_model_aliases_offline.py          # part 2 needs a throwaway PostgreSQL (PG_DB), else skipped
+```
+
+### Semantic layer for standard Odoo modules (G3)
+
+Standard Odoo modules have almost no readme, so in Internship 1 only the 7 OCA modules had Function nodes.
+`src/collector/collect_core_modules.py` (corecol-v0.1) builds the module text from the Odoo 18 source code
+(no LLM, no database): manifest, the settings an administrator can turn on (help text of the settings view),
+the business objects a module defines, the options and rules it adds (field string, help, selection options;
+audit and chatter fields skipped) and its menus. Selection rule, fixed before any run: installed standard
+modules with a structural footprint that are, or depend on, one of `uom, product, analytic, account, stock,
+sale, sales_team, payment` (21 of the 67 installed modules; framework modules such as `base`, `web`, `mail`
+are left out). `extract_semantic.py` sem-v0.4 reads these records with a prompt for source-code text
+(`PROMPT_CORE`, up to 15 functions for a large module); the OCA prompt and caches are unchanged.
+
+```bash
+python tests/test_core_semantic_offline.py                     # offline test (ODOO_SRC=~/odoo_src adds the real-source checks)
+python src/collector/collect_core_modules.py --odoo-src ~/odoo_src --dry-run
+python src/collector/collect_core_modules.py --odoo-src ~/odoo_src        # data/collected_core/ (0 LLM calls)
+python src/extractor/extract_semantic.py --collected-dir data/collected_core --cache-dir data/semantic_core \
+    --dry-run --catalog neo4j --tag core                      # about 21 LLM calls (1 per module), resumable
 ```
 
 ## Language

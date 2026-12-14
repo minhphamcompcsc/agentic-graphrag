@@ -1,0 +1,37 @@
+{
+  "module": "sale_stock",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_stock",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Sales and Warehouse Management",
+    "summary": "Quotation, Sales Orders, Delivery & Invoicing Control",
+    "category": "Hidden",
+    "depends": [
+      "sale",
+      "stock_account"
+    ],
+    "version": "1.0",
+    "description": "Manage sales quotations and orders\n\nThis module makes the link between the sales and warehouses management applications.\n\nPreferences\n\n* Shipping: Choice of delivery at once or partial delivery\n* Invoicing: choose how invoices will be paid\n* Incoterms: International Commercial terms"
+  },
+  "readme": {
+    "CONFIGURE": {
+      "text": "Settings an administrator can turn on:\n- Security Lead Time: Margin of error for dates promised to customers. Products will be scheduled for procurement and delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Security Lead Time for Sales: Margin of error for dates promised to customers. Products will be scheduled for delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Picking Policy: When to start shipping"
+    },
+    "CONTEXT": {
+      "text": "Options and rules this module adds (object > field: help):\n- Companies > Sales Safety Days: Margin of error for dates promised to customers. Products will be scheduled for procurement and delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Sales Order > Incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.\n- Sales Order > Shipping Policy: If you deliver all products at once, the delivery order will be scheduled based on the greatest product lead time. Otherwise, it will be based on the shortest. Options: As soon as possible; When all products are ready.\n- Sales Order > Delivery Status: Blue: Not Delivered/Started Orange: Partially Delivered Green: Fully Delivered Options: Not Delivered; Started; Partially Delivered; Fully Delivered.\n- Sales Order > Effective Date: Completion date of the first delivery order.\n- Sales Order > Expected date: Delivery date you can promise to the customer, computed from the minimum lead time of the order lines in case of Service products. In case of shipping, the shipping policy of the order will be taken into account to either use the minimum or maximum lead time of the order lines.\n- Sales Order > Has late picking\n- Sales Order Cancel > Delivery Alert\n- Sales Order Line > Qty delivered method Options: Stock Moves.\n- Sales Order Line > Is mto\n- Sales Order Line > Display qty widget\n- Sales Order Line > Is storable\n- Inventory Routes > Selectable on Sales Order Line\n- Stock Rules report > Apply specific routes: Choose to apply SO lines specific routes."
+    }
+  },
+  "stats": {
+    "settings": 3,
+    "models_defined": 0,
+    "field_lines": 14,
+    "menus": 0,
+    "truncated": {},
+    "chars": 2459
+  }
+}

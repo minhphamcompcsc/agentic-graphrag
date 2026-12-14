@@ -1,0 +1,59 @@
+1. collector on a fake module
+  ok   settings switch gets its help from the <setting> view
+  ok   module_* switch skipped (capability of another module)
+  ok   related setting described by the target company field
+  ok   defined object listed, labelled by its _description
+  ok   selection field with help and options
+  ok   boolean switch kept, model label from the snapshot labels
+  ok   fields without help or options skipped
+  ok   audit and chatter fields skipped
+  ok   menu names in data order
+  ok   RST underline removed from the manifest description
+  ok   record kind, no parse warning
+2. selection rule on the committed snapshot
+  ok   21 standard business modules (got 21)
+  ok   no OCA module selected
+  ok   the business apps are selected
+  ok   framework modules left out
+3. prompt choice and 4. cache
+  ok   core vs OCA prompt kind
+  ok   two distinct prompts
+  ok   OCA cache without prompt key still used (0 calls)
+  fake_stock_rules: calling the LLM ...
+  ok   core record: 1 call with PROMPT_CORE
+  ok   cache stores prompt id
+  ok   second run reads the cache (0 calls)
+  fake_stock_rules: prompt changed, calling the LLM again with gemini-3.6-flash
+  fake_stock_rules: calling the LLM ...
+  ok   cache written with another prompt is not reused
+5. real Odoo 18 source
+  ok   source found for the 21 modules (missing [])
+  ok   stock text has settings and objects, readable by build_input_text
+6. style
+  ok   no em or en dash in collect_core_modules.py
+  ok   no em or en dash in test_core_semantic_offline.py
+
+ALL OK
+    model overloaded or timeout (Exception("DeadlineExceeded('Deadline expired before operation could complete.')...), waiting 0 s and trying once more
+    model overloaded or timeout (Exception('504 Deadline')...), waiting 0 s and trying once more
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    LLM returned no structured output (finish_reason MALFORMED_FUNCTION_CALL, 0 tool call(s), 0 text chars, parsing error None); trying once more in 0 s
+    without the fix: 6 requests, still retrying after 8 s; with no_hidden_retry: 1 request(s), ServiceUnavailable
+    async client: without the fix: 9 requests, still retrying after 8 s; with no_hidden_retry: 1 request(s), ServiceUnavailable
+    semantic Extractor (itext2kg, 3 attempts): 3 request(s), RuntimeError
+    Collector v1 call_llm: 1 request(s), ServiceUnavailable
+OK   504 then success: 2 attempts
+OK   2 transient errors raise TransientLLMError
+OK   daily quota: full message, no retry
+OK   other error: no retry
+OK   Mapping, no structured output once: retried, answer cached, raw answer saved
+OK   Mapping, no structured output twice: TransientLLMError, nothing cached, raw saved
+OK   Verifier, no structured output twice: TransientLLMError (clean stop), raw saved
+OK   Verifier, no structured output once: retried and cached
+OK   no hidden retries: 1 request per call on 503
+OK   no hidden retries, async client (itext2kg path): 1 request per call on 503
+OK   semantic Extractor: at most 3 requests per module on 503 (3 itext2kg attempts, no hidden retry)
+OK   Collector v1: 1 request per call on 503
+ALL OK

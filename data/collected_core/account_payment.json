@@ -1,0 +1,37 @@
+{
+  "module": "account_payment",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/account_payment",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:33+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Payment - Account",
+    "summary": "Enable customers to pay invoices on the portal and post payments when transactions are processed.",
+    "category": "Accounting/Accounting",
+    "depends": [
+      "account",
+      "payment"
+    ],
+    "version": "2.0",
+    "description": ""
+  },
+  "readme": {
+    "CONFIGURE": {
+      "text": "Settings an administrator can turn on:\n- Pay invoices online"
+    },
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Payment Refund Wizard (payment.refund.wizard)\n\nOptions and rules this module adds (object > field: help):\n- Payments > Saved Payment Token: Note that only tokens from providers allowing to capture the amount are available.\n- Payments > Use electronic payment method\n- Payments > Source Payment: The source payment of related refund payments\n- Pay > Saved payment token: Note that tokens from providers set to only authorize transactions (instead of capturing the amount) are not available.\n- Pay > Use electronic payment method\n- Generate Sales Payment Link > Display open installments\n- Generate Sales Payment Link > Has eligible epd\n- Payment Provider > Payment Journal: The journal in which the successful transactions are posted.\n- Payment Refund Wizard > Refund Options: Unsupported; Full Only; Partial.\n- Payment Refund Wizard > Has a pending refund"
+    }
+  },
+  "stats": {
+    "settings": 1,
+    "models_defined": 1,
+    "field_lines": 10,
+    "menus": 0,
+    "truncated": {},
+    "chars": 958
+  }
+}

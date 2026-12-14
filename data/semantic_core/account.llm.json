@@ -1,0 +1,639 @@
+{
+  "module": "account",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:44:01+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/account",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "421ce8c408f95aec",
+  "input_text": "# Invoicing\n\n## SUMMARY\nInvoices, Payments, Follow-ups & Bank Synchronization\n\n## DESCRIPTION (manifest)\nInvoicing & Payments\n\nThe specific and easy-to-use Invoicing system in Odoo allows you to keep track of your accounting, even when you are not an accountant. It provides an easy way to follow up on your vendors and customers.\n\nYou could use this simplified accounting in case you work with an (external) account to keep your books, and you still want to keep track of payments. This module also offers you an easy method of registering payments, without having to encode complete abstracts of account.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Automatic sequence (sequence.mixin)\n- Fiscal Position (account.fiscal.position)\n- Tax Mapping of Fiscal Position (account.fiscal.position.tax)\n- Accounts Mapping of Fiscal Position (account.fiscal.position.account)\n- Account Tag (account.account.tag)\n- Account (account.account)\n- Account Group (account.group)\n- Mapping of account codes per company (account.code.mapping)\n- Account codes first 2 digits (account.root)\n- Account Journal Group (account.journal.group)\n- Journal (account.journal)\n- Account Lock Exception (account.lock_exception)\n- Tax Group (account.tax.group)\n- Tax (account.tax)\n- Tax Repartition Line (account.tax.repartition.line)\n- Partner mapping for reconciliation models (account.reconcile.model.partner.mapping)\n- Rules for the reconciliation model (account.reconcile.model.line)\n- Preset to create journal entries during a invoices and payments matching (account.reconcile.model)\n- Payment Terms (account.payment.term)\n- Payment Terms Line (account.payment.term.line)\n- Journal Entry (account.move)\n- Journal Item (account.move.line)\n- Account Move Send (account.move.send)\n- Partial Reconcile (account.partial.reconcile)\n- Full Reconcile (account.full.reconcile)\n- Payments (account.payment)\n- Payment Methods (account.payment.method)\n- Payment Methods (account.payment.method.line)\n- Bank Statement (account.bank.statement)\n- Bank Statement Line (account.bank.statement.line)\n- Account Chart Template (account.chart.template)\n- Account Cash Rounding (account.cash.rounding)\n- Incoterms (account.incoterms)\n- Accounting Report (account.report)\n- Accounting Report Line (account.report.line)\n- Accounting Report Expression (account.report.expression)\n- Accounting Report Column (account.report.column)\n- Accounting Report External Value (account.report.external.value)\n- Create Automatic Entries (account.automatic.entry.wizard)\n- Autopost Bills Wizard (account.autopost.bills.wizard)\n- Validate Account Move (validate.account.move)\n- Account Move Reversal (account.move.reversal)\n- Remake the sequence of Journal Entries. (account.resequence.wizard)\n- Secure Journal Entries (account.secure.entries.wizard)\n- Opening Balance of Financial Year (account.financial.year.op)\n- Bank setup manual config (account.setup.bank.manual.config)\n- Account Move Send Wizard (account.move.send.wizard)\n- Account Move Send Batch Wizard (account.move.send.batch.wizard)\n- Pay (account.payment.register)\n- Accrued Orders Wizard (account.accrued.orders.wizard)\n- Account merge wizard (account.merge.wizard)\n- Account merge wizard line (account.merge.wizard.line)\n- Invoices Statistics (account.invoice.report)\n- Account report without payment lines (report.account.report_invoice)\n- Account report with payment lines (report.account.report_invoice_with_payments)\n- Get hash integrity result as PDF. (report.account.report_hash_integrity)\n\nOptions and rules this module adds (object > field: help):\n- Account > Deprecated\n- Account > Used\n- Account > Type: Account Type is used for information purpose, to generate country-specific legal reports, and set the rules to close a fiscal year and generate opening entries. Options: Receivable; Bank and Cash; Current Assets; Non-current Assets; Prepayments; Fixed Assets; Payable; Credit Card; Current Liabilities; Non-current Liabilities; Equity; Current Year Earnings; Income; Other Income; Expenses; Depreciation; Cost of Revenue; Off-Balance Sheet.\n- Account > Bring Accounts Balance Forward: Used in reports to know if we should consider journal items from the beginning of time instead of from the fiscal year only. Account types that should be reset to zero at each new fiscal year (like expenses, revenue..) should not have this option set.\n- Account > Internal Group Options: Equity; Asset; Liability; Income; Expense; Off Balance.\n- Account > Allow Reconciliation: Check this box if this account allows invoices & payments matching of journal items.\n- Account > Tags: Optional tags you may want to assign for custom reporting\n- Account > Id: Account prefixes can determine account groups.\n- Account > Allowed Journals: Define in which journals this account can be used. If empty, can be used in all journals.\n- Account > Non trade: If set, this account will belong to Non Trade Receivable/Payable in reports and filters. If not, this account will belong to Trade Receivable/Payable in reports and filters.\n- Account > Display mapping tab\n- Account Tag > Applicability Options: Accounts; Taxes; Products.\n- Account Tag > Negate Tax Balance: Check this box to negate the absolute value of the balance of the lines associated with this tag in tax report computation.\n- Account Tag > Country: Country for which this tag is available, when applied on taxes.\n- Accrued Orders Wizard > Amount: Specify an arbitrary value that will be accrued on a default account for the entire order, regardless of the products on the different lines.\n- Accrued Orders Wizard > Display amount\n- Analytic Plan's Applicabilities > Business domain Options: Invoice; Vendor Bill.\n- Analytic Plan's Applicabilities > Financial Accounts Prefixes: Prefix that defines which accounts from the financial accounting this applicability should apply on.\n- Analytic Plan's Applicabilities > Display account prefix: Defines if the field account prefix should be displayed\n- Analytic Distribution Model > Accounts Prefix: This analytic distribution will apply to all financial accounts sharing the prefix specified.\n- Analytic Distribution Model > Product: Select a product for which the analytic distribution will be used (e.g. create new customer invoice or Sales order if we select this product, it will automatically take this as an analytic account)\n- Analytic Distribution Model > Product Category: Select a product category which will use analytic account specified in analytic default (e.g. create new customer invoice or Sales order if we select this product, it will automatically take this as an analytic account)\n- Analytic Line > Category Options: Customer Invoice; Vendor Bill.\n- Analytic Line > Profitability Options: Uncategorized; Revenue; Loss.\n- Create Automatic Entries > Action Options: Change Period; Change Account.\n- Create Automatic Entries > Percentage: Percentage of each line to execute the action on.\n- Create Automatic Entries > Total amount: Total amount impacted by the automatic entry.\n- Create Automatic Entries > Journal: Journal where to create the entry.\n- Create Automatic Entries > Account type Options: Revenue; Expense.\n- Create Automatic Entries > To: Account to transfer to.\n- Create Automatic Entries > Currency Conversion Helper\n- Bank Statement > Is complete\n- Bank Statement > Is valid\n- Bank Statement Line > Foreign Currency: The optional other currency if it is a multi-currency entry.\n- Bank Statement Line > Amount in Currency: The amount expressed in an optional other currency if it is a multi-currency entry.\n- Bank Statement Line > Is Reconciled\n- Bank Statement Line > Statement complete\n- Bank Statement Line > Statement valid\n- Account Cash Rounding > Rounding Precision: Represent the non-zero value smallest coinage (for example, 0.05).\n- Account Cash Rounding > Rounding Strategy: Specify which way will be used to round the invoice amount to the rounding precision Options: Modify tax amount; Add a rounding line.\n- Account Cash Rounding > Rounding Method: The tie-breaking rule used for float rounding operations Options: Up; Down; Nearest.\n- Opening Balance of Financial Year > Opening Move Posted\n- Opening Balance of Financial Year > Opening Date: Date from which the accounting is managed in Odoo. It is the date of the opening entry.\n- Opening Balance of Financial Year > Fiscalyear last day: The last day of the month will be used if the chosen day doesn't exist.\n- Opening Balance of Financial Year > Fiscalyear last month: The last day of the month will be used if the chosen day doesn't exist.\n- Fiscal Position > Notes: Legal mentions that have to be printed on the invoices.\n- Fiscal Position > Detect Automatically: Apply tax & account mappings on invoices automatically if the matching criterias (VAT/Country) are met.\n- Fiscal Position > VAT required: Apply only if partner has a VAT number.\n- Fiscal Position > Country: Apply only if delivery country matches.\n- Fiscal Position > Country Group: Apply only if delivery country matches the group.\n- Fiscal Position > Foreign Tax ID: The tax ID of your company in the region mapped by this fiscal position.\n- Fiscal Position > Foreign vat header mode Options: Templates Found; No Template.\n- Tax Mapping of Fiscal Position > Tax dest active\n- Incoterms > Name: Incoterms are series of sales terms. They are used to divide transaction costs and responsibilities between buyer and seller and reflect state-of-the-art transportation practices.\n- Incoterms > Code: Incoterm Standard Code\n- Invoices Statistics > Move type Options: Customer Invoice; Vendor Bill; Customer Credit Note; Vendor Credit Note; Sales Receipt; Purchase Receipt.\n- Invoices Statistics > Invoice Status Options: Draft; Open; Cancelled.\n- Journal > Short Code: Shorter name used for display. The journal entries of this journal will also be named using this prefix by default.\n- Journal > Type: Select 'Sale' for customer invoices journals. Select 'Purchase' for vendor bills journals. Select 'Cash', 'Bank' or 'Credit Card' for journals that are used in customer or vendor payments. Select 'General' for miscellaneous operations journals. Options: Sales; Purchase; Cash; Bank; Credit Card; Miscellaneous.\n- Journal > Auto-Check on Post\n- Journal > Suspense Account: Bank statements transactions will be posted on the suspense account until the final reconciliation allowing finding the right account.\n- Journal > Secure Posted Entries with Hash: If ticked, when an entry is posted, we retroactively hash all moves in the sequence from the entry back to the last hashed entry. The hash can also be performed on demand by the Secure Entries wizard.\n- Journal > Communication Type: You can set here the default communication that will appear on customer invoices, once validated, to help the customer to refer to that particular invoice when making the payment. Options: Open; Based on Customer; Based on Invoice.\n- Journal > Communication Standard: You can choose different models for each type of reference. The default one is the Odoo reference. Options: Odoo; European.\n- Journal > Dedicated Credit Note Sequence: Check this box if you don't want to share the same sequence for invoices and credit notes made from this journal\n- Journal > Dedicated Payment Sequence: Check this box if you don't want to share the same sequence on payments and bank transactions posted on this journal\n- Journal > Sequence override regex: Technical field used to enforce complex sequence composition that the system would normally misunderstand. This is a regex that can include all the following capture groups: prefix1, year, prefix2, month, prefix3, seq, suffix. The prefix* groups are the separators between the year, month and the actual increasing sequence number (seq). e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$\n- Journal > Inbound Payment Methods: Manual: Get paid by any method outside of Odoo. Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online. Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary. SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n- Journal > Outbound Payment Methods: Manual: Pay by any method outside of Odoo. Check: Pay bills by check and print it from Odoo. SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary.\n- Journal > Profit Account: Used to register a profit when the ending balance of a cash register differs from what the system computes\n- Journal > Loss Account: Used to register a loss when the ending balance of a cash register differs from what the system computes\n- Journal > Bank Feeds: Defines how the bank statements will be registered\n- Journal > Alias id: Send one separate email for each invoice. Any file extension will be accepted. Only PDF and XML files will be interpreted by Odoo\n- Journal > Display alias fields\n- Journal > Show journal on dashboard: Whether this journal should be displayed on the dashboard or not\n- Journal > Has statement lines\n- Journal > Has posted entries\n- Journal > Has entries\n- Journal > Has sequence holes\n- Journal > Unhashed Entries\n- Account Lock Exception > State Options: Active; Revoked; Expired.\n- Account Lock Exception > Lock Date Field: Technical field identifying the changed lock date Options: Global Lock Date; Tax Return Lock Date; Sales Lock Date; Purchase Lock Date.\n- Account Lock Exception > Changed Lock Date: Technical field giving the date the lock date was changed to.\n- Account Lock Exception > Original Lock Date: Technical field giving the date the company lock date at the time the exception was created.\n- Account Lock Exception > Global Lock Date: The date the Global Lock Date is set to by this exception. If the lock date is not changed it is set to the maximal date.\n- Account Lock Exception > Tax Return Lock Date: The date the Tax Lock Date is set to by this exception. If the lock date is not changed it is set to the maximal date.\n- Account Lock Exception > Sales Lock Date: The date the Sale Lock Date is set to by this exception. If the lock date is not changed it is set to the maximal date.\n- Account Lock Exception > Purchase Lock Date: The date the Purchase Lock Date is set to by this exception. If the lock date is not changed it is set to the maximal date.\n- Account merge wizard > Group by name?: Tick this checkbox if you want accounts to be grouped by name for merging.\n- Account merge wizard > Disable merge button\n- Account merge wizard line > Display type Options: Section; Account.\n- Account merge wizard line > Is selected\n- Account merge wizard line > Info: Contains either the section name or error message, depending on the line type.\n- Account merge wizard line > Account has hashed entries\n- Journal Entry > Status Options: Draft; Posted; Cancelled.\n- Journal Entry > Type Options: Journal Entry; Customer Invoice; Customer Credit Note; Vendor Bill; Vendor Credit Note; Sales Receipt; Purchase Receipt.\n- Journal Entry > Is storno\n- Journal Entry > Reconciled Payments: Payments that have been reconciled with this invoice.\n- Journal Entry > Cash Basis Origin: The journal entry from which this tax cash basis journal entry has been created.\n- Journal Entry > Cash Basis Entries: The cash basis entries created from the taxes on this entry, when reconciling its lines.\n- Journal Entry > Always tax exigible\n- Journal Entry > Auto-post: Specify whether this entry is posted automatically on its accounting date, and any similar recurring invoices. Options: No; At Date; Monthly; Quarterly; Yearly.\n- Journal Entry > Auto-post until: This recurring move will be posted up to and including this date.\n- Journal Entry > Hide post button\n- Journal Entry > Checked: If this checkbox is not ticked, it means that the user was not sure of all the related information at the time of the creation of the move and that the move needs to be checked again.\n- Journal Entry > Posted before\n- Journal Entry > Made sequence gap\n- Journal Entry > Show name warning\n- Journal Entry > Restrict mode hash table\n- Journal Entry > Secured: The entry is secured with an inalterable hash.\n- Journal Entry > Show delivery date\n- Journal Entry > Needed terms dirty\n- Journal Entry > Delivery Address: The delivery address will be used in the computation of the fiscal position.\n- Journal Entry > Recipient Bank: Bank Account Number to which the invoice will be paid. A Company bank account if this is a Customer Invoice or Vendor Credit Note, otherwise a Partner bank account number.\n- Journal Entry > Fiscal Position: Fiscal positions are used to adapt taxes and accounts for particular customers or sales orders/invoices. The default value comes from the customer.\n- Journal Entry > Payment Reference: The payment reference to set on journal items.\n- Journal Entry > Display QR-code\n- Journal Entry > Payment QR-code: Type of QR-code to be generated for the payment of this invoice, when printing it. If left blank, the first available and usable method will be used.\n- Journal Entry > Invoice has outstanding\n- Journal Entry > Currency Rate: Currency rate from company currency to document currency.\n- Journal Entry > Direction sign: Multiplicator depending on the document type, to convert a price into a balance\n- Journal Entry > Invoice Totals: Edit Tax amounts if you encounter rounding issues.\n- Journal Entry > Vendor Bill: Auto-complete from a past bill.\n- Journal Entry > Is manually modified\n- Journal Entry > Quick edit mode\n- Journal Entry > Total (Tax inc.): Use this field to encode the total amount of the invoice. Odoo will automatically create one invoice line with default values to match it.\n- Journal Entry > Is move sent: It indicates that the invoice/payment has been sent or the PDF has been generated.\n- Journal Entry > Is being sent: Is the move being sent asynchronously\n- Journal Entry > Sent Options: Sent; Not Sent.\n- Journal Entry > Origin: The document(s) that generated the invoice.\n- Journal Entry > Incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.\n- Journal Entry > Cash Rounding Method: Defines the smallest coinage of the currency that can be used to pay by cash.\n- Journal Entry > Bank partner id: Technical field to get the domain on the bank\n- Journal Entry > Display inactive currency warning\n- Journal Entry > Has reconciled entries\n- Journal Entry > Show reset to draft button\n- Journal Entry > Need cancel request\n- Journal Entry > Has Fiscal Position Changed\n- Journal Entry > Show payment term details\n- Journal Entry > Show discount details\n- Journal Item > Company Storno Accounting: Utility field to express whether the journal item is subject to storno accounting\n- Journal Item > Cumulated Balance: Cumulated balance depending on the domain and the order chosen in the view.\n- Journal Item > Currency rate: Currency rate from company currency to document currency.\n- Journal Item > Amount in Currency: The amount expressed in an optional other currency if it is a multi-currency entry.\n- Journal Item > Is same currency\n- Journal Item > Is imported\n- Journal Item > Originator Payment: The payment that created this entry\n- Journal Item > Originator Statement Line: The statement line that created this entry\n- Journal Item > Statement id: The bank statement used for bank reconciliation\n- Journal Item > Originator Tax: Indicates that this journal item is a tax line\n- Journal Item > Originator Tax Distribution Line: Tax distribution line that caused the creation of this move line, if any\n- Journal Item > Tags: Tags assigned to this line by the tax creating it, if any. It determines its impact on financial reports.\n- Journal Item > Invert Tags\n- Journal Item > Residual Amount: The residual amount on a journal item expressed in the company currency.\n- Journal Item > Residual Amount in Currency: The residual amount on a journal item expressed in its currency (possibly not the company currency).\n- Journal Item > Reconciled\n- Journal Item > Matched Debits: Debit journal items that are matched with this journal item.\n- Journal Item > Matched Credits: Credit journal items that are matched with this journal item.\n- Journal Item > Matching #: Matching number for this line, 'P' if it is only partially reconcile, or the name of the full reconcile if it exists.\n- Journal Item > Account Reconcile\n- Journal Item > Display type Options: Product; Cost of Goods Sold; Tax; Discount; Rounding; Payment Term; Section; Note; Early Payment Discount.\n- Journal Item > Quantity: The optional quantity expressed by this line, eg: number of product sold. The quantity is not a legal requirement but is very useful for some reports.\n- Journal Item > Due Date: This field is used for payable and receivable journal entries. You can put the limit date for the payment of this line.\n- Journal Item > Epd dirty\n- Journal Item > Discount allocation dirty\n- Journal Item > Discount Date: Last date at which the discounted amount must be paid in order for the Early Payment Discount to be granted\n- Journal Item > Is refund\n- Account Move Reversal > Journal: If empty, uses the journal of the journal entry to be reversed.\n- Account Move Send Wizard > Display attachments widget\n- Account Move Send Wizard > Display pdf report id\n- Account Move Send Wizard > Is download only\n- Partial Reconcile > Company Currency: Utility field to express amount currency\n- Partial Reconcile > Amount: Always positive amount concerned by this matching expressed in the company currency.\n- Partial Reconcile > Debit amount currency: Always positive amount concerned by this matching expressed in the debit line foreign currency.\n- Partial Reconcile > Credit amount currency: Always positive amount concerned by this matching expressed in the credit line foreign currency.\n- Payments > State Options: Draft; In Process; Paid; Canceled; Rejected.\n- Payments > Is Reconciled\n- Payments > Is Matched With a Bank Statement\n- Payments > Is Sent\n- Payments > Paired internal transfer payment id: When an internal transfer is posted, a paired payment is created. They are cross referenced through this field\n- Payments > Payment Method: Manual: Pay or Get paid by any method outside of Odoo. Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online. Check: Pay bills by check and print it from Odoo. Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary. SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary. SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n- Payments > Payment Type Options: Send; Receive.\n- Payments > Partner type Options: Customer; Vendor.\n- Payments > Payment Reference: Reference of the document used to issue this payment. Eg. check number, file name, etc.\n- Payments > Reconciled Invoices: Invoices whose journal items have been reconciled with these payments.\n- Payments > Reconciled invoices type Options: Credit Note; Invoice.\n- Payments > Reconciled Bills: Invoices whose journal items have been reconciled with these payments.\n- Payments > Reconciled Statement Lines: Statements lines matched to this payment\n- Payments > Need cancel request\n- Payments > Show partner bank account\n- Payments > Require partner bank account\n- Payments > Amount signed: Negative value of amount field if payment_type is outbound\n- Payment Methods > Payment type Options: Inbound; Outbound.\n- Pay > Hide writeoff section\n- Pay > Group Payments: Only one payment will be created by partner (bank), instead of one per bill.\n- Pay > Early payment discount mode\n- Pay > Installments mode Options: Next Installment; Overdue Amount; Before Next Payment Date; Full Amount.\n- Pay > Payment Type Options: Send Money; Receive Money.\n- Pay > Partner type Options: Customer; Vendor.\n- Pay > Can edit wizard\n- Pay > Can group payments\n- Pay > Payment Method: Manual: Pay or Get paid by any method outside of Odoo. Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online. Check: Pay bills by check and print it from Odoo. Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary. SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary. SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n- Pay > Payment Difference Handling Options: Keep open; Mark as fully paid.\n- Pay > Journal Item Label: Change label of the counterpart that will hold the payment difference\n- Pay > Writeoff is exchange account\n- Pay > Show payment difference\n- Pay > Show partner bank account\n- Pay > Require partner bank account\n- Pay > Is register payment on draft\n- Payment Terms > Show installment dates\n- Payment Terms > Example invalid\n- Payment Terms > Discount %: Early Payment Discount granted for this payment term\n- Payment Terms > Discount Days: Number of days before the early payment proposition expires\n- Payment Terms > Cash Discount Tax Reduction Options: On early payment; Never; Always (upon invoice).\n- Payment Terms > Early Discount\n- Payment Terms Line > Value: Select here the kind of valuation related to this payment terms line. Options: Percent; Fixed.\n- Payment Terms Line > Due: For percent enter a ratio between 0-100.\n- Payment Terms Line > Delay type Options: Days after invoice date; Days after end of month; Days after end of next month; Days end of month on the.\n- Payment Terms Line > Display days next month\n- Preset to create journal entries during a invoices and payments matching > Type Options: Button to generate counterpart entry; Rule to suggest counterpart entry; Rule to match invoices/bills.\n- Preset to create journal entries during a invoices and payments matching > Auto-validate: Validate the statement line automatically (reconciliation based on your rule).\n- Preset to create journal entries during a invoices and payments matching > To Check: This matching rule is used when the user is not certain of all the information of the counterpart.\n- Preset to create journal entries during a invoices and payments matching > Matching order Options: Oldest first; Newest first.\n- Preset to create journal entries during a invoices and payments matching > Counterpart Type Options: Journal Entry; Customer Invoices; Vendor Bills.\n- Preset to create journal entries during a invoices and payments matching > Match text location label: Search in the Statement's Label to find the Invoice/Payment's reference\n- Preset to create journal entries during a invoices and payments matching > Match text location note: Search in the Statement's Note to find the Invoice/Payment's reference\n- Preset to create journal entries during a invoices and payments matching > Match text location reference: Search in the Statement's Reference to find the Invoice/Payment's reference\n- Preset to create journal entries during a invoices and payments matching > Journals Availability: The reconciliation model will only be available from the selected journals.\n- Preset to create journal entries during a invoices and payments matching > Amount Type: The reconciliation model will only be applied to the selected transaction type: * Amount Received: Only applied when receiving an amount. * Amount Paid: Only applied when paying an amount. * Amount Paid/Received: Applied in both cases. Options: Received; Paid; Paid/Received.\n- Preset to create journal entries during a invoices and payments matching > Amount Condition: The reconciliation model will only be applied when the amount being lower than, greater than or between specified amount(s). Options: Is Lower Than; Is Greater Than; Is Between.\n- Preset to create journal entries during a invoices and payments matching > Label: The reconciliation model will only be applied when the label: * Contains: The proposition label must contains this string (case insensitive). * Not Contains: Negation of \"Contains\". * Match Regex: Define your own regular expression. Options: Contains; Not Contains; Match Regex.\n- Preset to create journal entries during a invoices and payments matching > Note: The reconciliation model will only be applied when the note: * Contains: The proposition note must contains this string (case insensitive). * Not Contains: Negation of \"Contains\". * Match Regex: Define your own regular expression. Options: Contains; Not Contains; Match Regex.\n- Preset to create journal entries during a invoices and payments matching > Transaction Type: The reconciliation model will only be applied when the transaction type: * Contains: The proposition transaction type must contains this string (case insensitive). * Not Contains: Negation of \"Contains\". * Match Regex: Define your own regular expression. Options: Contains; Not Contains; Match Regex.\n- Preset to create journal entries during a invoices and payments matching > Same Currency: Restrict to propositions having the same currency as the statement line.\n- Preset to create journal entries during a invoices and payments matching > Payment Tolerance: Difference accepted in case of underpayment.\n- Preset to create journal entries during a invoices and payments matching > Gap: The sum of total residual amount propositions matches the statement line amount under this amount/percentage.\n- Preset to create journal entries during a invoices and payments matching > Payment tolerance type: The sum of total residual amount propositions and the statement line amount allowed gap type. Options: in percentage; in amount.\n- Preset to create journal entries during a invoices and payments matching > Partner is Set: The reconciliation model will only be applied when a customer/vendor is set.\n- Preset to create journal entries during a invoices and payments matching > Matching partners: The reconciliation model will only be applied to the selected customers/vendors.\n- Preset to create journal entries during a invoices and payments matching > Matching categories: The reconciliation model will only be applied to the selected customer/vendor categories.\n- Preset to create journal entries during a invoices and payments matching > Partner Mapping Lines: The mapping uses regular expressions. - To Match the text at the beginning of the line (in label or notes), simply fill in your text. - To Match the text anywhere (in label or notes), put your text between .* e.g: .*N°48748 abc123.*\n- Preset to create journal entries during a invoices and payments matching > Search Months Limit: Number of months in the past to consider entries from when applying this model.\n- Preset to create journal entries during a invoices and payments matching > Decimal separator: Every character that is nor a digit nor this separator will be removed from the matching string\n- Preset to create journal entries during a invoices and payments matching > Show decimal separator\n- Rules for the reconciliation model > Allow payment tolerance\n- Rules for the reconciliation model > Amount type Options: Fixed; Percentage of balance; Percentage of statement line; From label.\n- Rules for the reconciliation model > Show force tax included\n- Rules for the reconciliation model > Tax Included in Price: Force the tax to be managed as a price included tax.\n- Rules for the reconciliation model > Amount: Value for the amount of the writeoff line * Percentage: Percentage of the balance, between 0 and 100. * Fixed: The fixed value of the writeoff. The amount will count as a debit if it is negative, as a credit if it is positive. * From Label: There is no need for regex delimiter, only the regex is needed. For instance if you want to extract the amount from R:9672938 10/07 AX 9415126318 T:5L:NA BRT: 3358,07 C: You could enter BRT: ([\\d,]+)\n- Accounting Report > Root Report: The report this report is a variant of.\n- Accounting Report > Composite Report: Create a structured report with multiple sections for convenient navigation and simultaneous printing.\n- Accounting Report > Only Tax Exigible Lines\n- Accounting Report > Availability Options: Country Matches; Chart of Accounts Matches; Always.\n- Accounting Report > Search Bar\n- Accounting Report > Integer Rounding Options: Nearest; Up; Down.\n- Accounting Report > Default Opening Options: This Year; This Quarter; This Month; Today; Last Month; Last Quarter; Last Year; This Tax Period; Last Tax Period.\n- Accounting Report > Currency Translation Options: Use the most recent rate at the date of the report; Use CTA.\n- Accounting Report > Multi-Company Options: Disabled; Use Company Selector; Use Tax Units.\n- Accounting Report > Date Range\n- Accounting Report > Draft Entries\n- Accounting Report > Unreconciled Entries\n- Accounting Report > Unfold All\n- Accounting Report > Hide lines at 0 Options: Enabled by Default; Optional; Never.\n- Accounting Report > Period Comparison\n- Accounting Report > Growth Comparison\n- Accounting Report > Journals\n- Accounting Report > Analytic Filter\n- Accounting Report > Account Groups Options: Enabled by Default; Optional; Never.\n- Accounting Report > Account Types Options: Payable and receivable; Payable; Receivable; Disabled.\n- Accounting Report > Partners\n- Accounting Report > Filter Multivat\n- Accounting Report > Favorite Filters: If activated, user-defined filters on journal items can be selected on this report\n- Accounting Report > Budgets\n- Accounting Report Column > Sortable\n- Accounting Report Column > Blank if Zero: When checked, 0 values will not show in this column.\n- Accounting Report Expression > Computation Engine Options: Odoo Domain; Tax Tags; Aggregate Other Formulas; Prefix of Account Codes; External Value; Custom Python Function.\n- Accounting Report Expression > Date Scope Options: From the very start; From the start of the fiscal year; At the beginning of the fiscal year; At the beginning of the period; Strictly on the given dates; From previous tax period.\n- Accounting Report Expression > Is Growth Good when Positive\n- Accounting Report Expression > Blank if Zero: When checked, 0 values will not show when displaying this expression's value.\n- Accounting Report Expression > Auditable\n- Accounting Report Expression > Carry Over To: Formula in the form line_code.expression_label. This allows setting the target of the carryover for this expression (on a _carryover_*-labeled expression), in case it is different from the parent line.\n- Accounting Report External Value > Fiscal position: The foreign fiscal position for which this external value is made.\n- Accounting Report Line > Group By: Comma-separated list of fields from account.move.line (Journal Item). When set, this line will generate sublines grouped by those keys.\n- Accounting Report Line > User Group By: Comma-separated list of fields from account.move.line (Journal Item). When set, this line will generate sublines grouped by those keys.\n- Accounting Report Line > Code: Unique identifier for this line.\n- Accounting Report Line > Foldable: By default, we always unfold the lines that can be. If this is checked, the line won't be unfolded by default, and a folding button will be displayed.\n- Accounting Report Line > Print On New Page: When checked this line and everything after it will be printed on a new page.\n- Accounting Report Line > Action: Setting this field will turn the line into a link, executing the action when clicked.\n- Accounting Report Line > Hide if Zero: This line and its children will be hidden when all of their columns are 0.\n- Accounting Report Line > Domain Formula Shortcut: Internal field to shorten expression_ids creation for the domain engine\n- Accounting Report Line > Account Codes Formula Shortcut: Internal field to shorten expression_ids creation for the account_codes engine\n- Accounting Report Line > Aggregation Formula Shortcut: Internal field to shorten expression_ids creation for the aggregation engine\n- Accounting Report Line > External Formula Shortcut: Internal field to shorten expression_ids creation for the external engine\n- Accounting Report Line > Horizontal Split Side Options: Left; Right.\n- Accounting Report Line > Tax Tags Formula Shortcut: Internal field to shorten expression_ids creation for the tax_tags engine\n- Remake the sequence of Journal Entries. > First date: Date (inclusive) from which the numbers are resequenced.\n- Remake the sequence of Journal Entries. > End date: Date (inclusive) to which the numbers are resequenced. If not set, all Journal Entries up to the end of the period are resequenced.\n- Remake the sequence of Journal Entries. > Ordering Options: Keep current order; Reorder by accounting date.\n- Secure Journal Entries > Hash All Entries: The selected Date\n- Secure Journal Entries > Max Hash Date: Highest Date such that all posted journal entries prior to (including) the date are secured. Only journal entries after the hard lock date are considered.\n- Secure Journal Entries > Unreconciled bank statement line ids: All unreconciled bank statement lines before the selected date.\n- Secure Journal Entries > Not hashable unlocked move ids: All unhashable moves before the selected date that are not protected by the Hard Lock Date\n- Secure Journal Entries > Move to hash ids: All moves that will be hashed\n- Bank setup manual config > New journal name: Will be used to name the Journal related to this bank account\n- Tax > Name searchable: This dummy field lets us use another search method on the field 'name'.This allows more freedom on how to search the 'name' compared to 'filter_domain'.See '_search_name' and '_parse_name_search' for why this is not possible with 'filter_domain'.\n- Tax > Tax Type: Determines where the tax is selectable. Note: 'None' means a tax can't be used by itself, however it can still be used in a group. 'adjustment' is used to perform tax adjustment.\n- Tax > Tax Scope Options: Services; Goods.\n- Tax > Tax Computation: - Group of Taxes: The tax is a set of sub taxes. - Fixed: The tax amount stays the same whatever the price. - Percentage: The tax amount is a % of the price: e.g 100 * (1 + 10%) = 110 (not price included) e.g 110 / (1 + 10%) = 100 (price included) - Percentage Tax Included: The tax amount is a division of the price: e.g 180 / (1 - 10%) = 200 (not price included) e.g 200 * (1 - 10%) = 180 (price included) Options: Group of Taxes; Fixed; Percentage; Percentage Tax Included.\n- Tax > Price include: Determines whether the price you use on the product and invoices includes this tax.\n- Tax > Included in Price: Overrides the Company's default on whether the price you use on the product and invoices includes this tax. Options: Tax Included; Tax Excluded.\n- Tax > Affect Base of Subsequent Taxes: If set, taxes with a higher sequence than this one will be affected by it, provided they accept it.\n- Tax > Base Affected by Previous Taxes: If set, taxes with a lower sequence might affect this one, provided they try to do it.\n- Tax > Include in Analytic Cost: If set, the amount computed by this tax will be assigned to the same analytic account as the invoice line (if any)\n- Tax > Hide Use Cash Basis Option\n- Tax > Tax Exigibility: Based on Invoice: the tax is due as soon as the invoice is validated. Based on Payment: the tax is due as soon as the payment of the invoice is received. Options: Based on Invoice; Based on Payment.\n- Tax > Cash Basis Transition Account: Account used to transition the tax amount for cash basis taxes. It will contain the tax amount as long as the original invoice has not been reconciled ; at reconciliation, this amount cancelled on this account and put on the regular tax account.\n- Tax > Distribution for Invoices: Distribution when the tax is used on an invoice\n- Tax > Distribution for Refund Invoices: Distribution when the tax is used on a refund\n- Tax > Country: The country for which this tax is applicable.\n- Tax > Tax used\n- Tax > Legal Notes: Legal mentions that have to be printed on the invoices.\n- Tax > Has negative factor\n- Tax Group > Tax Payable Account: Tax current account used as a counterpart to the Tax Closing Entry when in favor of the authorities.\n- Tax Group > Tax Receivable Account: Tax current account used as a counterpart to the Tax Closing Entry when in favor of the company.\n- Tax Group > Tax Advance Account: Downpayments posted on this account will be considered by the Tax Closing Entry.\n- Tax Group > Country: The country for which this tax group is applicable.\n- Tax Group > Preceding Subtotal: If set, this value will be used on documents as the label of a subtotal excluding this tax group before displaying it. If not set, the tax group will be displayed after the 'Untaxed amount' subtotal.\n- Tax Repartition Line > %: Factor to apply on the account move lines generated from this distribution line, in percents\n- Tax Repartition Line > Factor Ratio: Factor to apply on the account move lines generated from this distribution line\n- Tax Repartition Line > Based On: Base on which the factor will be applied. Options: Base; of tax.\n- Tax Repartition Line > Related to Options: Invoice; Refund.\n- Tax Repartition Line > Account: Account on which to post the tax amount\n- Tax Repartition Line > Tax Closing Entry\n- Tax Repartition Line > tag domain: Dynamic domain used for the tag that can be set on tax\n- Company Document Layout > From invoice\n- Company Document Layout > Qr code\n- Digest > Revenue\n- Report Action > Invoice report\n- Message > Audit Log Activated\n- Product Category > Income Account: This account will be used when validating a customer invoice.\n- Product Category > Expense Account: The expense is accounted for when a vendor bill is validated, except in anglo-saxon accounting with perpetual inventory valuation in which case the expense (Cost of Goods Sold account) is recognized at the customer invoice validation.\n- Product > Sales Taxes: Default taxes used when selling the product\n- Product > Purchase Taxes: Default taxes used when buying the product\n- Product > Income Account: Keep this field empty to use the default value from the product category.\n- Product > Expense Account: Keep this field empty to use the default value from the product category. If anglo-saxon accounting with automated valuation method is configured, the expense account on the product category will be used.\n- Product > Account Tags: Tags to be set on the base and tax journal items created for this product.\n- Companies > Global Lock Date: Any entry up to and including that date will be postponed to a later time, in accordance with its journal's sequence.\n- Companies > Tax Return Lock Date: Any entry with taxes up to and including that date will be postponed to a later time, in accordance with its journal's sequence. The tax lock date is automatically set when the tax closing entry is posted.\n- Companies > Sales Lock Date: Any sales entry prior to and including this date will be postponed to a later date, in accordance with its journal's sequence.\n- Companies > Purchase Lock date: Any purchase entry prior to and including this date will be postponed to a later date, in accordance with its journal's sequence.\n- Companies > Hard Lock Date: Any entry up to and including that date will be postponed to a later time, in accordance with its journal sequence. This lock date is irreversible and does not allow any exception.\n- Companies > Inter-Banks Transfer Account: Intermediary account used when moving money from a liquidity account to another\n- Companies > Expects a Chart of Accounts\n- Companies > Tax Calculation Rounding Method Options: Round per Line; Round Globally.\n- Companies > Use anglo-saxon accounting\n- Companies > Default incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.\n- Companies > Display QR-code on invoices\n- Companies > Total amount of invoice in letters\n- Companies > Taxes in company currency\n- Companies > Sales Credit Limit: Enable the use of credit limit on partners.\n- Companies > Opening Journal Entry: The journal entry containing the initial balance of all this company's accounts.\n- Companies > Opening Journal: Journal where the opening entry of this company's accounting has been posted.\n- Companies > Opening Entry: That is the date of the opening entry.\n- Companies > Terms & Conditions format Options: Add a Note; Add a link to a Web Page.\n- Companies > Expense accrual account id: Account used to move the period of an expense\n- Companies > Revenue accrual account id: Account used to move the period of a revenue\n- Companies > Automatic entry default journal id: Journal used by default for moving the period of an entry\n- Companies > Fiscal Country: The country to use the tax reports from for this company\n- Companies > l10n-used countries: Technical field containing the countries for which this company is using tax-related features(hence the ones for which l10n modules need to show tax-related fields).\n- Companies > Use Cash Basis\n- Companies > Base Tax Received Account: Account that will be set on lines created in cash basis journal entry and used to keep track of the tax base amount.\n- Companies > Storno accounting\n- Companies > Foreign VAT countries: Countries for which the company has a VAT number\n- Companies > Quick encoding Options: Customer Invoices; Vendor Bills; Customer Invoices and Vendor Bills.\n- Companies > Audit Trail\n- Companies > Auto-validate bills\n- Companies > Default Sales Price Include: Default on whether the sales price used on the product and invoices with this Company includes its taxes. Options: Tax Included; Tax Excluded.\n- Currency > Display Rounding Warning: The warning informs a rounding factor change might be dangerous on res.currency's form view.\n- Contact > Total Receivable: Total amount this customer owes you.\n- Contact > Credit Limit: Credit limit specific to this partner.\n- Contact > Partner Limit: Set a value greater than 0.0 to activate a credit limit check\n- Contact > Show credit limit\n- Contact > Days Sales Outstanding (DSO): [(Total Receivable/Total Revenue) * number of days since the first invoice] for this customer\n- Contact > Total Payable: Total amount you have to pay to this vendor.\n- Contact > Account Payable: This account will be used instead of the default one as the payable account for the current partner\n- Contact > Account Receivable: This account will be used instead of the default one as the receivable account for the current partner\n- Contact > Fiscal Position: The fiscal position determines the taxes/accounts used for this contact.\n- Contact > Customer Payment Terms: This payment term will be used instead of the default one for sales orders and customer invoices\n- Contact > Vendor Payment Terms: This payment term will be used instead of the default one for purchase orders and vendor bills\n- Contact > Degree of trust you have in this debtor Options: Good Debtor; Normal Debtor; Bad Debtor.\n- Contact > Ignore abnormal invoice date\n- Contact > Ignore abnormal invoice amount\n- Contact > Invoice sending Options: Download; by Email.\n- Contact > Display invoice edi format\n- Contact > Display invoice template pdf report id\n- Contact > Auto-post bills: Automatically post bills for this trusted partner Options: Always; Ask after 3 validations without edits; Never.\n- Contact > Is coa installed\n- Contact > Property outbound payment method line id: Preferred payment method when buying from this vendor. This will be set by default on all outgoing payments created for this vendor\n- Contact > Property inbound payment method line id: Preferred payment method when selling to this customer. This will be set by default on all incoming payments created for this customer\n- Bank Accounts > Account Journal: The accounting journal corresponding to this bank account.\n- Bank Accounts > Has iban warning: Technical field used to display a warning if the IBAN country is different than the holder country.\n- Bank Accounts > Has money transfer warning: Technical field used to display a warning if the account is a transfer service account.\n- Bank Accounts > User has group validate bank account\n- Bank Accounts > Allow out payment: Sending fake invoices with a fraudulent account number is a common phishing practice. To protect yourself, always verify new bank account numbers, preferably by calling the vendor, as phishing usually happens when their emails are compromised. Once verified, you can activate the ability to send money.\n- Bank Accounts > Lock trust fields\n- Validate Account Move > Force: Entries in the future are set to be auto-posted by default. Check this checkbox to post them now.\n- Validate Account Move > Display force post\n- Validate Account Move > Is entries\n- Validate Account Move > Ignore abnormal date\n- Validate Account Move > Ignore abnormal amount\n\n## USAGE\nMenus of this module:\n- Invoicing\n- Dashboard\n- Customers\n- Payments\n- Products\n- Vendors\n- Accounting\n- Analytic Items\n- Reporting\n- Partner Reports\n- Management\n- Invoice Analysis\n- Analytic Report\n- Statement Reports\n- Configuration\n- Settings\n- Banks\n- Currencies\n- Multi-Ledger\n- Online Payments\n- Analytic Accounting\n- Analytic Distribution Models\n- Analytic Plans\n- Secure Entries\n- Audit Trail\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Has accounting entries\n- Currency: Main currency of the company.\n- Currency Exchange Journal: The accounting journal where automatic exchange differences will be registered\n- Gain Exchange Rate Account\n- Loss Exchange Rate Account\n- Company has a chart of accounts\n- Fiscal Localization: Taxes, fiscal positions, chart of accounts & legal statements for your country\n- Default Sale Tax: Default taxes applied when creating new products.\n- Default Purchase Tax\n- Default Sales Price Include: Default on whether the sales price used on the product and invoices with this Company includes its taxes.\n- Tax calculation rounding method: How total tax amount is computed in orders and invoices\n- Bank Suspense: Bank Transactions are posted immediately after import or synchronization. Their counterparty is the bank suspense account. Reconciliation replaces the latter by the definitive account(s).\n- Internal Transfer: Intermediary account used when moving from a liquidity account to another.\n- Warnings in Invoices: Get warnings when invoicing specific customers\n- Cash Rounding: Define the smallest coinage of the currency used to pay by cash\n- Sale Receipt: Activate to create sale receipt\n- Purchase Receipt: Activate to create purchase receipt\n- Cash Basis: Based on Invoice: the tax is due as soon as the invoice is validated. Based on Payment: the tax is due as soon as the payment of the invoice is received.\n- Tax Cash Basis Journal\n- Base Tax Received Account: Account that will be set on lines created in cash basis journal entry and used to keep track of the tax base amount.\n- Fiscal Country Code: The country to use the tax reports from for this company\n- Display SEPA QR-code: Add a payment QR-code to your invoices\n- Default incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.\n- Terms & Conditions\n- Terms & Conditions as a Web page\n- Terms & Conditions format\n- Total amount of invoice in letters: Display the total amount of an invoice in letters\n- Taxes in company currency: Taxes are also displayed in local currency on invoices\n- Display preview button\n- Default Terms & Conditions: Add your terms & conditions at the bottom of invoices/orders/quotations\n- Sales Credit Limit: Enable the use of credit limit on partners.\n- Default Credit Limit: This is the default credit limit that will be used on partners that do not have a specific limit on them.\n- Code\n- Storno accounting: Use Storno accounting\n- Customer Addresses: Select specific invoice and delivery addresses\n- Quick encoding\n- Early Discount Loss: Account for the difference amount after the expense discount has been granted\n- Early Discount Gain: Account for the difference amount after the income discount has been granted\n- Vendor Bills Discounts Account\n- Customer Invoices Discounts Account\n- PEPPOL eligible\n- Audit Trail: Activate Audit Trail\n- Auto-post bills: Automatically post bills for this trusted partner",
+  "output": {
+    "functions": [
+      {
+        "name": "Manage customer invoices and vendor bills",
+        "description": "Create, validate, and track customer invoices and vendor bills with automatic journal item generation and accounting status tracking.",
+        "evidence": "The specific and easy-to-use Invoicing system in Odoo allows you to keep track of your accounting, even when you are not an accountant.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Journal Entry",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "Journal Item",
+            "odoo_model": "account.move.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Type",
+            "odoo_model": "account.move",
+            "odoo_field": "move_type"
+          },
+          {
+            "mention": "Status",
+            "odoo_model": "account.move",
+            "odoo_field": "state"
+          },
+          {
+            "mention": "Total (Tax inc.)",
+            "odoo_model": "account.move",
+            "odoo_field": null
+          },
+          {
+            "mention": "Quick edit mode",
+            "odoo_model": "account.move",
+            "odoo_field": "quick_edit_mode"
+          },
+          {
+            "mention": "Vendor Bill",
+            "odoo_model": "account.move",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Register and reconcile customer and vendor payments",
+        "description": "Register incoming and outgoing payments against invoices and bills with options to group payments and handle payment differences.",
+        "evidence": "This module also offers you an easy method of registering payments, without having to encode complete abstracts of account.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Payments",
+            "odoo_model": "account.payment"
+          },
+          {
+            "mention": "Pay",
+            "odoo_model": "account.payment.register"
+          },
+          {
+            "mention": "Payment Methods",
+            "odoo_model": "account.payment.method"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Group Payments",
+            "odoo_model": "account.payment.register",
+            "odoo_field": "group_payment"
+          },
+          {
+            "mention": "Payment Difference Handling",
+            "odoo_model": "account.payment.register",
+            "odoo_field": "payment_difference_handling"
+          },
+          {
+            "mention": "Payment Method",
+            "odoo_model": "account.payment",
+            "odoo_field": "payment_method_line_id"
+          },
+          {
+            "mention": "Payment Type",
+            "odoo_model": "account.payment",
+            "odoo_field": "payment_type"
+          },
+          {
+            "mention": "Partner type",
+            "odoo_model": "account.payment",
+            "odoo_field": "partner_type"
+          }
+        ]
+      },
+      {
+        "name": "Automate bank reconciliation with matching models",
+        "description": "Automatically match bank statement lines to invoices, bills, or counterpart accounts using configurable reconciliation rules and text matching.",
+        "evidence": "Preset to create journal entries during a invoices and payments matching > Auto-validate: Validate the statement line automatically (reconciliation based on your rule).",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Preset to create journal entries during a invoices and payments matching",
+            "odoo_model": "account.reconcile.model"
+          },
+          {
+            "mention": "Rules for the reconciliation model",
+            "odoo_model": "account.reconcile.model.line"
+          },
+          {
+            "mention": "Bank Statement",
+            "odoo_model": "account.bank.statement"
+          },
+          {
+            "mention": "Bank Statement Line",
+            "odoo_model": "account.bank.statement.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Auto-validate",
+            "odoo_model": "account.reconcile.model",
+            "odoo_field": "auto_reconcile"
+          },
+          {
+            "mention": "Matching order",
+            "odoo_model": "account.reconcile.model",
+            "odoo_field": "matching_order"
+          },
+          {
+            "mention": "Amount Condition",
+            "odoo_model": "account.reconcile.model",
+            "odoo_field": "match_amount"
+          },
+          {
+            "mention": "Payment Tolerance",
+            "odoo_model": "account.reconcile.model",
+            "odoo_field": null
+          },
+          {
+            "mention": "Partner Mapping Lines",
+            "odoo_model": "account.reconcile.model",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Map taxes and accounts via fiscal positions",
+        "description": "Automatically map taxes and destination accounts on transactions based on partner location, VAT registration, or delivery country.",
+        "evidence": "Fiscal Position > Detect Automatically: Apply tax & account mappings on invoices automatically if the matching criterias (VAT/Country) are met.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Fiscal Position",
+            "odoo_model": "account.fiscal.position"
+          },
+          {
+            "mention": "Tax Mapping of Fiscal Position",
+            "odoo_model": "account.fiscal.position.tax"
+          },
+          {
+            "mention": "Accounts Mapping of Fiscal Position",
+            "odoo_model": "account.fiscal.position.account"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Detect Automatically",
+            "odoo_model": "account.fiscal.position",
+            "odoo_field": "auto_apply"
+          },
+          {
+            "mention": "VAT required",
+            "odoo_model": "account.fiscal.position",
+            "odoo_field": "vat_required"
+          },
+          {
+            "mention": "Country",
+            "odoo_model": "account.fiscal.position",
+            "odoo_field": "country_id"
+          },
+          {
+            "mention": "Country Group",
+            "odoo_model": "account.fiscal.position",
+            "odoo_field": "country_group_id"
+          },
+          {
+            "mention": "Foreign Tax ID",
+            "odoo_model": "account.fiscal.position",
+            "odoo_field": "foreign_vat"
+          }
+        ]
+      },
+      {
+        "name": "Manage taxes and cash basis accounting",
+        "description": "Configure tax calculation methods, repartition lines, and cash basis accounting where tax becomes due upon invoice payment.",
+        "evidence": "Tax > Tax Exigibility: Based on Invoice: the tax is due as soon as the invoice is validated. Based on Payment: the tax is due as soon as the payment of the invoice is received.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Tax",
+            "odoo_model": "account.tax"
+          },
+          {
+            "mention": "Tax Group",
+            "odoo_model": "account.tax.group"
+          },
+          {
+            "mention": "Tax Repartition Line",
+            "odoo_model": "account.tax.repartition.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Tax Exigibility",
+            "odoo_model": "account.tax",
+            "odoo_field": "tax_exigibility"
+          },
+          {
+            "mention": "Cash Basis Transition Account",
+            "odoo_model": "account.tax",
+            "odoo_field": "cash_basis_transition_account_id"
+          },
+          {
+            "mention": "Tax Calculation Rounding Method",
+            "odoo_model": "res.company",
+            "odoo_field": "tax_calculation_rounding_method"
+          },
+          {
+            "mention": "Tax Scope",
+            "odoo_model": "account.tax",
+            "odoo_field": "type_tax_use"
+          },
+          {
+            "mention": "Tax Computation",
+            "odoo_model": "account.tax",
+            "odoo_field": "amount_type"
+          }
+        ]
+      },
+      {
+        "name": "Enforce accounting lock dates and exceptions",
+        "description": "Prevent modifications to closed financial periods by locking dates globally or by operational area with temporary exception tracking.",
+        "evidence": "Companies > Global Lock Date: Any entry up to and including that date will be postponed to a later time, in accordance with its journal's sequence.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Account Lock Exception",
+            "odoo_model": "account.lock_exception"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Global Lock Date",
+            "odoo_model": "res.company",
+            "odoo_field": "fiscalyear_lock_date"
+          },
+          {
+            "mention": "Tax Return Lock Date",
+            "odoo_model": "res.company",
+            "odoo_field": "tax_lock_date"
+          },
+          {
+            "mention": "Sales Lock Date",
+            "odoo_model": "res.company",
+            "odoo_field": "sale_lock_date"
+          },
+          {
+            "mention": "Purchase Lock date",
+            "odoo_model": "res.company",
+            "odoo_field": "purchase_lock_date"
+          },
+          {
+            "mention": "Hard Lock Date",
+            "odoo_model": "res.company",
+            "odoo_field": "hard_lock_date"
+          }
+        ]
+      },
+      {
+        "name": "Monitor customer credit limits and debtor risk",
+        "description": "Set and enforce partner credit limits, evaluate debtor trust degrees, and monitor days sales outstanding to control exposure.",
+        "evidence": "Sales Credit Limit: Enable the use of credit limit on partners.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Contact",
+            "odoo_model": "res.partner"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Sales Credit Limit",
+            "odoo_model": "res.company",
+            "odoo_field": "account_use_credit_limit"
+          },
+          {
+            "mention": "Default Credit Limit",
+            "odoo_model": "res.company",
+            "odoo_field": "account_default_credit_limit"
+          },
+          {
+            "mention": "Credit Limit",
+            "odoo_model": "res.partner",
+            "odoo_field": "credit_limit"
+          },
+          {
+            "mention": "Partner Limit",
+            "odoo_model": "res.partner",
+            "odoo_field": "use_partner_credit_limit"
+          },
+          {
+            "mention": "Degree of trust you have in this debtor",
+            "odoo_model": "res.partner",
+            "odoo_field": "trust"
+          },
+          {
+            "mention": "Days Sales Outstanding (DSO)",
+            "odoo_model": "res.partner",
+            "odoo_field": "days_sales_outstanding"
+          }
+        ]
+      },
+      {
+        "name": "Configure cash rounding on invoices",
+        "description": "Define cash rounding rules and precision strategies to round invoice totals to match the smallest physical currency denomination.",
+        "evidence": "Cash Rounding: Define the smallest coinage of the currency used to pay by cash",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Account Cash Rounding",
+            "odoo_model": "account.cash.rounding"
+          },
+          {
+            "mention": "Journal Entry",
+            "odoo_model": "account.move"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Rounding Precision",
+            "odoo_model": "account.cash.rounding",
+            "odoo_field": "rounding"
+          },
+          {
+            "mention": "Rounding Strategy",
+            "odoo_model": "account.cash.rounding",
+            "odoo_field": "strategy"
+          },
+          {
+            "mention": "Rounding Method",
+            "odoo_model": "account.cash.rounding",
+            "odoo_field": "rounding_method"
+          },
+          {
+            "mention": "Cash Rounding Method",
+            "odoo_model": "account.move",
+            "odoo_field": "invoice_cash_rounding_id"
+          }
+        ]
+      },
+      {
+        "name": "Manage payment terms and early payment discounts",
+        "description": "Structure payment schedules across multiple installments and grant early payment discounts with configurable tax reduction behavior.",
+        "evidence": "Payment Terms > Discount %: Early Payment Discount granted for this payment term",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Terms",
+            "odoo_model": "account.payment.term"
+          },
+          {
+            "mention": "Payment Terms Line",
+            "odoo_model": "account.payment.term.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Discount %",
+            "odoo_model": "account.payment.term",
+            "odoo_field": "discount_percentage"
+          },
+          {
+            "mention": "Discount Days",
+            "odoo_model": "account.payment.term",
+            "odoo_field": "discount_days"
+          },
+          {
+            "mention": "Cash Discount Tax Reduction",
+            "odoo_model": "account.payment.term",
+            "odoo_field": "early_pay_discount_computation"
+          },
+          {
+            "mention": "Early Discount",
+            "odoo_model": "account.payment.term",
+            "odoo_field": "early_discount"
+          },
+          {
+            "mention": "Delay type",
+            "odoo_model": "account.payment.term.line",
+            "odoo_field": "delay_type"
+          }
+        ]
+      },
+      {
+        "name": "Secure journal entries with hash integrity",
+        "description": "Secure posted journal entries using cryptographic hashing chains to guarantee data integrity and compliance with audit standards.",
+        "evidence": "Journal > Secure Posted Entries with Hash: If ticked, when an entry is posted, we retroactively hash all moves in the sequence from the entry back to the last hashed entry.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Secure Journal Entries",
+            "odoo_model": "account.secure.entries.wizard"
+          },
+          {
+            "mention": "Journal",
+            "odoo_model": "account.journal"
+          },
+          {
+            "mention": "Journal Entry",
+            "odoo_model": "account.move"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Secure Posted Entries with Hash",
+            "odoo_model": "account.journal",
+            "odoo_field": null
+          },
+          {
+            "mention": "Hash All Entries",
+            "odoo_model": "account.secure.entries.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Max Hash Date",
+            "odoo_model": "account.secure.entries.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Secured",
+            "odoo_model": "account.move",
+            "odoo_field": "inalterable_hash"
+          },
+          {
+            "mention": "Audit Trail",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Automate posting of recurring moves and bills",
+        "description": "Schedule recurring journal entries for automated posting and auto-validate vendor bills received from trusted partners.",
+        "evidence": "Auto-post bills: Automatically post bills for this trusted partner",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Autopost Bills Wizard",
+            "odoo_model": "account.autopost.bills.wizard"
+          },
+          {
+            "mention": "Journal Entry",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "Validate Account Move",
+            "odoo_model": "validate.account.move"
+          },
+          {
+            "mention": "Contact",
+            "odoo_model": "res.partner"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Auto-post bills",
+            "odoo_model": "res.partner",
+            "odoo_field": "autopost_bills"
+          },
+          {
+            "mention": "Auto-post",
+            "odoo_model": "account.move",
+            "odoo_field": "auto_post"
+          },
+          {
+            "mention": "Auto-post until",
+            "odoo_model": "account.move",
+            "odoo_field": "auto_post_until"
+          },
+          {
+            "mention": "Force",
+            "odoo_model": "validate.account.move",
+            "odoo_field": "force_post"
+          }
+        ]
+      },
+      {
+        "name": "Resequence journal entries",
+        "description": "Reorder and renumber sequential journal entries within a date range to eliminate gaps and ensure chronological sequencing.",
+        "evidence": "Remake the sequence of Journal Entries. > First date: Date (inclusive) from which the numbers are resequenced.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Remake the sequence of Journal Entries.",
+            "odoo_model": "account.resequence.wizard"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "First date",
+            "odoo_model": "account.resequence.wizard",
+            "odoo_field": "first_date"
+          },
+          {
+            "mention": "End date",
+            "odoo_model": "account.resequence.wizard",
+            "odoo_field": "end_date"
+          },
+          {
+            "mention": "Ordering",
+            "odoo_model": "account.resequence.wizard",
+            "odoo_field": "ordering"
+          }
+        ]
+      },
+      {
+        "name": "Create automatic accrual and transfer entries",
+        "description": "Generate adjustment entries for revenue or expense accruals and transfer balances between financial periods or accounts.",
+        "evidence": "Accrued Orders Wizard > Amount: Specify an arbitrary value that will be accrued on a default account for the entire order, regardless of the products on the different lines.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Accrued Orders Wizard",
+            "odoo_model": "account.accrued.orders.wizard"
+          },
+          {
+            "mention": "Create Automatic Entries",
+            "odoo_model": "account.automatic.entry.wizard"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Amount",
+            "odoo_model": "account.accrued.orders.wizard",
+            "odoo_field": "amount"
+          },
+          {
+            "mention": "Action",
+            "odoo_model": "account.automatic.entry.wizard",
+            "odoo_field": "action"
+          },
+          {
+            "mention": "Percentage",
+            "odoo_model": "account.automatic.entry.wizard",
+            "odoo_field": "percentage"
+          },
+          {
+            "mention": "Total amount",
+            "odoo_model": "account.automatic.entry.wizard",
+            "odoo_field": "total_amount"
+          },
+          {
+            "mention": "To",
+            "odoo_model": "account.automatic.entry.wizard",
+            "odoo_field": "destination_account_id"
+          }
+        ]
+      },
+      {
+        "name": "Generate customizable accounting reports",
+        "description": "Design structured multi-level financial reports with custom expressions, formula aggregates, and period comparisons.",
+        "evidence": "Accounting Report > Composite Report: Create a structured report with multiple sections for convenient navigation and simultaneous printing.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Accounting Report",
+            "odoo_model": "account.report"
+          },
+          {
+            "mention": "Accounting Report Line",
+            "odoo_model": "account.report.line"
+          },
+          {
+            "mention": "Accounting Report Expression",
+            "odoo_model": "account.report.expression"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Composite Report",
+            "odoo_model": "account.report",
+            "odoo_field": null
+          },
+          {
+            "mention": "Computation Engine",
+            "odoo_model": "account.report.expression",
+            "odoo_field": "engine"
+          },
+          {
+            "mention": "Date Scope",
+            "odoo_model": "account.report.expression",
+            "odoo_field": "date_scope"
+          },
+          {
+            "mention": "Foldable",
+            "odoo_model": "account.report.line",
+            "odoo_field": "foldable"
+          },
+          {
+            "mention": "Carry Over To",
+            "odoo_model": "account.report.expression",
+            "odoo_field": "carryover_target"
+          }
+        ]
+      }
+    ]
+  }
+}

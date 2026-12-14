@@ -1,0 +1,34 @@
+{
+  "module": "snailmail_account",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/snailmail_account",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Snail Mail - Account",
+    "summary": null,
+    "category": "Hidden/Tools",
+    "depends": [
+      "account",
+      "snailmail"
+    ],
+    "version": "0.1",
+    "description": "Allows users to send invoices by post"
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Options and rules this module adds (object > field: help):\n- Contact > Invoice sending method Options: by Post."
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 0,
+    "field_lines": 1,
+    "menus": 0,
+    "truncated": {},
+    "chars": 148
+  }
+}

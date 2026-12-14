@@ -1,0 +1,73 @@
+{
+  "module": "barcodes_gs1_nomenclature",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:52:41+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/barcodes_gs1_nomenclature",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "aa1c2da9e96bc5fd",
+  "input_text": "# Barcode - GS1 Nomenclature\n\n## SUMMARY\nParse barcodes according to the GS1-128 specifications\n\n## CONTEXT\nOptions and rules this module adds (object > field: help):\n- Barcode Nomenclature > Is GS1 Nomenclature: This Nomenclature use the GS1 specification, only GS1-128 encoding rules is accepted is this kind of nomenclature.\n- Barcode Nomenclature > FNC1 Separator: Alternative regex delimiter for the FNC1. The separator must not match the begin/end of any related rules pattern.\n- Barcode Rule > Encoding Options: GS1-128.\n- Barcode Rule > Type Options: Quantity; Location; Destination location; Lot number; Package; Best before Date; Expiration Date; Package Type; Pack Date.\n- Barcode Rule > Is gs1 nomenclature\n- Barcode Rule > GS1 Content Type: The GS1 content type defines what kind of data the rule will process the barcode as: * Date: the barcode will be converted into a Odoo datetime; * Measure: the barcode's value is related to a specific UoM; * Numeric Identifier: fixed length barcode following a specific encoding; * Alpha-Numeric Name: variable length barcode. Options: Date; Measure; Numeric Identifier; Alpha-Numeric Name.\n- Barcode Rule > Decimal: If True, use the last digit of AI to determine where the first decimal is",
+  "output": {
+    "functions": [
+      {
+        "name": "Parse barcodes according to GS1-128 specifications",
+        "description": "Configure GS1 barcode nomenclatures and barcode rules to parse GS1-128 barcodes into business data, supporting specific content types (dates, measures, numeric identifiers, alphanumeric names), decimal positions, and FNC1 separators.",
+        "evidence": "Parse barcodes according to the GS1-128 specifications",
+        "section": "SUMMARY",
+        "objects": [
+          {
+            "mention": "Barcode Nomenclature",
+            "odoo_model": "barcode.nomenclature"
+          },
+          {
+            "mention": "Barcode Rule",
+            "odoo_model": "barcode.rule"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Is GS1 Nomenclature",
+            "odoo_model": "barcode.nomenclature",
+            "odoo_field": "is_gs1_nomenclature"
+          },
+          {
+            "mention": "FNC1 Separator",
+            "odoo_model": "barcode.nomenclature",
+            "odoo_field": "gs1_separator_fnc1"
+          },
+          {
+            "mention": "Encoding Options",
+            "odoo_model": "barcode.rule",
+            "odoo_field": "encoding"
+          },
+          {
+            "mention": "Type Options",
+            "odoo_model": "barcode.rule",
+            "odoo_field": "type"
+          },
+          {
+            "mention": "Is gs1 nomenclature",
+            "odoo_model": "barcode.rule",
+            "odoo_field": "is_gs1_nomenclature"
+          },
+          {
+            "mention": "GS1 Content Type",
+            "odoo_model": "barcode.rule",
+            "odoo_field": "gs1_content_type"
+          },
+          {
+            "mention": "Decimal",
+            "odoo_model": "barcode.rule",
+            "odoo_field": "gs1_decimal_usage"
+          }
+        ]
+      }
+    ]
+  }
+}

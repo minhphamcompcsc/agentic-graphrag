@@ -1,0 +1,37 @@
+{
+  "module": "stock_sms",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/stock_sms",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:35+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Stock - SMS",
+    "summary": "Send text messages when final stock move",
+    "category": "Hidden",
+    "depends": [
+      "stock",
+      "sms"
+    ],
+    "version": "1.0",
+    "description": "Send text messages when final stock move"
+  },
+  "readme": {
+    "CONFIGURE": {
+      "text": "Settings an administrator can turn on:\n- SMS Validation with stock move\n- SMS Template: SMS sent to the customer once the order is delivered."
+    },
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Confirm Stock SMS (confirm.stock.sms)\n\nOptions and rules this module adds (object > field: help):\n- Companies > SMS Confirmation\n- Companies > SMS Template: SMS sent to the customer once the order is delivered.\n- Companies > Has received warning stock sms"
+    }
+  },
+  "stats": {
+    "settings": 2,
+    "models_defined": 1,
+    "field_lines": 3,
+    "menus": 0,
+    "truncated": {},
+    "chars": 479
+  }
+}

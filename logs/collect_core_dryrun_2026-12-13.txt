@@ -1,0 +1,25 @@
+corecol-v0.1: 21 standard modules (rule: footprint and business roots ['account', 'analytic', 'payment', 'product', 'sale', 'sales_team', 'stock', 'uom'])
+module                           settings  objects  fields  menus   chars
+account                                43       56     410     25   52844
+account_add_gln                         0        0       1      0      98
+account_edi_ubl_cii                     0       15       5      0    4172
+account_payment                         1        1      10      0     958
+analytic                                1        7       6      0    1552
+barcodes_gs1_nomenclature               0        0       7      0    1136
+payment                                 0        7      55      0    6875
+product                                 6       26      68      0   10441
+sale                                   11        8      66     18    9855
+sale_async_emails                       0        0       1      0     166
+sale_edi_ubl                            0        2       0      0     382
+sale_management                         2        4       9      1    2214
+sale_pdf_quote_builder                  0        2       7      1    1565
+sale_stock                              3        0      14      0    2459
+sales_team                              0        3       9      0    1244
+snailmail_account                       0        0       1      0     148
+spreadsheet_account                     0        0       0      0      31
+stock                                  14       54     243     33   35360
+stock_account                           2        2      16      1    4412
+stock_sms                               2        1       3      0     479
+uom                                     0        2       5      0    1123
+Total characters: 137,514; parse warnings: 0
+DRY RUN: nothing written.

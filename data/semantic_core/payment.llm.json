@@ -1,0 +1,373 @@
+{
+  "module": "payment",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:54:27+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/payment",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "af377aef9ebb04a7",
+  "input_text": "# Payment Engine\n\n## SUMMARY\nThe payment engine used by payment provider modules.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Payment Method (payment.method)\n- Payment Provider (payment.provider)\n- Payment Token (payment.token)\n- Payment Transaction (payment.transaction)\n- Payment Capture Wizard (payment.capture.wizard)\n- Generate Sales Payment Link (payment.link.wizard): Generate Payment Link\n- Payment provider onboarding wizard (payment.provider.onboarding.wizard)\n\nOptions and rules this module adds (object > field: help):\n- Payment Capture Wizard > Is amount to capture valid\n- Payment Capture Wizard > Void remaining amount\n- Payment Capture Wizard > Support partial capture: Whether each of the transactions' provider supports the partial capture.\n- Payment Capture Wizard > Has draft children\n- Payment Capture Wizard > Has remaining amount\n- Payment Method > Code: The technical code of this payment method.\n- Payment Method > Primary Payment Method: The primary payment method of the current payment method, if the latter is a brand. For example, \"Card\" is the primary payment method of the card brand \"VISA\".\n- Payment Method > Brands: The brands of the payment methods that will be displayed on the payment form.\n- Payment Method > Is Primary Payment Method\n- Payment Method > Providers: The list of providers supporting this payment method.\n- Payment Method > Image: The base image used for this payment method; in a 64x64 px format.\n- Payment Method > Tokenization: Tokenization is the process of saving the payment details as a token that can later be reused without having to enter the payment details again.\n- Payment Method > Express Checkout: Express checkout allows customers to pay faster by using a payment method that provides all required billing and shipping information, thus allowing to skip the checkout process.\n- Payment Method > Refund: Refund is a feature allowing to refund customers directly from the payment in Odoo. Options: Unsupported; Full Only; Full & Partial.\n- Payment Method > Countries: The list of countries in which this payment method can be used (if the provider allows it). In other countries, this payment method is not available to customers.\n- Payment Method > Currencies: The list of currencies for that are supported by this payment method (if the provider allows it). When paying with another currency, this payment method is not available to customers.\n- Payment Provider > Code: The technical code of this payment provider. Options: No Provider Set.\n- Payment Provider > State: In test mode, a fake payment is processed through a test payment interface. This mode is advised when setting up the provider. Options: Disabled; Enabled; Test Mode.\n- Payment Provider > Published: Whether the provider is visible on the website or not. Tokens remain functional but are only visible on manage forms.\n- Payment Provider > Main currency id: The main currency of the company, used to display monetary fields.\n- Payment Provider > Allow Saving Payment Methods: This controls whether customers can save their payment methods as payment tokens. A payment token is an anonymous link to the payment method details saved in the provider's database, allowing the customer to reuse it for a next purchase.\n- Payment Provider > Capture Amount Manually: Capture the amount from Odoo, when the delivery is completed. Use this if you want to charge your customers cards only when you are sure you can ship the goods to them.\n- Payment Provider > Allow Express Checkout: This controls whether customers can use express payment methods. Express checkout enables customers to pay with Google Pay and Apple Pay from which address information is collected at payment.\n- Payment Provider > Redirect Form Template: The template rendering a form submitted to redirect the user when making a payment\n- Payment Provider > Inline Form Template: The template rendering the inline payment form when making a direct payment\n- Payment Provider > Token Inline Form Template: The template rendering the inline payment form when making a payment by token.\n- Payment Provider > Express Checkout Form Template: The template rendering the express payment methods' form.\n- Payment Provider > Countries: The countries in which this payment provider is available. Leave blank to make it available in all countries.\n- Payment Provider > Currencies: The currencies available with this payment provider. Leave empty not to restrict any.\n- Payment Provider > Maximum Amount: The maximum payment amount that this payment provider is available for. Leave blank to make it available for any payment amount.\n- Payment Provider > Help Message: The message displayed to explain and help the payment process\n- Payment Provider > Pending Message: The message displayed if the order pending after the payment process\n- Payment Provider > Authorize Message: The message displayed if payment is authorized\n- Payment Provider > Done Message: The message displayed if the order is successfully done after the payment process\n- Payment Provider > Cancelled Message: The message displayed if the order is cancelled during the payment process\n- Payment Provider > Tokenization\n- Payment Provider > Manual Capture Supported Options: Full Only; Partial.\n- Payment Provider > Express Checkout\n- Payment Provider > Refund: Refund is a feature allowing to refund customers directly from the payment in Odoo. Options: Unsupported; Full Only; Full & Partial.\n- Payment Provider > Odoo Enterprise Module\n- Payment provider onboarding wizard > Payment Method Options: Credit & Debit card (via Stripe); PayPal; Custom payment instructions.\n- Payment Token > Payment Details: The clear part of the payment method's payment details.\n- Payment Token > Provider Reference: The provider reference of the token of the transaction.\n- Payment Transaction > Reference: The internal reference of the transaction\n- Payment Transaction > Provider Reference: The provider reference of the transaction\n- Payment Transaction > Status Options: Draft; Pending; Authorized; Confirmed; Canceled; Error.\n- Payment Transaction > Message: The complementary information message about the state\n- Payment Transaction > Operation Options: Online payment with redirection; Online direct payment; Online payment by token; Validation of the payment method; Offline payment by token; Refund.\n- Payment Transaction > Source Transaction: The source transaction of the related child transactions\n- Payment Transaction > Child Transactions: The child transactions of the transaction.\n- Payment Transaction > Is Post-processed: Has the payment been post-processed\n- Payment Transaction > Create Token: Whether a payment token should be created when post-processing the transaction\n- Payment Transaction > Landing Route: The route the user is redirected to after the transaction\n- Companies > Selected onboarding payment method Options: PayPal; Stripe; Manual; Other.\n- Country > Is stripe supported country",
+  "output": {
+    "functions": [
+      {
+        "name": "Configure payment providers",
+        "description": "Configure payment provider options including operational state (test, enabled, or disabled), maximum allowed payment amounts, country and currency restrictions, and customized customer status messages.",
+        "evidence": "Payment Provider > State: In test mode, a fake payment is processed through a test payment interface. This mode is advised when setting up the provider. Options: Disabled; Enabled; Test Mode.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "State",
+            "odoo_model": "payment.provider",
+            "odoo_field": "state"
+          },
+          {
+            "mention": "Published",
+            "odoo_model": "payment.provider",
+            "odoo_field": "is_published"
+          },
+          {
+            "mention": "Maximum Amount",
+            "odoo_model": "payment.provider",
+            "odoo_field": "maximum_amount"
+          },
+          {
+            "mention": "Countries",
+            "odoo_model": "payment.provider",
+            "odoo_field": "available_country_ids"
+          },
+          {
+            "mention": "Currencies",
+            "odoo_model": "payment.provider",
+            "odoo_field": "available_currency_ids"
+          },
+          {
+            "mention": "Help Message",
+            "odoo_model": "payment.provider",
+            "odoo_field": "help_msg"
+          },
+          {
+            "mention": "Pending Message",
+            "odoo_model": "payment.provider",
+            "odoo_field": "pending_msg"
+          },
+          {
+            "mention": "Authorize Message",
+            "odoo_model": "payment.provider",
+            "odoo_field": "auth_msg"
+          },
+          {
+            "mention": "Done Message",
+            "odoo_model": "payment.provider",
+            "odoo_field": "done_msg"
+          },
+          {
+            "mention": "Cancelled Message",
+            "odoo_model": "payment.provider",
+            "odoo_field": "cancel_msg"
+          }
+        ]
+      },
+      {
+        "name": "Manage payment methods and brands",
+        "description": "Set up payment methods and associate specific card brands with their primary method, complete with branding images and country/currency availability rules.",
+        "evidence": "Payment Method > Primary Payment Method: The primary payment method of the current payment method, if the latter is a brand. For example, \"Card\" is the primary payment method of the card brand \"VISA\".",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Method",
+            "odoo_model": "payment.method"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Primary Payment Method",
+            "odoo_model": "payment.method",
+            "odoo_field": "primary_payment_method_id"
+          },
+          {
+            "mention": "Brands",
+            "odoo_model": "payment.method",
+            "odoo_field": "brand_ids"
+          },
+          {
+            "mention": "Is Primary Payment Method",
+            "odoo_model": "payment.method",
+            "odoo_field": "is_primary"
+          },
+          {
+            "mention": "Providers",
+            "odoo_model": "payment.method",
+            "odoo_field": "provider_ids"
+          },
+          {
+            "mention": "Image",
+            "odoo_model": "payment.method",
+            "odoo_field": "image"
+          },
+          {
+            "mention": "Countries",
+            "odoo_model": "payment.method",
+            "odoo_field": "supported_country_ids"
+          },
+          {
+            "mention": "Currencies",
+            "odoo_model": "payment.method",
+            "odoo_field": "supported_currency_ids"
+          }
+        ]
+      },
+      {
+        "name": "Save payment details via tokenization",
+        "description": "Allow customers to save their payment details as secure tokens, enabling faster future checkout without having to re-enter payment details.",
+        "evidence": "Payment Provider > Allow Saving Payment Methods: This controls whether customers can save their payment methods as payment tokens. A payment token is an anonymous link to the payment method details saved in the provider's database, allowing the customer to reuse it for a next purchase.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          },
+          {
+            "mention": "Payment Method",
+            "odoo_model": "payment.method"
+          },
+          {
+            "mention": "Payment Token",
+            "odoo_model": "payment.token"
+          },
+          {
+            "mention": "Payment Transaction",
+            "odoo_model": "payment.transaction"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Allow Saving Payment Methods",
+            "odoo_model": "payment.provider",
+            "odoo_field": "allow_tokenization"
+          },
+          {
+            "mention": "Tokenization",
+            "odoo_model": "payment.method",
+            "odoo_field": "support_tokenization"
+          },
+          {
+            "mention": "Payment Details",
+            "odoo_model": "payment.token",
+            "odoo_field": "payment_details"
+          },
+          {
+            "mention": "Provider Reference",
+            "odoo_model": "payment.token",
+            "odoo_field": "provider_ref"
+          },
+          {
+            "mention": "Create Token",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "tokenize"
+          }
+        ]
+      },
+      {
+        "name": "Enable express checkout",
+        "description": "Provide express checkout options like Apple Pay and Google Pay to allow customers to pay quickly and retrieve their address details automatically.",
+        "evidence": "Payment Provider > Allow Express Checkout: This controls whether customers can use express payment methods. Express checkout enables customers to pay with Google Pay and Apple Pay from which address information is collected at payment.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          },
+          {
+            "mention": "Payment Method",
+            "odoo_model": "payment.method"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Allow Express Checkout",
+            "odoo_model": "payment.provider",
+            "odoo_field": "allow_express_checkout"
+          },
+          {
+            "mention": "Express Checkout",
+            "odoo_model": "payment.method",
+            "odoo_field": "support_express_checkout"
+          },
+          {
+            "mention": "Express Checkout Form Template",
+            "odoo_model": "payment.provider",
+            "odoo_field": "express_checkout_form_template_id"
+          }
+        ]
+      },
+      {
+        "name": "Authorize and manually capture payments",
+        "description": "Authorize payment at the time of order and capture the authorized amount manually, supporting full or partial captures upon shipping goods.",
+        "evidence": "Payment Provider > Capture Amount Manually: Capture the amount from Odoo, when the delivery is completed. Use this if you want to charge your customers cards only when you are sure you can ship the goods to them.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          },
+          {
+            "mention": "Payment Capture Wizard",
+            "odoo_model": "payment.capture.wizard"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Capture Amount Manually",
+            "odoo_model": "payment.provider",
+            "odoo_field": "capture_manually"
+          },
+          {
+            "mention": "Manual Capture Supported",
+            "odoo_model": "payment.provider",
+            "odoo_field": "support_manual_capture"
+          },
+          {
+            "mention": "Support partial capture",
+            "odoo_model": "payment.capture.wizard",
+            "odoo_field": "support_partial_capture"
+          },
+          {
+            "mention": "Void remaining amount",
+            "odoo_model": "payment.capture.wizard",
+            "odoo_field": "void_remaining_amount"
+          },
+          {
+            "mention": "Is amount to capture valid",
+            "odoo_model": "payment.capture.wizard",
+            "odoo_field": "is_amount_to_capture_valid"
+          }
+        ]
+      },
+      {
+        "name": "Process customer refunds",
+        "description": "Issue full or partial refunds to customers directly through Odoo using the connected payment provider.",
+        "evidence": "Payment Method > Refund: Refund is a feature allowing to refund customers directly from the payment in Odoo. Options: Unsupported; Full Only; Full & Partial.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Method",
+            "odoo_model": "payment.method"
+          },
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Refund",
+            "odoo_model": "payment.method",
+            "odoo_field": "support_refund"
+          }
+        ]
+      },
+      {
+        "name": "Track payment transactions",
+        "description": "Track transaction lifecycle status, operations, provider references, and source/child transaction relationships for payments processed in the system.",
+        "evidence": "Payment Transaction > Status Options: Draft; Pending; Authorized; Confirmed; Canceled; Error.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Transaction",
+            "odoo_model": "payment.transaction"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Status",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "state"
+          },
+          {
+            "mention": "Operation",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "operation"
+          },
+          {
+            "mention": "Reference",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "reference"
+          },
+          {
+            "mention": "Provider Reference",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "provider_reference"
+          },
+          {
+            "mention": "Source Transaction",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "source_transaction_id"
+          },
+          {
+            "mention": "Child Transactions",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "child_transaction_ids"
+          },
+          {
+            "mention": "Landing Route",
+            "odoo_model": "payment.transaction",
+            "odoo_field": "landing_route"
+          }
+        ]
+      },
+      {
+        "name": "Generate sales payment links",
+        "description": "Generate online payment links that can be sent to customers to collect payments for sales orders and invoices.",
+        "evidence": "Generate Sales Payment Link (payment.link.wizard): Generate Payment Link",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Generate Sales Payment Link",
+            "odoo_model": "payment.link.wizard"
+          }
+        ],
+        "fields": []
+      },
+      {
+        "name": "Onboard payment providers via wizard",
+        "description": "Quickly onboard and configure supported payment methods such as Stripe, PayPal, or custom manual instructions using an onboarding wizard.",
+        "evidence": "Payment provider onboarding wizard > Payment Method Options: Credit & Debit card (via Stripe); PayPal; Custom payment instructions.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment provider onboarding wizard",
+            "odoo_model": "payment.provider.onboarding.wizard"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Payment Method",
+            "odoo_model": "payment.provider.onboarding.wizard",
+            "odoo_field": "payment_method"
+          },
+          {
+            "mention": "Selected onboarding payment method",
+            "odoo_model": "res.company",
+            "odoo_field": "payment_onboarding_payment_method"
+          }
+        ]
+      }
+    ]
+  }
+}

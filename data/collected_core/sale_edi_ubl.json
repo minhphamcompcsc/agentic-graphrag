@@ -1,0 +1,34 @@
+{
+  "module": "sale_edi_ubl",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_edi_ubl",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:34+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Import electronic orders with UBL",
+    "summary": null,
+    "category": "Sales/Sales",
+    "depends": [
+      "sale",
+      "account_edi_ubl_cii"
+    ],
+    "version": null,
+    "description": "Electronic ordering module\n\nAllows to import formats: UBL Bis 3.\nWhen uploading or pasting Files in order list view with order related data inside XML file or PDF\nFile with embedded xml data will allow seller to retrieve Order data from Files."
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Business objects defined by this module:\n- Common functions for EDI orders (sale.edi.common)\n- UBL BIS Ordering 3.0 (sale.edi.xml.ubl_bis3)"
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 2,
+    "field_lines": 0,
+    "menus": 0,
+    "truncated": {},
+    "chars": 382
+  }
+}

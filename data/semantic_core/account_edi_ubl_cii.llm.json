@@ -1,0 +1,108 @@
+{
+  "module": "account_edi_ubl_cii",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:48:09+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/account_edi_ubl_cii",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "36d01f77793a1fc9",
+  "input_text": "# Import/Export electronic invoices with UBL/CII\n\n## DESCRIPTION (manifest)\nElectronic invoicing module\n\nAllows to export and import formats: E-FFF, UBL Bis 3, EHF3, NLCIUS, Factur-X (CII), XRechnung (UBL).\nWhen generating the PDF on the invoice, the PDF will be embedded inside the xml for all UBL formats. This allows the\nreceiver to retrieve the PDF with only the xml file. Note that **EHF3 is fully implemented by UBL Bis 3** (`reference\n<https://anskaffelser.dev/postaward/g3/spec/current/billing-3.0/norway/#_implementation>`_).\n\nThe formats can be chosen from the journal (Journal > Advanced Settings) linked to the invoice.\n\nNote that E-FFF, NLCIUS and XRechnung (UBL) are only available for Belgian, Dutch and German companies,\nrespectively. UBL Bis 3 is only available for companies which country is present in the `EAS list\n<https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/>`_.\n\nNote also that in order for Chorus Pro to automatically detect the \"PDF/A-3 (Factur-X)\" format, you need to activate\nthe \"Factur-X PDF/A-3\" option on the journal. This option will also validate the xml against the Factur-X and Chorus\nPro rules and show the errors.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Common functions for EDI documents: generate the data, the constraints, etc (account.edi.common)\n- Base helpers for UBL (account.edi.ubl)\n- Base helpers for CII (account.edi.cii)\n- UBL CEN-EN16931 (account.edi.ubl_cen_en16931)\n- UBL PINT (account.edi.ubl_pint)\n- UBL PINT-EU Layer (account.edi.ubl_pint_eu)\n- Factur-x/ZUGFeRD CII 2.2.0 (account.edi.xml.cii)\n- UBL 2.0 (account.edi.xml.ubl_20)\n- UBL 2.1 (account.edi.xml.ubl_21)\n- UBL BIS Billing 3.0.12 (account.edi.xml.ubl_bis3)\n- BIS3 DE (XRechnung) (account.edi.xml.ubl_de)\n- SI-UBL 2.0 (NLCIUS) (account.edi.xml.ubl_nl)\n- E-FFF (BE) (account.edi.xml.ubl_efff)\n- A-NZ BIS Billing 3.0 (account.edi.xml.ubl_a_nz)\n- SG BIS Billing 3.0 (account.edi.xml.ubl_sg)\n\nOptions and rules this module adds (object > field: help):\n- Contact > Invoice edi format Options: France (FacturX); EU Standard (Peppol Bis 3.0); Germany (ZUGFeRD); Germany (XRechnung); Netherlands (NLCIUS); Australia (BIS Billing 3.0 A-NZ); Singapore (BIS Billing 3.0 SG).\n- Contact > Is ubl format\n- Contact > Is peppol edi format\n- Contact > Peppol Endpoint: Unique identifier used by the BIS Billing 3.0 and its derivatives, also known as 'Endpoint ID'.\n- Contact > Peppol e-address (EAS): Code used to identify the Endpoint for BIS Billing 3.0 and its derivatives. List available at https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/ Options: Albania VAT; Andorra VAT; Australia ABN; Austria UID; Austria VOKZ; Belgian Company Registry; Belgian VAT; Bosnia and Herzegovina VAT; Bulgaria VAT; Croatia VAT; Cyprus VAT; Czech Republic VAT; Denmark P; Denmark CVR; Denmark SE; Estonia Company code; Estonia VAT; Finland LY-tunnus; Finland OVT code; Finland VAT; France SIRENE; France SIRET; France VAT; France FRCTC Electronic Address; France Register of legal persons; German Electronic Business Address; Germany Leitweg-ID; Germany VAT; Greece VAT; Hungary VAT; Iceland Kennitala; Ireland VAT; Italia Partita IVA; Italia FTI; Japan SST; Japan IIN; Latvia Unified registration number; Latvia VAT; Liechtenstein VAT; Lithuania JAK; Lithuania VAT; Luxembourg VAT; Macedonia VAT; Malaysia; Malta VAT; Monaco VAT; Montenegro VAT; Netherlands KvK; Netherlands OIN; Netherlands VAT; Nigeria Tax Identification; Norway Org.nr.; Poland VAT; Portugal VAT; Romania VAT; Serbia VAT; Singapore UEN; SK Tax identification number (DIČ); Slovenia VAT; Slovakia VAT; Spain VAT; Sweden Org.nr.; Sweden VAT; Swiss VAT; Swiss UIDB; Turkey VAT; UAE Tax Identification Number (TIN); United Kingdom VAT; USA EIN; DUNS Number; EAN Location Code; Directorates of the European Commission; SIA Object Identifiers; SECETI Object Identifiers; UBL.BE party identifier; Legal Entity Identifier (LEI); Codice Univoco Unità Organizzativa iPA; Indirizzo di Posta Elettronica Certificata; GS1 identification keys; Codice Fiscale; Business Registers Network; S.W.I.F.T; Kennziffer des Unternehmensregisters; San Marino VAT; Vatican VAT; O.F.T.P. (ODETTE File Transfer Protocol); X.400 address for mail text; AS2 exchange; File Transfer Protocol; Electronic mail.",
+  "output": {
+    "functions": [
+      {
+        "name": "Export and import electronic invoices",
+        "description": "Export and import customer and vendor electronic invoices across standard international formats including E-FFF, UBL Bis 3, EHF3, NLCIUS, Factur-X (CII), and XRechnung.",
+        "evidence": "Allows to export and import formats: E-FFF, UBL Bis 3, EHF3, NLCIUS, Factur-X (CII), XRechnung (UBL).",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "journal",
+            "odoo_model": "account.journal"
+          }
+        ],
+        "fields": []
+      },
+      {
+        "name": "Embed invoice PDF inside UBL XML",
+        "description": "Embed the rendered invoice PDF inside the generated XML document for UBL formats, enabling recipients to view the PDF directly from the XML file.",
+        "evidence": "When generating the PDF on the invoice, the PDF will be embedded inside the xml for all UBL formats.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          }
+        ],
+        "fields": []
+      },
+      {
+        "name": "Validate invoices against Factur-X and Chorus Pro",
+        "description": "Ensure electronic invoices meet French public procurement (Chorus Pro) and Factur-X standards and identify validation errors prior to sending.",
+        "evidence": "This option will also validate the xml against the Factur-X and Chorus Pro rules and show the errors.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "journal",
+            "odoo_model": "account.journal"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Factur-X PDF/A-3",
+            "odoo_model": "account.journal",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Configure contact electronic invoicing and Peppol settings",
+        "description": "Specify the preferred electronic invoicing format, Peppol Endpoint identifier, and Electronic Address Scheme (EAS) code for partner contacts.",
+        "evidence": "Contact > Peppol Endpoint: Unique identifier used by the BIS Billing 3.0 and its derivatives, also known as 'Endpoint ID'.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Contact",
+            "odoo_model": "res.partner"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Invoice edi format",
+            "odoo_model": "res.partner",
+            "odoo_field": null
+          },
+          {
+            "mention": "Is ubl format",
+            "odoo_model": "res.partner",
+            "odoo_field": null
+          },
+          {
+            "mention": "Is peppol edi format",
+            "odoo_model": "res.partner",
+            "odoo_field": null
+          },
+          {
+            "mention": "Peppol Endpoint",
+            "odoo_model": "res.partner",
+            "odoo_field": "peppol_endpoint"
+          },
+          {
+            "mention": "Peppol e-address (EAS)",
+            "odoo_model": "res.partner",
+            "odoo_field": "peppol_eas"
+          }
+        ]
+      }
+    ]
+  }
+}

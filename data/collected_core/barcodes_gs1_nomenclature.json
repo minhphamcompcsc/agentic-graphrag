@@ -1,0 +1,34 @@
+{
+  "module": "barcodes_gs1_nomenclature",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/barcodes_gs1_nomenclature",
+    "repo": "odoo/odoo"
+  },
+  "collected_at": "2026-12-13T15:09:33+00:00",
+  "collector_version": "corecol-v0.1",
+  "manifest": {
+    "name": "Barcode - GS1 Nomenclature",
+    "summary": "Parse barcodes according to the GS1-128 specifications",
+    "category": "Hidden",
+    "depends": [
+      "barcodes",
+      "uom"
+    ],
+    "version": "1.0",
+    "description": ""
+  },
+  "readme": {
+    "CONTEXT": {
+      "text": "Options and rules this module adds (object > field: help):\n- Barcode Nomenclature > Is GS1 Nomenclature: This Nomenclature use the GS1 specification, only GS1-128 encoding rules is accepted is this kind of nomenclature.\n- Barcode Nomenclature > FNC1 Separator: Alternative regex delimiter for the FNC1. The separator must not match the begin/end of any related rules pattern.\n- Barcode Rule > Encoding Options: GS1-128.\n- Barcode Rule > Type Options: Quantity; Location; Destination location; Lot number; Package; Best before Date; Expiration Date; Package Type; Pack Date.\n- Barcode Rule > Is gs1 nomenclature\n- Barcode Rule > GS1 Content Type: The GS1 content type defines what kind of data the rule will process the barcode as: * Date: the barcode will be converted into a Odoo datetime; * Measure: the barcode's value is related to a specific UoM; * Numeric Identifier: fixed length barcode following a specific encoding; * Alpha-Numeric Name: variable length barcode. Options: Date; Measure; Numeric Identifier; Alpha-Numeric Name.\n- Barcode Rule > Decimal: If True, use the last digit of AI to determine where the first decimal is"
+    }
+  },
+  "stats": {
+    "settings": 0,
+    "models_defined": 0,
+    "field_lines": 7,
+    "menus": 0,
+    "truncated": {},
+    "chars": 1136
+  }
+}

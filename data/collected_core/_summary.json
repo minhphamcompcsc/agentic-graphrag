@@ -1,0 +1,39 @@
+{
+  "collector_version": "corecol-v0.1",
+  "modules": [
+    "account",
+    "account_add_gln",
+    "account_edi_ubl_cii",
+    "account_payment",
+    "analytic",
+    "barcodes_gs1_nomenclature",
+    "payment",
+    "product",
+    "sale",
+    "sale_async_emails",
+    "sale_edi_ubl",
+    "sale_management",
+    "sale_pdf_quote_builder",
+    "sale_stock",
+    "sales_team",
+    "snailmail_account",
+    "spreadsheet_account",
+    "stock",
+    "stock_account",
+    "stock_sms",
+    "uom"
+  ],
+  "business_roots": [
+    "account",
+    "analytic",
+    "payment",
+    "product",
+    "sale",
+    "sales_team",
+    "stock",
+    "uom"
+  ],
+  "odoo_src": "/home/minhpham/odoo_src",
+  "warnings": [],
+  "collected_at": "2026-12-13T15:09:35+00:00"
+}

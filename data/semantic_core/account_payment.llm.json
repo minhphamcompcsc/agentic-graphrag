@@ -1,0 +1,152 @@
+{
+  "module": "account_payment",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-13T15:50:30+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/account_payment",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "05e8cc42d9e7cc28",
+  "input_text": "# Payment - Account\n\n## SUMMARY\nEnable customers to pay invoices on the portal and post payments when transactions are processed.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Payment Refund Wizard (payment.refund.wizard)\n\nOptions and rules this module adds (object > field: help):\n- Payments > Saved Payment Token: Note that only tokens from providers allowing to capture the amount are available.\n- Payments > Use electronic payment method\n- Payments > Source Payment: The source payment of related refund payments\n- Pay > Saved payment token: Note that tokens from providers set to only authorize transactions (instead of capturing the amount) are not available.\n- Pay > Use electronic payment method\n- Generate Sales Payment Link > Display open installments\n- Generate Sales Payment Link > Has eligible epd\n- Payment Provider > Payment Journal: The journal in which the successful transactions are posted.\n- Payment Refund Wizard > Refund Options: Unsupported; Full Only; Partial.\n- Payment Refund Wizard > Has a pending refund\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Pay invoices online",
+  "output": {
+    "functions": [
+      {
+        "name": "Pay invoices online via customer portal",
+        "description": "Allow customers to pay invoices online through the customer portal and automatically post accounting payments when transactions are completed.",
+        "evidence": "Enable customers to pay invoices on the portal and post payments when transactions are processed.",
+        "section": "SUMMARY",
+        "objects": [
+          {
+            "mention": "invoices",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "payments",
+            "odoo_model": "account.payment"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Pay invoices online",
+            "odoo_model": "res.config.settings",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Process payments using saved tokens and electronic methods",
+        "description": "Execute payments using electronic payment methods and saved payment tokens that allow capturing transaction amounts.",
+        "evidence": "Payments > Saved Payment Token: Note that only tokens from providers allowing to capture the amount are available.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payments",
+            "odoo_model": "account.payment"
+          },
+          {
+            "mention": "Pay",
+            "odoo_model": "account.payment.register"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Saved Payment Token",
+            "odoo_model": "account.payment",
+            "odoo_field": "payment_token_id"
+          },
+          {
+            "mention": "Use electronic payment method",
+            "odoo_model": "account.payment",
+            "odoo_field": "use_electronic_payment_method"
+          },
+          {
+            "mention": "Saved payment token",
+            "odoo_model": "account.payment.register",
+            "odoo_field": "payment_token_id"
+          }
+        ]
+      },
+      {
+        "name": "Process payment refunds",
+        "description": "Issue full or partial refunds on processed payments through a refund wizard and track related source payments.",
+        "evidence": "Payment Refund Wizard > Refund Options: Unsupported; Full Only; Partial.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Refund Wizard",
+            "odoo_model": "payment.refund.wizard"
+          },
+          {
+            "mention": "Payments",
+            "odoo_model": "account.payment"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Refund Options",
+            "odoo_model": "payment.refund.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Has a pending refund",
+            "odoo_model": "payment.refund.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Source Payment",
+            "odoo_model": "account.payment",
+            "odoo_field": "source_payment_id"
+          }
+        ]
+      },
+      {
+        "name": "Generate payment links for sales with installments",
+        "description": "Create payment links for sales with options to show open installments and handle eligible early payment discounts.",
+        "evidence": "Generate Sales Payment Link > Display open installments",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Generate Sales Payment Link",
+            "odoo_model": "payment.link.wizard"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Display open installments",
+            "odoo_model": "payment.link.wizard",
+            "odoo_field": null
+          },
+          {
+            "mention": "Has eligible epd",
+            "odoo_model": "payment.link.wizard",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Assign payment provider journal",
+        "description": "Configure the accounting payment journal used to record successful transactions processed by a payment provider.",
+        "evidence": "Payment Provider > Payment Journal: The journal in which the successful transactions are posted.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Payment Provider",
+            "odoo_model": "payment.provider"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Payment Journal",
+            "odoo_model": "payment.provider",
+            "odoo_field": "journal_id"
+          }
+        ]
+      }
+    ]
+  }
+}
