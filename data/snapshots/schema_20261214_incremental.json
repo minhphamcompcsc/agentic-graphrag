@@ -1,0 +1,382 @@
+{
+ "modules": [
+  {
+   "name": "stock_change_qty_reason",
+   "label": "Stock Change Quantity Reason",
+   "summary": "\n        Stock Quantity Change Reason ",
+   "author": "ACSONE SA/NV, Odoo Community Association (OCA)",
+   "version": "18.0.1.0.0",
+   "is_oca": true
+  }
+ ],
+ "deps": [
+  {
+   "module": "stock_change_qty_reason",
+   "depends_on": "stock"
+  }
+ ],
+ "models": [
+  {
+   "name": "stock.move.line",
+   "label": "Product Moves (Stock Move Line)",
+   "info": " Main super-class for regular database-persisted Odoo models.\n\n    Odoo models are created by inheriting from this class::\n\n        class user(Model):\n            ...\n\n    The system will later instantiate the class once per database (on\n    which the class' module is installed).\n    ",
+   "transient": false
+  },
+  {
+   "name": "stock.quant.reason",
+   "label": "Stock Quant Reason",
+   "info": " Main super-class for regular database-persisted Odoo models.\n\n    Odoo models are created by inheriting from this class::\n\n        class user(Model):\n            ...\n\n    The system will later instantiate the class once per database (on\n    which the class' module is installed).\n    ",
+   "transient": false
+  },
+  {
+   "name": "stock.quant",
+   "label": "Quants",
+   "info": "Class to inherit model stock.quant",
+   "transient": false
+  },
+  {
+   "name": "res.config.settings",
+   "label": "Config Settings",
+   "info": " Inherit the base settings to add a counter of failed email + configure\n    the alias domain. ",
+   "transient": true
+  }
+ ],
+ "model_owners": [
+  {
+   "model": "res.config.settings",
+   "module": "base"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "web"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "base_setup"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "web_unsplash"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "mail"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "analytic"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "auth_signup"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "google_gmail"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "product"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "partner_autocomplete"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "portal"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "snailmail"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "digest"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "account"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "stock"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "account_payment"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "stock_account"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "stock_sms"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "sale"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "sale_management"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "sale_stock"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "stock_request"
+  },
+  {
+   "model": "res.config.settings",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "stock"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "stock_account"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "sale_stock"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "stock_picking_auto_create_lot"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "stock_request"
+  },
+  {
+   "model": "stock.move.line",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant",
+   "module": "stock"
+  },
+  {
+   "model": "stock.quant",
+   "module": "stock_account"
+  },
+  {
+   "model": "stock.quant",
+   "module": "stock_no_negative"
+  },
+  {
+   "model": "stock.quant",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "module": "stock_change_qty_reason"
+  }
+ ],
+ "field_owners": [
+  {
+   "model": "res.config.settings",
+   "name": "group_qty_reason_preset",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.move.line",
+   "name": "preset_reason_id",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.move.line",
+   "name": "reason",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant",
+   "name": "preset_reason_id",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant",
+   "name": "reason",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "active",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "create_date",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "create_uid",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "description",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "display_name",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "id",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "name",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "write_date",
+   "module": "stock_change_qty_reason"
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "write_uid",
+   "module": "stock_change_qty_reason"
+  }
+ ],
+ "fields": [
+  {
+   "model": "res.config.settings",
+   "name": "group_qty_reason_preset",
+   "label": "Preset Change Qty Reason",
+   "ttype": "boolean",
+   "relation": null,
+   "store": true,
+   "required": true
+  },
+  {
+   "model": "stock.move.line",
+   "name": "preset_reason_id",
+   "label": "Preset Reason",
+   "ttype": "many2one",
+   "relation": "stock.quant.reason",
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.move.line",
+   "name": "reason",
+   "label": "Reason",
+   "ttype": "char",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant",
+   "name": "reason",
+   "label": "Reason",
+   "ttype": "char",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant",
+   "name": "preset_reason_id",
+   "label": "Preset Reason",
+   "ttype": "many2one",
+   "relation": "stock.quant.reason",
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "name",
+   "label": "Reason Name",
+   "ttype": "char",
+   "relation": null,
+   "store": true,
+   "required": true
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "description",
+   "label": "Reason Description",
+   "ttype": "text",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "active",
+   "label": "Active",
+   "ttype": "boolean",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "id",
+   "label": "ID",
+   "ttype": "integer",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "display_name",
+   "label": "Display Name",
+   "ttype": "char",
+   "relation": null,
+   "store": false,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "create_uid",
+   "label": "Created by",
+   "ttype": "many2one",
+   "relation": "res.users",
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "create_date",
+   "label": "Created on",
+   "ttype": "datetime",
+   "relation": null,
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "write_uid",
+   "label": "Last Updated by",
+   "ttype": "many2one",
+   "relation": "res.users",
+   "store": true,
+   "required": false
+  },
+  {
+   "model": "stock.quant.reason",
+   "name": "write_date",
+   "label": "Last Updated on",
+   "ttype": "datetime",
+   "relation": null,
+   "store": true,
+   "required": false
+  }
+ ]
+}

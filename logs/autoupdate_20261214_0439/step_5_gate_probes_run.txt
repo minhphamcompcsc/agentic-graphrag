@@ -1,0 +1,22 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/quality/kg_probes.py run --probes data/quality/kg_probes/probes_auto_20261214_0439.jsonl --tag auto_20261214_0439 --compare-to data/quality/kg_probes/run_20261130_v03clean
+
+Traceback (most recent call last):
+  File "/home/minhpham/agentic-graphrag/src/quality/kg_probes.py", line 742, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/minhpham/agentic-graphrag/src/quality/kg_probes.py", line 733, in main
+    return cmd_generate(args) if args.cmd == "generate" else cmd_run(args)
+                                                             ^^^^^^^^^^^^^
+  File "/home/minhpham/agentic-graphrag/src/quality/kg_probes.py", line 618, in cmd_run
+    probes, meta = load_probes(args.probes)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/minhpham/agentic-graphrag/src/quality/kg_probes.py", line 285, in load_probes
+    probes = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/quality/kg_probes/probes_auto_20261214_0439.jsonl'

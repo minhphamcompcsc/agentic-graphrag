@@ -1,0 +1,118 @@
+{
+  "date": "20261214",
+  "extractor_version": "v0.3",
+  "mode": "full",
+  "modules": null,
+  "rows_read": {
+    "modules": 68,
+    "deps": 130,
+    "models": 444,
+    "model_owners": 782,
+    "fields": 7931,
+    "field_owners": 8006
+  },
+  "created": {
+    "Module": {
+      "rows": 68,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "DEPENDS_ON": {
+      "rows": 130,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "Model": {
+      "rows": 444,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "DEFINES": {
+      "rows": 444,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "EXTENDS": {
+      "rows": 338,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "Field": {
+      "rows": 7931,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "RELATES_TO": {
+      "rows": 2583,
+      "nodes_created": 0,
+      "relationships_created": 0
+    },
+    "ADDS_FIELD": {
+      "rows": 7926,
+      "nodes_created": 0,
+      "relationships_created": 0
+    }
+  },
+  "created_total": {
+    "nodes": 0,
+    "relationships": 0
+  },
+  "seconds": {
+    "read_postgres": 0.16,
+    "write_neo4j": 3.73,
+    "total": 4.0
+  },
+  "llm_calls": 0,
+  "graph_before": {
+    "ADDS_FIELD": 7926,
+    "Concept": 2,
+    "DEFINES": 444,
+    "DEPENDS_ON": 130,
+    "EXTENDS": 338,
+    "Field": 7931,
+    "Function": 17,
+    "HAS_FIELD": 7931,
+    "INVOLVES": 35,
+    "INVOLVES_FIELD": 12,
+    "LINKS_TO": 2583,
+    "MENTIONS": 2,
+    "Model": 444,
+    "Module": 68,
+    "PROVIDES": 17,
+    "RELATES_TO": 2583
+  },
+  "graph_after": {
+    "ADDS_FIELD": 7926,
+    "Concept": 2,
+    "DEFINES": 444,
+    "DEPENDS_ON": 130,
+    "EXTENDS": 338,
+    "Field": 7931,
+    "Function": 17,
+    "HAS_FIELD": 7931,
+    "INVOLVES": 35,
+    "INVOLVES_FIELD": 12,
+    "LINKS_TO": 2583,
+    "MENTIONS": 2,
+    "Model": 444,
+    "Module": 68,
+    "PROVIDES": 17,
+    "RELATES_TO": 2583
+  },
+  "fingerprint_before": {
+    "sha256": "6b297a2ec0c841a50c668db2095b264b7018b6825b209541a94b38c64a1687f0",
+    "items": 30378
+  },
+  "fingerprint_after": {
+    "sha256": "6b297a2ec0c841a50c668db2095b264b7018b6825b209541a94b38c64a1687f0",
+    "items": 30378
+  },
+  "links_to_oca": 95,
+  "links_to_technical": 853,
+  "relational_ttypes": [
+    "many2one",
+    "one2many",
+    "many2many"
+  ],
+  "stale_edges": 0
+}

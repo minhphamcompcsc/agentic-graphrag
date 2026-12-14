@@ -1,0 +1,25 @@
+autoupdate-v0.1: 68 modules installed, 67 in the KG -> mode incremental
+  new: ['stock_change_qty_reason']; changed: -; removed (not handled): -
+  1_collect_oca            Collector v1 for OCA modules
+  2_structure              structural layer, incremental
+  3_semantic_oca           semantic layer, OCA modules
+  4_consistency            full structural run must create nothing
+  5_gate_source            structural layer vs source code
+  5_gate_probes_generate   add probes for the new modules
+  5_gate_probes_run        regression probes
+-> 1_collect_oca: Collector v1 for OCA modules ...
+   exit 0, 16.1 s, ok
+-> 2_structure: structural layer, incremental ...
+   exit 0, 11.9 s, ok
+-> 3_semantic_oca: semantic layer, OCA modules ...
+   exit 0, 220.3 s, ok
+-> 4_consistency: full structural run must create nothing ...
+   exit 0, 7.6 s, ok
+-> 5_gate_source: structural layer vs source code ...
+   exit 0, 9.8 s, ok
+-> 5_gate_probes_generate: add probes for the new modules ...
+   exit 1, 7.9 s, NOT OK
+-> 5_gate_probes_run: regression probes ...
+   exit 1, 0.1 s, NOT OK
+Status: gate_failed. Report: data/snapshots/kg_autoupdate_20261214_0439.json; logs: logs/autoupdate_20261214_0439/
+The quality gate failed: a person must review the update before the KG is used.

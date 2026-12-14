@@ -1,0 +1,48 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/extractor/extract_schema.py
+
+Extractor v0.3, mode: full
+0) Graph before the run ...
+  30463 items, structural fingerprint 6b297a2ec0c8
+1) Reading the schema from PostgreSQL ...
+  modules            68 rows
+  deps              130 rows
+  models            444 rows
+  model_owners      782 rows
+  fields           7931 rows
+  field_owners     8006 rows
+  Snapshot: data/snapshots/schema_20261214.json
+2) Writing to Neo4j ...
+  Module             68 rows  (+0 nodes, +0 relationships)
+  DEPENDS_ON        130 rows  (+0 nodes, +0 relationships)
+  Model             444 rows  (+0 nodes, +0 relationships)
+  DEFINES           444 rows  (+0 nodes, +0 relationships)
+  EXTENDS           338 rows  (+0 nodes, +0 relationships)
+  Field            7931 rows  (+0 nodes, +0 relationships)
+  RELATES_TO       2583 rows  (+0 nodes, +0 relationships)
+  ADDS_FIELD       7926 rows  (+0 nodes, +0 relationships)
+3) Flagging LINKS_TO edges ...
+  oca                95 edges
+  technical         853 edges (9 fields: activity_ids, activity_type_id, activity_user_id, create_uid, message_follower_ids, message_ids, message_partner_ids, website_message_ids, write_uid)
+4) Graph statistics:
+  ADDS_FIELD       7926
+  Concept             2
+  DEFINES           444
+  DEPENDS_ON        130
+  EXTENDS           338
+  Field            7931
+  Function           17
+  HAS_FIELD        7931
+  INVOLVES           35
+  INVOLVES_FIELD     12
+  LINKS_TO         2583
+  MENTIONS            2
+  Model             444
+  Module             68
+  PROVIDES           17
+  RELATES_TO       2583
+  Created in this run: 0 nodes, 0 relationships
+  Time: read 0.16 s, write 3.73 s, total 4.0 s (without the fingerprint)
+  Structural fingerprint: before 6b297a2ec0c8, after 6b297a2ec0c8 (30378 items)
+  Run report saved to: data/snapshots/kg_update_20261214_full.json
+  Statistics saved to: data/snapshots/kg_stats_20261214.json
+Done.

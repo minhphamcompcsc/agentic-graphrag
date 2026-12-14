@@ -1,0 +1,82 @@
+{
+  "module": "stock_change_qty_reason",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.6-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T04:42:25+00:00",
+  "source": {
+    "repo": "stock-logistics-warehouse",
+    "commit": "6e16bc1f6f96d71e0f008cd39f359232a0a9290e",
+    "branch": "18.0",
+    "remote": "https://github.com/OCA/stock-logistics-warehouse.git",
+    "path": "oca/stock-logistics-warehouse/stock_change_qty_reason"
+  },
+  "prompt": "oca-v0",
+  "input_sha256": "229391a97f721211",
+  "input_text": "# Stock Change Quantity Reason\n\n## SUMMARY\n\n        Stock Quantity Change Reason \n\n## DESCRIPTION\nThis module extends the product stock management and allows to set a\nreason in inventory adjustments globally or per line.\n\nIt also can manage preset reasons optionally.\n\n## CONFIGURE\nTo enable preset reason feature, you must:\n\n- Go to: Inventory \\> Settings \\> Inventory Adjustment\n- Enable: Preset Change Qty Reason\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n\nOnce is activate you will require te add a Preset reason to validate\nstock products change quantity.\n\nTo allow an Stock Manager configure preset reasons easily, you should:\n\n- Select Stock Manager user on: Settings \\> Users\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n- Go to Inventory \\> Configuration \\> Inventory Adjustment \\> Change Qty\n  Reasons",
+  "output": {
+    "functions": [
+      {
+        "name": "Set inventory adjustment reason globally or per line",
+        "description": "Extends product stock management to allow users to set a reason for inventory adjustments, either globally or per individual line.",
+        "evidence": "This module extends the product stock management and allows to set a reason in inventory adjustments globally or per line.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "inventory adjustments",
+            "odoo_model": "stock.quant"
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": []
+      },
+      {
+        "name": "Manage preset stock change quantity reasons",
+        "description": "Allows administrators and stock managers to optionally configure and manage predefined reasons for stock quantity changes.",
+        "evidence": "It also can manage preset reasons optionally.",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "preset reasons",
+            "odoo_model": null
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Manage Stock Change Qty Preset Reasons",
+            "odoo_model": "res.users",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Require preset reason to validate stock quantity changes",
+        "description": "Requires users to select a preset reason before validating stock product quantity changes once the preset reason feature is enabled.",
+        "evidence": "Once is activate you will require te add a Preset reason to validate stock products change quantity.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "stock products",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Preset Change Qty Reason",
+            "odoo_model": "res.config.settings",
+            "odoo_field": null
+          },
+          {
+            "mention": "Manage Stock Change Qty Preset Reasons",
+            "odoo_model": "res.users",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

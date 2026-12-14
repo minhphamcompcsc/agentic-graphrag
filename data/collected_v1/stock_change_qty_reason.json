@@ -1,0 +1,316 @@
+{
+  "module": "stock_change_qty_reason",
+  "source": {
+    "repo": "stock-logistics-warehouse",
+    "commit": "6e16bc1f6f96d71e0f008cd39f359232a0a9290e",
+    "branch": "18.0",
+    "remote": "https://github.com/OCA/stock-logistics-warehouse.git",
+    "path": "oca/stock-logistics-warehouse/stock_change_qty_reason"
+  },
+  "collected_at": "2026-12-14T04:39:38+00:00",
+  "collector_version": "v1",
+  "manifest": {
+    "name": "Stock Change Quantity Reason",
+    "summary": "\n        Stock Quantity Change Reason ",
+    "version": "18.0.1.0.0",
+    "category": "Warehouse Management",
+    "depends": [
+      "stock"
+    ],
+    "website": "https://github.com/OCA/stock-logistics-warehouse",
+    "license": "AGPL-3"
+  },
+  "readme": {
+    "DESCRIPTION": {
+      "file": "readme/DESCRIPTION.md",
+      "text": "This module extends the product stock management and allows to set a\nreason in inventory adjustments globally or per line.\n\nIt also can manage preset reasons optionally."
+    },
+    "CONFIGURE": {
+      "file": "readme/CONFIGURE.md",
+      "text": "To enable preset reason feature, you must:\n\n- Go to: Inventory \\> Settings \\> Inventory Adjustment\n- Enable: Preset Change Qty Reason\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n\nOnce is activate you will require te add a Preset reason to validate\nstock products change quantity.\n\nTo allow an Stock Manager configure preset reasons easily, you should:\n\n- Select Stock Manager user on: Settings \\> Users\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n- Go to Inventory \\> Configuration \\> Inventory Adjustment \\> Change Qty\n  Reasons"
+    },
+    "ROADMAP": {
+      "file": "readme/ROADMAP.md",
+      "text": "- Add a reason from Update Quantity button in Product Form View has been\n  removed. This button no longer opens an Inventory Adjustment, it opens\n  directly the stock quant view. Therefore, it must be decided how to\n  implement the logic to add a reason when quantity is updated."
+    }
+  },
+  "text_v0": "Stock Change Quantity Reason\n\n\n        Stock Quantity Change Reason \n\n## DESCRIPTION\nThis module extends the product stock management and allows to set a\nreason in inventory adjustments globally or per line.\n\nIt also can manage preset reasons optionally.\n\n## CONFIGURE\nTo enable preset reason feature, you must:\n\n- Go to: Inventory \\> Settings \\> Inventory Adjustment\n- Enable: Preset Change Qty Reason\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n\nOnce is activate you will require te add a Preset reason to validate\nstock products change quantity.\n\nTo allow an Stock Manager configure preset reasons easily, you should:\n\n- Select Stock Manager user on: Settings \\> Users\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n- Go to Inventory \\> Configuration \\> Inventory Adjustment \\> Change Qty\n  Reasons\n\n## ROADMAP\n- Add a reason from Update Quantity button in Product Form View has been\n  removed. This button no longer opens an Inventory Adjustment, it opens\n  directly the stock quant view. Therefore, it must be decided how to\n  implement the logic to add a reason when quantity is updated.",
+  "text": "Stock Change Quantity Reason\n\n\n        Stock Quantity Change Reason \n\n## DESCRIPTION\nThis module extends the product stock management and allows to set a\nreason in inventory adjustments globally or per line.\n\nIt also can manage preset reasons optionally.\n\n## CONFIGURE\nTo enable preset reason feature, you must:\n\n- Go to: Inventory \\> Settings \\> Inventory Adjustment\n- Enable: Preset Change Qty Reason\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n\nOnce is activate you will require te add a Preset reason to validate\nstock products change quantity.\n\nTo allow an Stock Manager configure preset reasons easily, you should:\n\n- Select Stock Manager user on: Settings \\> Users\n- Enable: Technical Settings \\> Manage Stock Change Qty Preset Reasons\n- Go to Inventory \\> Configuration \\> Inventory Adjustment \\> Change Qty\n  Reasons\n\n## ROADMAP\n- Add a reason from Update Quantity button in Product Form View has been\n  removed. This button no longer opens an Inventory Adjustment, it opens\n  directly the stock quant view. Therefore, it must be decided how to\n  implement the logic to add a reason when quantity is updated.",
+  "github": {
+    "repo": "OCA/stock-logistics-warehouse",
+    "fetched_at": "2026-12-14T04:39:56+00:00",
+    "queries": [
+      {
+        "q": "\"stock_change_qty_reason\" repo:OCA/stock-logistics-warehouse is:issue",
+        "total_count": 10,
+        "returned": 10
+      },
+      {
+        "q": "\"stock_change_qty_reason\" repo:OCA/stock-logistics-warehouse is:pull-request",
+        "total_count": 19,
+        "returned": 19
+      }
+    ],
+    "n_raw": 29,
+    "n_kept": 4,
+    "n_to_llm": 4,
+    "dropped": {
+      "module_not_mentioned": 6,
+      "migration": 19
+    },
+    "candidates": [
+      {
+        "number": 2435,
+        "type": "issue",
+        "state": "open",
+        "title": "Migration to version 19.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/2435",
+        "filter": "module_not_mentioned"
+      },
+      {
+        "number": 1883,
+        "type": "issue",
+        "state": "open",
+        "title": "Migration to version 17.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1883",
+        "filter": "migration"
+      },
+      {
+        "number": 2170,
+        "type": "issue",
+        "state": "open",
+        "title": "Migration to version 18.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/2170",
+        "filter": "migration"
+      },
+      {
+        "number": 1494,
+        "type": "issue",
+        "state": "open",
+        "title": "Migration to version 16.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1494",
+        "filter": "migration"
+      },
+      {
+        "number": 981,
+        "type": "issue",
+        "state": "closed",
+        "title": "Migration to version 14.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/981",
+        "filter": "migration"
+      },
+      {
+        "number": 1278,
+        "type": "issue",
+        "state": "closed",
+        "title": "Migration to version 15.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1278",
+        "filter": "migration"
+      },
+      {
+        "number": 727,
+        "type": "issue",
+        "state": "closed",
+        "title": "Migration to version 13.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/727",
+        "filter": "migration"
+      },
+      {
+        "number": 714,
+        "type": "issue",
+        "state": "closed",
+        "title": "[RFC] Different destination location in inventory adjustments",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/714",
+        "filter": "kept"
+      },
+      {
+        "number": 487,
+        "type": "issue",
+        "state": "closed",
+        "title": "Migration to version 12.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/487",
+        "filter": "migration"
+      },
+      {
+        "number": 343,
+        "type": "issue",
+        "state": "closed",
+        "title": "Migration to version 11.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/issues/343",
+        "filter": "migration"
+      },
+      {
+        "number": 2554,
+        "type": "pr",
+        "state": "closed",
+        "title": "[19.0][MIG] stock_change_qty_reason: Migration to 19.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2554",
+        "filter": "migration"
+      },
+      {
+        "number": 2363,
+        "type": "pr",
+        "state": "closed",
+        "title": "[18.0][MIG] stock_change_qty_reason: Migration to 18.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2363",
+        "filter": "migration"
+      },
+      {
+        "number": 2030,
+        "type": "pr",
+        "state": "closed",
+        "title": "[17.0][MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2030",
+        "filter": "migration"
+      },
+      {
+        "number": 1854,
+        "type": "pr",
+        "state": "closed",
+        "title": "[16.0] [MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1854",
+        "filter": "migration"
+      },
+      {
+        "number": 2042,
+        "type": "pr",
+        "state": "closed",
+        "title": "[17.0][MIG] product_quantity_update_force_inventory",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2042",
+        "filter": "module_not_mentioned"
+      },
+      {
+        "number": 1674,
+        "type": "pr",
+        "state": "closed",
+        "title": "[16.][MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1674",
+        "filter": "migration"
+      },
+      {
+        "number": 1608,
+        "type": "pr",
+        "state": "closed",
+        "title": "[15.0][MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1608",
+        "filter": "migration"
+      },
+      {
+        "number": 1601,
+        "type": "pr",
+        "state": "closed",
+        "title": "[15.0][MIG]stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1601",
+        "filter": "migration"
+      },
+      {
+        "number": 1320,
+        "type": "pr",
+        "state": "closed",
+        "title": "[14.0][MIG]stock_change_qty_reason: Migration to 14.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1320",
+        "filter": "migration"
+      },
+      {
+        "number": 1044,
+        "type": "pr",
+        "state": "closed",
+        "title": "[13.0][ADD] stock_inventory_justification",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1044",
+        "filter": "module_not_mentioned"
+      },
+      {
+        "number": 846,
+        "type": "pr",
+        "state": "closed",
+        "title": "[13.0][ADD] product_quantity_update_force_inventory",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/846",
+        "filter": "kept"
+      },
+      {
+        "number": 814,
+        "type": "pr",
+        "state": "closed",
+        "title": "[13.0][MIG] stock_account_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/814",
+        "filter": "migration"
+      },
+      {
+        "number": 813,
+        "type": "pr",
+        "state": "closed",
+        "title": "[13.0][MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/813",
+        "filter": "migration"
+      },
+      {
+        "number": 602,
+        "type": "pr",
+        "state": "closed",
+        "title": "[12.0][MIG] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/602",
+        "filter": "migration"
+      },
+      {
+        "number": 61,
+        "type": "pr",
+        "state": "closed",
+        "title": "[ADD] add modules to use product packaging",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/61",
+        "filter": "module_not_mentioned"
+      },
+      {
+        "number": 524,
+        "type": "pr",
+        "state": "closed",
+        "title": "[11.0] [IMP] stock_change_qty_reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/524",
+        "filter": "kept"
+      },
+      {
+        "number": 417,
+        "type": "pr",
+        "state": "closed",
+        "title": "11.0 mig stock change qty reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/417",
+        "filter": "kept"
+      },
+      {
+        "number": 311,
+        "type": "pr",
+        "state": "closed",
+        "title": "Backport of stock_reorder_forecast from version 9.0 to version 8.0",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/311",
+        "filter": "module_not_mentioned"
+      },
+      {
+        "number": 166,
+        "type": "pr",
+        "state": "closed",
+        "title": "[ADD] Add new module to manage change product quantity reason",
+        "url": "https://github.com/OCA/stock-logistics-warehouse/pull/166",
+        "filter": "module_not_mentioned"
+      }
+    ],
+    "selected": []
+  },
+  "selection": {
+    "llm": null,
+    "status": "skip_no_llm",
+    "prompt_sha256": null,
+    "called_at": null,
+    "invalid_numbers": []
+  },
+  "stats": {
+    "readme_sections": [
+      "DESCRIPTION",
+      "CONFIGURE",
+      "ROADMAP"
+    ],
+    "n_chars_v0": 1144,
+    "n_chars_issues": 0,
+    "n_chars": 1144,
+    "n_sources": 1,
+    "has_description": true
+  }
+}

@@ -1,0 +1,5 @@
+﻿module,function,mention,llm_guess,guess_in_kg,linked_model,method,score,structural,top3,gold_model
+stock_change_qty_reason,Set inventory adjustment reason globally or per line,inventory adjustments,stock.quant,yes,stock.quant,exact_name,1.0,own,,
+stock_change_qty_reason,Set inventory adjustment reason globally or per line,product,product.product,yes,product.product,exact_name,1.0,dependency,,
+stock_change_qty_reason,Manage preset stock change quantity reasons,preset reasons,,,,new,0.526,-,res.config.settings=0.526; ir.default=0.523; base.enable.profiling.wizard=0.521,
+stock_change_qty_reason,Require preset reason to validate stock quantity changes,stock products,product.product,yes,product.product,exact_name,1.0,dependency,,

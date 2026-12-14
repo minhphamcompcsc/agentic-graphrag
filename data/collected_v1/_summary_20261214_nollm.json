@@ -1,0 +1,31 @@
+{
+  "collected_at": "2026-12-14T04:39:38+00:00",
+  "collector_version": "v1",
+  "llm": null,
+  "no_llm": true,
+  "llm_calls": 0,
+  "seconds": 17.7,
+  "results": [
+    {
+      "module": "stock_change_qty_reason",
+      "status": "ok",
+      "repo": "stock-logistics-warehouse",
+      "gh_cached": false,
+      "llm": "skip_no_llm",
+      "n_raw": 29,
+      "n_kept": 4,
+      "n_selected": 0,
+      "invalid_numbers": [],
+      "readme_sections": [
+        "DESCRIPTION",
+        "CONFIGURE",
+        "ROADMAP"
+      ],
+      "n_chars_v0": 1144,
+      "n_chars_issues": 0,
+      "n_chars": 1144,
+      "n_sources": 1,
+      "has_description": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "version": "autoupdate-v0.1",
+  "started": "2026-12-14T04:39:37",
+  "trigger": "manual or schedule",
+  "plan": {
+    "mode": "incremental",
+    "new": [
+      "stock_change_qty_reason"
+    ],
+    "changed": [],
+    "removed_not_handled": [],
+    "kinds": {
+      "stock_change_qty_reason": "oca"
+    }
+  },
+  "dry_run": false,
+  "steps": [
+    {
+      "step": "1_collect_oca",
+      "exit_code": 0,
+      "seconds": 16.1,
+      "log": "logs/autoupdate_20261214_0439/step_1_collect_oca.txt",
+      "quota_stop": false,
+      "ok": true
+    },
+    {
+      "step": "2_structure",
+      "exit_code": 0,
+      "seconds": 11.9,
+      "log": "logs/autoupdate_20261214_0439/step_2_structure.txt",
+      "quota_stop": false,
+      "ok": true
+    },
+    {
+      "step": "3_semantic_oca",
+      "exit_code": 0,
+      "seconds": 220.3,
+      "log": "logs/autoupdate_20261214_0439/step_3_semantic_oca.txt",
+      "quota_stop": false,
+      "ok": true
+    },
+    {
+      "step": "4_consistency",
+      "exit_code": 0,
+      "seconds": 7.6,
+      "log": "logs/autoupdate_20261214_0439/step_4_consistency.txt",
+      "quota_stop": false,
+      "created_total": {
+        "nodes": 0,
+        "relationships": 0
+      },
+      "fingerprint_after": "6b297a2ec0c8",
+      "ok": true
+    },
+    {
+      "step": "5_gate_source",
+      "exit_code": 0,
+      "seconds": 9.8,
+      "log": "logs/autoupdate_20261214_0439/step_5_gate_source.txt",
+      "quota_stop": false,
+      "mismatches": 0,
+      "modules_missing_in_source": [],
+      "ok": true
+    },
+    {
+      "step": "5_gate_probes_generate",
+      "exit_code": 1,
+      "seconds": 7.9,
+      "log": "logs/autoupdate_20261214_0439/step_5_gate_probes_generate.txt",
+      "quota_stop": false,
+      "ok": false
+    },
+    {
+      "step": "5_gate_probes_run",
+      "exit_code": 1,
+      "seconds": 0.1,
+      "log": "logs/autoupdate_20261214_0439/step_5_gate_probes_run.txt",
+      "quota_stop": false,
+      "ok": false
+    }
+  ],
+  "status": "gate_failed",
+  "finished": "2026-12-14T04:44:30"
+}

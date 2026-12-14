@@ -1,0 +1,33 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/extractor/extract_semantic.py --collected-dir data/collected_v1 --cache-dir data/semantic --modules stock_change_qty_reason --tag auto_20261214_0439
+
+Extractor sem-v0.4: 1 module, LLM gemini-3.6-flash, embedding bge-m3, threshold 0.7, structural layer from neo4j
+  Structural layer: 444 models, 7931 fields
+1) Embedding the model catalog ...
+2) Extracting functions with the LLM (DocumentsDistiller) ...
+  stock_change_qty_reason: calling the LLM ...
+[2026-12-14 04:41:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser] ⚠️  Could not auto-detect provider from model: chatgooglegenerativeai
+[2026-12-14 04:41:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Module: langchain_google_genai.chat_models
+[2026-12-14 04:41:51] [ WARNING] [itext2kg.llm_output_parsing.langchain_output_parser]    Using conservative defaults for unknown provider
+[2026-12-14 04:41:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🔍 Detected LLM Provider: Unknown
+[2026-12-14 04:41:51] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📊 Rate Limiting Config: 5 requests/batch, 4000 tokens/batch
+[2026-12-14 04:41:55] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📦 Split 1 prompts into 1 batches for Unknown API
+[2026-12-14 04:41:55] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 🚀 Processing 1 contexts in 1 batches for Unknown API
+[2026-12-14 04:41:55] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] 📋 Processing batch 1/1 with 1 requests (Unknown)
+[2026-12-14 04:42:10] [    INFO] [itext2kg.llm_output_parsing.langchain_output_parser] ✅ Successfully processed all 1 requests for Unknown
+  stock_change_qty_reason             3 functions
+    - Set inventory adjustment reason globally or per line | evidence found in the text
+      objects: inventory adjustments->stock.quant[exact_name], product->product.product[exact_name]
+    - Manage preset stock change quantity reasons | evidence found in the text
+      objects: preset reasons->NEW[new]
+    - Require preset reason to validate stock quantity changes | evidence found in the text
+      objects: stock products->product.product[exact_name]
+      field: res.config.settings.group_qty_reason_preset
+3) Writing to Neo4j ...
+  Wrote 3 functions; created vector indexes (dim 1024)
+4) Statistics:
+  3 functions / 1 modules; evidence found in the text 3/3
+  4 objects; linking methods: {'exact_name': 3, 'new': 1}
+  Linked to a Model: 0.75; consistent with the structural layer (own or dependency): 1.0 {'own': 1, 'dependency': 2}
+  New LLM calls: 1; time 231.8 s
+  Saved: data/snapshots/semantic_stats_20261214_auto_20261214_0439.json, data/semantic/links_20261214_auto_20261214_0439.csv
+  Next step: fill the gold_model column in the CSV file, then run eval_entity_links.py

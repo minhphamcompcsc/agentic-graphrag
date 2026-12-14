@@ -1,0 +1,44 @@
+{
+  "date": "20261214",
+  "graph": {
+    "ADDS_FIELD": 7926,
+    "Concept": 2,
+    "DEFINES": 444,
+    "DEPENDS_ON": 130,
+    "EXTENDS": 338,
+    "Field": 7931,
+    "Function": 17,
+    "HAS_FIELD": 7931,
+    "INVOLVES": 35,
+    "INVOLVES_FIELD": 12,
+    "LINKS_TO": 2583,
+    "MENTIONS": 2,
+    "Model": 444,
+    "Module": 68,
+    "PROVIDES": 17,
+    "RELATES_TO": 2583
+  },
+  "links_to_oca": 95,
+  "links_to_technical": 853,
+  "technical_fields": [
+    "activity_ids",
+    "activity_type_id",
+    "activity_user_id",
+    "create_uid",
+    "message_follower_ids",
+    "message_ids",
+    "message_partner_ids",
+    "website_message_ids",
+    "write_uid"
+  ],
+  "technical_criteria": {
+    "audit_fields": [
+      "create_uid",
+      "write_uid"
+    ],
+    "mixins": [
+      "mail.thread",
+      "mail.activity.mixin"
+    ]
+  }
+}

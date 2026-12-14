@@ -1,0 +1,9 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/collector/collect_modules_v1.py --oca-dir oca --out-dir data/collected_v1 --modules stock_change_qty_reason --no-llm
+
+Collector v1, 2026-12-14T04:39:38+00:00, 1 modules, LLM OFF (--no-llm), GitHub token no
+
+module                            status           v0  raw kept  sel     v1  LLM
+stock_change_qty_reason           ok             1144   29    4    0   1144  skip_no_llm
+
+Done 1/1 modules; new LLM calls: 0; modules with at least 1 selected issue: 0/1; time 17.7 s
+Saved: data/collected_v1/<module>.json, data/collected_v1/_summary_20261214_nollm.json

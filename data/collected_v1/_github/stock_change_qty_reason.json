@@ -1,0 +1,468 @@
+{
+  "module": "stock_change_qty_reason",
+  "repo": "OCA/stock-logistics-warehouse",
+  "fetched_at": "2026-12-14T04:39:56+00:00",
+  "queries": [
+    {
+      "q": "\"stock_change_qty_reason\" repo:OCA/stock-logistics-warehouse is:issue",
+      "total_count": 10,
+      "returned": 10
+    },
+    {
+      "q": "\"stock_change_qty_reason\" repo:OCA/stock-logistics-warehouse is:pull-request",
+      "total_count": 19,
+      "returned": 19
+    }
+  ],
+  "items": [
+    {
+      "number": 2435,
+      "type": "issue",
+      "state": "open",
+      "title": "Migration to version 19.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/2435",
+      "created_at": "2025-09-29T14:10:13Z",
+      "updated_at": "2026-12-13T09:31:11Z",
+      "closed_at": null,
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "no stale"
+      ],
+      "body": "# Todo\n\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-19.0\n\n# Modules to migrate\n\n- [x] account_move_line_product - By @AaronHForgeFlow - #2675\n- [ ] account_move_line_stock_info - By @MiquelRForgeFlow - #2717\n- [ ] procurement_auto_create_group\n- [ ] stock_archive_constraint\n- [ ] stock_cycle_count\n- [x] stock_demand_estimate - By @PaulaMForgeFlow - #2540\n- [x] stock_demand_estimate_matrix - By @LoisRForgeFlow - #2688\n- [ ] stock_inventory\n- [ ] stock_inventory_count_to_zero\n- [x] stock_inventory_discrepancy - By @JasminSForgeFlow - #2481\n- [x] stock_inventory_justification - By @gdgellatly - #2531\n- [x] stock_inventory_lockdown - By @JasminSForgeFlow - #2483\n- [x] stock_inventory_lockdown_product - By @JasminSForgeFlow - #2485\n- [ ] stock_inventory_preparation_filter\n- [ ] stock_inventory_verification_request\n- [ ] stock_location_bin_name\n- [ ] stock_location_children\n- [ ] stock_location_empty\n- [x] stock_location_is_sublocation - By @PaulaMForgeFlow - #2541\n- [x] stock_location_lockdown - By @gdgellatly - #2532\n- [ ] stock_location_pending_move\n- [x] stock_location_position - By @eugenios73 - #2524\n- [ ] stock_location_tray\n- [ ] stock_location_zone\n- [ ] stock_move_common_dest\n- [x] stock_move_location - By @carlos-lopez-tecnativa - #2647\n- [ ] stock_move_location_purchase_uom\n- [ ] stock_move_packaging_qty\n- [ ] stock_move_purchase_uom\n- [ ] stock_move_reset_quantity\n- [ ] stock_mts_mto_rule - By @llabusch93 - #2639\n- [ ] stock_packaging_calculator\n- [ ] stock_picking_completion_info\n- [ ] stock_picking_product_assortment\n- [x] stock_picking_show_linked - By @AndreuOForgeFlow - #2610\n- [ ] stock_picking_stage\n- [x] stock_picking_supplier_ref - By @sergioM-S73 - #2472\n- [x] stock_picking_volume - By @Vicent-S73 - #2441\n- [ ] stock_picking_volume_packaging\n- [ ] stock_product_qty_by_packaging\n- [x] stock_putaway_product_template - By @gdgellatly - #2530\n- [ ] stock_quant_cost_info\n- [x] stock_quant_reservation_info - By @GuillermoNforgeflow - #2672\n- [ ] stock_quant_reservation_info_mrp - By @MiquelRForgeFlow - #2718\n- [ ] stock_reference_auto_create - By @AaronHForgeFlow - #2723\n- [ ] stock_route_location_source\n- [ ] stock_route_mto - By @kalpeshgajera-uncannycs - #2624\n- [x] stock_secondary_unit - By @carlos-lopez-tecnativa - #2622\n- [ ] stock_storage_category_capacity_name\n- [ ] stock_vertical_lift\n- [ ] stock_vertical_lift_packaging_level\n- [ ] stock_vertical_lift_qty_by_packaging\n- [ ] stock_vertical_lift_server_env\n- [x] stock_vlm_mgmt - By @adasatorres-tecnativa - #2643\n- [x] stock_vlm_mgmt_kardex - By @adasatorres-tecnativa - #2644\n- [ ] stock_vlm_mgmt_modula - By @adasatorres-tecnativa - #2762\n- [x] stock_warehouse_calendar - By @JordiMForgeFlow - #2447\n- [ ] stock_warehouse_out_pull\n- [ ] stock_warehouse_resupply_route_push\n- [x] stock_warehouse_security - By @luisDIXMIT - #2617\n\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 1883,
+      "type": "issue",
+      "state": "open",
+      "title": "Migration to version 17.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1883",
+      "created_at": "2023-11-08T09:37:41Z",
+      "updated_at": "2026-09-22T09:26:40Z",
+      "closed_at": null,
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "no stale"
+      ],
+      "body": "# Todo\n\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-17.0\n\n# Modules to migrate\n\n- [x] account_move_line_product - By @AnaisLForgeFlow - #1955\n- [x] account_move_line_stock_info - By @StefanRijnhart - #2160\n- [x] base_product_merge - By @FernandoRomera - #2132\n- [x] procurement_auto_create_group - By @bizzappdev - #2136\n- [ ] product_quantity_update_force_inventory - By @AnaisLForgeFlow - #2042\n- [x] product_route_profile - By @StefanRijnhart - #2097\n- [x] scrap_reason_code - By @john-herholz-dt - #1906\n- [x] stock_archive_constraint - By @carlos-lopez-tecnativa - #2123\n- [x] stock_change_qty_reason - By @JasminSForgeFlow - #2030\n- [x] stock_demand_estimate - By @CarlosVForgeFlow - #1960\n- [x] stock_demand_estimate_matrix - By @JasminSForgeFlow - #2041\n- [x] stock_exception - By @Urvisha-OSI - #2063\n- [ ] stock_helper\n- [x] stock_inventory - By @bizzappdev - #2085\n- [x] stock_inventory_count_to_zero - By @SaraMohamedlorim - #2605\n- [x] stock_inventory_discrepancy - By @JasminSForgeFlow - #2064\n- [ ] stock_inventory_justification - By @dannyadair - #2334\n- [x] stock_inventory_preparation_filter - By @Tisho99 - #2261\n- [ ] stock_location_children - By @kafai-lam - #2379\n- [x] stock_location_lockdown - By @celm1990 - #1946\n- [x] stock_location_position - By @Vandan-OSI - #2254\n- [ ] stock_location_product_restriction\n- [x] stock_location_zone - By @Murtaza-SerpentCS - #2165\n- [ ] stock_lot_multi_image - By @BhaveshHeliconia - #2271\n- [ ] stock_move_auto_assign\n- [ ] stock_move_auto_assign_auto_release\n- [ ] stock_move_common_dest\n- [x] stock_move_location - By @david-banon-tecnativa - #2339\n- [ ] stock_move_packaging_qty\n- [x] stock_mts_mto_mrp_rule - By @arantxa-s73 - #2241\n- [x] stock_mts_mto_rule - By @milinsoft - #1932\n- [ ] stock_orderpoint_generator - By @astirpe - #2049\n- [ ] stock_package_type_button_box\n- [x] stock_packaging_calculator - By @nguyenminhchien - #2067\n- [ ] stock_picking_accounting_date - By @alan196 - #2196\n- [ ] stock_picking_commercial_partner\n- [x] stock_picking_procure_method - By @carlossainznetkia - #2453\n- [ ] stock_picking_product_interchangeable\n- [ ] stock_picking_type_restriction - By @SMaciasOSI - #2386\n- [x] stock_picking_volume - By @RabbitJon-S73 - #2055\n- [x] stock_picking_volume_packaging - By @Murtaza-SerpentCS - #2166\n- [ ] stock_product_qty_by_packaging\n- [x] stock_putaway_product_template - By @carlos-lopez-tecnativa - #2279\n- [ ] stock_quant_cost_info - By @SaraMohamedlorim - #2608\n- [x] stock_quant_manual_assign - By @mav-adhoc - #2071\n- [x] stock_quant_reservation_info - By @MeritxellAForgeFlow - #2206\n- [x] stock_quant_reservation_info_mrp - By @MeritxellAForgeFlow - #2212\n- [x] stock_removal_location_by_priority - By @JasminSForgeFlow - #2065\n- [x] stock_reserve - By @chrisandrewmann - #1934\n- [x] stock_reserve_sale - By @AndreuOForgeFlow - #2442\n- [x] stock_route_mto - By @bizzappdev - #2062\n- [x] stock_search_supplierinfo_code - By @astirpe - #2090\n- [x] stock_secondary_unit - By @rov-adhoc - #2121\n- [ ] stock_storage_category_capacity_name\n- [x] stock_vlm_mgmt - By @adasatorres-tecnativa - #2625\n- [x] stock_vlm_mgmt_kardex - By @adasatorres-tecnativa - #2626\n- [x] stock_warehouse_calendar - By @fredericgrall - #1933\n\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 2170,
+      "type": "issue",
+      "state": "open",
+      "title": "Migration to version 18.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/2170",
+      "created_at": "2024-10-06T16:15:54Z",
+      "updated_at": "2026-11-04T07:55:51Z",
+      "closed_at": null,
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "no stale"
+      ],
+      "body": "# Todo\n\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-18.0\n\n# Modules to migrate\n\n- [x] account_move_line_product - By @Killance - #2420\n- [x] account_move_line_stock_info - By @JasminSForgeFlow - #2221\n- [ ] base_product_merge - By @peluko00 - #2707\n- [x] procurement_auto_create_group - By @AlexPForgeFlow - #2355\n- [x] product_route_profile - By @StefanRijnhart - #2436\n- [ ] scrap_reason_code - By @Ricardo-MC - Moved to https://github.com/OCA/stock-logistics-workflow/pull/2083\n- [x] stock_archive_constraint - By @juancarlosonate-tecnativa - #2245\n- [ ] stock_change_qty_reason - By @liamdynapps - #2363\n- [x] stock_cycle_count - By @xaviedoanhduy - #2403\n- [x] stock_demand_estimate - By @JasminSForgeFlow - #2210\n- [x] stock_demand_estimate_matrix - By @ThiagoMForgeFlow - #2298\n- [ ] stock_exception - By @mav-adhoc - #2216\n- [x] stock_helper - By @JasminSForgeFlow - #2223\n- [x] stock_inventory - By @rjaraspearhead - #2251\n- [x] stock_inventory_count_to_zero - By @dannyadair - #2336\n- [x] stock_inventory_discrepancy - By @carlos-lopez-tecnativa - #2295\n- [ ] stock_inventory_justification - By @dannyadair - #2337\n- [x] stock_inventory_location_state - By @sebalix - #2575\n- [x] stock_inventory_lockdown - By @natuan9 - #2305\n- [x] stock_inventory_preparation_filter - By @chaule97 - #2304\n- [x] stock_inventory_verification_request - By @np-oerp - #2370\n- [x] stock_location_children - By @rousseldenis - #2328\n- [x] stock_location_empty - By @yankinmax - #2243\n- [x] stock_location_fill_state - By @jbaudoux - #2438\n- [x] stock_location_lockdown - By @ced-adhoc - #2209\n- [x] stock_location_pending_move - By @sebalix - #2321\n- [x] stock_location_position - By @rlimaeco - #2266\n- [x] stock_location_tray - By @xaviedoanhduy - #2257\n- [x] stock_location_zone - By @natuan9 - #2228\n- [x] stock_lot_multi_image - By @BhaveshHeliconia - #2272\n- [ ] stock_move_auto_assign - By @sebalix - Moved to https://github.com/OCA/stock-logistics-reservation/pull/3\n- [ ] stock_move_auto_assign_auto_release - By @bizzappdev - #2377\n- [x] stock_move_common_dest - By @grindtildeath - #2252\n- [x] stock_move_line_reference_link - By @BhaveshHeliconia - #2512\n- [x] stock_move_location - By @CarlosRoca13 - #2316\n- [x] stock_move_location_purchase_uom - By @ArnauCForgeFlow - #2417\n- [x] stock_move_packaging_qty - By @Shide - #2366\n- [x] stock_move_purchase_uom - By @ArnauCForgeFlow - #2416\n- [ ] stock_mts_mto_rule - By @apik-mgu - #2425\n- [ ] stock_orderpoint_no_horizon - By @henrybackman - #2352\n- [x] stock_packaging_calculator - By @thienvh332 - #2173\n- [ ] stock_packaging_calculator_packaging_level - By @Kimkhoi3010 - #2234\n- [x] stock_picking_batch_packaging_qty - By @Xino61122 - #2460\n- [x] stock_picking_commercial_partner - By @JordiMForgeFlow - #2528\n- [x] stock_picking_completion_info - By @rlimaeco - #2290\n- [x] stock_picking_procure_method - By @eduezerouali-tecnativa - #2555\n- [x] stock_picking_product_assortment - By @bosd - #2262\n- [x] stock_picking_show_linked - By @ThiagoMForgeFlow - #2307\n- [x] stock_picking_supplier_ref - By @BhaveshHeliconia - #2267\n- [x] stock_picking_volume - By @henrybackman - #2278\n- [x] stock_picking_volume_packaging - By @mmequignon - #2382\n- [x] stock_product_qty_by_packaging - By @sebalix - #2288\n- [x] stock_putaway_product_template - By @CarlosRoca13 - #2253\n- [x] stock_quant_cost_info - By @juancarlosonate-tecnativa - #2246\n- [ ] stock_quant_manual_assign - By @mav-adhoc - #2213\n- [x] stock_quant_reservation_info - By @ArnauCForgeFlow - #2332\n- [x] stock_quant_reservation_info_mrp - By @ArnauCForgeFlow - #2318\n- [x] stock_removal_location_by_priority - By @Andrii9090-tecnativa - #2576\n- [ ] stock_reserve - By @rjaraspearhead - #2270\n- [x] stock_route_mto - By @jbaudoux - #2330\n- [x] stock_secondary_unit - By @rjaraspearhead - #2280\n- [x] stock_storage_category_capacity_name - By @sebalix - #2327\n- [x] stock_valuation_layer_inventory_filter - By @Andrii9090 - #2459\n- [x] stock_vertical_lift - By @LucasTran380381 - #2255\n- [ ] stock_vertical_lift_kardex - By @simahawk - #2325\n- [x] stock_vertical_lift_qty_by_packaging - By @rlimaeco - #2374\n- [x] stock_vertical_lift_server_env - By @rlimaeco - #2371\n- [x] stock_vertical_lift_storage_type - By @sebalix - #2405\n- [x] stock_vlm_mgmt - By @christian-ramos-tecnativa - #2474\n- [x] stock_vlm_mgmt_kardex - By @christian-ramos-tecnativa - #2477\n- [x] stock_vlm_mgmt_modula - By @christian-ramos-tecnativa - #2476\n- [x] stock_warehouse_calendar - By @RicardCForgeFlow - #2194\n\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 1494,
+      "type": "issue",
+      "state": "open",
+      "title": "Migration to version 16.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1494",
+      "created_at": "2022-10-03T17:03:59Z",
+      "updated_at": "2026-11-16T17:47:46Z",
+      "closed_at": null,
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "no stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-16.0\r\n\r\n# Modules to migrate\r\n\r\n- [x] account_move_line_product - By @dsolanki-initos - #1748\r\n- [x] account_move_line_stock_info - By @BT-nfrancisco - #1645\r\n- [x] procurement_auto_create_group - By @lmignon - #1819\n- [x] procurement_auto_create_group_by_product - By @lmignon - #2096\n- [x] product_route_profile - By @astirpe - #2199\n- [ ] scrap_location_filter - By @Urvisha-OSI - #1664\r\n- [x] scrap_reason_code - By @PierrickBrun - #1541\r\n- [ ] stock_archive_constraint - By @mathieudelva - #2341\n- [x] stock_available - Moved to OCA/stock-logistics-availability - https://github.com/OCA/stock-logistics-availability/pull/2\r\n- [x] stock_available_immediately - Moved to OCA/stock-logistics-availability - https://github.com/OCA/stock-logistics-availability/pull/1\r\n- [x] stock_available_mrp - Moved to OCA/stock-logistics-availability - https://github.com/OCA/stock-logistics-availability/pull/7\r\n- [x] stock_available_unreserved - Moved to OCA/stock-logistics-availability - https://github.com/OCA/stock-logistics-availability/pull/5\r\n- [ ] stock_change_qty_reason - By @paradoxxxzero - #1854\n- [x] stock_cycle_count - By @ArnauCForgeFlow - #2045\n- [x] stock_demand_estimate - By @DavidJForgeFlow - #1553\r\n- [x] stock_demand_estimate_matrix - By @kaynnan - #1796\n- [x] stock_exception - By @mav-adhoc - #1965\n- [x] stock_helper - By @lmignon - #1539\r\n- [ ] stock_inventory - By @Urvisha-OSI - #1666\r\n- [x] stock_inventory_count_to_zero - By @ernesto-garcia-tecnativa - #1865\n- [x] stock_inventory_discrepancy - By @carolinafernandez-tecnativa - #1841\n- [ ] stock_inventory_exclude_sublocation - By @virendra-aktivsoftware - #1962\n- [x] stock_inventory_justification - By @ThomasBinsfeld - #1910\n- [ ] stock_inventory_line_product_cost - By @Urvisha-OSI - #1676\r\n- [x] stock_inventory_lockdown - By @ArnauCForgeFlow - #2217\n- [x] stock_inventory_preparation_filter - By @AlexPForgeFlow - #1852\n- [ ] stock_inventory_preparation_filter_pos - By @syci - #2297\n- [ ] stock_inventory_revaluation_mrp - By @Murtaza-OSI - #1662\r\n- [ ] stock_inventory_revaluation_wip - By @Murtaza-OSI - #1663\r\n- [x] stock_location_children - By @rousseldenis - #2190\n- [ ] stock_location_last_inventory_date - By @Urvisha-OSI - #1672\r\n- [x] stock_location_lockdown - By @Urvisha-OSI - #1670\r\n- [x] stock_location_package_restriction - By @jbaudoux - #2068\n- [x] stock_location_position - By @TDu - #1500\r\n- [x] stock_location_product_restriction - By @rousseldenis - #1510\r\n- [ ] stock_location_route_description - By @dsolanki-initos - #1747\r\n- [x] stock_location_zone - By @rousseldenis - #1571\r\n- [x] stock_move_common_dest - By @glitchov - #1566\r\n- [x] stock_move_location - By @tupaq - #1549\r\n- [x] stock_move_packaging_qty - By @yajo - #1823\n- [x] stock_mts_mto_rule - By @msteinfeld-sirum - #1503\r\n- [x] stock_orderpoint_move_link - Moved to new repository. https://github.com/OCA/stock-logistics-orderpoint/pull/1\r\n- [x] stock_orderpoint_purchase_link - Moved to new repository. https://github.com/OCA/stock-logistics-orderpoint/pull/2\r\n- [ ] stock_orderpoint_uom - To be moved to Moved to new repository.\r\n- [ ] stock_packaging_calculator - By @TDu - #1502\r\n- [x] stock_packaging_calculator_packaging_type - By @marielejeune - #1860\n- [x] stock_picking_procure_method - By @micheledic - #1805\n- [x] stock_picking_show_linked - By @bosd - #1772\n- [x] stock_product_qty_by_packaging - By @tuantrantg - #1857\n- [x] stock_production_lot_quantity_tree - By @AdrianaSaiz - #2109\n- [x] stock_pull_list - By @LoisRForgeFlow - #2093\n- [x] stock_putaway_product_template - By @carolinafernandez-tecnativa - #1846\n- [x] stock_quant_cost_info - By @Yadier-Tecnativa - #1703\r\n- [x] stock_quant_expiration_date_tree - By @AdrianaSaiz - #2108\n- [x] stock_quant_manual_assign - By @yankinmax - #1707\r\n- [x] stock_quant_reservation_info - By @LoisRForgeFlow - #2137\n- [x] stock_quant_reservation_info_mrp - By @LoisRForgeFlow - #2138\n- [x] stock_removal_location_by_priority - By @aritzolea - #1891\n- [ ] stock_request - Moved to OCA/stock-logistics-request - By @JoelZilli - https://github.com/OCA/stock-logistics-request/pull/1\r\n- [ ] stock_request_direction - By @peluko00 - #1979\n- [ ] stock_request_purchase - To be moved to OCA/stock-logistics-request\r\n- [x] stock_request_purchase_request - By @CristianoMafraJunior - #2511\n- [x] stock_reserve - By @aliciagaarzo - #1693\r\n- [x] stock_reserve_rule - By @rousseldenis - #1794\n- [x] stock_reserve_sale - By @JordiMForgeFlow - #2684\n- [x] stock_search_supplierinfo_code - By @syera94 - #1570\r\n- [x] stock_secondary_unit - By @lk-eska - #1985\n- [x] stock_valuation_layer_total_value - By @PauBForgeFlow - #1806\n- [x] stock_vlm_mgmt - By @chienandalu - #2102\n- [x] stock_warehouse_calendar - By @TDu - #1501\r\n- [x] stock_warehouse_relationship - By @florian-dacosta - #1923\n- [ ] stock_warehouse_security - By @florian-dacosta - #1925\n\r\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 981,
+      "type": "issue",
+      "state": "closed",
+      "title": "Migration to version 14.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/981",
+      "created_at": "2020-10-04T10:35:29Z",
+      "updated_at": "2025-07-14T09:22:41Z",
+      "closed_at": "2025-04-27T12:35:22Z",
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-14.0\r\n\r\n# Modules to migrate\r\n\r\n- [ ] account_move_line_product - By @Mantux11 - #1296\r\n- [ ] account_move_line_stock_info - By @JoanMForgeFlow - #1277\r\n- [x] procurement_auto_create_group - By @DavidBForgeFlow - #1180 \r\n- [ ] product_quantity_update_force_inventory - By @mariadforgeflow - #1342\r\n- [x] scrap_reason_code - By @Chandresh-OSI - #1084\r\n- [ ] stock_account_change_qty_reason - By @Deriman-Alonso - #1994\n- [ ] stock_account_internal_move - By @Saran440 - #1749\n- [ ] stock_available\r\n- [x] stock_available_immediately_exclude_location - By @sebalix - #2150\n- [x] stock_available_mrp - By @florian-dacosta - #1038 \r\n- [x] stock_available_unreserved - By @sbejaoui - #1169 \r\n- [ ] stock_change_qty_reason - By @GuillemCForgeFlow - #1320\r\n- [ ] stock_cubiscan\r\n- [ ] stock_cycle_count - By @MateuGForgeFlow - #1241\r\n- [ ] stock_demand_estimate\r\n- [ ] stock_demand_estimate_matrix\r\n- [x] <s>stock_inventory_chatter (included as a standard feature in 14.0)</s>\r\n- [ ] stock_inventory_cost_info - By @victoralmau - #1306\r\n- [x] stock_inventory_discrepancy - By @MateuGForgeFlow - #1239 \r\n- [ ] stock_inventory_exclude_sublocation - By @JoanSForgeFlow - #1241\r\n- [x] ~~stock_inventory_include_exhausted - By @sebastienbeau - #1049~~ Included in core\r\n- [x] stock_inventory_lockdown - By @benstannard - #1515\r\n- [x] stock_inventory_preparation_filter - By @ivantodorovich - #1041 \r\n- [ ] stock_location_bin_name\r\n- [x] stock_location_children - By @hparfr - #1080 \r\n- [x] stock_location_empty - By @sonhd91 - #1349\r\n- [x] stock_location_last_inventory_date - By @hailangvn - #1261\r\n- [ ] stock_location_position\r\n- [ ] stock_location_route_description - By @JasminSForgeFlow - #1462\r\n- [ ] stock_location_tray\r\n- [ ] stock_location_zone\r\n- [x] stock_measuring_device - By @hailangvn - #1242 \r\n- [x] stock_measuring_device_zippcube - By @hailangvn - #1243 \r\n- [ ] stock_move_auto_assign\r\n- [x] stock_move_common_dest - By @sebastienbeau - #1048 \r\n- [x] stock_move_location - By @joao-p-marques - #1023 \r\n- [x] stock_mts_mto_rule - By @PierrickBrun - #1032 \r\n- [x] stock_orderpoint_generator - By @sergiocorato - #1869\n- [x] stock_orderpoint_manual_procurement - By @dzungtran89 - #1054 \r\n- [x] stock_orderpoint_manual_procurement_uom - By @DavidBForgeFlow - #1230 \r\n- [x] stock_orderpoint_move_link - By @DavidBForgeFlow - #1164 \r\n- [x] stock_orderpoint_purchase_link - By @dzungtran89 - #1254 \r\n- [x] stock_orderpoint_route - By @dzungtran89 - #1249 \r\n- [ ] stock_orderpoint_uom\r\n- [x] stock_packaging_calculator - By @sebastienbeau - #1050 \r\n- [x] stock_packaging_calculator_packaging_type - By @hiepnh97 - #1255 \r\n- [ ] stock_picking_completion_info :warning: to move to OCA/wms\r\n- [ ] stock_picking_consolidation_priority :warning: to move to OCA/wms\r\n- [x] stock_picking_procure_method - By @cesar-tecnativa - #1467\r\n- [x] stock_picking_type_user_restriction - By @rousseldenis - #1329\r\n- [x] stock_picking_volume_packaging - By @mt-software-de - #1779\n- [x] stock_product_qty_by_packaging - By @hiepnh97 - #1256 \r\n- [ ] stock_production_lot_quantity_tree - By @dani-xtendoo - #1829\n- [x] stock_putaway_product_template - By @victoralmau - #1307\r\n- [ ] stock_quant_manual_assign - By @fanha99 - #1025 \r\n- [ ] stock_quant_view_reservation - By @xavier-bouquiaux - #1435\r\n- [ ] stock_removal_location_by_priority\r\n- [x] stock_request - By @kittiu - #1134\n- [x] stock_request_analytic - By @rousseldenis - #1317\r\n- [x] stock_request_direction - By @Freni-OSI - #1223\r\n- [x] stock_request_kanban - By @BernatPForgeFlow - #1348\r\n- [x] stock_request_mrp - By @pedrobaeza - #1499\r\n- [ ] stock_request_picking_type - By @ReedHayashikawa - #1157 \r\n- [x] stock_request_purchase - By @alan196 - #986 \r\n- [x] stock_reserve - By @victoralmau - #1604\n- [ ] stock_reserve_ - By @rvalyi - #1696\n- [ ] stock_reserve_sale - By @mt-software-de - #1347\r\n- [ ] stock_request_submit - By @patrickrwilson - #1153 \r\n- [ ] stock_request_tier_validation\r\n- [ ] stock_reserve_rule :warning: to move to OCA/wms\r\n- [x] stock_route_mto - By @twalter-c2c - #2154\n- [x] stock_secondary_unit - By @alan196 - #1272\r\n- [ ] stock_vertical_lift\r\n- [ ] stock_vertical_lift_empty_tray_check - By @HoKhanhNguyen99  - #1263 \r\n- [ ] stock_vertical_lift_kardex\r\n- [ ] stock_vertical_lift_packaging_type\r\n- [x] stock_vertical_lift_qty_by_packaging - By @hiepnh97 - #1259 \r\n- [x] stock_vertical_lift_server_env - By @HoKhanhNguyen99 - #1251 \r\n- [x] stock_vertical_lift_storage_type - By @hailangvn - #1257 \r\n- [x] stock_warehouse_calendar - By @DavidBForgeFlow - #1043\r\n- [ ] stock_warehouse_orderpoint_stock_info - By @sergiocorato - #1850\n- [ ] stock_warehouse_orderpoint_stock_info_unreserved\r\n\r\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 1278,
+      "type": "issue",
+      "state": "closed",
+      "title": "Migration to version 15.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/1278",
+      "created_at": "2021-10-17T10:22:36Z",
+      "updated_at": "2025-05-26T07:34:36Z",
+      "closed_at": "2025-05-25T12:37:10Z",
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-15.0\r\n\r\n# Modules to migrate\r\n\r\n- [x] account_move_line_product - By @JuanyDForgeflow - #1428\r\n- [x] product_route_profile - By @bosd - #1775\n- [ ] product_supplierinfo_for_customer\r\n- [x] procurement_auto_create_group: https://github.com/OCA/stock-logistics-warehouse/pull/1300\r\n- [x] push_rule_auto_create_group: merged into procurement_auto_create_group - https://github.com/OCA/stock-logistics-warehouse/pull/1300\r\n- [x] sale_stock_available_info_popup - By @victoralmau - #1522\r\n- [x] scrap_reason_code - By @glitchov - #1504\r\n- [x] stock_archive_constraint - By @cesar-tecnativa - #1453\r\n- [x] stock_available - By @JasminSForgeFlow - #1356\r\n- [x] stock_available_immediately - By @victoralmau - #1588\r\n- [x] stock_available_mrp - By @JoanMForgeFlow - #1363\r\n- [x] stock_available_unreserved - By @JoanMForgeFlow - #1340\r\n- [x] stock_change_qty_reason - By @MiquelRForgeFlow - #1608\r\n- [x] stock_cycle_count - By @ArnauCForgeFlow - #1995\n- [ ] stock_demand_estimate\r\n- [x] stock_demand_estimate_matrix - By @LoisRForgeFlow - #1374\r\n- [ ] stock_exception - By @bizzappdev - #1650\r\n- [x] stock_free_quantity - By @glitchov - #1508\r\n- [ ] stock_generate_putaway_from_inventory\r\n- [x] stock_helper - By @ChrisOForgeFlow - #1324\r\n- [x] stock_inventory_cost_info > stock_quant_cost_info - By @CarlosRoca13 - #1611\r\n- [ ] stock_inventory_discrepancy - By @ernestotejeda - #1683\r\n- [ ] stock_inventory_exclude_sublocation - By @Chanakya-OSI - #1574\r\n- [x] stock_inventory_lockdown - By @JoanSForgeFlow - #2155\n- [ ] stock_inventory_preparation_filter\r\n- [x] stock_inventory_verification_request - By @JoanSForgeFlow - #2131\n- [ ] stock_location_bin_name\r\n- [ ] stock_location_children\r\n- [ ] stock_location_last_inventory_date\r\n- [x] stock_location_lockdown - By @BT-dmontull - #1384\r\n- [ ] stock_location_position\r\n- [ ] stock_location_tray - By @GabbasovDinar - #1568\r\n- [ ] stock_location_zone\r\n- [x] stock_lot_filter_available - By @CarlosRoca13 - #1523\r\n- [ ] stock_measuring_device\r\n- [ ] stock_measuring_device_zippcube\r\n- [ ] stock_move_auto_assign\r\n- [ ] stock_move_common_dest - By @flachica - #1490\r\n- [x] stock_move_location - By @BernatPForgeFlow - #1339\r\n- [x] stock_mts_mto_rule - By @alan196 - #1302\r\n- [x] stock_orderpoint_generator - By @chienandalu - #1627\r\n- [ ] stock_orderpoint_manual_procurement - By @ernesto-garcia-tecnativa - #1641\r\n- [x] stock_orderpoint_move_link - By @BernatPForgeFlow - #1336\r\n- [ ] stock_orderpoint_procure_location - By @AaronHForgeFlow - #1879\n- [ ] stock_orderpoint_purchase_link\r\n- [ ] stock_orderpoint_route\r\n- [x] stock_orderpoint_uom - By @JoanMForgeFlow - #1335\r\n- [x] stock_packaging_calculator - By @ChrisOForgeFlow - #1327\r\n- [ ] stock_packaging_calculator_packaging_type\r\n- [ ] stock_picking_auto_revert - By @AaronHForgeFlow - #1918\n- [ ] stock_picking_cancel_confirm\r\n- [x] stock_procurement_group_hook - By @PauBForgeFlow - #1818\n- [ ] stock_product_qty_by_packaging\r\n- [ ] stock_pull_list\r\n- [x] stock_putaway_method - By @Vandan-OSI - #1545.  Replaced by https://github.com/OCA/stock-logistics-workflow/tree/15.0/stock_putaway_hook\r\n- [x] stock_putaway_product_template - By @cesar-tecnativa - #1448\r\n- [ ] stock_quant_manual_assign\r\n- [x] stock_quant_reservation_info - By @bizzappdev - #2028\n- [x] stock_quant_reservation_info_mrp - By @bizzappdev - #2054\n- [x] stock_request - By @BernatPForgeFlow - #1343\r\n- [ ] stock_request_analytic - By @ps-tubtim - #1587\r\n- [ ] stock_request_cancel_confirm - By @bizzappdev - #2156\n- [x] stock_request_kanban - By @BernatPForgeFlow - #1357\r\n- [x] stock_request_mrp - By @augusto-weiss - #1469\r\n- [ ] stock_request_picking_type - By @Chanakya-OSI - #1397\r\n- [x] stock_request_purchase - By @BernatPForgeFlow - #1354\r\n- [x] stock_request_submit - By @ps-tubtim - #1594\r\n- [x] stock_request_tier_validation - By @ps-tubtim - #1595\r\n- [x] stock_reserve - By @flachica - #1485\r\n- [x] stock_reserve_rule - By @Ricardoalso - #1753\r\n- [ ] stock_search_supplierinfo_code\r\n- [x] stock_secondary_unit - By @CarlosRoca13 - #1432\r\n- [ ] stock_vertical_lift\r\n- [ ] stock_vertical_lift_empty_tray_check\r\n- [ ] stock_vertical_lift_kardex\r\n- [ ] stock_vertical_lift_packaging_type\r\n- [ ] stock_vertical_lift_qty_by_packaging\r\n- [ ] stock_vertical_lift_server_env\r\n- [ ] stock_vertical_lift_storage_type\r\n- [ ] stock_warehouse_calendar\r\n\r\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 727,
+      "type": "issue",
+      "state": "closed",
+      "title": "Migration to version 13.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/727",
+      "created_at": "2019-09-29T21:49:07Z",
+      "updated_at": "2025-04-09T04:56:27Z",
+      "closed_at": "2022-07-24T12:32:44Z",
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-13.0\r\n\r\n# Modules to migrate\r\n\r\n- [x] account_move_line_product - By @ps-tubtim - #789 \r\n- [x] account_move_line_stock_info - By @ps-tubtim - #793 \r\n- [ ] partner_location_auto_create - By @Ana-Iarajuli - #2056\n- [ ] procurement_auto_create_group\r\n- [x] scrap_reason_code - By @Khalid-SerpentCS - #837 \r\n- [x] stock_account_change_qty_reason - By @AdriaGForgeFlow - #814 \r\n- [ ] stock_account_internal_move - By @Rajkumar-pondy - #822 \r\n- [ ] stock_auto_move - By @rousseldenis \r\n- [x] stock_available - By @ps-tubtim - #802 \r\n- [x] stock_available_immediately - By @victoralmau - #1085 \r\n- [x] stock_available_mrp - By @victoralmau  - #1152 \r\n- [x] stock_available_unreserved - By @LoisRForgeFlow - #810 \r\n- [x] stock_change_qty_reason - By @AdriaGForgeFlow - #813 \r\n- [x] stock_cycle_count - By @jimhoefnagels - #844 \r\n- [x] stock_demand_estimate - By @LoisRForgeFlow - #818 \r\n- [x] stock_inventory_chatter - By @JoanSForgeFlow - #815 \r\n- [x] stock_inventory_cost_info - By @sergio-teruel - #845 \r\n- [x] stock_inventory_discrepancy - By @HviorForgeFlow - #824 \r\n- [x] stock_inventory_exclude_sublocation - By @HviorForgeFlow - #817 \r\n- [x] stock_inventory_lockdown - By @AdriaGForgeFlow - #811 \r\n- [x] stock_inventory_preparation_filter - By @sergio-teruel - #847 \r\n- [ ] stock_inventory_verification_request\r\n- [x] stock_location_lockdown - By @manuelregidor - #991 \r\n- [x] stock_location_zone - By @guewen - #804\r\n- [x] stock_move_location - By @JoanSForgeFlow - #829 \r\n- [x] stock_mts_mto_rule - By @deivislaya - #976 \r\n- [x] stock_orderpoint_generator - By @victoralmau - #998 \r\n- [x] stock_orderpoint_manual_procurement - By @JoanSForgeFlow - #833 \r\n- [x] stock_orderpoint_manual_procurement_uom - By @ps-tubtim - #860 \r\n- [x] stock_orderpoint_move_link - by @guewen - #823 \r\n- [ ] stock_orderpoint_mrp_link\r\n- [x] stock_orderpoint_purchase_link - by @JoanSForgeFlow - #857 \r\n- [x] stock_orderpoint_uom - By @JoanSForgeFlow - #832 \r\n- [ ] stock_packaging\r\n- [ ] stock_picking_procure_method\r\n- [ ] stock_picking_type_user_restriction - By @dani-xtendoo - #1184\n- [ ] stock_production_lot_quantity_tree - By @manuelcalerosolis - #1113 \r\n- [x] stock_pull_list - By @JordiBForgeFlow - #999 \r\n- [x] stock_putaway_product_form - By @victoralmau - #1001 \r\n- [x] stock_quant_manual_assign - By @digitalsatori - #877 \r\n- [x] stock_removal_location_by_priority - By @ps-tubtim - #798 \r\n- [x] stock_request - By @HviorForgeFlow - #839 \r\n- [x] stock_request_analytic - By @joao-p-marques - #1124 \r\n- [x] stock_request_direction - By @ps-tubtim - #865 \r\n- [x] stock_request_kanban - By @HviorForgeFlow - #854 \r\n- [x] stock_request_picking_type - By @ps-tubtim - #867 \r\n- [x] stock_request_purchase- By @JoanSForgeFlow - #858 \r\n- [x] stock_request_submit - By @ps-tubtim - #866 \r\n- [x] stock_request_tier_validation - By @ps-tubtim - #868 \r\n- [x] stock_reserve - By @CarlosRoca13 - #1202 \r\n- [x] stock_secondary_unit - By @ps-tubtim - #796 \r\n- [x] stock_warehouse_calendar - By @LoisRForgeFlow - #794 \r\n- [x] stock_warehouse_orderpoint_stock_info - By @ps-tubtim - #800 \r\n- [x] stock_warehouse_orderpoint_stock_info_unreserved - By @ps-tubtim - #801 \r\n\r\nMissing module? Check https://github.com/OCA/maintainer-tools/wiki/%5BFAQ%5D-Missing-modules-in-migration-issue-list"
+    },
+    {
+      "number": 714,
+      "type": "issue",
+      "state": "closed",
+      "title": "[RFC] Different destination location in inventory adjustments",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/714",
+      "created_at": "2019-09-16T12:37:05Z",
+      "updated_at": "2022-03-13T12:26:35Z",
+      "closed_at": "2022-03-13T12:26:35Z",
+      "labels": [
+        "stale"
+      ],
+      "body": "Hi @rousseldenis @GillesTephaneMeyomesse,\r\n\r\nWe would like to allow users to change the destination location in inventory adjustments. Instead of the application defaulting to the product's default inventory location, the user would be able to indicate a different location while performing an inventory adjustment.\r\n\r\nThis is interesting, for example, for accounting purposes, if you use perpetual inventory, because some inventory adjustments should be posted to specific accounts. And the choice of the account to be used is determined by the inventory virtual location.\r\n\r\nWe plan to create a module 'stock_inventory_adjustment_location_change' to do that.\r\n\r\nFurthermore we'd like to create a module that connects with `stock_change_qty_reason`. When the users indicates a reason from the selection, it could automatically propose a different inventory location. This location would be optional in the reason definition.\r\n\r\nWhile studying the feasibility of this concept, we though that maybe would be better to improve the `stock_change_qty_reason`, adding this feature. What do you think of this idea? As you are the creators of that module, we want to hear your opinion. Would you like to have this idea implemented in the `stock_change_qty_reason` module or do you prefer to be handled in different modules?\r\n\r\ncc: @jbeficent @hveficent "
+    },
+    {
+      "number": 487,
+      "type": "issue",
+      "state": "closed",
+      "title": "Migration to version 12.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/487",
+      "created_at": "2018-09-27T00:39:25Z",
+      "updated_at": "2022-04-10T12:30:22Z",
+      "closed_at": "2022-04-10T12:30:21Z",
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0\r\n\r\n# Modules to migrate\r\n\r\n- [x] account_move_line_product - By @bjeficent - #512 \r\n- [x] account_move_line_stock_info - By @bjeficent - #514\r\n- [x] ~~packaging_uom - By @rousseldenis~~ Moved to https://github.com/OCA/product-attribute/pull/486\r\n- [x] procurement_auto_create_group - By @mreficent - #638 \r\n- [ ] scrap_reason_code - By @HviorForgeFlow - #1389\n- [x] stock_account_change_qty_reason - By @hveficent - #607 \r\n- [x] stock_account_internal_move - By @kittiu - #570 \r\n- [x] stock_account_inventory_force_date - By @hveficent - #676 \r\n- [x] stock_available - ~~By @devang-dreambits - #540~~ - By @sergio-teruel - #632 \r\n- [ ] stock_available_global - By @kittiu-ecosoft - #610 \r\n- [x] stock_available_immediately - By @pedrobaeza - #872 \r\n- [x] stock_available_mrp - By @florian-dacosta - #644 \r\n- [x] stock_available_unreserved - By @ougc27 - #526\r\n- [x] stock_change_qty_reason - By @hveficent - #602 \r\n- [x] stock_cycle_count - By @bodedra - #625 \r\n- [x] stock_demand_estimate - By @mreficent  - #563 \r\n- [x] stock_inventory_chatter - By @lreficent - #553 \r\n- [x] stock_inventory_cost_info - By @pedrobaeza - #795 \r\n- [x] stock_inventory_discrepancy - By @bodedra - #622 \r\n- [x] stock_inventory_exclude_sublocation - By @bodedra - #623 \r\n- [x] stock_inventory_lockdown - By @osimallen - #629\r\n- [x] stock_inventory_preparation_filter - By @xavierpiernas - #601\r\n- [x] stock_inventory_revaluation - By @matt454357 - #894  \r\n- [ ] stock_inventory_virtual_location - By @mreficent - #739 \r\n- [x] stock_location_lockdown - By @clementmbr - #720 \r\n- [x] stock_move_location - By @joansis - #743 \r\n- [x] stock_mts_mto_rule - By @jaredkipe - #586 \r\n- [ ] stock_orderpoint_automatic_creation - By @MPoch-PlanetaTIC - #1104 \r\n- [x] stock_orderpoint_generator - By @chienandalu - #791 \r\n- [x] stock_orderpoint_manual_procurement - By @kittiu - #557 \r\n- [x] stock_orderpoint_manual_procurement_uom - By @kittiu - #558 \r\n- [x] stock_orderpoint_move_link - By @kittiu - #550 \r\n- [x] stock_orderpoint_purchase_link - By @kittiu - #554 \r\n- [ ] stock_orderpoint_route - By @guewen - #785 \r\n- [x] stock_orderpoint_uom - By @kittiu - #568 \r\n- [x] stock_picking_procure_method - By @kittiu - #569 \r\n- [ ] stock_production_lot_expiry_state\r\n- [x] stock_putaway_method - By @max3903 - #820 \r\n- [x] ~~stock_putaway_product~~ Feature included in core\r\n- [ ] stock_putaway_same_location\r\n- [x] stock_quant_manual_assign - By @lreficent - #651 \r\n- [x] stock_removal_location_by_priority - By @mreficent - #635 \r\n- [x] stock_request - By @murtuzasaleh - #556 \r\n- [x] stock_request_analytic - By @lreficent - #649 \r\n- [x] stock_request_kanban - By @kittiu - #634 \r\n- [x] stock_request_purchase - By @kittiu - #631 \r\n- [x] stock_request_tier_validation - By @lreficent - #608 \r\n- [ ] stock_reserve - By @hzh0292 - #637 \r\n- [ ] stock_reserve_sale - By @hzh0292 - #620 \r\n- [x] stock_secondary_unit - By @kittiu - #571 \r\n- [ ] stock_valuation_account_manual_adjustment\r\n- [x] stock_warehouse_calendar - By @mreficent - #564 \r\n- [x] stock_warehouse_orderpoint_stock_info - By @Saran440 - #561\r\n- [x] stock_warehouse_orderpoint_stock_info_unreserved - By @Saran440 - #562 "
+    },
+    {
+      "number": 343,
+      "type": "issue",
+      "state": "closed",
+      "title": "Migration to version 11.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/issues/343",
+      "created_at": "2017-10-03T15:01:24Z",
+      "updated_at": "2021-12-05T12:25:38Z",
+      "closed_at": "2021-12-05T12:25:37Z",
+      "labels": [
+        "help wanted",
+        "work in progress",
+        "stale"
+      ],
+      "body": "# Todo\r\n\r\nhttps://github.com/OCA/maintainer-tools/wiki/Migration-to-version-11.0\r\n\r\n# Modules to migrate\r\n\r\n- [x] account_move_line_product - ~~By @VRodrigo - #354~~ By @mreficent - #471 \r\n- [x] account_move_line_stock_info - By @mreficent - #472 \r\n- [x] packaging_uom - By @jhumfer - #469 \r\n- [ ] partner_location_auto_create - By @BT-kaberer - #443 \r\n- [x] procurement_auto_create_group - By @lreficent - #482 \r\n- [ ] sale_packaging - By @rousseldenis - #492 \r\n- [x] stock_available - ~~By @kikopeiro - #353~~ - By @asaunier - #405 \r\n- [x] stock_available_immediately - By @dmsergio - #778 \r\n- [x] stock_available_mrp - By @tschanzt - #428 \r\n- [ ] stock_available_sale\r\n- [x] stock_available_unreserved - By @mpanarin - #375 \r\n- [x] stock_change_qty_reason - By @andreasdsp - #417 \r\n- [x] stock_cycle_count - By @lreficent - #484 \r\n- [x] stock_demand_estimate - By @mpanarin - #381\r\n- [x] stock_inventory_chatter - ~~By @reynaldiyosfino - #424~~ - By @xavierjimenez - #451 \r\n- [x] stock_inventory_discrepancy - By @andreasdsp - #418 \r\n- [x] stock_inventory_exclude_sublocation - By @lreficent - #478\r\n- [x] stock_inventory_lockdown - By @lreficent - #479 \r\n- [x] stock_inventory_preparation_filter - By @xavierjimenez - #452 \r\n- [x] stock_inventory_verification_request - By @lreficent - #480\r\n- [ ] stock_location_area_data\r\n- [ ] stock_location_area_management\r\n- [ ] stock_location_ownership\r\n- [ ] stock_lot_valuation\r\n- [x] stock_move_location - ~~By @mpanarin - #522~~ By @sebalix - #535 \r\n- [x] stock_mts_mto_rule - By @florian-dacosta - #399 \r\n- [ ] stock_operation_package_mandatory\r\n- [ ] stock_optional_valuation\r\n- [ ] stock_orderpoint_automatic_creation - ~~By @andreasdsp - #429~~ By @ValentinVinagre - #502 \r\n- [ ] stock_orderpoint_creator\r\n- [x] stock_orderpoint_generator - By @cubells #488 \r\n- [x] stock_orderpoint_manual_procurement - By @bodedra - #385 \r\n- [x] stock_orderpoint_manual_procurement_uom - By @bodedra - #387\r\n- [x] stock_orderpoint_uom - By @bodedra - #386 \r\n- [ ] stock_partner_lot - By @agungrachmatulah - #419 \r\n- [x] stock_putaway_product - By @asaunier - #380 \r\n- [x] stock_quant_manual_assign - ~~By @fanha99 - #361~~ - By @cubells - #508 \r\n- [x] ~~stock_quant_merge~~ Not needed anymore as now there's no quant fragmentation\r\n- [ ] stock_quant_reserved_qty_uom\r\n- [x] stock_removal_location_by_priority - By @lreficent - #483 \r\n- [ ] stock_reord_rule\r\n- [ ] stock_reserve - By @RodrigoBM - #883 \r\n- [ ] stock_reserve_sale - By @RodrigoBM - #886 \r\n- [x] stock_valuation_account_manual_adjustment - By @lreficent - #371 \r\n- [x] stock_warehouse_orderpoint_stock_info - By @mpanarin - #376 \r\n- [x] stock_warehouse_orderpoint_stock_info_unreserved - By @mpanarin - #377"
+    },
+    {
+      "number": 2554,
+      "type": "pr",
+      "state": "closed",
+      "title": "[19.0][MIG] stock_change_qty_reason: Migration to 19.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2554",
+      "created_at": "2026-04-10T12:49:20Z",
+      "updated_at": "2026-10-04T16:34:50Z",
+      "closed_at": "2026-10-04T16:34:50Z",
+      "labels": [
+        "stale",
+        "series:19.0",
+        "mod:stock_change_qty_reason"
+      ],
+      "body": ""
+    },
+    {
+      "number": 2363,
+      "type": "pr",
+      "state": "closed",
+      "title": "[18.0][MIG] stock_change_qty_reason: Migration to 18.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2363",
+      "created_at": "2025-06-04T13:54:57Z",
+      "updated_at": "2025-10-14T06:30:02Z",
+      "closed_at": "2025-10-14T06:28:24Z",
+      "labels": [
+        "approved",
+        "merged 🎉"
+      ],
+      "body": ""
+    },
+    {
+      "number": 2030,
+      "type": "pr",
+      "state": "closed",
+      "title": "[17.0][MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2030",
+      "created_at": "2024-05-14T04:36:58Z",
+      "updated_at": "2024-09-18T09:51:50Z",
+      "closed_at": "2024-09-18T09:51:10Z",
+      "labels": [
+        "needs review",
+        "migration",
+        "merged 🎉"
+      ],
+      "body": "Standard Migration\r\n\r\n@ForgeFlow"
+    },
+    {
+      "number": 1854,
+      "type": "pr",
+      "state": "closed",
+      "title": "[16.0] [MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1854",
+      "created_at": "2023-09-28T09:37:01Z",
+      "updated_at": "2024-07-14T12:40:45Z",
+      "closed_at": "2024-07-14T12:40:45Z",
+      "labels": [
+        "needs review",
+        "migration",
+        "stale"
+      ],
+      "body": "Superseeds #1674\r\n\r\nFix UI view for stock.quant.reason (fix button box, remove extraneous attributes and add explicit label):\r\n\r\n![20230928_11h35m34s_grim](https://github.com/OCA/stock-logistics-warehouse/assets/271144/209ae68b-0553-4351-8ec6-cd5ab4a9978f)\r\n\r\nAlso remove past migrations, and improve comments.\r\n"
+    },
+    {
+      "number": 2042,
+      "type": "pr",
+      "state": "closed",
+      "title": "[17.0][MIG] product_quantity_update_force_inventory",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/2042",
+      "created_at": "2024-05-21T08:30:24Z",
+      "updated_at": "2024-05-23T09:35:21Z",
+      "closed_at": "2024-05-23T08:20:20Z",
+      "labels": [
+        "needs review",
+        "migration"
+      ],
+      "body": "Migration to v17.0:\r\n\r\nThe stock.inventory model and related inventory form views have been deprecated and are no longer available. This migration adapts the module by redirecting to the inventory adjustment view 'view_stock_quant_tree_inventory_editable' while filtering by the specific product.\r\n\r\n@ForgeFlow"
+    },
+    {
+      "number": 1674,
+      "type": "pr",
+      "state": "closed",
+      "title": "[16.][MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1674",
+      "created_at": "2023-03-23T14:14:58Z",
+      "updated_at": "2023-10-09T12:16:08Z",
+      "closed_at": "2023-10-09T12:16:07Z",
+      "labels": [
+        "needs review",
+        "needs fixing",
+        "migration"
+      ],
+      "body": ""
+    },
+    {
+      "number": 1608,
+      "type": "pr",
+      "state": "closed",
+      "title": "[15.0][MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1608",
+      "created_at": "2023-01-12T17:41:25Z",
+      "updated_at": "2023-01-19T09:31:41Z",
+      "closed_at": "2023-01-19T09:26:38Z",
+      "labels": [
+        "needs review",
+        "approved",
+        "migration",
+        "merged 🎉"
+      ],
+      "body": "Standard migration (without using stock_inventory module)."
+    },
+    {
+      "number": 1601,
+      "type": "pr",
+      "state": "closed",
+      "title": "[15.0][MIG]stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1601",
+      "created_at": "2023-01-02T10:08:33Z",
+      "updated_at": "2023-01-13T09:38:16Z",
+      "closed_at": "2023-01-13T07:49:10Z",
+      "labels": [],
+      "body": "Adapt the module to the changes done in v15.0. As the two models used in v14.0 for the Inventory Adjustment were removed (`stock.inventory` and `stock.inventory.line`), we'll use the `stock_inventory` module added in the OCA (https://github.com/OCA/stock-logistics-warehouse/pull/1512) and propagate the reasons from the `stock.inventory`, `stock.quant` and finally `stock.move`.\r\n@ForgeFlow"
+    },
+    {
+      "number": 1320,
+      "type": "pr",
+      "state": "closed",
+      "title": "[14.0][MIG]stock_change_qty_reason: Migration to 14.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1320",
+      "created_at": "2021-12-01T08:29:28Z",
+      "updated_at": "2021-12-14T12:20:28Z",
+      "closed_at": "2021-12-14T12:14:26Z",
+      "labels": [
+        "approved",
+        "ready to merge",
+        "merged 🎉"
+      ],
+      "body": "Standard migration\r\n@ForgeFlow"
+    },
+    {
+      "number": 1044,
+      "type": "pr",
+      "state": "closed",
+      "title": "[13.0][ADD] stock_inventory_justification",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/1044",
+      "created_at": "2020-12-30T11:57:41Z",
+      "updated_at": "2021-03-22T10:07:41Z",
+      "closed_at": "2021-03-10T06:17:42Z",
+      "labels": [
+        "needs review",
+        "approved",
+        "ready to merge",
+        "merged 🎉"
+      ],
+      "body": ""
+    },
+    {
+      "number": 846,
+      "type": "pr",
+      "state": "closed",
+      "title": "[13.0][ADD] product_quantity_update_force_inventory",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/846",
+      "created_at": "2020-02-11T11:25:07Z",
+      "updated_at": "2020-09-23T10:35:18Z",
+      "closed_at": "2020-09-23T10:34:23Z",
+      "labels": [
+        "needs review",
+        "approved",
+        "ready to merge",
+        "merged 🎉"
+      ],
+      "body": "### Product Quantity Update Force Inventory\r\n\r\nThis module forces users to create inventory adjustments instead of updating quantities on product card.\r\n\r\n![stock_quant_editable_view_block](https://user-images.githubusercontent.com/32061121/74232197-94b0b400-4cc8-11ea-8fe7-bdf20c803d58.gif)\r\n\r\nIt could be considered as a work around to manage Stock Accounting properly combining:\r\n\r\n- https://github.com/OCA/stock-logistics-warehouse/tree/13.0/stock_change_qty_reason\r\n- https://github.com/OCA/stock-logistics-warehouse/tree/13.0/stock_account_change_qty_reason \r\n\r\nCC @ForgeFlow \r\n"
+    },
+    {
+      "number": 814,
+      "type": "pr",
+      "state": "closed",
+      "title": "[13.0][MIG] stock_account_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/814",
+      "created_at": "2019-12-23T12:02:14Z",
+      "updated_at": "2020-01-15T12:26:59Z",
+      "closed_at": "2020-01-10T09:57:59Z",
+      "labels": [
+        "needs review",
+        "approved",
+        "migration",
+        "ready to merge",
+        "merged 🎉"
+      ],
+      "body": "Standard migration of module stock_account_change_qty_reason to v13.\r\n\r\nDepends on:\r\n- [x] stock_change_qty_reason #813 \r\n\r\ncc ~ @ForgeFlow"
+    },
+    {
+      "number": 813,
+      "type": "pr",
+      "state": "closed",
+      "title": "[13.0][MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/813",
+      "created_at": "2019-12-23T08:40:15Z",
+      "updated_at": "2020-01-08T09:43:46Z",
+      "closed_at": "2020-01-08T08:27:23Z",
+      "labels": [
+        "needs review",
+        "approved",
+        "merged 🎉"
+      ],
+      "body": "Standard migration of module stock_change_qty_reason to v13\r\n\r\n**Major changes:**\r\nAbility to add a reason when updating product quantity from Update Quantity button in Product Form View has been removed. This button (when Multiple Locations options is activated) no longer opens an Inventory Adjustment but the Stock Quant list view is opened instead.\r\nIt must be discussed how to implement the logic in v13 so it has been added to the ROADMAP.\r\n\r\ncc ~ @ForgeFlow"
+    },
+    {
+      "number": 602,
+      "type": "pr",
+      "state": "closed",
+      "title": "[12.0][MIG] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/602",
+      "created_at": "2019-05-27T15:01:09Z",
+      "updated_at": "2019-05-28T13:49:49Z",
+      "closed_at": "2019-05-28T13:49:44Z",
+      "labels": [
+        "needs review",
+        "approved"
+      ],
+      "body": "Standard migration"
+    },
+    {
+      "number": 61,
+      "type": "pr",
+      "state": "closed",
+      "title": "[ADD] add modules to use product packaging",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/61",
+      "created_at": "2015-07-22T18:01:07Z",
+      "updated_at": "2019-05-27T10:42:46Z",
+      "closed_at": "2019-05-27T10:42:46Z",
+      "labels": [
+        "needs review"
+      ],
+      "body": "packaging_extended: to use uom in packaging\npurchase_packaging: to improve supplierinfo with purchase uom and packaging and use them in purchase order\nsale_packaging: to use packaging uom in sale order line\n"
+    },
+    {
+      "number": 524,
+      "type": "pr",
+      "state": "closed",
+      "title": "[11.0] [IMP] stock_change_qty_reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/524",
+      "created_at": "2019-01-04T09:41:26Z",
+      "updated_at": "2019-02-13T11:28:29Z",
+      "closed_at": "2019-02-13T11:26:25Z",
+      "labels": [
+        "enhancement",
+        "needs review",
+        "approved",
+        "ready to merge"
+      ],
+      "body": "Add feature discussed on #417 \r\n"
+    },
+    {
+      "number": 417,
+      "type": "pr",
+      "state": "closed",
+      "title": "11.0 mig stock change qty reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/417",
+      "created_at": "2018-04-20T04:14:28Z",
+      "updated_at": "2019-02-07T15:31:36Z",
+      "closed_at": "2019-02-07T15:31:04Z",
+      "labels": [
+        "needs review"
+      ],
+      "body": "[MIG] stock_change_qty_reason: Migration to 11.0"
+    },
+    {
+      "number": 311,
+      "type": "pr",
+      "state": "closed",
+      "title": "Backport of stock_reorder_forecast from version 9.0 to version 8.0",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/311",
+      "created_at": "2017-07-04T13:34:14Z",
+      "updated_at": "2019-03-14T11:55:57Z",
+      "closed_at": "2019-03-14T11:55:57Z",
+      "labels": [],
+      "body": "See https://github.com/OCA/stock-logistics-warehouse/pull/307"
+    },
+    {
+      "number": 166,
+      "type": "pr",
+      "state": "closed",
+      "title": "[ADD] Add new module to manage change product quantity reason",
+      "url": "https://github.com/OCA/stock-logistics-warehouse/pull/166",
+      "created_at": "2016-05-24T12:16:44Z",
+      "updated_at": "2016-09-27T17:01:24Z",
+      "closed_at": "2016-09-27T17:01:24Z",
+      "labels": [],
+      "body": ""
+    }
+  ]
+}

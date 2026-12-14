@@ -1,0 +1,48 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/extractor/extract_schema.py --incremental --modules stock_change_qty_reason
+
+Extractor v0.3, mode: incremental
+0) Graph before the run ...
+  30394 items, structural fingerprint 1ef7f9638223
+1) Reading the schema of the new modules from PostgreSQL: ['stock_change_qty_reason']
+  modules             1 rows
+  deps                1 rows
+  models              4 rows
+  model_owners       34 rows
+  field_owners       14 rows
+  fields             14 rows
+  Snapshot: data/snapshots/schema_20261214_incremental.json
+2) Writing to Neo4j ...
+  Module              1 rows  (+1 nodes, +0 relationships)
+  DEPENDS_ON          1 rows  (+0 nodes, +1 relationships)
+  Model               4 rows  (+1 nodes, +0 relationships)
+  DEFINES             1 rows  (+0 nodes, +1 relationships)
+  EXTENDS             3 rows  (+0 nodes, +3 relationships)
+  Field              14 rows  (+14 nodes, +14 relationships)
+  RELATES_TO          4 rows  (+0 nodes, +8 relationships)
+  ADDS_FIELD         14 rows  (+0 nodes, +14 relationships)
+3) Flagging LINKS_TO edges ...
+  new LINKS_TO        4 edges
+  oca                95 edges
+  technical         853 edges (9 fields: activity_ids, activity_type_id, activity_user_id, create_uid, message_follower_ids, message_ids, message_partner_ids, website_message_ids, write_uid)
+4) Graph statistics:
+  ADDS_FIELD       7926  (+14)
+  Concept             1
+  DEFINES           444  (+1)
+  DEPENDS_ON        130  (+1)
+  EXTENDS           338  (+3)
+  Field            7931  (+14)
+  Function           14
+  HAS_FIELD        7931  (+14)
+  INVOLVES           32
+  INVOLVES_FIELD     11
+  LINKS_TO         2583  (+4)
+  MENTIONS            1
+  Model             444  (+1)
+  Module             68  (+1)
+  PROVIDES           14
+  RELATES_TO       2583  (+4)
+  Created in this run: 16 nodes, 41 relationships
+  Time: read 0.06 s, write 4.25 s, total 4.31 s (without the fingerprint)
+  Structural fingerprint: before 1ef7f9638223, after 6b297a2ec0c8 (30378 items)
+  Run report saved to: data/snapshots/kg_update_20261214_incremental.json
+Done.

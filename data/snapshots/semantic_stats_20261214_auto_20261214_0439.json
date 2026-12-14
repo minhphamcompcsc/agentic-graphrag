@@ -1,0 +1,54 @@
+{
+  "date": "20261214",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.6-flash",
+  "embedding": "bge-m3",
+  "threshold": 0.7,
+  "catalog": "neo4j",
+  "dry_run": false,
+  "totals": {
+    "modules": 1,
+    "functions": 3,
+    "evidence_found": 3,
+    "object_mentions": 4,
+    "methods": {
+      "exact_name": 3,
+      "new": 1
+    },
+    "linked_rate": 0.75,
+    "structural": {
+      "own": 1,
+      "dependency": 2
+    },
+    "structural_consistency": 1.0,
+    "llm_calls": 1,
+    "seconds": 231.8
+  },
+  "per_module": {
+    "stock_change_qty_reason": {
+      "text_chars": 865,
+      "functions": 3,
+      "evidence_found": 3,
+      "object_mentions": 4,
+      "methods": {
+        "exact_name": 3,
+        "new": 1
+      },
+      "structural": {
+        "own": 1,
+        "dependency": 2
+      },
+      "field_links": 1,
+      "own_models": [
+        "res.config.settings",
+        "stock.move.line",
+        "stock.quant",
+        "stock.quant.reason"
+      ],
+      "own_models_covered": [
+        "stock.quant"
+      ],
+      "llm_cached": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+2026-12-14 04:39:20,412 1 INFO kg_demo odoo.modules.registry: Registry changed, signaling through the database 
+2026-12-14 04:39:20,414 1 INFO kg_demo odoo.modules.registry: Registry loaded in 9.788s 
+2026-12-14 04:39:20,415 1 INFO kg_demo odoo.service.server: Initiating shutdown 
+2026-12-14 04:39:20,415 1 INFO kg_demo odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-14 04:39:20,415 1 INFO kg_demo odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  
