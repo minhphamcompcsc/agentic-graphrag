@@ -1,0 +1,8 @@
+Pipeline pipe-v0.2 = Mapping map-v0.1 + Verifier ver-v0.1 (en, split all, run 1, tau 1.0): graph from neo4j {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+    model overloaded or timeout (DeadlineExceeded('Deadline expired before operation could complete.')...), waiting 120 s and trying once more
+Verifier answers read from the read-only cache(s): 0
+New LLM calls: Mapping 0, Verifier 0, Collector 0; 0 requirements; module changed by the Verifier 0; unverified 0; 450.2 s
+STOPPED early at requirement 1/20: TransientLLMError: ServiceUnavailable('This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')
+  Rerun the same command (after the quota resets if the daily quota is exhausted); answers already received are cached and are not called again. The files below hold only the finished requirements.
+Saved: data/runs/pfull_en_20261201_all_run1_c5/predictions.json (P), data/runs/pv_en_20261201_all_run1_c5/predictions.json (P-V)
+Next: python src/evaluation/evaluate.py data/runs/pfull_en_20261201_all_run1_c5/predictions.json --split all

@@ -1,0 +1,41 @@
+{
+  "config": "P-V",
+  "lang": "en",
+  "date": "20261201",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "mapping_prompt": "map-v0.1",
+  "llm": "gemini-3.6-flash",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 14,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "neo4j",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/requirements_v0.csv",
+  "split": "all",
+  "new_embeddings": 0,
+  "stopped": "TransientLLMError: ServiceUnavailable('This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.')",
+  "llm_calls_mapping": 0,
+  "seconds": 450.2,
+  "items": []
+}

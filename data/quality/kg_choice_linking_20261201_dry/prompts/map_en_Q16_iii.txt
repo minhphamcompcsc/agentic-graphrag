@@ -1,0 +1,28 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Requirement: When a customer returns goods and accounting creates a credit note from the original invoice, the credit note lines must be linked to the corresponding return stock moves.
+Restated: When a customer returns goods and accounting creates a credit note from the original invoice, each credit note line must be linked to its corresponding return stock move.
+
+Objects:
+1. "credit note"
+   - account.move: Journal Entry (menus and actions: Bills, Credit Notes, Entries, Invoices, Journal Entries, Receipts)
+   - account.bank.statement: Bank Statement (menus and actions: Bank Statements, Cash Registers, Credit Statements)
+   - report.account.report_invoice_with_payments: Account report with payment lines
+2. "credit note line"
+   - account.move: Journal Entry (menus and actions: Bills, Credit Notes, Entries, Invoices, Journal Entries, Receipts)
+   - account.bank.statement.line: Bank Statement Line
+   - account.report.line: Accounting Report Line
+3. "original invoice"
+   - sale.advance.payment.inv: Sales Advance Payment Invoice (menus and actions: Create invoice(s))
+   - account.invoice.report: Invoices Statistics (menus and actions: Invoice Analysis, Invoices Analysis)
+   - account.move: Journal Entry (menus and actions: Bills, Credit Notes, Entries, Invoices, Journal Entries, Receipts)
+4. "return stock move"
+   - stock.move: Stock Move (menus and actions: Moves Analysis, Ready Moves)
+   - stock.return.picking: Return Picking (menus and actions: Return)
+   - account.move.reversal: Account Move Reversal (menus and actions: Reverse)
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

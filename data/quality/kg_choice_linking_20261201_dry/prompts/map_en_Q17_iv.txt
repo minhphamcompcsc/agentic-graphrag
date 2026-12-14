@@ -1,0 +1,29 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Requirement: The production department needs to send the warehouse a request for materials stating product, quantity and delivery location, and then follow the transfers created for that request.
+Restated: The production department requires the ability to submit material requests to the warehouse specifying products, quantities, and delivery locations, and subsequently track the inventory transfers generated for those requests.
+
+Objects:
+1. "material request"
+   - stock.request: Stock Request (menus and actions: Stock Requests)
+   - stock.request.count: Stock Request an Inventory Count (menus and actions: Request a Count)
+   - stock.request.order: Stock Request Order (menus and actions: Stock Request Orders)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+2. "product"
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+   - product.document: Product Document
+   - product.template: Product (menus and actions: Products)
+3. "delivery location"
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - mail.compose.message: Email composition wizard (menus and actions: Compose Email, Send email, Send receipt by email, Send receipts by email)
+4. "transfer"
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - account.payment: Payments (menus and actions: Customer Payments, Internal Transfers, Vendor Payments)
+   - account.automatic.entry.wizard: Create Automatic Entries (menus and actions: Transfer Journal Items)
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

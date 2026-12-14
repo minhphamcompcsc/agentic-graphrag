@@ -1,0 +1,62 @@
+id,mention,llm_guess,current_model,current_method,ii_model
+Q01,outgoing shipment,stock.picking,stock.picking,exact_name,sms.sms
+Q01,stock on hand,stock.quant,stock.quant,exact_name,stock.picking
+Q02,delivery order,stock.picking,stock.picking,exact_name,sale.order
+Q02,invoice,account.move,account.move,exact_name,account.invoice.report
+Q03,lot number,stock.lot,stock.lot,exact_name,stock.lot
+Q03,goods receipt,stock.picking,stock.picking,exact_name,stock.picking
+Q04,product,product.product,product.product,exact_name,product.template
+Q04,shelf,stock.location,stock.location,exact_name,stock.scrap
+Q04,operation,stock.picking,stock.picking,exact_name,stock.move.line
+Q05,cancelled transfer,stock.picking,stock.picking,exact_name,account.move.reversal
+Q06,sales order,sale.order,sale.order,exact_name,sale.order
+Q06,invoice,account.move,account.move,exact_name,account.invoice.report
+Q06,delivery,stock.picking,stock.picking,exact_name,stock.picking
+Q07,main warehouse,stock.warehouse,stock.warehouse,exact_name,stock.warehouse
+Q07,consignment location,stock.location,stock.location,exact_name,stock.location
+Q07,outgoing move,stock.move,stock.move,exact_name,account.move.line
+Q08,transfer,stock.picking,stock.picking,exact_name,stock.picking
+Q08,product category,product.category,product.category,exact_name,product.category
+Q08,product,product.product,product.product,exact_name,product.template
+Q09,invoice,account.move,account.move,exact_name,account.invoice.report
+Q09,invoice line,account.move.line,account.move.line,exact_name,report.account.report_invoice_with_payments
+Q09,stock transfer,stock.picking,stock.picking,exact_name,stock.picking
+Q09,stock move,stock.move,stock.move,exact_name,stock.move
+Q10,internal transfer,stock.picking,stock.picking,exact_name,account.payment
+Q10,source shelf,stock.location,stock.location,exact_name,utm.source
+Q10,transfer line,stock.move,stock.move,exact_name,stock.picking
+Q11,product category,product.category,product.category,exact_name,product.category
+Q11,product,product.product,product.product,exact_name,product.template
+Q11,lot number,stock.lot,stock.lot,exact_name,stock.lot
+Q11,vendor receipt,stock.picking,stock.picking,exact_name,stock.picking
+Q11,operation type,stock.picking.type,stock.picking.type,exact_name,stock.picking.type
+Q12,on-hand stock line,stock.quant,stock.quant,exact_name,stock.track.line
+Q12,location,stock.location,stock.location,exact_name,stock.location
+Q12,stock transfer,stock.picking,stock.picking,exact_name,stock.picking
+Q13,operation type,stock.picking.type,stock.picking.type,exact_name,stock.picking.type
+Q13,internal transfer,stock.picking,stock.picking,exact_name,account.payment
+Q13,location,stock.location,stock.location,exact_name,stock.location
+Q13,on-hand stock,stock.quant,stock.quant,exact_name,product.product
+Q14,customer delivery order,stock.picking,stock.picking,exact_name,sale.order
+Q15,invoice,account.move,account.move,exact_name,account.invoice.report
+Q15,invoice line,account.move.line,account.move.line,exact_name,report.account.report_invoice_with_payments
+Q15,sales order,sale.order,sale.order,exact_name,sale.order
+Q15,delivery,stock.picking,stock.picking,exact_name,stock.picking
+Q16,credit note,account.move,account.move,exact_name,account.move
+Q16,credit note line,account.move.line,account.move.line,exact_name,account.move
+Q16,original invoice,account.move,account.move,exact_name,sale.advance.payment.inv
+Q16,return stock move,stock.move,stock.move,exact_name,stock.move
+Q17,material request,stock.picking,stock.picking,exact_name,stock.request
+Q17,product,product.product,product.product,exact_name,product.template
+Q17,delivery location,stock.location,stock.location,exact_name,stock.picking
+Q17,transfer,stock.picking,stock.picking,exact_name,stock.picking
+Q18,stock request,,stock.request,exact_label,stock.request
+Q18,product,product.product,product.product,exact_name,product.template
+Q18,warehouse,stock.warehouse,stock.warehouse,exact_name,stock.warehouse
+Q18,destination location,stock.location,stock.location,exact_name,stock.package.destination
+Q19,destination location,stock.location,stock.location,exact_name,stock.package.destination
+Q19,goods request,stock.picking,stock.picking,exact_name,stock.request
+Q19,central warehouse,stock.warehouse,stock.warehouse,exact_name,stock.warehouse
+Q19,replenishment rule,stock.warehouse.orderpoint,stock.warehouse.orderpoint,exact_name,stock.replenishment.info
+Q20,transfer,stock.picking,stock.picking,exact_name,stock.picking
+Q20,material request,,,unlinked,stock.request

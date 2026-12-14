@@ -1,0 +1,42 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Odoo module stock_request. Functions described in its documentation:
+- Request internal product transfers: Allows users to create and confirm requests for products frequently stocked by the company to be transferred to a specific location, triggering procurement rules and linking any generated stock transfers.
+- Cancel stock requests and related moves: Cancels any related pending stock moves automatically when a stock request is cancelled by the user.
+- Control stock request access permissions: Controls access levels to stock requests using user and manager security groups.
+
+Objects:
+1. "product" (in function "Request internal product transfers")
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+   - product.document: Product Document
+   - product.template: Product (menus and actions: Products)
+2. "location" (in function "Request internal product transfers")
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - res.partner: Contact (menus and actions: Customers, Vendors)
+   - resource.calendar.attendance: Work Detail
+3. "Stock Request" (in function "Request internal product transfers")
+   - stock.request: Stock Request (menus and actions: Stock Requests)
+   - stock.request.allocation: Stock Request Allocation
+   - stock.request.order: Stock Request Order (menus and actions: Stock Request Orders)
+4. "Transfers" (in function "Request internal product transfers")
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - mail.message.translation: Message Translation
+   - res.partner.bank: Bank Accounts
+5. "Stock Request" (in function "Cancel stock requests and related moves")
+   - stock.request: Stock Request (menus and actions: Stock Requests)
+   - stock.request.allocation: Stock Request Allocation
+   - stock.request.order: Stock Request Order (menus and actions: Stock Request Orders)
+6. "stock moves" (in function "Cancel stock requests and related moves")
+   - stock.move: Stock Move (menus and actions: Moves Analysis, Ready Moves)
+   - stock.move.line: Product Moves (Stock Move Line) (menus and actions: Moves History, Operations)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+7. "Stock Request" (in function "Control stock request access permissions")
+   - stock.request: Stock Request (menus and actions: Stock Requests)
+   - stock.request.allocation: Stock Request Allocation
+   - stock.request.order: Stock Request Order (menus and actions: Stock Request Orders)
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

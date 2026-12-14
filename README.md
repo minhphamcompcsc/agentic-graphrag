@@ -43,6 +43,7 @@ KG layers:
 | `src/extractor/eval_entity_links.py` | Entity linking accuracy from a labeled CSV |
 | `src/collector/collect_modules.py` | Collector v0: manifest + readme |
 | `src/collector/collect_modules_v1.py` | Collector v1: + GitHub issues/PRs selected by an LLM |
+| `src/pipeline/update_kg.py` | Automatic KG update chain: detect, collect, structure, semantics, consistency, quality gate (G4) |
 | `src/collector/collect_core_modules.py` | Collector for standard Odoo modules: settings, objects, options, menus read from the source code (G3) |
 | `src/baselines/b1_vector_rag.py` | Baseline B1: plain vector RAG over module and model descriptions (no graph, no LLM) |
 | `src/mapping/mapping_agent.py` | Mapping Agent (alone = configuration P-V): requirement analysis (1 LLM call), 2-level entry points, score = alpha sim + beta cov + gamma prox, models and KG path for the answer |
@@ -516,6 +517,24 @@ python src/evaluation/aspect_coverage.py --split test --out data/quality/aspect_
 
 `data/eval/requirements_std_v0.csv`: 14 requirements that standard Odoo already meets (S01 to S14, split
 `test_std`; answers checked against the structural snapshot, approved by the BA on 2026-12-14).
+
+### Automatic KG update chain (G4)
+
+`src/pipeline/update_kg.py` (autoupdate-v0.1) runs the whole update in one command and is safe to schedule:
+detect what changed (installed in Odoo but not in the KG: incremental; installed version differs from the KG:
+refresh with a full run and `--prune`; nothing: stop), collect module texts (OCA: Collector v1 `--no-llm`;
+standard modules: source-code collector), update the structural and the semantic layer, check consistency
+(a full run right after an incremental one must create nothing), then a quality gate without people
+(`check_kg_source` 0 mismatches, `kg_probes` with probes added for new modules). Each run writes
+`data/snapshots/kg_autoupdate_<YYYYMMDD_HHMM>.json` and `logs/autoupdate_<YYYYMMDD_HHMM>/step_*.txt`;
+status `up_to_date`, `updated`, `gate_failed` (a person reviews) or `stopped` (LLM quota or error; rerun).
+
+```bash
+python tests/test_update_kg_offline.py
+python src/pipeline/update_kg.py --dry-run            # plan only
+python src/pipeline/update_kg.py                      # run the chain
+# */30 * * * * cd ~/agentic-graphrag && .venv/bin/python src/pipeline/update_kg.py >> logs/autoupdate_cron.txt 2>&1
+```
 
 ## Language
 

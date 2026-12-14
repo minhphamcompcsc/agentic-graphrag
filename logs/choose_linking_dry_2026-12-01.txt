@@ -1,0 +1,14 @@
+choselink-v0.1 (no LLM: prompts saved): k = 3, aliases data/snapshots/model_aliases_20261130.json, variants ['iii', 'iv'], parts ['semantic', 'mapping']
+LLM calls 0, answers from the cache 0, new embeddings 0, 2.4 s
+current linking reproduces the stored P-V predictions: 20/20
+  semantic current: 32/33 correct (non-ambiguous 29/29)
+  semantic ii     : 26/33 correct (non-ambiguous 25/29)
+  objects  current: linked 60/61, equal to the LLM guess 59/59
+  objects  ii     : linked 61/61, equal to the LLM guess 26/59
+  Mapping  current: Hit@1 16/20, model F1 0.7395 (strict 0.4733); Q17-Q20 Hit@1 3/4, model F1 0.631
+  Mapping  ii     : Hit@1 15/20, model F1 0.619 (strict 0.3767); Q17-Q20 Hit@1 4/4, model F1 0.8452
+Adoption rule: adopt iii or iv only if semantic >= 31/33 correct, Mapping P-V mean model F1 and Hit@1 not lower than current, and Q17-Q20 Hit@1 and mean model F1 not lower; both pass: higher model F1, ties iii
+  iii: not complete
+  iv: not complete
+  -> not decided yet (runs incomplete)
+Saved to: data/quality/kg_choice_linking_20261201_dry

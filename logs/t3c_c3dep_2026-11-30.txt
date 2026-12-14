@@ -1,0 +1,9 @@
+Pipeline pipe-v0.2 = Mapping map-v0.1 + Verifier ver-v0.1 (en, split all, run 1, tau 1.0): graph from neo4j {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  Q01: stock_no_negative | models: stock.quant, product.template, stock.location, product.category | supported, 1 round(s), 0 new call(s)
+    model overloaded or timeout (DeadlineExceeded('Deadline expired before operation could complete.')...), waiting 30 s and trying once more
+Verifier answers read from the read-only cache(s): 1
+New LLM calls: Mapping 0, Verifier 0, Collector 0; 1 requirements; module changed by the Verifier 0; unverified 0; 630.5 s
+STOPPED early at requirement 2/20: TransientLLMError: DeadlineExceeded('Deadline expired before operation could complete.')
+  Rerun the same command (after the quota resets if the daily quota is exhausted); answers already received are cached and are not called again. The files below hold only the finished requirements.
+Saved: data/runs/pfull_en_20261130_all_run1_c3dep/predictions.json (P), data/runs/pv_en_20261130_all_run1_c3dep/predictions.json (P-V)
+Next: python src/evaluation/evaluate.py data/runs/pfull_en_20261130_all_run1_c3dep/predictions.json --split all

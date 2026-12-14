@@ -1,0 +1,26 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Requirement: Move all products from shelf A to shelf B in one operation
+Restated: Relocate all products currently stored in a specific source location (shelf A) to a destination location (shelf B) within a single internal transfer operation.
+
+Objects:
+1. "product"
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+   - product.document: Product Document
+   - product.template: Product (menus and actions: Products)
+2. "shelf"
+   - stock.scrap: Scrap (menus and actions: Scrap Orders)
+   - stock.warehouse: Warehouse (menus and actions: Warehouses)
+   - product.label.layout: Choose the sheet layout to print the labels (menus and actions: Choose Labels Layout)
+   - stock.location: Inventory Locations (menus and actions: Locations)
+3. "operation"
+   - stock.move.line: Product Moves (Stock Move Line) (menus and actions: Moves History, Operations)
+   - stock.picking.type: Picking Type (menus and actions: Inventory Overview, Operations Types, Overview)
+   - mail.activity: Activity (menus and actions: Activity Overview, My Activities, Other activities)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

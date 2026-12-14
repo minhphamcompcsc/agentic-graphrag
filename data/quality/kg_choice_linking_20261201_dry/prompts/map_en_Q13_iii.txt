@@ -1,0 +1,28 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Requirement: On the inventory overview, each internal transfer type should have a button to move on-hand stock from one location to another, and the warehouse manager decides per operation type whether the button is shown.
+Restated: The inventory overview should display a button on internal transfer operation types to quickly move on-hand stock between locations, with its visibility configurable per operation type by the warehouse manager.
+
+Objects:
+1. "operation type"
+   - stock.picking.type: Picking Type (menus and actions: Inventory Overview, Operations Types, Overview)
+   - stock.move.line: Product Moves (Stock Move Line) (menus and actions: Moves History, Operations)
+   - mail.activity.type: Activity Type (menus and actions: Activity Types)
+2. "internal transfer"
+   - account.payment: Payments (menus and actions: Customer Payments, Internal Transfers, Vendor Payments)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - account.automatic.entry.wizard: Create Automatic Entries (menus and actions: Transfer Journal Items)
+3. "location"
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - wiz.stock.move.location: Wizard move location (menus and actions: Move from location..., Move to location...)
+   - wiz.stock.move.location.line: Wizard move location line
+4. "on-hand stock"
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+   - product.replenish: Product Replenish (menus and actions: Low on stock? Let's replenish.)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

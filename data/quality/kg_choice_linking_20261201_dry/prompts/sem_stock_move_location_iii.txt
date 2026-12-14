@@ -1,0 +1,46 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Odoo module stock_move_location. Functions described in its documentation:
+- Move stock between locations via wizard: Transfers entire stock or selected product quantities from an origin location to a destination location using a specialized wizard, supporting both immediate and planned transfers.
+- Move specific stock quants: Enables users to select specific quants from the product on-hand or inventory reporting views and transfer them to a designated location.
+- Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location.
+
+Objects:
+1. "stock location" (in function "Move stock between locations via wizard")
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - wiz.stock.move.location: Wizard move location (menus and actions: Move from location..., Move to location...)
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+2. "picking" (in function "Move stock between locations via wizard")
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - stock.return.picking: Return Picking (menus and actions: Return)
+   - stock.picking.type: Picking Type (menus and actions: Inventory Overview, Operations Types, Overview)
+3. "quants" (in function "Move specific stock quants")
+   - stock.quant: Quants (menus and actions: Current Stock, Update Quantity)
+   - stock.quant.package: Packages
+   - stock.quant.relocate: Stock Quantity Relocation
+4. "Products" (in function "Move specific stock quants")
+   - product.product: Product Variant (menus and actions: Product Variants, Products, Stock)
+   - product.template: Product (menus and actions: Products)
+   - product.category: Product Category (menus and actions: Product Categories)
+5. "location" (in function "Move specific stock quants")
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - wiz.stock.move.location: Wizard move location (menus and actions: Move from location..., Move to location...)
+   - wiz.stock.move.location.line: Wizard move location line
+6. "draft picking" (in function "Fill draft picking with products from source location")
+   - stock.return.picking: Return Picking (menus and actions: Return)
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - stock.picking.type: Picking Type (menus and actions: Inventory Overview, Operations Types, Overview)
+7. "moves lines" (in function "Fill draft picking with products from source location")
+   - stock.move.line: Product Moves (Stock Move Line) (menus and actions: Moves History, Operations)
+   - wiz.stock.move.location.line: Wizard move location line
+   - stock.move: Stock Move (menus and actions: Moves Analysis, Ready Moves)
+8. "location" (in function "Fill draft picking with products from source location")
+   - stock.location: Inventory Locations (menus and actions: Locations)
+   - wiz.stock.move.location: Wizard move location (menus and actions: Move from location..., Move to location...)
+   - wiz.stock.move.location.line: Wizard move location line
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.

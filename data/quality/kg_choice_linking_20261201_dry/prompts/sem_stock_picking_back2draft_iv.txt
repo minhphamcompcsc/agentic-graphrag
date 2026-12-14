@@ -1,0 +1,16 @@
+You are an Odoo 18 functional consultant. Link each business object below to the Odoo 18 data model
+it refers to. Choose ONLY among the candidate models listed under the object (they come from a knowledge graph of
+the installed Odoo database: technical name, label, and the names of the menus and actions that open the model).
+Answer null when no candidate fits the object.
+
+Context:
+Odoo module stock_picking_back2draft. Functions described in its documentation:
+- Reopen canceled transfers: Allows users to reset canceled inventory transfers back to the draft state by clicking a button on the canceled picking.
+
+Objects:
+1. "canceled transfer" (in function "Reopen canceled transfers")
+   - stock.picking: Transfer (menus and actions: All Transfers, Backorders, Deliveries, Internal Transfers, Late Transfers, New Transfer)
+   - mail.resend.message: Email resend wizard (menus and actions: Sending Failures)
+   - mail.message.translation: Message Translation
+
+Answer with one entry per object: its number and the technical name of the chosen candidate, or null.
