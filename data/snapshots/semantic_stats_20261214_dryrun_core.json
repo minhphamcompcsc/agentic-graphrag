@@ -1,0 +1,912 @@
+{
+  "date": "20261214",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "embedding": "bge-m3",
+  "threshold": 0.7,
+  "catalog": "neo4j",
+  "dry_run": true,
+  "totals": {
+    "modules": 21,
+    "functions": 106,
+    "evidence_found": 105,
+    "object_mentions": 205,
+    "methods": {
+      "exact_name": 204,
+      "exact_label": 1
+    },
+    "linked_rate": 1.0,
+    "structural": {
+      "own": 202,
+      "dependency": 3
+    },
+    "structural_consistency": 1.0,
+    "llm_calls": 5,
+    "seconds": 1277.8
+  },
+  "per_module": {
+    "account": {
+      "text_chars": 52988,
+      "functions": 14,
+      "evidence_found": 14,
+      "object_mentions": 36,
+      "methods": {
+        "exact_name": 36
+      },
+      "structural": {
+        "own": 36
+      },
+      "field_links": 77,
+      "own_models": [
+        "account.account",
+        "account.account.tag",
+        "account.accrued.orders.wizard",
+        "account.analytic.account",
+        "account.analytic.applicability",
+        "account.analytic.distribution.model",
+        "account.analytic.line",
+        "account.automatic.entry.wizard",
+        "account.autopost.bills.wizard",
+        "account.bank.statement",
+        "account.bank.statement.line",
+        "account.cash.rounding",
+        "account.chart.template",
+        "account.code.mapping",
+        "account.financial.year.op",
+        "account.fiscal.position",
+        "account.fiscal.position.account",
+        "account.fiscal.position.tax",
+        "account.full.reconcile",
+        "account.group",
+        "account.incoterms",
+        "account.invoice.report",
+        "account.journal",
+        "account.journal.group",
+        "account.lock_exception",
+        "account.merge.wizard",
+        "account.merge.wizard.line",
+        "account.move",
+        "account.move.line",
+        "account.move.reversal",
+        "account.move.send",
+        "account.move.send.batch.wizard",
+        "account.move.send.wizard",
+        "account.partial.reconcile",
+        "account.payment",
+        "account.payment.method",
+        "account.payment.method.line",
+        "account.payment.register",
+        "account.payment.term",
+        "account.payment.term.line",
+        "account.reconcile.model",
+        "account.reconcile.model.line",
+        "account.reconcile.model.partner.mapping",
+        "account.report",
+        "account.report.column",
+        "account.report.expression",
+        "account.report.external.value",
+        "account.report.line",
+        "account.resequence.wizard",
+        "account.root",
+        "account.secure.entries.wizard",
+        "account.setup.bank.manual.config",
+        "account.tax",
+        "account.tax.group",
+        "account.tax.repartition.line",
+        "base.document.layout",
+        "base.partner.merge.automatic.wizard",
+        "decimal.precision",
+        "digest.digest",
+        "ir.actions.report",
+        "ir.attachment",
+        "ir.module.module",
+        "ir.ui.menu",
+        "kpi.provider",
+        "mail.mail",
+        "mail.message",
+        "mail.template",
+        "mail.tracking.value",
+        "onboarding.onboarding.step",
+        "product.category",
+        "product.product",
+        "product.template",
+        "report.account.report_hash_integrity",
+        "report.account.report_invoice",
+        "report.account.report_invoice_with_payments",
+        "res.company",
+        "res.config.settings",
+        "res.currency",
+        "res.groups",
+        "res.partner",
+        "res.partner.bank",
+        "res.users",
+        "sequence.mixin",
+        "uom.uom",
+        "validate.account.move"
+      ],
+      "own_models_covered": [
+        "account.accrued.orders.wizard",
+        "account.automatic.entry.wizard",
+        "account.autopost.bills.wizard",
+        "account.bank.statement",
+        "account.bank.statement.line",
+        "account.cash.rounding",
+        "account.fiscal.position",
+        "account.fiscal.position.account",
+        "account.fiscal.position.tax",
+        "account.journal",
+        "account.lock_exception",
+        "account.move",
+        "account.move.line",
+        "account.payment",
+        "account.payment.method",
+        "account.payment.register",
+        "account.payment.term",
+        "account.payment.term.line",
+        "account.reconcile.model",
+        "account.reconcile.model.line",
+        "account.report",
+        "account.report.expression",
+        "account.report.line",
+        "account.resequence.wizard",
+        "account.secure.entries.wizard",
+        "account.tax",
+        "account.tax.group",
+        "account.tax.repartition.line",
+        "res.company",
+        "res.partner",
+        "validate.account.move"
+      ],
+      "llm_cached": true
+    },
+    "account_add_gln": {
+      "text_chars": 392,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 2,
+      "methods": {
+        "exact_name": 2
+      },
+      "structural": {
+        "own": 2
+      },
+      "field_links": 1,
+      "own_models": [
+        "res.partner",
+        "res.users"
+      ],
+      "own_models_covered": [
+        "res.partner"
+      ],
+      "llm_cached": true
+    },
+    "account_edi_ubl_cii": {
+      "text_chars": 4261,
+      "functions": 4,
+      "evidence_found": 4,
+      "object_mentions": 5,
+      "methods": {
+        "exact_name": 5
+      },
+      "structural": {
+        "own": 3,
+        "dependency": 2
+      },
+      "field_links": 5,
+      "own_models": [
+        "account.bank.statement.line",
+        "account.edi.cii",
+        "account.edi.common",
+        "account.edi.ubl",
+        "account.edi.ubl_cen_en16931",
+        "account.edi.ubl_pint",
+        "account.edi.ubl_pint_eu",
+        "account.edi.xml.cii",
+        "account.edi.xml.ubl_20",
+        "account.edi.xml.ubl_21",
+        "account.edi.xml.ubl_a_nz",
+        "account.edi.xml.ubl_bis3",
+        "account.edi.xml.ubl_de",
+        "account.edi.xml.ubl_efff",
+        "account.edi.xml.ubl_nl",
+        "account.edi.xml.ubl_sg",
+        "account.move",
+        "account.move.send",
+        "account.move.send.wizard",
+        "ir.actions.report",
+        "res.partner",
+        "res.users"
+      ],
+      "own_models_covered": [
+        "account.move",
+        "res.partner"
+      ],
+      "llm_cached": true
+    },
+    "account_payment": {
+      "text_chars": 1115,
+      "functions": 5,
+      "evidence_found": 5,
+      "object_mentions": 8,
+      "methods": {
+        "exact_name": 8
+      },
+      "structural": {
+        "own": 8
+      },
+      "field_links": 10,
+      "own_models": [
+        "account.bank.statement.line",
+        "account.journal",
+        "account.move",
+        "account.payment",
+        "account.payment.method",
+        "account.payment.method.line",
+        "account.payment.register",
+        "onboarding.onboarding.step",
+        "payment.link.wizard",
+        "payment.provider",
+        "payment.refund.wizard",
+        "payment.transaction",
+        "res.config.settings"
+      ],
+      "own_models_covered": [
+        "account.move",
+        "account.payment",
+        "account.payment.register",
+        "payment.link.wizard",
+        "payment.provider",
+        "payment.refund.wizard"
+      ],
+      "llm_cached": true
+    },
+    "analytic": {
+      "text_chars": 1629,
+      "functions": 3,
+      "evidence_found": 3,
+      "object_mentions": 5,
+      "methods": {
+        "exact_name": 5
+      },
+      "structural": {
+        "own": 5
+      },
+      "field_links": 6,
+      "own_models": [
+        "account.analytic.account",
+        "account.analytic.applicability",
+        "account.analytic.distribution.model",
+        "account.analytic.line",
+        "account.analytic.plan",
+        "analytic.mixin",
+        "analytic.plan.fields.mixin",
+        "ir.config_parameter",
+        "res.config.settings"
+      ],
+      "own_models_covered": [
+        "account.analytic.account",
+        "account.analytic.applicability",
+        "account.analytic.distribution.model",
+        "account.analytic.line",
+        "account.analytic.plan"
+      ],
+      "llm_cached": true
+    },
+    "barcodes_gs1_nomenclature": {
+      "text_chars": 1244,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 2,
+      "methods": {
+        "exact_name": 2
+      },
+      "structural": {
+        "own": 2
+      },
+      "field_links": 7,
+      "own_models": [
+        "barcode.nomenclature",
+        "barcode.rule",
+        "ir.http"
+      ],
+      "own_models_covered": [
+        "barcode.nomenclature",
+        "barcode.rule"
+      ],
+      "llm_cached": true
+    },
+    "payment": {
+      "text_chars": 6969,
+      "functions": 9,
+      "evidence_found": 9,
+      "object_mentions": 16,
+      "methods": {
+        "exact_name": 16
+      },
+      "structural": {
+        "own": 16
+      },
+      "field_links": 43,
+      "own_models": [
+        "ir.http",
+        "onboarding.onboarding.step",
+        "payment.capture.wizard",
+        "payment.link.wizard",
+        "payment.method",
+        "payment.provider",
+        "payment.provider.onboarding.wizard",
+        "payment.token",
+        "payment.transaction",
+        "res.company",
+        "res.country",
+        "res.partner",
+        "res.users"
+      ],
+      "own_models_covered": [
+        "payment.capture.wizard",
+        "payment.link.wizard",
+        "payment.method",
+        "payment.provider",
+        "payment.provider.onboarding.wizard",
+        "payment.token",
+        "payment.transaction",
+        "res.company"
+      ],
+      "llm_cached": true
+    },
+    "product": {
+      "text_chars": 10520,
+      "functions": 8,
+      "evidence_found": 8,
+      "object_mentions": 22,
+      "methods": {
+        "exact_name": 22
+      },
+      "structural": {
+        "own": 22
+      },
+      "field_links": 44,
+      "own_models": [
+        "decimal.precision",
+        "ir.attachment",
+        "product.attribute",
+        "product.attribute.custom.value",
+        "product.attribute.value",
+        "product.catalog.mixin",
+        "product.category",
+        "product.combo",
+        "product.combo.item",
+        "product.document",
+        "product.label.layout",
+        "product.packaging",
+        "product.pricelist",
+        "product.pricelist.item",
+        "product.product",
+        "product.supplierinfo",
+        "product.tag",
+        "product.template",
+        "product.template.attribute.exclusion",
+        "product.template.attribute.line",
+        "product.template.attribute.value",
+        "report.product.report_pricelist",
+        "report.product.report_producttemplatelabel2x7",
+        "report.product.report_producttemplatelabel4x12",
+        "report.product.report_producttemplatelabel4x12noprice",
+        "report.product.report_producttemplatelabel4x7",
+        "report.product.report_producttemplatelabel_dymo",
+        "res.company",
+        "res.config.settings",
+        "res.country.group",
+        "res.currency",
+        "res.partner",
+        "res.users",
+        "uom.uom",
+        "update.product.attribute.value"
+      ],
+      "own_models_covered": [
+        "product.attribute",
+        "product.attribute.value",
+        "product.combo",
+        "product.combo.item",
+        "product.label.layout",
+        "product.packaging",
+        "product.pricelist",
+        "product.pricelist.item",
+        "product.product",
+        "product.supplierinfo",
+        "product.template",
+        "product.template.attribute.exclusion",
+        "product.template.attribute.line",
+        "product.template.attribute.value",
+        "report.product.report_producttemplatelabel2x7",
+        "report.product.report_producttemplatelabel4x12",
+        "report.product.report_producttemplatelabel4x7",
+        "report.product.report_producttemplatelabel_dymo"
+      ],
+      "llm_cached": true
+    },
+    "sale": {
+      "text_chars": 9966,
+      "functions": 15,
+      "evidence_found": 14,
+      "object_mentions": 26,
+      "methods": {
+        "exact_name": 26
+      },
+      "structural": {
+        "own": 26
+      },
+      "field_links": 32,
+      "own_models": [
+        "account.analytic.applicability",
+        "account.analytic.line",
+        "account.bank.statement.line",
+        "account.chart.template",
+        "account.invoice.report",
+        "account.move",
+        "account.move.line",
+        "base.document.layout",
+        "crm.team",
+        "ir.config_parameter",
+        "mail.compose.message",
+        "mail.scheduled.message",
+        "payment.link.wizard",
+        "payment.provider",
+        "payment.transaction",
+        "product.attribute.custom.value",
+        "product.category",
+        "product.document",
+        "product.packaging",
+        "product.product",
+        "product.template",
+        "res.company",
+        "res.config.settings",
+        "res.partner",
+        "res.users",
+        "sale.advance.payment.inv",
+        "sale.mass.cancel.orders",
+        "sale.order",
+        "sale.order.cancel",
+        "sale.order.discount",
+        "sale.order.line",
+        "sale.payment.provider.onboarding.wizard",
+        "sale.report",
+        "utm.campaign"
+      ],
+      "own_models_covered": [
+        "crm.team",
+        "product.category",
+        "product.document",
+        "product.template",
+        "res.company",
+        "sale.advance.payment.inv",
+        "sale.order",
+        "sale.order.discount",
+        "sale.order.line",
+        "sale.payment.provider.onboarding.wizard"
+      ],
+      "llm_cached": true
+    },
+    "sale_async_emails": {
+      "text_chars": 253,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 1,
+      "methods": {
+        "exact_name": 1
+      },
+      "structural": {
+        "own": 1
+      },
+      "field_links": 1,
+      "own_models": [
+        "sale.order"
+      ],
+      "own_models_covered": [
+        "sale.order"
+      ],
+      "llm_cached": true
+    },
+    "sale_edi_ubl": {
+      "text_chars": 458,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 3,
+      "methods": {
+        "exact_name": 3
+      },
+      "structural": {
+        "own": 3
+      },
+      "field_links": 0,
+      "own_models": [
+        "sale.edi.common",
+        "sale.edi.xml.ubl_bis3",
+        "sale.order"
+      ],
+      "own_models_covered": [
+        "sale.edi.common",
+        "sale.edi.xml.ubl_bis3",
+        "sale.order"
+      ],
+      "llm_cached": true
+    },
+    "sale_management": {
+      "text_chars": 2328,
+      "functions": 4,
+      "evidence_found": 4,
+      "object_mentions": 6,
+      "methods": {
+        "exact_name": 6
+      },
+      "structural": {
+        "own": 6
+      },
+      "field_links": 9,
+      "own_models": [
+        "digest.digest",
+        "res.company",
+        "res.config.settings",
+        "sale.order",
+        "sale.order.line",
+        "sale.order.option",
+        "sale.order.template",
+        "sale.order.template.line",
+        "sale.order.template.option"
+      ],
+      "own_models_covered": [
+        "sale.order.option",
+        "sale.order.template",
+        "sale.order.template.line",
+        "sale.order.template.option"
+      ],
+      "llm_cached": true
+    },
+    "sale_pdf_quote_builder": {
+      "text_chars": 1646,
+      "functions": 3,
+      "evidence_found": 3,
+      "object_mentions": 5,
+      "methods": {
+        "exact_name": 5
+      },
+      "structural": {
+        "own": 5
+      },
+      "field_links": 6,
+      "own_models": [
+        "ir.actions.report",
+        "product.document",
+        "quotation.document",
+        "sale.order",
+        "sale.order.line",
+        "sale.order.template",
+        "sale.pdf.form.field"
+      ],
+      "own_models_covered": [
+        "product.document",
+        "quotation.document",
+        "sale.order",
+        "sale.order.line",
+        "sale.pdf.form.field"
+      ],
+      "llm_cached": true
+    },
+    "sale_stock": {
+      "text_chars": 2613,
+      "functions": 7,
+      "evidence_found": 7,
+      "object_mentions": 8,
+      "methods": {
+        "exact_name": 7,
+        "exact_label": 1
+      },
+      "structural": {
+        "own": 8
+      },
+      "field_links": 11,
+      "own_models": [
+        "account.move",
+        "account.move.line",
+        "procurement.group",
+        "product.template",
+        "report.stock.report_stock_rule",
+        "res.company",
+        "res.config.settings",
+        "res.users",
+        "sale.order",
+        "sale.order.cancel",
+        "sale.order.line",
+        "sale.report",
+        "stock.forecasted_product_product",
+        "stock.lot",
+        "stock.move",
+        "stock.move.line",
+        "stock.picking",
+        "stock.return.picking",
+        "stock.route",
+        "stock.rule",
+        "stock.rules.report",
+        "stock.valuation.layer",
+        "stock.warehouse"
+      ],
+      "own_models_covered": [
+        "res.company",
+        "sale.order",
+        "sale.order.cancel",
+        "sale.order.line",
+        "stock.route",
+        "stock.rules.report"
+      ],
+      "llm_cached": true
+    },
+    "sales_team": {
+      "text_chars": 1322,
+      "functions": 3,
+      "evidence_found": 3,
+      "object_mentions": 6,
+      "methods": {
+        "exact_name": 6
+      },
+      "structural": {
+        "own": 6
+      },
+      "field_links": 7,
+      "own_models": [
+        "crm.tag",
+        "crm.team",
+        "crm.team.member",
+        "res.users"
+      ],
+      "own_models_covered": [
+        "crm.team",
+        "crm.team.member",
+        "res.users"
+      ],
+      "llm_cached": true
+    },
+    "snailmail_account": {
+      "text_chars": 211,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 2,
+      "methods": {
+        "exact_name": 2
+      },
+      "structural": {
+        "dependency": 1,
+        "own": 1
+      },
+      "field_links": 1,
+      "own_models": [
+        "account.move.send",
+        "account.move.send.batch.wizard",
+        "res.partner"
+      ],
+      "own_models_covered": [
+        "res.partner"
+      ],
+      "llm_cached": true
+    },
+    "spreadsheet_account": {
+      "text_chars": 136,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 0,
+      "methods": {},
+      "structural": {},
+      "field_links": 0,
+      "own_models": [
+        "account.account",
+        "res.company"
+      ],
+      "own_models_covered": [],
+      "llm_cached": false
+    },
+    "stock": {
+      "text_chars": 35465,
+      "functions": 13,
+      "evidence_found": 13,
+      "object_mentions": 34,
+      "methods": {
+        "exact_name": 34
+      },
+      "structural": {
+        "own": 34
+      },
+      "field_links": 57,
+      "own_models": [
+        "barcode.rule",
+        "ir.actions.report",
+        "lot.label.layout",
+        "picking.label.type",
+        "procurement.group",
+        "product.category",
+        "product.label.layout",
+        "product.packaging",
+        "product.product",
+        "product.removal",
+        "product.replenish",
+        "product.template",
+        "report.stock.label_lot_template_view",
+        "report.stock.label_product_product_view",
+        "report.stock.quantity",
+        "report.stock.report_reception",
+        "report.stock.report_stock_rule",
+        "res.company",
+        "res.config.settings",
+        "res.partner",
+        "res.users",
+        "stock.backorder.confirmation",
+        "stock.backorder.confirmation.line",
+        "stock.change.product.qty",
+        "stock.forecasted_product_product",
+        "stock.forecasted_product_template",
+        "stock.inventory.adjustment.name",
+        "stock.inventory.conflict",
+        "stock.inventory.warning",
+        "stock.location",
+        "stock.lot",
+        "stock.lot.report",
+        "stock.move",
+        "stock.move.line",
+        "stock.orderpoint.snooze",
+        "stock.package.destination",
+        "stock.package.type",
+        "stock.package_level",
+        "stock.picking",
+        "stock.picking.type",
+        "stock.putaway.rule",
+        "stock.quant",
+        "stock.quant.package",
+        "stock.quant.relocate",
+        "stock.quantity.history",
+        "stock.replenish.mixin",
+        "stock.replenishment.info",
+        "stock.replenishment.option",
+        "stock.request.count",
+        "stock.return.picking",
+        "stock.return.picking.line",
+        "stock.route",
+        "stock.rule",
+        "stock.rules.report",
+        "stock.scrap",
+        "stock.scrap.reason.tag",
+        "stock.storage.category",
+        "stock.storage.category.capacity",
+        "stock.traceability.report",
+        "stock.track.confirmation",
+        "stock.track.line",
+        "stock.warehouse",
+        "stock.warehouse.orderpoint",
+        "stock.warn.insufficient.qty",
+        "stock.warn.insufficient.qty.scrap",
+        "uom.uom"
+      ],
+      "own_models_covered": [
+        "product.removal",
+        "product.replenish",
+        "report.stock.report_reception",
+        "res.company",
+        "stock.location",
+        "stock.lot",
+        "stock.move",
+        "stock.move.line",
+        "stock.orderpoint.snooze",
+        "stock.package.type",
+        "stock.package_level",
+        "stock.picking",
+        "stock.picking.type",
+        "stock.putaway.rule",
+        "stock.quant",
+        "stock.quant.package",
+        "stock.request.count",
+        "stock.route",
+        "stock.rule",
+        "stock.scrap",
+        "stock.scrap.reason.tag",
+        "stock.storage.category",
+        "stock.warehouse",
+        "stock.warehouse.orderpoint"
+      ],
+      "llm_cached": false
+    },
+    "stock_account": {
+      "text_chars": 4550,
+      "functions": 9,
+      "evidence_found": 9,
+      "object_mentions": 13,
+      "methods": {
+        "exact_name": 13
+      },
+      "structural": {
+        "own": 13
+      },
+      "field_links": 18,
+      "own_models": [
+        "account.analytic.account",
+        "account.analytic.plan",
+        "account.bank.statement.line",
+        "account.chart.template",
+        "account.move",
+        "account.move.line",
+        "product.category",
+        "product.product",
+        "product.template",
+        "res.company",
+        "res.config.settings",
+        "stock.forecasted_product_product",
+        "stock.location",
+        "stock.lot",
+        "stock.move",
+        "stock.move.line",
+        "stock.picking",
+        "stock.quant",
+        "stock.quantity.history",
+        "stock.request.count",
+        "stock.return.picking.line",
+        "stock.valuation.layer",
+        "stock.valuation.layer.revaluation"
+      ],
+      "own_models_covered": [
+        "product.category",
+        "product.product",
+        "product.template",
+        "stock.location",
+        "stock.lot",
+        "stock.move",
+        "stock.quant",
+        "stock.return.picking.line",
+        "stock.valuation.layer",
+        "stock.valuation.layer.revaluation"
+      ],
+      "llm_cached": false
+    },
+    "stock_sms": {
+      "text_chars": 601,
+      "functions": 1,
+      "evidence_found": 1,
+      "object_mentions": 2,
+      "methods": {
+        "exact_name": 2
+      },
+      "structural": {
+        "own": 2
+      },
+      "field_links": 1,
+      "own_models": [
+        "confirm.stock.sms",
+        "res.company",
+        "res.config.settings",
+        "stock.picking"
+      ],
+      "own_models_covered": [
+        "confirm.stock.sms",
+        "res.company"
+      ],
+      "llm_cached": false
+    },
+    "uom": {
+      "text_chars": 1182,
+      "functions": 2,
+      "evidence_found": 2,
+      "object_mentions": 3,
+      "methods": {
+        "exact_name": 3
+      },
+      "structural": {
+        "own": 3
+      },
+      "field_links": 5,
+      "own_models": [
+        "uom.category",
+        "uom.uom"
+      ],
+      "own_models_covered": [
+        "uom.category",
+        "uom.uom"
+      ],
+      "llm_cached": false
+    }
+  }
+}

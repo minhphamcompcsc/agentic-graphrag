@@ -1,0 +1,53 @@
+{
+  "module": "stock_sms",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T08:22:21+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/stock_sms",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "14b2194c6df3622c",
+  "input_text": "# Stock - SMS\n\n## SUMMARY\nSend text messages when final stock move\n\n## DESCRIPTION (manifest)\nSend text messages when final stock move\n\n## CONTEXT\nBusiness objects defined by this module:\n- Confirm Stock SMS (confirm.stock.sms)\n\nOptions and rules this module adds (object > field: help):\n- Companies > SMS Confirmation\n- Companies > SMS Template: SMS sent to the customer once the order is delivered.\n- Companies > Has received warning stock sms\n\n## CONFIGURE\nSettings an administrator can turn on:\n- SMS Validation with stock move\n- SMS Template: SMS sent to the customer once the order is delivered.",
+  "output": {
+    "functions": [
+      {
+        "name": "Send SMS confirmation upon delivery",
+        "description": "Automatically send text message notifications to customers when their order is delivered or upon final stock move validation.",
+        "evidence": "Send text messages when final stock move",
+        "section": "SUMMARY",
+        "objects": [
+          {
+            "mention": "Confirm Stock SMS",
+            "odoo_model": "confirm.stock.sms"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "SMS Validation with stock move",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "SMS Confirmation",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "SMS Template: SMS sent to the customer once the order is delivered.",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

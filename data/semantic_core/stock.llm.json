@@ -1,0 +1,561 @@
+{
+  "module": "stock",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T08:19:26+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/stock",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "5cc6aadfa062ec52",
+  "input_text": "# Inventory\n\n## SUMMARY\nManage your stock and logistics activities\n\n## CONTEXT\nBusiness objects defined by this module:\n- Removal Strategy (product.removal)\n- Putaway Rule (stock.putaway.rule)\n- Inventory Locations (stock.location)\n- Inventory Routes (stock.route)\n- Stock Move (stock.move)\n- Product Moves (Stock Move Line) (stock.move.line)\n- Minimum Inventory Rule (stock.warehouse.orderpoint)\n- Lot/Serial (stock.lot)\n- Picking Type (stock.picking.type)\n- Transfer (stock.picking)\n- Quants (stock.quant)\n- Packages (stock.quant.package)\n- Product Replenish Mixin (stock.replenish.mixin)\n- Stock Rule (stock.rule)\n- Procurement Group (procurement.group)\n- Warehouse (stock.warehouse)\n- Scrap (stock.scrap)\n- Scrap Reason Tag (stock.scrap.reason.tag)\n- Stock Package Level (stock.package_level)\n- Stock package type (stock.package.type)\n- Storage Category (stock.storage.category)\n- Storage Category Capacity (stock.storage.category.capacity)\n- Stock Replenishment Report (stock.forecasted_product_product)\n- Stock Replenishment Report (stock.forecasted_product_template)\n- Stock Quantity Report (report.stock.quantity)\n- Stock Reception Report (report.stock.report_reception)\n- Stock rule report (report.stock.report_stock_rule)\n- Traceability Report (stock.traceability.report)\n- Product Label Report (report.stock.label_product_product_view)\n- Lot Label Report (report.stock.label_lot_template_view)\n- Customer Lot Report (stock.lot.report)\n- Return Picking Line (stock.return.picking.line)\n- Return Picking (stock.return.picking)\n- Change Product Quantity (stock.change.product.qty)\n- Conflict in Inventory (stock.inventory.conflict)\n- Inventory Adjustment Warning (stock.inventory.warning)\n- Inventory Adjustment Reference / Reason (stock.inventory.adjustment.name)\n- Choose whether to print product or lot/sn labels (picking.label.type)\n- Choose the sheet layout to print lot labels (lot.label.layout)\n- Backorder Confirmation Line (stock.backorder.confirmation.line)\n- Backorder Confirmation (stock.backorder.confirmation)\n- Stock Quantity History (stock.quantity.history)\n- Stock Rules report (stock.rules.report)\n- Warn Insufficient Quantity (stock.warn.insufficient.qty)\n- Warn Insufficient Scrap Quantity (stock.warn.insufficient.qty.scrap)\n- Product Replenish (product.replenish)\n- Stock Track Confirmation (stock.track.confirmation)\n- Stock Track Line (stock.track.line)\n- Stock Package Destination (stock.package.destination)\n- Snooze Orderpoint (stock.orderpoint.snooze)\n- Stock Request an Inventory Count (stock.request.count)\n- Stock supplier replenishment information (stock.replenishment.info)\n- Stock warehouse replenishment option (stock.replenishment.option)\n- Stock Quantity Relocation (stock.quant.relocate)\n\nOptions and rules this module adds (object > field: help):\n- Barcode Rule > Type Options: Weighted Product; Location; Lot; Package.\n- Choose the sheet layout to print lot labels > Quantity to print: If the UoM of a lot is not 'units', the lot will be considered as a unit and only one label will be printed for this lot. Options: One per lot/SN; One per unit.\n- Choose the sheet layout to print lot labels > Format Options: 4 x 12; ZPL Labels.\n- Choose whether to print product or lot/sn labels > Labels to print Options: Product Labels; Lot/SN Labels.\n- Procurement Group > Delivery Type Options: Partial; All at once.\n- Product Category > Force Removal Strategy: Set a specific removal strategy that will be used regardless of the source location for this product category. FIFO: products/lots that were stocked first will be moved out first. LIFO: products/lots that were stocked last will be moved out first. Closest location: products/lots closest to the target location will be moved out first. FEFO: products/lots with the closest removal date will be moved out first (the availability of this method depends on the \"Expiration Dates\" setting). Least Packages: FIFO but with the least number of packages possible when there are several packages containing the same product.\n- Product Category > Reserve Packagings: Reserve Only Full Packagings: will not reserve partial packagings. If customer orders 2 pallets of 1000 units each and you only have 1600 in stock, then only 1000 will be reserved Reserve Partial Packagings: allow reserving partial packagings. If customer orders 2 pallets of 1000 units each and you only have 1600 in stock, then 1600 will be reserved Options: Reserve Only Full Packagings; Reserve Partial Packagings.\n- Product Category > stock.putaway.rule\n- Choose the sheet layout to print the labels > Quantity to print Options: Operation Quantities; Custom.\n- Choose the sheet layout to print the labels > Print format Options: ZPL Labels; ZPL Labels with price.\n- Product Packaging > Routes: Depending on the modules installed, this will allow you to define the route of the product in this packaging: whether it will be bought, manufactured, replenished on order, etc.\n- Product Variant > Quantity On Hand: Current quantity of products. In a context with a single Stock Location, this includes goods stored at this Location, or any of its children. In a context with a single Warehouse, this includes goods stored in the Stock Location of this Warehouse, or any of its children. stored in the Stock Location of the Warehouse of this Shop, or any of its children. Otherwise, this includes goods stored in any Stock Location with 'internal' type.\n- Product Variant > Forecasted Quantity: Forecast quantity (computed as Quantity On Hand - Outgoing + Incoming) In a context with a single Stock Location, this includes goods stored in this location, or any of its children. In a context with a single Warehouse, this includes goods stored in the Stock Location of this Warehouse, or any of its children. Otherwise, this includes goods stored in any Stock Location with 'internal' type.\n- Product Variant > Free To Use Quantity: Forecast quantity (computed as Quantity On Hand - reserved quantity) In a context with a single Stock Location, this includes goods stored in this location, or any of its children. In a context with a single Warehouse, this includes goods stored in the Stock Location of this Warehouse, or any of its children. Otherwise, this includes goods stored in any Stock Location with 'internal' type.\n- Product Variant > Incoming: Quantity of planned incoming products. In a context with a single Stock Location, this includes goods arriving to this Location, or any of its children. In a context with a single Warehouse, this includes goods arriving to the Stock Location of this Warehouse, or any of its children. Otherwise, this includes goods arriving to any Stock Location with 'internal' type.\n- Product Variant > Outgoing: Quantity of planned outgoing products. In a context with a single Stock Location, this includes goods leaving this Location, or any of its children. In a context with a single Warehouse, this includes goods leaving the Stock Location of this Warehouse, or any of its children. Otherwise, this includes goods leaving any Stock Location with 'internal' type.\n- Product Variant > Nbr moves in: Number of incoming stock moves in the past 12 months\n- Product Variant > Nbr moves out: Number of outgoing stock moves in the past 12 months\n- Product Variant > Show on hand qty status button\n- Product Variant > Show forecasted qty status button\n- Product Variant > Barcode is valid EAN\n- Removal Strategy > Method: FIFO, LIFO...\n- Product Replenish > Has variants\n- Product Replenish > Scheduled Date: Date at which the replenishment should take place.\n- Product > Track Inventory: A storable product is a product for which you manage stock.\n- Product > Responsible: This user will be responsible of the next activities related to logistic operations for this product.\n- Product > Production Location: This stock location will be used, instead of the default one, as the source location for stock moves generated by manufacturing orders.\n- Product > Inventory Location: This stock location will be used, instead of the default one, as the source location for stock moves generated when you do an inventory.\n- Product > Customer Lead Time: Delivery lead time, in days. It's the number of days, promised to the customer, between the confirmation of the sales order and the delivery.\n- Product > Tracking: Ensure the traceability of a storable product in your warehouse. Options: By Unique Serial Number; By Lots; By Quantity.\n- Product > Routes can be selected on this product\n- Product > Routes: Depending on the modules installed, this will allow you to define the route of the product: whether it will be bought, manufactured, replenished on order, etc.\n- Product > Nbr moves in: Number of incoming stock moves in the past 12 months\n- Product > Nbr moves out: Number of outgoing stock moves in the past 12 months\n- Product > Show on hand qty status button\n- Product > Show forecasted qty status button\n- Stock Quantity Report > State Options: Forecasted Stock; Forecasted Receipts; Forecasted Deliveries.\n- Companies > Email Confirmation picking\n- Companies > Email Template confirmation picking: Email sent to the customer once the order is done.\n- Companies > Annual Inventory Month: Annual inventory month for products not in a location with a cyclic inventory date. Set to no month if no automatic annual inventory. Options: January; February; March; April; May; June; July; August; September; October; November; December.\n- Companies > Day of the month: Day of the month when the annual inventory should occur. If zero or negative, then the first day of the month will be selected instead. If greater than the last day of a month, then the last day of the month will be selected instead.\n- Contact > Customer Location: The stock location used as destination when sending goods to this contact.\n- Contact > Vendor Location: The stock location used as source when receiving goods from this contact.\n- Backorder Confirmation > Show transfers\n- Backorder Confirmation Line > To Backorder\n- Change Product Quantity > New Quantity on Hand: This quantity is expressed in the Default Unit of Measure of the product.\n- Inventory Locations > Location Type: * Vendor Location: Virtual location representing the source location for products coming from your vendors * View: Virtual location used to create a hierarchical structures for your warehouse, aggregating its child locations ; can't directly contain products * Internal Location: Physical locations inside your own warehouses, * Customer Location: Virtual location representing the destination location for products sent to your customers * Inventory Loss: Virtual location serving as counterpart for inventory operations used to correct stock levels (Physical inventories) * Production: Virtual counterpart location for production operations: this location consumes the components and produces finished products * Transit Location: Counterpart location that should be used in inter-company or inter-warehouses operations Options: Vendor Location; View; Internal Location; Customer Location; Inventory Loss; Production; Transit Location.\n- Inventory Locations > Parent Location: The parent location that includes this location. Example : The 'Dispatch Zone' is the 'Gate 1' parent location.\n- Inventory Locations > Internal locations among descendants: This location (if it's internal) and all its descendants filtered by type=Internal.\n- Inventory Locations > Corridor (X): Optional localization details, for information purpose only\n- Inventory Locations > Shelves (Y): Optional localization details, for information purpose only\n- Inventory Locations > Height (Z): Optional localization details, for information purpose only\n- Inventory Locations > Is a Scrap Location?: Check this box to allow using this location to put scrapped/damaged goods.\n- Inventory Locations > Replenish Location: Activate this function to get all quantities to replenish at this particular location\n- Inventory Locations > Removal Strategy: Defines the default method used for suggesting the exact location (shelf) where to take the products from, which lot etc. for this location. This method can be enforced at the product category level, and a fallback is made on the parent locations if none is set here. FIFO: products/lots that were stocked first will be moved out first. LIFO: products/lots that were stocked last will be moved out first. Closet location: products/lots closest to the target location will be moved out first. FEFO: products/lots with the closest removal date will be moved out first (the availability of this method depends on the \"Expiration Dates\" setting).\n- Inventory Locations > Inventory Frequency: When different than 0, inventory count date for products stored at this location will be automatically set at the defined frequency.\n- Inventory Locations > Last Inventory: Date of the last inventory at this location.\n- Inventory Locations > Next Expected: Date for next planned inventory based on cyclic schedule.\n- Inventory Locations > Is Empty\n- Lot/Serial > Lot/Serial Number: Unique Lot/Serial Number\n- Lot/Serial > Internal Reference: Internal reference number in case it differs from the manufacturer's lot/serial number\n- Lot/Serial > Display complete\n- Customer Lot Report > Has return\n- Stock Move > Date Scheduled: Scheduled date until move is done, then date of actual move processing\n- Stock Move > Deadline: In case of outgoing flow, validate the transfer before this date to allow to deliver at promised date to the customer. In case of incoming flow, validate the transfer before this date in order to have these products in stock at the date promised by the supplier\n- Stock Move > Real Quantity: Quantity in the default UoM of the product\n- Stock Move > Demand: This is the quantity of product that is planned to be moved.Lowering this quantity does not generate a backorder.Changing this quantity on assigned moves affects the product reservation, and should be done with care.\n- Stock Move > Source Location: The operation takes and suggests products from this location.\n- Stock Move > Intermediate Location: The operations brings product to this location\n- Stock Move > Final Location: The operation brings the products to the intermediate location.But this operation is part of a chain of operations targeting the final location.\n- Stock Move > Destination Address: Optional address where goods are to be delivered, specifically used for allotment\n- Stock Move > Destination Moves: Optional: next stock move when chaining them\n- Stock Move > Original Move: Optional: previous stock move when chaining them\n- Stock Move > Status: * New: The stock move is created but not confirmed. * Waiting Another Move: A linked stock move should be done before this one. * Waiting Availability: The stock move is confirmed but the product can't be reserved. * Available: The product of the stock move is reserved. * Done: The product has been transferred and the transfer has been confirmed. Options: New; Waiting Another Move; Waiting Availability; Partially Available; Available; Done; Cancelled.\n- Stock Move > Picked: This checkbox is just indicative, it doesn't validate or generate any product moves.\n- Stock Move > Supply Method: By default, the system will take from the stock in the source location and passively wait for availability. The other possibility allows you to directly create a procurement on the source location (and thus ignore its current stock) to gather products. If we want to chain moves and have this one to wait for the previous, this second option should be chosen. Options: Default: Take From Stock; Advanced: Apply Procurement Rules.\n- Stock Move > Scrapped\n- Stock Move > Stock Rule: The stock rule that created this stock move\n- Stock Move > Propagate cancel and split: If checked, when this move is cancelled, cancel the linked move too\n- Stock Move > Delay Alert Date: Process at this date to be on time\n- Stock Move > Inventory\n- Stock Move > Origin return move: Move that created the return move\n- Stock Move > All returned moves: Optional: all returned moves created from this move\n- Stock Move > Forecasted Quantity: Quantity in stock that can still be reserved for this move\n- Stock Move > Destination route: Preferred route\n- Stock Move > Warehouse: the warehouse to consider for the route selection on the next procurement (if any).\n- Stock Move > Show operations\n- Stock Move > Details Visible\n- Stock Move > Is storable\n- Stock Move > Whether the move was added after the picking's confirmation\n- Stock Move > Is locked\n- Stock Move > Is initial demand editable\n- Stock Move > Is quantity done editable\n- Stock Move > Picking type entire packs\n- Stock Move > Display assign serial\n- Stock Move > Display import lot\n- Stock Move > Date to Reserve: Computes when a move should be reserved\n- Stock Move > Show Quant\n- Stock Move > Show lot_id\n- Stock Move > Show lot_name\n- Product Moves (Stock Move Line) > Transfer: The stock operation where the packing has been made\n- Product Moves (Stock Move Line) > Picked\n- Product Moves (Stock Move Line) > Destination Package: If set, the operations are packed into this package\n- Product Moves (Stock Move Line) > Date: Creation date of this move line until updated due to: quantity being increased, 'picked' status has updated, or move line is done.\n- Product Moves (Stock Move Line) > From Owner: When validating the transfer, the products will be taken from this owner.\n- Product Moves (Stock Move Line) > Lots visible\n- Product Moves (Stock Move Line) > Picking type use create lots\n- Product Moves (Stock Move Line) > Picking type use existing lots\n- Product Moves (Stock Move Line) > Picking type entire packs\n- Product Moves (Stock Move Line) > Is inventory\n- Product Moves (Stock Move Line) > Is locked\n- Snooze Orderpoint > Snooze for Options: 1 Day; 1 Week; 1 Month; Custom.\n- Stock package type > Height: Packaging Height\n- Stock package type > Width: Packaging Width\n- Stock package type > Length: Packaging Length\n- Stock package type > Weight: Weight of the package type\n- Stock package type > Max Weight: Maximum weight shippable in this packaging\n- Stock Package Level > Done\n- Stock Package Level > State Options: Draft; Confirmed; Reserved; New; Done; Cancelled.\n- Stock Package Level > Is fresh package\n- Stock Package Level > Show lots m2o\n- Stock Package Level > Show lots text\n- Transfer > Source Document: Reference of the document\n- Transfer > Back Order of: If this shipment was split, then this field links to the shipment which contains the already processed part.\n- Transfer > Return of: If this picking was created as a return of another picking, this field links to the original picking.\n- Transfer > Shipping Policy: It specifies goods to be deliver partially or all at once Options: As soon as possible; When all products are ready.\n- Transfer > Status: * Draft: The transfer is not confirmed yet. Reservation doesn't apply. * Waiting another operation: This transfer is waiting for another operation before being ready. * Waiting: The transfer is waiting for the availability of some products. (a) The shipping policy is \"As soon as possible\": no product could be reserved. (b) The shipping policy is \"When all products are ready\": not all the products could be reserved. * Ready: The transfer is ready to be processed. (a) The shipping policy is \"As soon as possible\": at least one product has been reserved. (b) The shipping policy is \"When all products are ready\": all product have been reserved. * Done: The transfer has been processed. * Cancelled: The transfer has been cancelled. Options: Draft; Waiting Another Operation; Waiting; Ready; Done; Cancelled.\n- Transfer > Priority: Products will be reserved first for the transfers with the highest priorities.\n- Transfer > Scheduled Date: Scheduled time for the first part of the shipment to be processed. Setting manually a value here would set it as expected date for all the stock moves.\n- Transfer > Deadline: In case of outgoing flow, validate the transfer before this date to allow to deliver at promised date to the customer. In case of incoming flow, validate the transfer before this date in order to have these products in stock at the date promised by the supplier\n- Transfer > Is late: Is late or will be late depending on the deadline and scheduled date\n- Transfer > Creation Date: Creation Date, usually the time of the order\n- Transfer > Date of Transfer: Date at which the transfer has been processed or cancelled.\n- Transfer > Has Scrap Moves\n- Transfer > Picking type entire packs\n- Transfer > Use create lots\n- Transfer > Use existing lots\n- Transfer > Has Pack Operations: Check the existence of pack operation on the picking\n- Transfer > Has Packages: Check the existence of destination packages on move lines\n- Transfer > Show check availability: Technical field used to compute whether the button \"Check Availability\" should be displayed.\n- Transfer > Show allocation: Technical Field used to decide whether the button \"Allocation\" should be displayed.\n- Transfer > Assign Owner: When validating the transfer, the products will be assigned to this owner.\n- Transfer > Printed\n- Transfer > Signature: Signature\n- Transfer > Is Signed\n- Transfer > Is locked: When the picking is not done this allows changing the initial demand. When the picking is done this allows changing the done quantities.\n- Transfer > Bulk Weight: Total weight of products which are not in a package.\n- Transfer > Weight for Shipping: Total weight of packages and products not in a package. Packages with no shipping weight specified will default to their products' total weight. This is the weight used to compute the cost of the shipping.\n- Transfer > Show operations\n- Transfer > Show lots text\n- Transfer > Has tracking\n- Transfer > Product Availability: Latest product availability status of the picking\n- Transfer > Products availability state Options: Available; Expected; Late.\n- Transfer > Show next pickings\n- Transfer > Date Category Options: Before; Yesterday; Today; Tomorrow; The day after tomorrow; After.\n- Picking Type > Source Location: This is the default source location when this operation is manually created. However, it is possible to change it afterwards or that the routes use another one by default.\n- Picking Type > Destination Location: This is the default destination location when this operation is manually created. However, it is possible to change it afterwards or that the routes use another one by default.\n- Picking Type > Type of Operation Options: Receipt; Delivery; Internal Transfer.\n- Picking Type > Move Entire Packages: If ticked, you will be able to select entire packages to move\n- Picking Type > Create New Lots/Serial Numbers: If this is checked only, it will suppose you want to create new Lots/Serial Numbers, so you can provide them in a text field.\n- Picking Type > Use Existing Lots/Serial Numbers: If this is checked, you will be able to choose the Lots/Serial Numbers. You can also decide to not put lots in this operation type. This means it will create stock with no lot or not put a restriction on the lot taken.\n- Picking Type > Generate Shipping Labels: Check this box if you want to generate shipping label in this operation.\n- Picking Type > Show Detailed Operations: If this checkbox is ticked, the pickings lines will represent detailed stock operations. If not, the picking lines will represent an aggregate of detailed stock operations.\n- Picking Type > Reservation Method: How products in transfers of this operation type should be reserved. Options: At Confirmation; Manually; Before scheduled date.\n- Picking Type > Days: Maximum number of days before scheduled date that products should be reserved.\n- Picking Type > Days when starred: Maximum number of days before scheduled date that priority picking products should be reserved.\n- Picking Type > Show Reception Report at Validation: If this checkbox is ticked, Odoo will automatically show the reception report (if there are moves to allocate to) when validating.\n- Picking Type > Auto Print Delivery Slip: If this checkbox is ticked, Odoo will automatically print the delivery slip of a picking when it is validated.\n- Picking Type > Auto Print Return Slip: If this checkbox is ticked, Odoo will automatically print the return slip of a picking when it is validated.\n- Picking Type > Auto Print Product Labels: If this checkbox is ticked, Odoo will automatically print the product labels of a picking when it is validated.\n- Picking Type > Product Label Format to auto-print Options: Dymo; 2 x 7 with price; 4 x 7 with price; 4 x 12; 4 x 12 with price; ZPL Labels; ZPL Labels with price.\n- Picking Type > Auto Print Lot/SN Labels: If this checkbox is ticked, Odoo will automatically print the lot/SN labels of a picking when it is validated.\n- Picking Type > Lot Label Format to auto-print Options: 4 x 12 - One per lot/SN; 4 x 12 - One per unit; ZPL Labels - One per lot/SN; ZPL Labels - One per unit.\n- Picking Type > Auto Print Reception Report: If this checkbox is ticked, Odoo will automatically print the reception report of a picking when it is validated and has assigned moves.\n- Picking Type > Auto Print Reception Report Labels: If this checkbox is ticked, Odoo will automatically print the reception report labels of a picking when it is validated.\n- Picking Type > Auto Print Packages: If this checkbox is ticked, Odoo will automatically print the packages and their contents of a picking when it is validated.\n- Picking Type > Auto Print Package Label: If this checkbox is ticked, Odoo will automatically print the package label when \"Put in Pack\" button is used.\n- Picking Type > Package Label to Print Options: PDF; ZPL.\n- Picking Type > Hide reservation method\n- Picking Type > Create Backorder: When validating a transfer: * Ask: users are asked to choose if they want to make a backorder for remaining products * Always: a backorder is automatically created for the remaining products * Never: remaining products are cancelled Options: Ask; Always; Never.\n- Picking Type > Show picking type\n- Picking Type > Show Operation in Overview\n- Picking Type > Shipping Policy: It specifies goods to be transferred partially or all at once Options: As soon as possible; When all products are ready.\n- Putaway Rule > Sublocation Options: No; Last Used; Closest Location.\n- Quants > Is favorite\n- Quants > Duplicated Serial Number: If the same SN is in another Quant\n- Quants > Package: The package containing this quant\n- Quants > Owner: This is the owner of the quant\n- Quants > Quantity: Quantity of products in this quant, in the default unit of measure of the product\n- Quants > Reserved Quantity: Quantity of reserved products in this quant, in the default unit of measure of the product\n- Quants > Available Quantity: On hand quantity which hasn't been reserved on a transfer, in the default unit of measure of the product\n- Quants > On Hand\n- Quants > Counted Quantity: The product's counted quantity.\n- Quants > Difference: Indicates the gap between the product's theoretical quantity and its counted quantity.\n- Quants > Scheduled Date: Next date the On Hand Quantity should be counted.\n- Quants > Last count date: Last time the Quantity was Updated\n- Quants > Inventory quantity set\n- Quants > Quantity has been moved since last count\n- Quants > Assigned To: User assigned to do product count.\n- Packages > Package Use: Reusable boxes are used for batch picking and emptied afterwards to be reused. In the barcode application, scanning a reusable box will add the products in this box. Disposable boxes aren't reused, when scanning a disposable box in the barcode application, the contained products are added to the transfer. Options: Disposable Box; Reusable Box.\n- Packages > Shipping Weight: Total weight of the package.\n- Packages > Package name is valid SSCC\n- Stock Quantity Relocation > Is partial package\n- Stock Quantity Relocation > Is multi location\n- Stock Quantity History > Inventory at Date: Choose a date to get the inventory at that date\n- Product Replenish Mixin > Preferred Route: Apply specific route for the replenishment instead of product's default routes.\n- Stock Request an Inventory Count > Inventory Date: Choose a date to get the inventory at that date\n- Stock Request an Inventory Count > Count Options: Leave Empty; Set Current Value.\n- Inventory Routes > Applicable on Product: When checked, the route will be selectable in the Inventory tab of the Product form.\n- Inventory Routes > Applicable on Product Category: When checked, the route will be selectable on the Product Category.\n- Inventory Routes > Applicable on Warehouse: When a warehouse is selected for this route, this route should be seen as the default route when products pass through this warehouse.\n- Inventory Routes > Applicable on Packaging: When checked, the route will be selectable on the Product Packaging.\n- Stock Rule > Name: This field will fill the packing origin and the name of its moves\n- Stock Rule > Propagation of Procurement Group Options: Leave Empty; Propagate; Fixed.\n- Stock Rule > Action Options: Pull From; Push To; Pull & Push.\n- Stock Rule > Destination location origin from rule: When set to True the destination location of the stock.move will be the rule.Otherwise, it takes it from the picking type.\n- Stock Rule > Supply Method: Take From Stock: the products will be taken from the available stock of the source location. Trigger Another Rule: the system will try to find a stock rule to bring the products in the source location. The available stock will be ignored. Take From Stock, if Unavailable, Trigger Another Rule: the products will be taken from the available stock of the source location.If there is no stock available, the system will try to find a rule to bring the products in the source location. Options: Take From Stock; Trigger Another Rule; Take From Stock, if unavailable, Trigger Another Rule.\n- Stock Rule > Lead Time: The expected date of the created transfer will be computed based on this lead time.\n- Stock Rule > Partner Address: Address where goods should be delivered. Optional.\n- Stock Rule > Cancel Next Move: When ticked, if the move created by this rule is cancelled, the next move will be cancelled too.\n- Stock Rule > Propagation of carrier: When ticked, carrier of shipment will be propagated.\n- Stock Rule > Warehouse to Propagate: The warehouse to propagate on the created move/procurement, which can be different of the warehouse this rule is for (e.g for resupplying rules from another warehouse)\n- Stock Rule > Automatic Move: The 'Manual Operation' value will create a stock move after the current one. With 'Automatic No Step Added', the location is replaced in the original move. Options: Manual Operation; Automatic No Step Added.\n- Stock Rules report > Warehouses: Show the routes that apply on selected warehouses.\n- Stock Rules report > Has variants\n- Scrap > Status Options: Draft; Done.\n- Scrap > Replenish Quantities: Trigger replenishment for scrapped products\n- Storage Category > Allow new product Options: If the location is empty; If all products are same; Allow mixed products.\n- Warehouse > Short Name: Short name used to identify your warehouse\n- Warehouse > Routes: Defaults routes through the warehouse\n- Warehouse > Incoming Shipments: Default incoming route to follow Options: Receive and Store (1 step); Receive then Store (2 steps); Receive, Quality Control, then Store (3 steps).\n- Warehouse > Outgoing Shipments: Default outgoing route to follow Options: Deliver (1 step); Pick then Deliver (2 steps); Pick, Pack, then Deliver (3 steps).\n- Warehouse > Resupply From: Routes will be created automatically to resupply this warehouse from the warehouses ticked\n- Warehouse > Resupply Routes: Routes will be created for these resupply warehouses and you can select them on products and product categories\n- Minimum Inventory Rule > Trigger Options: Auto; Manual.\n- Minimum Inventory Rule > Snoozed: Hidden until next scheduler.\n- Minimum Inventory Rule > Min Quantity: When the virtual stock goes below the Min Quantity specified for this field, Odoo generates a procurement to bring the forecasted quantity above of this Min Quantity.\n- Minimum Inventory Rule > Max Quantity: When the virtual stock goes below the Min Quantity, Odoo generates a procurement to bring the forecasted quantity up to (or near to) the Max Quantity specified for this field (or to Min Quantity, whichever is bigger).\n- Minimum Inventory Rule > Multiple Quantity: The procurement quantity will be rounded up to a multiple of this field quantity. If it is 0, it is not rounded.\n- Minimum Inventory Rule > Procurement Group: Moves created through this orderpoint will be put in this procurement group. If none is given, the moves generated by stock rules will be grouped into one big picking.\n- Minimum Inventory Rule > Days to order: Numbers of days in advance that replenishments demands are created.\n- Minimum Inventory Rule > Visibility days: Consider product forecast these many days in the future upon product replenishment, set to 0 for just-in-time. The value depends on the type of the route (Buy or Manufacture)\n- Minimum Inventory Rule > Unwanted Replenish\n\n## USAGE\nMenus of this module:\n- Inventory\n- Operations\n- Transfers\n- Adjustments\n- Procurement\n- Configuration\n- Warehouse Management\n- Products\n- Units of Measures\n- UoM Categories\n- Units of Measure\n- UoM\n- Reporting\n- Putaway Rules\n- Scrap\n- Physical Inventory\n- Packages\n- Locations\n- Moves Analysis\n- Receipts\n- Deliveries\n- Internal\n- Operations Types\n- Overview\n- Product Variants\n- Product Packagings\n- Stock\n- Routes\n- Replenishment\n- Storage Categories\n- Settings\n- Delivery\n- Package Types\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Lots & Serial Numbers: Get a full traceability from vendors to customers\n- Print GS1 Barcodes for Lots & Serial Numbers\n- Display Lots & Serial Numbers on Delivery Slips: Lots & Serial numbers will appear on the delivery slip\n- Packages: Put your products in packs (e.g. parcels, boxes) and track them\n- Consignment: Set owner on stored products\n- Multi-Step Routes: Add and customize route operations to process product moves in your warehouse(s): e.g. unload > quality control > stock for incoming products, pick > pack > ship for outgoing products. You can also set putaway strategies on warehouse locations in order to send incoming products into specific child locations straight away (e.g. specific bins, racks).\n- Warnings for Stock: Get informative or blocking warnings on partners\n- Signature: Require a signature on your delivery orders\n- Email Confirmation picking: Send an automatic confirmation email when Delivery Orders are done\n- Storage Locations: Store products in specific locations of your warehouse (e.g. bins, racks) and to track inventory accordingly.\n- Annual Inventory Month: Annual inventory month for products not in a location with a cyclic inventory date. Set to no month if no automatic annual inventory.\n- Day of the month: Day of the month when the annual inventory should occur. If zero or negative, then the first day of the month will be selected instead. If greater than the last day of a month, then the last day of the month will be selected instead.\n- Reception Report: View and allocate received quantities.\n- Separator: Character(s) used to separate data contained within an aggregate barcode (i.e. a barcode containing multiple barcode encodings)",
+  "output": {
+    "functions": [
+      {
+        "name": "Track products by lots and serial numbers",
+        "description": "Track inventory items by unique serial numbers or lot numbers to maintain full end-to-end traceability across receipts, stock movements, and deliveries.",
+        "evidence": "Lots & Serial Numbers: Get a full traceability from vendors to customers",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Lot/Serial",
+            "odoo_model": "stock.lot"
+          },
+          {
+            "mention": "Product Moves (Stock Move Line)",
+            "odoo_model": "stock.move.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Tracking",
+            "odoo_model": "product.template",
+            "odoo_field": "tracking"
+          },
+          {
+            "mention": "Lot/Serial Number",
+            "odoo_model": "stock.lot",
+            "odoo_field": "name"
+          },
+          {
+            "mention": "Create New Lots/Serial Numbers",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "use_create_lots"
+          },
+          {
+            "mention": "Use Existing Lots/Serial Numbers",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "use_existing_lots"
+          },
+          {
+            "mention": "Display Lots & Serial Numbers on Delivery Slips",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Configure multi-step routes and procurement rules",
+        "description": "Configure multi-step supply chain routes and push/pull procurement rules to process incoming, internal, and outgoing warehouse flows.",
+        "evidence": "Multi-Step Routes: Add and customize route operations to process product moves in your warehouse(s): e.g. unload > quality control > stock for incoming products, pick > pack > ship for outgoing products.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Inventory Routes",
+            "odoo_model": "stock.route"
+          },
+          {
+            "mention": "Stock Rule",
+            "odoo_model": "stock.rule"
+          },
+          {
+            "mention": "Warehouse",
+            "odoo_model": "stock.warehouse"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Action",
+            "odoo_model": "stock.rule",
+            "odoo_field": "action"
+          },
+          {
+            "mention": "Supply Method",
+            "odoo_model": "stock.rule",
+            "odoo_field": "procure_method"
+          },
+          {
+            "mention": "Incoming Shipments",
+            "odoo_model": "stock.warehouse",
+            "odoo_field": "reception_steps"
+          },
+          {
+            "mention": "Outgoing Shipments",
+            "odoo_model": "stock.warehouse",
+            "odoo_field": "delivery_steps"
+          },
+          {
+            "mention": "Resupply From",
+            "odoo_model": "stock.warehouse",
+            "odoo_field": "resupply_wh_ids"
+          }
+        ]
+      },
+      {
+        "name": "Organize storage locations and putaway rules",
+        "description": "Structure physical and virtual warehouse locations and establish putaway rules and storage categories to route products to optimal bins or shelves.",
+        "evidence": "Storage Locations: Store products in specific locations of your warehouse (e.g. bins, racks) and to track inventory accordingly.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Inventory Locations",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "Putaway Rule",
+            "odoo_model": "stock.putaway.rule"
+          },
+          {
+            "mention": "Storage Category",
+            "odoo_model": "stock.storage.category"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Location Type",
+            "odoo_model": "stock.location",
+            "odoo_field": "usage"
+          },
+          {
+            "mention": "Parent Location",
+            "odoo_model": "stock.location",
+            "odoo_field": "location_id"
+          },
+          {
+            "mention": "Sublocation",
+            "odoo_model": "stock.putaway.rule",
+            "odoo_field": "sublocation"
+          },
+          {
+            "mention": "Allow new product",
+            "odoo_model": "stock.storage.category",
+            "odoo_field": "allow_new_product"
+          }
+        ]
+      },
+      {
+        "name": "Manage packages and packagings",
+        "description": "Group products into physical packages or reusable boxes, define package types and weight limits, and manage handling of entire packages.",
+        "evidence": "Packages: Put your products in packs (e.g. parcels, boxes) and track them",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Packages",
+            "odoo_model": "stock.quant.package"
+          },
+          {
+            "mention": "Stock package type",
+            "odoo_model": "stock.package.type"
+          },
+          {
+            "mention": "Stock Package Level",
+            "odoo_model": "stock.package_level"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Package Use",
+            "odoo_model": "stock.quant.package",
+            "odoo_field": "package_use"
+          },
+          {
+            "mention": "Shipping Weight",
+            "odoo_model": "stock.quant.package",
+            "odoo_field": "shipping_weight"
+          },
+          {
+            "mention": "Move Entire Packages",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "move_entire_packages"
+          },
+          {
+            "mention": "Max Weight",
+            "odoo_model": "stock.package.type",
+            "odoo_field": "max_weight"
+          }
+        ]
+      },
+      {
+        "name": "Automate stock replenishment with reordering rules",
+        "description": "Define minimum and maximum stock rules to trigger automatic or manual replenishment orders when forecasted stock levels drop below thresholds.",
+        "evidence": "When the virtual stock goes below the Min Quantity specified for this field, Odoo generates a procurement to bring the forecasted quantity above of this Min Quantity.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Minimum Inventory Rule",
+            "odoo_model": "stock.warehouse.orderpoint"
+          },
+          {
+            "mention": "Product Replenish",
+            "odoo_model": "product.replenish"
+          },
+          {
+            "mention": "Snooze Orderpoint",
+            "odoo_model": "stock.orderpoint.snooze"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Min Quantity",
+            "odoo_model": "stock.warehouse.orderpoint",
+            "odoo_field": "product_min_qty"
+          },
+          {
+            "mention": "Max Quantity",
+            "odoo_model": "stock.warehouse.orderpoint",
+            "odoo_field": "product_max_qty"
+          },
+          {
+            "mention": "Multiple Quantity",
+            "odoo_model": "stock.warehouse.orderpoint",
+            "odoo_field": "qty_multiple"
+          },
+          {
+            "mention": "Trigger",
+            "odoo_model": "stock.warehouse.orderpoint",
+            "odoo_field": "trigger"
+          },
+          {
+            "mention": "Snooze for",
+            "odoo_model": "stock.orderpoint.snooze",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Conduct inventory adjustments and cyclic counts",
+        "description": "Perform periodic inventory counts and reconcile physical stock levels with theoretical quantities on hand, utilizing cyclic count schedules.",
+        "evidence": "When different than 0, inventory count date for products stored at this location will be automatically set at the defined frequency.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Quants",
+            "odoo_model": "stock.quant"
+          },
+          {
+            "mention": "Stock Request an Inventory Count",
+            "odoo_model": "stock.request.count"
+          },
+          {
+            "mention": "Inventory Locations",
+            "odoo_model": "stock.location"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Counted Quantity",
+            "odoo_model": "stock.quant",
+            "odoo_field": "inventory_quantity"
+          },
+          {
+            "mention": "Difference",
+            "odoo_model": "stock.quant",
+            "odoo_field": "inventory_diff_quantity"
+          },
+          {
+            "mention": "Inventory Frequency",
+            "odoo_model": "stock.location",
+            "odoo_field": "cyclic_inventory_frequency"
+          },
+          {
+            "mention": "Annual Inventory Month",
+            "odoo_model": "res.company",
+            "odoo_field": "annual_inventory_month"
+          },
+          {
+            "mention": "Day of the month",
+            "odoo_model": "res.company",
+            "odoo_field": "annual_inventory_day"
+          }
+        ]
+      },
+      {
+        "name": "Execute stock transfers and picking operations",
+        "description": "Process warehouse receipts, internal movements, and customer shipments with configurable reservation and backorder policies.",
+        "evidence": "It specifies goods to be deliver partially or all at once Options: As soon as possible; When all products are ready.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "Picking Type",
+            "odoo_model": "stock.picking.type"
+          },
+          {
+            "mention": "Stock Move",
+            "odoo_model": "stock.move"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Shipping Policy",
+            "odoo_model": "stock.picking",
+            "odoo_field": "move_type"
+          },
+          {
+            "mention": "Reservation Method",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "reservation_method"
+          },
+          {
+            "mention": "Create Backorder",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "create_backorder"
+          },
+          {
+            "mention": "Type of Operation",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "code"
+          },
+          {
+            "mention": "Priority",
+            "odoo_model": "stock.picking",
+            "odoo_field": "priority"
+          }
+        ]
+      },
+      {
+        "name": "Configure product removal strategies",
+        "description": "Enforce picking strategies such as FIFO, LIFO, Closest Location, or FEFO on product categories or warehouse locations.",
+        "evidence": "Set a specific removal strategy that will be used regardless of the source location for this product category.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Removal Strategy",
+            "odoo_model": "product.removal"
+          },
+          {
+            "mention": "Inventory Locations",
+            "odoo_model": "stock.location"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Force Removal Strategy",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Method",
+            "odoo_model": "product.removal",
+            "odoo_field": "method"
+          },
+          {
+            "mention": "Removal Strategy",
+            "odoo_model": "stock.location",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Manage consignment stock",
+        "description": "Track ownership of goods stored in the warehouse on behalf of third-party partners without taking inventory ownership.",
+        "evidence": "Consignment: Set owner on stored products",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Quants",
+            "odoo_model": "stock.quant"
+          },
+          {
+            "mention": "Transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "Product Moves (Stock Move Line)",
+            "odoo_model": "stock.move.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Assign Owner",
+            "odoo_model": "stock.picking",
+            "odoo_field": "owner_id"
+          },
+          {
+            "mention": "From Owner",
+            "odoo_model": "stock.move.line",
+            "odoo_field": "owner_id"
+          },
+          {
+            "mention": "Owner",
+            "odoo_model": "stock.quant",
+            "odoo_field": "owner_id"
+          }
+        ]
+      },
+      {
+        "name": "Scrap damaged inventory",
+        "description": "Record and dispose of damaged or unusable inventory into designated scrap locations and optionally trigger replenishment.",
+        "evidence": "Trigger replenishment for scrapped products",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Scrap",
+            "odoo_model": "stock.scrap"
+          },
+          {
+            "mention": "Scrap Reason Tag",
+            "odoo_model": "stock.scrap.reason.tag"
+          },
+          {
+            "mention": "Inventory Locations",
+            "odoo_model": "stock.location"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Replenish Quantities",
+            "odoo_model": "stock.scrap",
+            "odoo_field": null
+          },
+          {
+            "mention": "Status",
+            "odoo_model": "stock.scrap",
+            "odoo_field": "state"
+          },
+          {
+            "mention": "Is a Scrap Location?",
+            "odoo_model": "stock.location",
+            "odoo_field": "scrap_location"
+          }
+        ]
+      },
+      {
+        "name": "Allocate received stock via reception reports",
+        "description": "Display and allocate incoming inventory directly to waiting customer transfers or manufacturing orders upon receiving goods.",
+        "evidence": "Reception Report: View and allocate received quantities.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Stock Reception Report",
+            "odoo_model": "report.stock.report_reception"
+          },
+          {
+            "mention": "Picking Type",
+            "odoo_model": "stock.picking.type"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Show Reception Report at Validation",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": "auto_show_reception_report"
+          },
+          {
+            "mention": "Auto Print Reception Report",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Reception Report Labels",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Capture delivery signatures and send email confirmations",
+        "description": "Require digital customer signatures on deliveries and dispatch automated confirmation emails once transfers are completed.",
+        "evidence": "Require a signature on your delivery orders",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Signature",
+            "odoo_model": "stock.picking",
+            "odoo_field": "signature"
+          },
+          {
+            "mention": "Is Signed",
+            "odoo_model": "stock.picking",
+            "odoo_field": null
+          },
+          {
+            "mention": "Email Confirmation picking",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Email Template confirmation picking",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Automate printing of documents and barcode labels",
+        "description": "Configure operation types to automatically print delivery slips, return slips, packaging contents, or barcode labels upon validation.",
+        "evidence": "Auto Print Delivery Slip: If this checkbox is ticked, Odoo will automatically print the delivery slip of a picking when it is validated.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Picking Type",
+            "odoo_model": "stock.picking.type"
+          },
+          {
+            "mention": "Transfer",
+            "odoo_model": "stock.picking"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Auto Print Delivery Slip",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Return Slip",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Product Labels",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Lot/SN Labels",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Packages",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          },
+          {
+            "mention": "Auto Print Package Label",
+            "odoo_model": "stock.picking.type",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "module": "uom",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T08:25:42+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/uom",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "e3382dba3cc423a9",
+  "input_text": "# Units of measure\n\n## DESCRIPTION (manifest)\nThis is the base module for managing Units of measure.\n\n## CONTEXT\nBusiness objects defined by this module:\n- Product UoM Categories (uom.category)\n- Product Unit of Measure (uom.uom)\n\nOptions and rules this module adds (object > field: help):\n- Product Unit of Measure > Category: Conversion between Units of Measure can only occur if they belong to the same category. The conversion will be made based on the ratios.\n- Product Unit of Measure > Ratio: How much bigger or smaller this unit is compared to the reference Unit of Measure for this category: 1 * (reference unit) = ratio * (this unit)\n- Product Unit of Measure > Bigger Ratio: How many times this Unit of Measure is bigger than the reference Unit of Measure in this category: 1 * (this unit) = ratio * (reference unit)\n- Product Unit of Measure > Rounding Precision: The computed quantity will be a multiple of this value. Use 1.0 for a Unit of Measure that cannot be further split, such as a piece.\n- Product Unit of Measure > Type Options: Bigger than the reference Unit of Measure; Reference Unit of Measure for this category; Smaller than the reference Unit of Measure.",
+  "output": {
+    "functions": [
+      {
+        "name": "Define unit of measure conversions within categories",
+        "description": "Group units of measure into categories and define conversion ratios relative to a reference unit.",
+        "evidence": "Product Unit of Measure > Category: Conversion between Units of Measure can only occur if they belong to the same category. The conversion will be made based on the ratios.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Unit of Measure",
+            "odoo_model": "uom.uom"
+          },
+          {
+            "mention": "Product UoM Categories",
+            "odoo_model": "uom.category"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Category",
+            "odoo_model": "uom.uom",
+            "odoo_field": "category_id"
+          },
+          {
+            "mention": "Ratio",
+            "odoo_model": "uom.uom",
+            "odoo_field": "factor"
+          },
+          {
+            "mention": "Bigger Ratio",
+            "odoo_model": "uom.uom",
+            "odoo_field": "factor_inv"
+          },
+          {
+            "mention": "Type Options",
+            "odoo_model": "uom.uom",
+            "odoo_field": "uom_type"
+          }
+        ]
+      },
+      {
+        "name": "Configure unit of measure rounding precision",
+        "description": "Define the rounding increment for computed quantities to prevent invalid fractions on indivisible units.",
+        "evidence": "Product Unit of Measure > Rounding Precision: The computed quantity will be a multiple of this value. Use 1.0 for a Unit of Measure that cannot be further split, such as a piece.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Unit of Measure",
+            "odoo_model": "uom.uom"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Rounding Precision",
+            "odoo_model": "uom.uom",
+            "odoo_field": "rounding"
+          }
+        ]
+      }
+    ]
+  }
+}

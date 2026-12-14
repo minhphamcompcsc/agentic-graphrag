@@ -1,0 +1,246 @@
+{
+  "module": "stock_account",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T08:21:35+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/stock_account",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "24fe29a98941ca85",
+  "input_text": "# WMS Accounting\n\n## SUMMARY\nInventory, Logistic, Valuation, Accounting\n\n## DESCRIPTION (manifest)\nWMS Accounting module\n\nThis module makes the link between the 'stock' and 'account' modules and allows you to create accounting entries to value your stock movements\n\nKey Features\n\n* Stock Valuation (periodical or automatic)\n* Invoice from Picking\n\nDashboard / Reports for Warehouse Management includes:\n\n* Stock Inventory Value at given date (support dates in the past)\n\n## CONTEXT\nBusiness objects defined by this module:\n- Stock Valuation Layer (stock.valuation.layer)\n- Wizard model to reavaluate a stock inventory for a product (stock.valuation.layer.revaluation)\n\nOptions and rules this module adds (object > field: help):\n- Product Category > Inventory Valuation: Manual: The accounting entries to value the inventory are not posted automatically. Automated: An accounting entry is automatically created to value the inventory when a product enters or leaves the company. Options: Manual; Automated.\n- Product Category > Costing Method: Standard Price: The products are valued at their standard cost defined on the product. Average Cost (AVCO): The products are valued at weighted average cost. First In First Out (FIFO): The products are valued supposing those that enter the company first will also leave it first. Options: Standard Price; First In First Out (FIFO); Average Cost (AVCO).\n- Product Category > Stock Journal: When doing automated inventory valuation, this is the Accounting Journal in which entries will be automatically posted when stock moves are processed.\n- Product Category > Stock Input Account: Counterpart journal items for all incoming stock moves will be posted in this account, unless there is a specific valuation account set on the source location. This is the default value for all products in this category. It can also directly be set on each product.\n- Product Category > Stock Output Account: When doing automated inventory valuation, counterpart journal items for all outgoing stock moves will be posted in this account, unless there is a specific valuation account set on the destination location. This is the default value for all products in this category. It can also directly be set on each product.\n- Product Category > Stock Valuation Account: When automated inventory valuation is enabled on a product, this account will hold the current value of the products.\n- Product Variant > Valuation Currency: Technical field to correctly show the currently selected company's currency that corresponds to the totaled value of the product's valuation layers\n- Product > Valuation by Lot/Serial number: If checked, the valuation will be specific by Lot/Serial number.\n- Inventory Locations > Stock Valuation Account (Incoming): Used for real-time inventory valuation. When set on a virtual location (non internal type), this account will be used to hold the value of products being moved from an internal location into this location, instead of the generic Stock Output Account set on the product. This has no effect for internal locations.\n- Inventory Locations > Stock Valuation Account (Outgoing): Used for real-time inventory valuation. When set on a virtual location (non internal type), this account will be used to hold the value of products being moved out of this location and into an internal location, instead of the generic Stock Output Account set on the product. This has no effect for internal locations.\n- Lot/Serial > Cost: Value of the lot (automatically computed in AVCO). Used to value the product when the purchase cost is not known (e.g. inventory adjustment). Used to compute margins on sale orders.\n- Stock Move > Update quantities on SO/PO: Trigger a decrease of the delivered/received quantity in the associated Sale Order/Purchase Order\n- Quants > Accounting Date: Date at which the accounting entries will be created in case of automated inventory valuation. If empty, the inventory date will be used.\n- Return Picking Line > Update quantities on SO/PO: Trigger a decrease of the delivered/received quantity in the associated Sale Order/Purchase Order\n- Wizard model to reavaluate a stock inventory for a product > Valuation Layers: Valuations layers being adjusted\n- Wizard model to reavaluate a stock inventory for a product > Reason: Reason of the revaluation\n\n## USAGE\nMenus of this module:\n- Valuation\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Display Lots & Serial Numbers on Invoices: Lots & Serial numbers will appear on the invoice\n- Automatic Stock Accounting",
+  "output": {
+    "functions": [
+      {
+        "name": "Automatically post stock movement accounting entries",
+        "description": "Automatically generate journal entries to record valuation when products enter or leave the company based on configured valuation settings and accounts.",
+        "evidence": "This module makes the link between the 'stock' and 'account' modules and allows you to create accounting entries to value your stock movements",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Product Category",
+            "odoo_model": "product.category"
+          },
+          {
+            "mention": "Stock Valuation Layer",
+            "odoo_model": "stock.valuation.layer"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Inventory Valuation",
+            "odoo_model": "product.category",
+            "odoo_field": "property_valuation"
+          },
+          {
+            "mention": "Stock Journal",
+            "odoo_model": "product.category",
+            "odoo_field": "property_stock_journal"
+          },
+          {
+            "mention": "Stock Input Account",
+            "odoo_model": "product.category",
+            "odoo_field": "property_stock_account_input_categ_id"
+          },
+          {
+            "mention": "Stock Output Account",
+            "odoo_model": "product.category",
+            "odoo_field": "property_stock_account_output_categ_id"
+          },
+          {
+            "mention": "Stock Valuation Account",
+            "odoo_model": "product.category",
+            "odoo_field": "property_stock_valuation_account_id"
+          },
+          {
+            "mention": "Automatic Stock Accounting",
+            "odoo_model": "res.config.settings",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Configure inventory costing methods",
+        "description": "Calculate the cost of inventory items using Standard Price, Average Cost (AVCO), or First In First Out (FIFO) costing methods on product categories.",
+        "evidence": "Product Category > Costing Method: Standard Price: The products are valued at their standard cost defined on the product. Average Cost (AVCO): The products are valued at weighted average cost. First In First Out (FIFO): The products are valued supposing those that enter the company first will also leave it first. Options: Standard Price; First In First Out (FIFO); Average Cost (AVCO).",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Category",
+            "odoo_model": "product.category"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Costing Method",
+            "odoo_model": "product.category",
+            "odoo_field": "property_cost_method"
+          }
+        ]
+      },
+      {
+        "name": "Revalue product stock inventory",
+        "description": "Adjust and revalue the inventory valuation layers of a product with a specified adjustment reason.",
+        "evidence": "Wizard model to reavaluate a stock inventory for a product > Valuation Layers: Valuations layers being adjusted",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Wizard model to reavaluate a stock inventory for a product",
+            "odoo_model": "stock.valuation.layer.revaluation"
+          },
+          {
+            "mention": "Stock Valuation Layer",
+            "odoo_model": "stock.valuation.layer"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Valuation Layers",
+            "odoo_model": "stock.valuation.layer.revaluation",
+            "odoo_field": null
+          },
+          {
+            "mention": "Reason",
+            "odoo_model": "stock.valuation.layer.revaluation",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Value inventory by lot or serial number",
+        "description": "Maintain distinct inventory valuation and cost tracking at the individual lot or serial number level.",
+        "evidence": "Product > Valuation by Lot/Serial number: If checked, the valuation will be specific by Lot/Serial number.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product",
+            "odoo_model": "product.template"
+          },
+          {
+            "mention": "Lot/Serial",
+            "odoo_model": "stock.lot"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Valuation by Lot/Serial number",
+            "odoo_model": "product.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Cost",
+            "odoo_model": "stock.lot",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Set location-specific valuation accounts",
+        "description": "Define specific counterpart incoming and outgoing valuation accounts on non-internal locations to override generic product category accounts.",
+        "evidence": "Inventory Locations > Stock Valuation Account (Incoming): Used for real-time inventory valuation. When set on a virtual location (non internal type), this account will be used to hold the value of products being moved from an internal location into this location, instead of the generic Stock Output Account set on the product. This has no effect for internal locations.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Inventory Locations",
+            "odoo_model": "stock.location"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Stock Valuation Account (Incoming)",
+            "odoo_model": "stock.location",
+            "odoo_field": null
+          },
+          {
+            "mention": "Stock Valuation Account (Outgoing)",
+            "odoo_model": "stock.location",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Specify accounting date for inventory valuation",
+        "description": "Assign a custom accounting date for journal entries created during automated inventory valuation of stock quants.",
+        "evidence": "Quants > Accounting Date: Date at which the accounting entries will be created in case of automated inventory valuation. If empty, the inventory date will be used.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Quants",
+            "odoo_model": "stock.quant"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Accounting Date",
+            "odoo_model": "stock.quant",
+            "odoo_field": "accounting_date"
+          }
+        ]
+      },
+      {
+        "name": "Update order quantities on stock returns",
+        "description": "Trigger a reduction of delivered or received quantities on sales or purchase orders when returning or moving stock.",
+        "evidence": "Stock Move > Update quantities on SO/PO: Trigger a decrease of the delivered/received quantity in the associated Sale Order/Purchase Order",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Stock Move",
+            "odoo_model": "stock.move"
+          },
+          {
+            "mention": "Return Picking Line",
+            "odoo_model": "stock.return.picking.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Update quantities on SO/PO",
+            "odoo_model": "stock.move",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Display lot and serial numbers on invoices",
+        "description": "Include lot and serial numbers on customer invoice documents.",
+        "evidence": "Display Lots & Serial Numbers on Invoices: Lots & Serial numbers will appear on the invoice",
+        "section": "CONFIGURE",
+        "objects": [],
+        "fields": [
+          {
+            "mention": "Display Lots & Serial Numbers on Invoices",
+            "odoo_model": "res.config.settings",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Report stock inventory value at given date",
+        "description": "Review stock inventory value at current or past historical dates.",
+        "evidence": "Stock Inventory Value at given date (support dates in the past)",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "Stock Valuation Layer",
+            "odoo_model": "stock.valuation.layer"
+          },
+          {
+            "mention": "Product Variant",
+            "odoo_model": "product.product"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Valuation Currency",
+            "odoo_model": "product.product",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}
