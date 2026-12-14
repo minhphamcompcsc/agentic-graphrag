@@ -1,0 +1,5 @@
+usage: update_kg.py [-h] [--dry-run] [--odoo-src ODOO_SRC] [--oca-dir OCA_DIR]
+                    [--no-semantic] [--collector-llm]
+                    [--core-llm-model CORE_LLM_MODEL]
+                    [--modules [MODULES ...]]
+update_kg.py: error: unrecognized arguments: --gate-only --accept-probe-changes

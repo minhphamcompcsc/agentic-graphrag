@@ -533,6 +533,9 @@ status `up_to_date`, `updated`, `gate_failed` (a person reviews) or `stopped` (L
 python tests/test_update_kg_offline.py
 python src/pipeline/update_kg.py --dry-run            # plan only
 python src/pipeline/update_kg.py                      # run the chain
+# a new module may change the expected answer of existing probes: the gate fails on purpose, a person reads
+# data/quality/kg_probes/probes_v<N+1>_changes.csv and, if the changes are expected, accepts them:
+python src/pipeline/update_kg.py --gate-only --accept-probe-changes     # writes probes_v<N+1>.jsonl and runs it
 # */30 * * * * cd ~/agentic-graphrag && .venv/bin/python src/pipeline/update_kg.py >> logs/autoupdate_cron.txt 2>&1
 ```
 
