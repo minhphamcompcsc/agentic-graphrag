@@ -21,6 +21,11 @@ nothing to do stops after the detection step.
                  stopped (quota or error; rerun to continue).
 
 People take part only when the gate fails (and, later, to approve BA feedback before it is shared).
+When a new module changes the expected answer of existing probes (for example it extends stock.quant, so the
+probe "which modules extend stock.quant" gets one more module), kg_probes writes the changes to
+probes_v<N+1>_changes.csv and the gate fails on purpose: a person reads the changes, and if they are expected runs
+  python src/pipeline/update_kg.py --gate-only --accept-probe-changes
+which writes the next probe set probes_v<N+1>.jsonl (the base of later runs) and runs it.
 
 Usage (in ~/agentic-graphrag, venv active, Docker services up):
   python src/pipeline/update_kg.py --dry-run          # detect and print the plan, change nothing
@@ -36,7 +41,7 @@ import time
 from datetime import date, datetime
 from pathlib import Path
 
-VERSION = "autoupdate-v0.1"
+VERSION = "autoupdate-v0.2"   # v0.2 (14/12): versioned probe sets, --gate-only, --accept-probe-changes
 ROOT = Path(__file__).resolve().parents[2]
 PY = sys.executable
 LOCK = ROOT / "data" / ".autoupdate.lock"
@@ -96,6 +101,12 @@ def plan_commands(plan: dict, args, stamp: str) -> list:
     steps = []
     if plan["mode"] == "up_to_date":
         return steps
+    if plan["mode"] == "gate_only":
+        return gate_commands(plan, args, stamp)
+    return build_steps(plan, args, stamp, steps)
+
+
+def build_steps(plan, args, stamp, steps):
     todo = plan["new"] + plan["changed"]
     oca = [m for m in todo if plan["kinds"][m] == "oca"]
     odoo = [m for m in todo if plan["kinds"][m] == "odoo"]
@@ -125,16 +136,22 @@ def plan_commands(plan: dict, args, stamp: str) -> list:
                           + (["--llm-model", args.core_llm_model] if args.core_llm_model else [])))
     if plan["mode"] == "incremental":
         steps.append(("4_consistency", "full structural run must create nothing", [PY, "src/extractor/extract_schema.py"]))
+    return steps + gate_commands(plan, args, stamp)
+
+
+def gate_commands(plan, args, stamp):
+    steps = []
     roots = source_roots(args)
     ver = ["--odoo-version", odoo_version(args)]
     steps.append(("5_gate_source", "structural layer vs source code",
                   [PY, "src/quality/check_kg_source.py", "--src", *roots, *ver, "--tag", f"auto_{stamp}"]))
-    probes = "data/quality/kg_probes/probes_v1.jsonl"
-    if plan["new"]:
-        probes = f"data/quality/kg_probes/probes_auto_{stamp}.jsonl"
-        steps.append(("5_gate_probes_generate", "add probes for the new modules",
-                      [PY, "src/quality/kg_probes.py", "generate", "--src", *roots, *ver,
-                       "--base", "data/quality/kg_probes/probes_v1.jsonl", "--out", probes]))
+    base, n = latest_probe_set()
+    probes = base
+    if plan["new"] or getattr(args, "accept_probe_changes", False):
+        probes = f"data/quality/kg_probes/probes_v{n + 1}.jsonl"
+        steps.append(("5_gate_probes_generate", "add probes for new modules, check the answers of the others",
+                      [PY, "src/quality/kg_probes.py", "generate", "--src", *roots, *ver, "--base", base, "--out", probes]
+                      + (["--accept-changes"] if getattr(args, "accept_probe_changes", False) else [])))
     run = [PY, "src/quality/kg_probes.py", "run", "--probes", probes, "--tag", f"auto_{stamp}"]
     prev = latest_probe_run()
     steps.append(("5_gate_probes_run", "regression probes", run + (["--compare-to", prev] if prev else [])))
@@ -142,8 +159,18 @@ def plan_commands(plan: dict, args, stamp: str) -> list:
 
 
 def latest_probe_run():
-    runs = sorted((ROOT / "data/quality/kg_probes").glob("run_*"), key=lambda p: p.stat().st_mtime)
+    runs = sorted(p for p in (ROOT / "data/quality/kg_probes").glob("run_*") if (p / "summary.json").exists())
     return str(runs[-1].relative_to(ROOT)) if runs else None
+
+
+def latest_probe_set():
+    """Highest probes_v<N>.jsonl that has its meta file (a complete, accepted set)."""
+    best = (1, "data/quality/kg_probes/probes_v1.jsonl")
+    for p in (ROOT / "data/quality/kg_probes").glob("probes_v*.jsonl"):
+        num = p.stem[len("probes_v"):]
+        if num.isdigit() and p.with_suffix(".meta.json").exists() and int(num) > best[0]:
+            best = (int(num), str(p.relative_to(ROOT)))
+    return best[1], best[0]
 
 
 # ---------------------------------------------------------------- execution
@@ -186,6 +213,10 @@ def main(argv=None):
     ap.add_argument("--collector-llm", action="store_true", help="let Collector v1 call the LLM to select issues")
     ap.add_argument("--core-llm-model", default="", help="Gemini model for standard modules (D42: gemini-3.7-flash)")
     ap.add_argument("--modules", nargs="*", help="treat these installed modules as new (for a demo or a re-run)")
+    ap.add_argument("--gate-only", action="store_true", help="run only the quality gate on the current KG")
+    ap.add_argument("--accept-probe-changes", action="store_true",
+                    help="after a person reviewed probes_v<N+1>_changes.csv: accept the changed answers and write "
+                         "the next probe set")
     args = ap.parse_args(argv)
 
     now = datetime.now()
@@ -200,6 +231,8 @@ def main(argv=None):
             raise SystemExit(f"Not installed in Odoo: {missing}")
         in_kg = {k: v for k, v in in_kg.items() if k not in args.modules}
     plan = decide(installed, in_kg)
+    if args.gate_only:
+        plan = {**plan, "mode": "gate_only", "detected_mode": plan["mode"]}
     steps = plan_commands(plan, args, stamp)
     print(f"{VERSION}: {len(installed)} modules installed, {len(in_kg)} in the KG -> mode {plan['mode']}")
     print(f"  new: {plan['new'] or '-'}; changed: {plan['changed'] or '-'}; removed (not handled): "
@@ -220,6 +253,11 @@ def main(argv=None):
     try:
         status = "updated"
         for name, desc, cmd in steps:
+            if name == "5_gate_probes_run" and any(r["step"] == "5_gate_probes_generate" and not r["ok"]
+                                                   for r in report["steps"]):
+                report["steps"].append({"step": name, "skipped": "the probe set was not written", "ok": False})
+                print(f"-> {name}: skipped (the probe set was not written)")
+                continue
             print(f"-> {name}: {desc} ...", flush=True)
             res = check_outcome(name, run_step(name, cmd, log_dir), stamp, today)
             report["steps"].append(res)
@@ -238,6 +276,10 @@ def main(argv=None):
     print(f"Status: {report['status']}. Report: {out.relative_to(ROOT)}; logs: {log_dir.relative_to(ROOT)}/")
     if report["status"] == "gate_failed":
         print("The quality gate failed: a person must review the update before the KG is used.")
+        changes = sorted((ROOT / "data/quality/kg_probes").glob("probes_v*_changes.csv"))
+        if changes:
+            print(f"  Probe answers changed: {changes[-1].relative_to(ROOT)}. If they are expected, run:\n"
+                  "  python src/pipeline/update_kg.py --gate-only --accept-probe-changes")
     return {"updated": 0, "gate_failed": 2}.get(report["status"], 1)
 
 

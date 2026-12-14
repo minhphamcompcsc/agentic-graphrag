@@ -1,0 +1,20 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/quality/kg_probes.py run --probes data/quality/kg_probes/probes_v2.jsonl --tag auto_20261214_0805 --compare-to data/quality/kg_probes/run_20261130_v03clean
+
+Probes: 1347 (data/quality/kg_probes/probes_v2.jsonl, sha256 b9c0ed762a7f); KG: neo4j
+
+type                     n  pass known  fail     acc   odoo acc   oca acc
+depends_direct          68    68     0     0  1.0000     1.0000    1.0000
+depends_closure         68    68     0     0  1.0000     1.0000    1.0000
+model_definer           67    67     0     0  1.0000     1.0000    1.0000
+module_defines          68    68     0     0  1.0000     1.0000    1.0000
+module_extends          68    68     0     0  1.0000     1.0000    1.0000
+model_extenders         39    39     0     0  1.0000     1.0000    1.0000
+field_owner            451   451     0     0  1.0000     1.0000    1.0000
+module_model_fields     86    86     0     0  1.0000     1.0000    1.0000
+field_target           216   216     0     0  1.0000     1.0000    1.0000
+link_target            216   216     0     0  1.0000     1.0000    1.0000
+all                   1347  1347     0     0  1.0000
+Without magic fields: 1.0000; odoo 1.0, oca 1.0
+Changed vs data/quality/kg_probes/run_20261130_v03clean: 54 probes (changes_vs_previous.csv)
+Gate: PASS, exit code 0. Time: 3.34 s, LLM calls: 0
+Saved to: data/quality/kg_probes/run_20261214_auto_20261214_0805

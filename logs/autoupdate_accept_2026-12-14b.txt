@@ -1,0 +1,12 @@
+autoupdate-v0.2: 68 modules installed, 68 in the KG -> mode gate_only
+  new: -; changed: -; removed (not handled): -
+  5_gate_source            structural layer vs source code
+  5_gate_probes_generate   add probes for new modules, check the answers of the others
+  5_gate_probes_run        regression probes
+-> 5_gate_source: structural layer vs source code ...
+   exit 0, 11.8 s, ok
+-> 5_gate_probes_generate: add probes for new modules, check the answers of the others ...
+   exit 0, 11.1 s, ok
+-> 5_gate_probes_run: regression probes ...
+   exit 0, 3.6 s, ok
+Status: updated. Report: data/snapshots/kg_autoupdate_20261214_0805.json; logs: logs/autoupdate_20261214_0805/

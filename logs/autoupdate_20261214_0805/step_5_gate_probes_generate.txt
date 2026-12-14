@@ -1,0 +1,21 @@
+$ /home/minhpham/agentic-graphrag/.venv/bin/python src/quality/kg_probes.py generate --src /home/minhpham/odoo_src/addons /home/minhpham/agentic-graphrag/oca/stock-logistics-request /home/minhpham/agentic-graphrag/oca/stock-logistics-warehouse /home/minhpham/agentic-graphrag/oca/stock-logistics-workflow --odoo-version Odoo Server 18.0-20261015 --base data/quality/kg_probes/probes_v1.jsonl --out data/quality/kg_probes/probes_v2.jsonl --accept-changes
+
+KG (neo4j): 68 modules; source: 68 found
+Base data/quality/kg_probes/probes_v1.jsonl: 1296 probes kept/checked, 3 changed or removed; new modules: stock_change_qty_reason; new probes: 51
+Changes written to data/quality/kg_probes/probes_v2_changes.csv
+
+type                   odoo    oca  total
+depends_direct           60      8     68
+depends_closure          60      8     68
+model_definer            60      7     67
+module_defines           60      8     68
+module_extends           60      8     68
+model_extenders          20     19     39
+field_owner             221    230    451
+module_model_fields      40     46     86
+field_target            110    106    216
+link_target             110    106    216
+all                     801    546   1347
+
+Candidates: 25460; probes: 1347; sha256 b9c0ed762a7f
+Saved: data/quality/kg_probes/probes_v2.jsonl, data/quality/kg_probes/probes_v2.meta.json  (10.78 s, LLM calls: 0)

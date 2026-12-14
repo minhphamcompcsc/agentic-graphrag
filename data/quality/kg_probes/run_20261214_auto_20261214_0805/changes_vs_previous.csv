@@ -1,0 +1,55 @@
+id,before,after,kg_answer_before,kg_answer_after
+depends_direct:stock_change_qty_reason,(new probe),pass,,stock
+depends_closure:stock_change_qty_reason,(new probe),pass,,auth_signup;barcodes;barcodes_gs1_nomenclature;base;base_setup;bus;digest;html_editor;http_routing;mail;portal;product;resource;stock;uom;web;web_editor;web_tour
+model_definer:stock.quant.reason,(new probe),pass,,stock_change_qty_reason
+module_defines:stock_change_qty_reason,(new probe),pass,,stock.quant.reason
+module_extends:stock_change_qty_reason,(new probe),pass,,res.config.settings;stock.move.line;stock.quant
+model_extenders:res.config.settings,pass,pass,account;account_payment;analytic;auth_signup;base_setup;digest;google_gmail;mail;partner_autocomplete;portal;product;sale;sale_management;sale_stock;snailmail;stock;stock_account;stock_request;stock_sms;web;web_unsplash,account;account_payment;analytic;auth_signup;base_setup;digest;google_gmail;mail;partner_autocomplete;portal;product;sale;sale_management;sale_stock;snailmail;stock;stock_account;stock_change_qty_reason;stock_request;stock_sms;web;web_unsplash
+model_extenders:stock.move.line,pass,pass,sale_stock;stock_account;stock_picking_auto_create_lot;stock_request,sale_stock;stock_account;stock_change_qty_reason;stock_picking_auto_create_lot;stock_request
+model_extenders:stock.quant,pass,pass,stock_account;stock_no_negative,stock_account;stock_change_qty_reason;stock_no_negative
+field_owner:res.config.settings.group_qty_reason_preset,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.move.line.preset_reason_id,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.move.line.reason,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.preset_reason_id,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.active,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.create_date,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.create_uid,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.description,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.display_name,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.id,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.name,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.write_date,(new probe),pass,,stock_change_qty_reason
+field_owner:stock.quant.reason.write_uid,(new probe),pass,,stock_change_qty_reason
+module_model_fields:stock_change_qty_reason@res.config.settings,(new probe),pass,,group_qty_reason_preset
+module_model_fields:stock_change_qty_reason@stock.move.line,(new probe),pass,,preset_reason_id;reason
+module_model_fields:stock_change_qty_reason@stock.quant,(new probe),pass,,preset_reason_id;reason
+module_model_fields:stock_change_qty_reason@stock.quant.reason,(new probe),pass,,active;create_date;create_uid;description;display_name;id;name;write_date;write_uid
+field_target:res.config.settings.group_qty_reason_preset,(new probe),pass,,(none)
+field_target:stock.move.line.preset_reason_id,(new probe),pass,,stock.quant.reason
+field_target:stock.move.line.reason,(new probe),pass,,(none)
+field_target:stock.quant.preset_reason_id,(new probe),pass,,stock.quant.reason
+field_target:stock.quant.reason,(new probe),pass,,(none)
+field_target:stock.quant.reason.active,(new probe),pass,,(none)
+field_target:stock.quant.reason.create_date,(new probe),pass,,(none)
+field_target:stock.quant.reason.create_uid,(new probe),pass,,res.users
+field_target:stock.quant.reason.description,(new probe),pass,,(none)
+field_target:stock.quant.reason.display_name,(new probe),pass,,(none)
+field_target:stock.quant.reason.id,(new probe),pass,,(none)
+field_target:stock.quant.reason.name,(new probe),pass,,(none)
+field_target:stock.quant.reason.write_date,(new probe),pass,,(none)
+field_target:stock.quant.reason.write_uid,(new probe),pass,,res.users
+link_target:res.config.settings.group_qty_reason_preset,(new probe),pass,,(none)
+link_target:stock.move.line.preset_reason_id,(new probe),pass,,stock.quant.reason
+link_target:stock.move.line.reason,(new probe),pass,,(none)
+link_target:stock.quant.preset_reason_id,(new probe),pass,,stock.quant.reason
+link_target:stock.quant.reason,(new probe),pass,,(none)
+link_target:stock.quant.reason.active,(new probe),pass,,(none)
+link_target:stock.quant.reason.create_date,(new probe),pass,,(none)
+link_target:stock.quant.reason.create_uid,(new probe),pass,,res.users
+link_target:stock.quant.reason.description,(new probe),pass,,(none)
+link_target:stock.quant.reason.display_name,(new probe),pass,,(none)
+link_target:stock.quant.reason.id,(new probe),pass,,(none)
+link_target:stock.quant.reason.name,(new probe),pass,,(none)
+link_target:stock.quant.reason.write_date,(new probe),pass,,(none)
+link_target:stock.quant.reason.write_uid,(new probe),pass,,res.users

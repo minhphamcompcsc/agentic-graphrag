@@ -23,7 +23,7 @@ def check(cond, msg):
 
 def args(**kw):
     base = dict(odoo_src="~/odoo_src", oca_dir="oca", no_semantic=False, collector_llm=False, core_llm_model="",
-                dry_run=False, modules=None)
+                dry_run=False, modules=None, gate_only=False, accept_probe_changes=False)
     base.update(kw)
     return SimpleNamespace(**base)
 
@@ -57,8 +57,15 @@ def main():
     check(cmd["2_structure"][-3:] == ["--incremental", "--modules", "stock_change_qty_reason"], "incremental structural run")
     check("--dry-run" not in cmd["3_semantic_oca"] and "data/semantic" in cmd["3_semantic_oca"], "semantic writes the KG")
     check("--base" in cmd["5_gate_probes_generate"]
-          and any(x.endswith("probes_auto_20261214_1200.jsonl") for x in cmd["5_gate_probes_run"]),
-          "new modules get probes; the run uses them")
+          and any(x.endswith("probes_v2.jsonl") for x in cmd["5_gate_probes_run"])
+          and "--accept-changes" not in cmd["5_gate_probes_generate"],
+          "new modules get the next probe set (v2, base v1); changed answers are not accepted automatically")
+    g = uk.plan_commands({**p, "mode": "gate_only"}, args(accept_probe_changes=True), "x")
+    check(names(g) == ["5_gate_source", "5_gate_probes_generate", "5_gate_probes_run"]
+          and "--accept-changes" in g[1][2], "--gate-only --accept-probe-changes: gate steps only, changes accepted")
+    g2 = uk.plan_commands({**p, "new": [], "mode": "gate_only"}, args(), "x")
+    check(names(g2) == ["5_gate_source", "5_gate_probes_run"]
+          and any(x.endswith("probes_v1.jsonl") for x in g2[-1][2]), "--gate-only alone: run the latest accepted set")
     s2 = uk.plan_commands(p2, args(core_llm_model="gemini-3.7-flash"), "x")
     check("2_prune" in names(s2) and "4_consistency" not in names(s2) and "1_collect_odoo" in names(s2),
           "refresh: full run + prune, standard module collector")

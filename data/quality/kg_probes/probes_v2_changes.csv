@@ -1,0 +1,4 @@
+id,change,old_expected,new_expected,old_optional,new_optional
+model_extenders:res.config.settings,expected_changed,account;account_payment;analytic;auth_signup;base_setup;digest;google_gmail;mail;partner_autocomplete;portal;product;sale;sale_management;sale_stock;snailmail;stock;stock_account;stock_request;stock_sms;web;web_unsplash,account;account_payment;analytic;auth_signup;base_setup;digest;google_gmail;mail;partner_autocomplete;portal;product;sale;sale_management;sale_stock;snailmail;stock;stock_account;stock_change_qty_reason;stock_request;stock_sms;web;web_unsplash,,
+model_extenders:stock.move.line,expected_changed,sale_stock;stock_account;stock_picking_auto_create_lot;stock_request,sale_stock;stock_account;stock_change_qty_reason;stock_picking_auto_create_lot;stock_request,,
+model_extenders:stock.quant,expected_changed,stock_account;stock_no_negative,stock_account;stock_change_qty_reason;stock_no_negative,,

@@ -1,0 +1,44 @@
+{
+  "version": "autoupdate-v0.2",
+  "started": "2026-12-14T08:05:23",
+  "trigger": "manual or schedule",
+  "plan": {
+    "mode": "gate_only",
+    "new": [],
+    "changed": [],
+    "removed_not_handled": [],
+    "kinds": {},
+    "detected_mode": "up_to_date"
+  },
+  "dry_run": false,
+  "steps": [
+    {
+      "step": "5_gate_source",
+      "exit_code": 0,
+      "seconds": 11.8,
+      "log": "logs/autoupdate_20261214_0805/step_5_gate_source.txt",
+      "quota_stop": false,
+      "mismatches": 0,
+      "modules_missing_in_source": [],
+      "ok": true
+    },
+    {
+      "step": "5_gate_probes_generate",
+      "exit_code": 0,
+      "seconds": 11.1,
+      "log": "logs/autoupdate_20261214_0805/step_5_gate_probes_generate.txt",
+      "quota_stop": false,
+      "ok": true
+    },
+    {
+      "step": "5_gate_probes_run",
+      "exit_code": 0,
+      "seconds": 3.6,
+      "log": "logs/autoupdate_20261214_0805/step_5_gate_probes_run.txt",
+      "quota_stop": false,
+      "ok": true
+    }
+  ],
+  "status": "updated",
+  "finished": "2026-12-14T08:05:54"
+}
