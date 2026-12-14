@@ -1,0 +1,185 @@
+Mapping map-v0.1 (en, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  Q01: stock_no_negative (0.746) | models: stock.location, product.template, product.category, stock.quant | from cache
+  Q02: sale_stock_picking_invoice_link (0.821) | models: sale.order.line, stock.move | from cache
+  Q03: stock_picking_auto_create_lot (0.839) | models: product.template, stock.picking.type, product.category, stock.move.line | from cache
+  Q04: stock_move_location (0.733) | models: stock.picking, stock.picking.type, stock.move, wiz.stock.move.location.line | from cache
+  Q05: stock_picking_back2draft (0.890) | models: stock.picking, stock.move | from cache
+  Q06: sale_stock_picking_invoice_link (0.798) | models: sale.order.line, stock.move | from cache
+  Q07: stock_move_location (0.672) | models: wiz.stock.move.location.line, stock.move, wiz.stock.move.location, stock.picking.type | from cache
+  Q08: stock_picking_back2draft (0.641) | models: stock.picking, stock.move | from cache
+  Q09: sale_stock_picking_invoice_link (0.822) | models: stock.move, sale.order.line | from cache
+  Q10: stock_request (0.771) | models: stock.picking, stock.request, stock.request.order, stock.warehouse | from cache
+  Q11: stock_picking_auto_create_lot (0.764) | models: product.category, product.template, stock.picking.type, stock.move.line | from cache
+  Q12: stock_move_location (0.766) | models: stock.picking.type, wiz.stock.move.location.line, stock.picking, stock.move | from cache
+  Q13: stock_move_location (0.780) | models: stock.picking.type, stock.picking, wiz.stock.move.location.line, stock.move | from cache
+  Q14: stock_picking_back2draft (0.729) | models: stock.picking, stock.move | from cache
+  Q15: sale_stock_picking_invoice_link (0.810) | models: sale.order.line, stock.move | from cache
+  Q16: sale_stock_picking_invoice_link (0.815) | models: sale.order.line, stock.move | from cache
+  Q17: stock_request (0.844) | models: stock.request.order, stock.request, stock.picking, stock.request.abstract | from cache
+  Q18: stock_request (0.771) | models: stock.request.order, stock.request, stock.request.abstract, stock.request.allocation | from cache
+  Q19: stock_request (0.782) | models: stock.request.order, res.company, stock.request, stock.request.allocation | from cache
+  Q20: stock_request (0.800) | models: stock.request.order, stock.request, stock.picking, stock.request.allocation | from cache
+New LLM calls 0; new embeddings 0; 0.4 s
+Saved: data/runs/pnollm_en_20261214_all_run1_g3_base_oca/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_en_20261214_all_run1_g3_base_oca/predictions.json --split all
+Mapping map-v0.1 (en, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 120, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  Q01: stock_no_negative (0.746) | models: stock.location, product.template, product.category, stock.quant | from cache
+  Q02: sale_stock_picking_invoice_link (0.821) | models: sale.order.line, stock.move | from cache
+  Q03: stock_picking_auto_create_lot (0.839) | models: product.template, stock.picking.type, product.category, stock.move.line | from cache
+  Q04: stock_move_location (0.733) | models: stock.picking, stock.picking.type, stock.move, wiz.stock.move.location.line | from cache
+  Q05: stock_picking_back2draft (0.890) | models: stock.picking, stock.move | from cache
+  Q06: sale (0.844) | models: product.product, sale.order.line, product.template, sale.order | from cache
+  Q07: stock (0.733) | models: stock.warehouse.orderpoint, stock.location, product.template, stock.storage.category | from cache
+  Q08: stock_account (0.699) | models: stock.request.count, stock.valuation.layer.revaluation, stock.return.picking.line, product.category | from cache
+  Q09: sale_stock_picking_invoice_link (0.822) | models: stock.move, sale.order.line | from cache
+  Q10: stock_request (0.771) | models: stock.picking, stock.request, stock.request.order, stock.warehouse | from cache
+  Q11: stock_picking_auto_create_lot (0.764) | models: product.category, product.template, stock.picking.type, stock.move.line | from cache
+  Q12: stock_move_location (0.766) | models: stock.picking.type, wiz.stock.move.location.line, stock.picking, stock.move | from cache
+  Q13: stock_move_location (0.780) | models: stock.picking.type, stock.picking, wiz.stock.move.location.line, stock.move | from cache
+  Q14: sale_stock (0.778) | models: sale.order.cancel, stock.picking, res.users, sale.order | from cache
+  Q15: sale_stock_picking_invoice_link (0.810) | models: sale.order.line, stock.move | from cache
+  Q16: sale_stock_picking_invoice_link (0.815) | models: sale.order.line, stock.move | from cache
+  Q17: stock_request (0.844) | models: stock.request.order, stock.request, stock.picking, stock.request.abstract | from cache
+  Q18: sale_stock (0.789) | models: sale.order.line, sale.order, stock.picking, res.config.settings | from cache
+  Q19: stock_request (0.782) | models: stock.request.order, res.company, stock.request, stock.request.allocation | from cache
+  Q20: stock_request (0.800) | models: stock.request.order, stock.request, stock.picking, stock.request.allocation | from cache
+New LLM calls 0; new embeddings 106; 70.5 s
+Saved: data/runs/pnollm_en_20261214_all_run1_g3_core_oca/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_en_20261214_all_run1_g3_core_oca/predictions.json --split all
+Mapping map-v0.1 (vi, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  Q01: stock_no_negative (0.664) | models: stock.location, product.template, product.category, stock.quant | from cache
+  Q02: sale_stock_picking_invoice_link (0.784) | models: sale.order.line, stock.move | from cache
+  Q03: stock_picking_auto_create_lot (0.844) | models: product.template, stock.picking.type, product.category, stock.picking | from cache
+  Q04: stock_move_location (0.763) | models: stock.picking, stock.picking.type, stock.move, wiz.stock.move.location.line | from cache
+  Q05: stock_picking_back2draft (0.724) | models: stock.picking, stock.move | from cache
+  Q06: sale_stock_picking_invoice_link (0.671) | models: sale.order.line, stock.move | from cache
+  Q07: stock_no_negative (0.653) | models: stock.location, product.category, product.template, stock.quant | from cache
+  Q08: sale_stock_picking_invoice_link (0.663) | models: sale.order.line, stock.move | from cache
+  Q09: sale_stock_picking_invoice_link (0.714) | models: sale.order.line, stock.move | from cache
+  Q10: stock_picking_auto_create_lot (0.714) | models: stock.picking.type, stock.picking, product.template, product.category | from cache
+  Q11: stock_picking_auto_create_lot (0.735) | models: product.template, product.category, stock.picking.type, stock.move.line | from cache
+  Q12: stock_move_location (0.765) | models: wiz.stock.move.location.line, stock.picking, stock.picking.type, stock.move | from cache
+  Q13: stock_move_location (0.768) | models: wiz.stock.move.location.line, stock.picking.type, wiz.stock.move.location, stock.picking | from cache
+  Q14: stock_picking_back2draft (0.683) | models: stock.picking, stock.move | from cache
+  Q15: stock_picking_auto_create_lot (0.708) | models: stock.picking.type, product.template, product.category, ir.actions.report | from cache
+  Q16: sale_stock_picking_invoice_link (0.688) | models: sale.order.line, stock.move | from cache
+  Q17: sale_stock_picking_invoice_link (0.764) | models: sale.order.line, stock.move | from cache
+  Q18: stock_request (0.728) | models: stock.request.order, stock.request, stock.request.abstract, stock.request.allocation | from cache
+  Q19: stock_request (0.713) | models: stock.request.order, stock.request, stock.request.allocation, res.config.settings | from cache
+  Q20: stock_request (0.783) | models: stock.request.order, stock.request, stock.request.allocation, stock.picking | from cache
+New LLM calls 0; new embeddings 0; 0.4 s
+Saved: data/runs/pnollm_vi_20261214_all_run1_g3_base_oca/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_vi_20261214_all_run1_g3_base_oca/predictions.json --split all
+Mapping map-v0.1 (vi, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 120, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  Q01: stock_no_negative (0.664) | models: stock.location, product.template, product.category, stock.quant | from cache
+  Q02: sale_stock_picking_invoice_link (0.784) | models: sale.order.line, stock.move | from cache
+  Q03: stock_picking_auto_create_lot (0.844) | models: product.template, stock.picking.type, product.category, stock.picking | from cache
+  Q04: stock_move_location (0.763) | models: stock.picking, stock.picking.type, stock.move, wiz.stock.move.location.line | from cache
+  Q05: stock (0.746) | models: stock.change.product.qty, stock.scrap, stock.rules.report, stock.inventory.adjustment.name | from cache
+  Q06: sale (0.664) | models: res.partner, payment.transaction, sale.order, sale.advance.payment.inv | from cache
+  Q07: stock (0.676) | models: stock.storage.category, stock.location, res.config.settings, stock.warehouse.orderpoint | from cache
+  Q08: sale_stock (0.700) | models: sale.order.cancel, sale.order, sale.order.line, sale.report | from cache
+  Q09: sale_stock_picking_invoice_link (0.714) | models: sale.order.line, stock.move | from cache
+  Q10: stock (0.741) | models: stock.replenishment.option, stock.picking.type, stock.location, stock.backorder.confirmation.line | from cache
+  Q11: stock_picking_auto_create_lot (0.735) | models: product.template, product.category, stock.picking.type, stock.move.line | from cache
+  Q12: sale_stock (0.768) | models: stock.picking, stock.route, sale.order.line, stock.lot | from cache
+  Q13: stock_move_location (0.768) | models: wiz.stock.move.location.line, stock.picking.type, wiz.stock.move.location, stock.picking | from cache
+  Q14: stock (0.718) | models: res.partner, product.label.layout, res.users, stock.backorder.confirmation.line | from cache
+  Q15: sale (0.731) | models: sale.advance.payment.inv, sale.order.line, sale.order, payment.transaction | from cache
+  Q16: account (0.762) | models: account.move.reversal, res.company, account.invoice.report, res.config.settings | from cache
+  Q17: stock (0.805) | models: stock.lot, stock.scrap, stock.move.line, product.template | from cache
+  Q18: sale_stock (0.743) | models: sale.order.line, sale.order, stock.lot, stock.route | from cache
+  Q19: stock (0.729) | models: product.product, stock.replenishment.option, product.template, stock.request.count | from cache
+  Q20: sale (0.793) | models: sale.advance.payment.inv, product.product, sale.mass.cancel.orders, sale.order.line | from cache
+New LLM calls 0; new embeddings 0; 0.3 s
+Saved: data/runs/pnollm_vi_20261214_all_run1_g3_core_oca/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_vi_20261214_all_run1_g3_core_oca/predictions.json --split all
+Mapping map-v0.1 (en, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  S01: sale_stock_picking_invoice_link (0.699) | models: sale.order.line, stock.move | from cache
+  S02: stock_request (0.689) | models: stock.request.allocation, stock.location, stock.warehouse, stock.request.order | from cache
+  S03: stock_move_location (0.690) | models: stock.picking, wiz.stock.move.location.line, stock.move, stock.picking.type | from cache
+  S04: stock_request (0.664) | models: stock.request.order, stock.request, res.company, stock.request.allocation | from cache
+  S05: stock_picking_auto_create_lot (0.731) | models: product.template, stock.picking.type, product.category, stock.move.line | from cache
+  S06: stock_request (0.673) | models: stock.request.order, stock.request.allocation, stock.request, stock.move | from cache
+  S07: sale_stock_picking_invoice_link (0.675) | models: sale.order.line, stock.move | from cache
+  S08: stock_move_location (0.681) | models: wiz.stock.move.location.line, stock.picking.type, stock.move, stock.picking | from cache
+  S09: sale_stock (0.594) | models: sale.order.line, res.company, sale.order, sale.report | from cache
+  S10: stock_request (0.644) | models: stock.request.order, res.company, stock.request, res.config.settings | from cache
+  S11: stock_move_location (0.705) | models: wiz.stock.move.location.line, wiz.stock.move.location, stock.picking.type, stock.picking | from cache
+  S12: stock_no_negative (0.621) | models: product.category, product.template, stock.location, stock.quant | from cache
+  S13: stock_no_negative (0.673) | models: product.template, product.category, stock.location, stock.quant | from cache
+  S14: stock_picking_auto_create_lot (0.717) | models: stock.picking.type, product.template, product.category, stock.picking | from cache
+New LLM calls 0; new embeddings 14; 5.5 s
+Saved: data/runs/pnollm_en_20261214_all_run1_g3_base_std/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_en_20261214_all_run1_g3_base_std/predictions.json --split all
+Mapping map-v0.1 (en, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 120, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  S01: stock (0.931) | models: stock.lot.report, stock.lot, stock.track.confirmation, stock.move.line | from cache
+  S02: stock (0.772) | models: stock.putaway.rule, product.label.layout, stock.warehouse.orderpoint, product.template | from cache
+  S03: stock (0.729) | models: stock.package.destination, stock.putaway.rule, res.users, res.partner | from cache
+  S04: sale_stock (0.744) | models: stock.picking, sale.order.cancel, stock.route, sale.order | from cache
+  S05: stock (0.911) | models: stock.replenishment.option, stock.replenishment.info, stock.forecasted_product_product, stock.forecasted_product_template | from cache
+  S06: sale_stock (0.773) | models: sale.order.cancel, stock.picking, sale.order, sale.order.line | from cache
+  S07: sale (0.826) | models: payment.transaction, account.invoice.report, sale.order.line, crm.team | from cache
+  S08: sale_stock (0.895) | models: stock.picking, sale.order.line, sale.order.cancel, sale.order | from cache
+  S09: sale_stock (0.880) | models: sale.order.line, res.company, sale.order, sale.report | from cache
+  S10: sale_management (0.915) | models: sale.order.template, sale.order, sale.order.line, sale.order.option | from cache
+  S11: sale_management (0.946) | models: sale.order, sale.order.template.option, sale.order.template, sale.order.template.line | from cache
+  S12: product (0.686) | models: product.combo, res.config.settings, product.supplierinfo, product.combo.item | from cache
+  S13: sale (0.793) | models: res.partner, account.analytic.line, sale.order, sale.advance.payment.inv | from cache
+  S14: stock_account (0.835) | models: account.move, stock.location, stock.valuation.layer, product.category | from cache
+New LLM calls 0; new embeddings 0; 0.2 s
+Saved: data/runs/pnollm_en_20261214_all_run1_g3_core_std/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_en_20261214_all_run1_g3_core_std/predictions.json --split all
+Mapping map-v0.1 (vi, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  S01: sale_stock_picking_invoice_link (0.713) | models: sale.order.line, stock.move | from cache
+  S02: stock_request (0.680) | models: stock.request.order, stock.request, stock.picking, res.config.settings | from cache
+  S03: stock_request (0.649) | models: stock.warehouse, stock.request.order, res.company, stock.location | from cache
+  S04: stock_request (0.671) | models: res.company, stock.request.order, res.config.settings, stock.request.allocation | from cache
+  S05: stock_picking_auto_create_lot (0.722) | models: product.template, stock.picking.type, product.category, stock.move.line | from cache
+  S06: stock_picking_auto_create_lot (0.721) | models: stock.picking.type, product.template, product.category, stock.picking | from cache
+  S07: sale_stock_picking_invoice_link (0.636) | models: sale.order.line, stock.move | from cache
+  S08: sale_stock (0.646) | models: sale.order.cancel, stock.lot, stock.picking, sale.order | from cache
+  S09: stock_request (0.652) | models: stock.request.order, res.company, stock.request, res.config.settings | from cache
+  S10: account_payment (0.672) | models: res.config.settings, account.payment.register, payment.transaction, account.payment.method.line | from cache
+  S11: product (0.731) | models: res.partner, report.product.report_pricelist, product.combo, product.pricelist | from cache
+  S12: stock_no_negative (0.649) | models: product.category, stock.location, product.template, stock.quant | from cache
+  S13: stock_no_negative (0.641) | models: product.template, product.category, stock.location, stock.quant | from cache
+  S14: stock_picking_auto_create_lot (0.744) | models: stock.picking.type, product.template, product.category, stock.move.line | from cache
+New LLM calls 0; new embeddings 14; 3.4 s
+Saved: data/runs/pnollm_vi_20261214_all_run1_g3_base_std/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_vi_20261214_all_run1_g3_base_std/predictions.json --split all
+Mapping map-v0.1 (vi, split all, run 1): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 120, 'module_model_pairs': 827, 'links_non_technical': 1728}
+  S01: stock (0.896) | models: stock.lot, stock.lot.report, stock.move.line, stock.warehouse.orderpoint | from cache
+  S02: stock (0.770) | models: stock.putaway.rule, product.template, stock.storage.category, stock.warehouse | from cache
+  S03: stock (0.703) | models: stock.putaway.rule, stock.warehouse, stock.lot.report, stock.storage.category | from cache
+  S04: sale_stock (0.713) | models: stock.picking, procurement.group, stock.route, stock.lot | from cache
+  S05: stock (0.803) | models: stock.replenishment.option, stock.warehouse.orderpoint, stock.request.count, product.template | from cache
+  S06: sale_stock (0.746) | models: sale.order.cancel, sale.order, stock.picking, sale.order.line | from cache
+  S07: sale (0.780) | models: payment.transaction, res.partner, sale.order.line, account.invoice.report | from cache
+  S08: sale_stock (0.748) | models: sale.order.cancel, stock.lot, stock.picking, sale.order | from cache
+  S09: sale_stock (0.804) | models: sale.order.line, sale.order.cancel, sale.order, stock.forecasted_product_product | from cache
+  S10: sale (0.811) | models: res.company, sale.order, payment.link.wizard, payment.transaction | from cache
+  S11: sale_management (0.779) | models: sale.order.line, sale.order, sale.order.template.option, sale.order.option | from cache
+  S12: sales_team (0.689) | models: crm.team, crm.team.member, res.users, crm.tag | from cache
+  S13: account (0.756) | models: res.currency, res.partner, res.partner.bank, account.bank.statement.line | from cache
+  S14: stock_account (0.796) | models: stock.location, res.config.settings, product.category, stock.quant | from cache
+New LLM calls 0; new embeddings 0; 0.3 s
+Saved: data/runs/pnollm_vi_20261214_all_run1_g3_core_std/predictions.json
+Next: python src/evaluation/evaluate.py data/runs/pnollm_vi_20261214_all_run1_g3_core_std/predictions.json --split all
+
+g3eval-v0.1: P-noLLM, snapshot data/snapshots/schema_20261130.json, 0 LLM calls
+set/lang/variant    Hit@1    MRR  modelF1  strict  top1 std  functions
+oca/en/base         0.850  0.925    0.639   0.460    0/20           14
+oca/en/core         0.700  0.789    0.575   0.427    5/20          120
+oca/vi/base         0.800  0.883    0.611   0.423    0/20           14
+oca/vi/core         0.350  0.550    0.283   0.217   13/20          120
+std/en/base         0.071  0.231    0.157   0.145    1/14           14
+std/en/core         0.786  0.871    0.273   0.242   14/14          120
+std/vi/base         0.071  0.220    0.217   0.179    3/14           14
+std/vi/core         0.786  0.854    0.302   0.282   14/14          120
+oca/en: model F1 core vs base [2, 15, 3], p = 0.3125; Hit@1 lost ['Q06', 'Q14', 'Q18'], gained -
+oca/vi: model F1 core vs base [2, 9, 9], p = 0.0049; Hit@1 lost ['Q05', 'Q06', 'Q07', 'Q12', 'Q14', 'Q16', 'Q18', 'Q19', 'Q20'], gained -
+std/en: model F1 core vs base [5, 6, 3], p = 0.2266; Hit@1 lost -, gained ['S01', 'S02', 'S03', 'S05', 'S07', 'S08', 'S11', 'S12', 'S13', 'S14']
+std/vi: model F1 core vs base [6, 5, 3], p = 0.5625; Hit@1 lost -, gained ['S01', 'S02', 'S03', 'S05', 'S07', 'S09', 'S10', 'S11', 'S13', 'S14']
+Base variant reproduces the Internship 1 P-noLLM answers (module and models): {'en': '20/20', 'vi': '20/20'}
+Wrote /home/minhpham/agentic-graphrag/data/quality/g3_core_eval_20261214/summary.json

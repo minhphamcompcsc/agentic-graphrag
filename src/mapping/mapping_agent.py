@@ -318,12 +318,14 @@ def run(args, embed_fn=None, llm_fn=None, pg=None):
               f"{' | from cache' if cached else ''}")
     today = f"{date.today():%Y%m%d}"
     tag = "pnollm" if backend == "none" else "p"
-    out_dir = Path(args.out_root) / f"{tag}_{args.lang}_{today}_{args.split}_run{args.run}"
+    suffix = f"_{args.out_tag}" if getattr(args, "out_tag", "") else ""
+    out_dir = Path(args.out_root) / f"{tag}_{args.lang}_{today}_{args.split}_run{args.run}{suffix}"
     out_dir.mkdir(parents=True, exist_ok=True)
     info = {"config": "P" if backend != "none" else "P-noLLM", "lang": args.lang, "date": today, "run": args.run,
             "mapping_version": MAPPING_VERSION, "prompt_version": PROMPT_VERSION, "llm_backend": backend,
             "llm": an.model, "llm_calls": an.calls, "embedding": "see data/cache", "graph": res.g.stats(),
-            "graph_source": res.g.source, "params": asdict(p), "params_file": args.params,
+            "graph_source": res.g.source, "semantic_dir": args.semantic_dir if args.source == "snapshot" else None,
+            "params": asdict(p), "params_file": args.params,
             "requirements_file": args.requirements, "split": args.split, "new_embeddings": embed.new,
             "seconds": round(time.time() - t0, 1), "stopped": stopped, "items": items}
     (out_dir / "predictions.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -354,6 +356,7 @@ def build_parser():
     ap.add_argument("--collected-dir", default="data/collected_v1")
     ap.add_argument("--cache-dir", default="data/cache")
     ap.add_argument("--out-root", default="data/runs")
+    ap.add_argument("--out-tag", default="", help="suffix of the run folder, so variants of one day do not overwrite")
     return ap
 
 

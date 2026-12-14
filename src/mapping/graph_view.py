@@ -143,7 +143,9 @@ class GraphView:
                 g._link(f["model"], f["relation"], f["name"])
         if semantic_dir:
             import re
-            for p in sorted(Path(semantic_dir).glob("*.llm.json")):
+            # one folder, or several separated by commas (OCA cache + standard-module cache, G3)
+            dirs = [d for d in str(semantic_dir).split(",") if d.strip()]
+            for p in sorted(q for d in dirs for q in Path(d.strip()).glob("*.llm.json")):
                 c = json.loads(p.read_text(encoding="utf-8"))
                 m = c["module"]
                 if m not in g.modules:

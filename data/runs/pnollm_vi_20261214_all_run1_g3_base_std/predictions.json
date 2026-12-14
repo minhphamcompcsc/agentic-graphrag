@@ -1,0 +1,4369 @@
+{
+  "config": "P-noLLM",
+  "lang": "vi",
+  "date": "20261214",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "prompt_version": "map-v0.1",
+  "llm_backend": "none",
+  "llm": "none",
+  "llm_calls": 0,
+  "embedding": "see data/cache",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 14,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "snapshot:schema_20261130.json",
+  "semantic_dir": "data/semantic",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/requirements_std_v0.csv",
+  "split": "all",
+  "new_embeddings": 14,
+  "seconds": 3.4,
+  "stopped": null,
+  "items": [
+    {
+      "id": "S01",
+      "query": "Phải theo dõi được hàng theo số lô hoặc số serial, từ lúc nhập kho đến lúc giao cho khách.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5875
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5617
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5585
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5349
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.5327
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "stock_picking_auto_create_lot",
+        "sale_management",
+        "sale_stock",
+        "stock_no_negative",
+        "stock_move_location",
+        "account",
+        "sale_edi_ubl",
+        "product",
+        "stock",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "account_payment",
+        "account_add_gln",
+        "sale_async_emails",
+        "portal",
+        "sale",
+        "base_import",
+        "phone_validation",
+        "account_edi_ubl_cii",
+        "resource",
+        "base_setup",
+        "uom",
+        "sales_team",
+        "digest",
+        "analytic",
+        "base",
+        "auth_totp",
+        "snailmail_account",
+        "utm",
+        "barcodes",
+        "stock_sms",
+        "stock_picking_back2draft",
+        "sale_pdf_quote_builder",
+        "payment",
+        "sms",
+        "html_editor",
+        "base_import_module",
+        "mail",
+        "snailmail",
+        "web",
+        "onboarding",
+        "auth_signup",
+        "partner_autocomplete",
+        "spreadsheet",
+        "bus",
+        "iap",
+        "auth_totp_mail",
+        "barcodes_gs1_nomenclature",
+        "web_tour",
+        "spreadsheet_account",
+        "privacy_lookup",
+        "base_install_request",
+        "google_gmail",
+        "sale_sms",
+        "spreadsheet_dashboard_sale",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_stock_account",
+        "iap_mail",
+        "http_routing",
+        "resource_mail",
+        "mail_bot",
+        "spreadsheet_dashboard_account",
+        "web_unsplash",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "sale_stock_picking_invoice_link"
+      ],
+      "models": [
+        "sale.order.line",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.7125,
+          "models": [
+            {
+              "model": "sale.order.line",
+              "cos": 0.5727,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.5727
+            },
+            {
+              "model": "stock.move",
+              "cos": 0.3822,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.3822
+            }
+          ],
+          "depends": [
+            "sale_stock",
+            "stock_picking_invoice_link"
+          ],
+          "path": [
+            "sale_stock_picking_invoice_link",
+            "-[PROVIDES]-",
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "functions": [
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.7125,
+          "sim": 0.5875,
+          "sim_doc": 0.575,
+          "sim_fun": 0.5875,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6867,
+          "sim": 0.5617,
+          "sim_doc": 0.5267,
+          "sim_fun": 0.5617,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.6835,
+          "sim": 0.5585,
+          "sim_doc": 0.5417,
+          "sim_fun": 0.5585,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.678725,
+          "sim": 0.5954,
+          "sim_doc": 0.5954,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.673925,
+          "sim": 0.5906,
+          "sim_doc": 0.5906,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6599,
+          "sim": 0.5349,
+          "sim_doc": 0.4929,
+          "sim_fun": 0.5349,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6577,
+          "sim": 0.5327,
+          "sim_doc": 0.5052,
+          "sim_fun": 0.5327,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.650725,
+          "sim": 0.5674,
+          "sim_doc": 0.5674,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_edi_ubl",
+          "score": 0.632625,
+          "sim": 0.5493,
+          "sim_doc": 0.5493,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.627925,
+          "sim": 0.5446,
+          "sim_doc": 0.5446,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S02",
+      "query": "Hàng nhập về phải qua 2 bước: nhận vào khu tiếp nhận trước, rồi mới cất lên kệ.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5553
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.5403
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5153
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5147
+        },
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.497
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_request",
+        "stock_move_location",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "stock_picking_back2draft",
+        "sale_stock",
+        "base_import",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "stock_account",
+        "account",
+        "stock_picking_invoice_link",
+        "stock",
+        "account_payment",
+        "sale_edi_ubl",
+        "base_setup",
+        "auth_totp",
+        "product",
+        "auth_totp_mail",
+        "portal",
+        "mail",
+        "account_add_gln",
+        "sale",
+        "sale_async_emails",
+        "sms",
+        "payment",
+        "snailmail",
+        "phone_validation",
+        "resource",
+        "snailmail_account",
+        "sales_team",
+        "digest",
+        "uom",
+        "auth_signup",
+        "base",
+        "base_import_module",
+        "account_edi_ubl_cii",
+        "analytic",
+        "onboarding",
+        "bus",
+        "barcodes",
+        "iap",
+        "stock_sms",
+        "iap_mail",
+        "base_install_request",
+        "sale_pdf_quote_builder",
+        "partner_autocomplete",
+        "web",
+        "web_tour",
+        "google_gmail",
+        "resource_mail",
+        "web_unsplash",
+        "auth_totp_portal",
+        "spreadsheet",
+        "sale_sms",
+        "utm",
+        "privacy_lookup",
+        "http_routing",
+        "mail_bot",
+        "spreadsheet_account",
+        "html_editor",
+        "spreadsheet_dashboard_sale",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "stock.request",
+        "stock.picking",
+        "res.config.settings"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "score": 0.6803,
+          "models": [
+            {
+              "model": "stock.request.order",
+              "cos": 0.5033,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5033
+            },
+            {
+              "model": "stock.request",
+              "cos": 0.5019,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5019
+            },
+            {
+              "model": "stock.picking",
+              "cos": 0.5003,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5003
+            },
+            {
+              "model": "res.config.settings",
+              "cos": 0.4987,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4987
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_request",
+            "-[PROVIDES]-",
+            "stock_request:request_internal_product_transfers"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_request",
+          "score": 0.6803,
+          "sim": 0.5553,
+          "sim_doc": 0.515,
+          "sim_fun": 0.5553,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6653,
+          "sim": 0.5403,
+          "sim_doc": 0.515,
+          "sim_fun": 0.5403,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.6403,
+          "sim": 0.5153,
+          "sim_doc": 0.4797,
+          "sim_fun": 0.5153,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6397,
+          "sim": 0.5147,
+          "sim_doc": 0.4933,
+          "sim_fun": 0.5147,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_back2draft",
+          "score": 0.622,
+          "sim": 0.497,
+          "sim_doc": 0.4615,
+          "sim_fun": 0.497,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.621425,
+          "sim": 0.5381,
+          "sim_doc": 0.5381,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "base_import",
+          "score": 0.599,
+          "sim": 0.5365,
+          "sim_doc": 0.5365,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.577625,
+          "sim": 0.4943,
+          "sim_doc": 0.4924,
+          "sim_fun": 0.4943,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.5752,
+          "sim": 0.5127,
+          "sim_doc": 0.5127,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.570625,
+          "sim": 0.4873,
+          "sim_doc": 0.4873,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S03",
+      "query": "Hàng giao cho khách phải được lấy ra khu đóng gói rồi mới xuất khỏi kho.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.524
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.5155
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5054
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.4754
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4752
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_request",
+        "stock_move_location",
+        "stock_no_negative",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "portal",
+        "base_import",
+        "account_payment",
+        "sale_edi_ubl",
+        "stock_picking_auto_create_lot",
+        "stock",
+        "account",
+        "stock_picking_invoice_link",
+        "product",
+        "account_add_gln",
+        "stock_account",
+        "stock_picking_back2draft",
+        "account_edi_ubl_cii",
+        "sale",
+        "auth_signup",
+        "base_setup",
+        "auth_totp",
+        "resource",
+        "payment",
+        "bus",
+        "sale_async_emails",
+        "digest",
+        "phone_validation",
+        "sms",
+        "sales_team",
+        "sale_pdf_quote_builder",
+        "mail",
+        "snailmail_account",
+        "auth_totp_mail",
+        "uom",
+        "stock_sms",
+        "base",
+        "base_import_module",
+        "barcodes",
+        "snailmail",
+        "web",
+        "analytic",
+        "html_editor",
+        "google_gmail",
+        "utm",
+        "web_tour",
+        "base_install_request",
+        "iap",
+        "onboarding",
+        "resource_mail",
+        "partner_autocomplete",
+        "privacy_lookup",
+        "web_unsplash",
+        "auth_totp_portal",
+        "spreadsheet",
+        "sale_sms",
+        "iap_mail",
+        "http_routing",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "web_editor",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.warehouse",
+        "stock.request.order",
+        "res.company",
+        "stock.location"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "score": 0.649,
+          "models": [
+            {
+              "model": "stock.warehouse",
+              "cos": 0.5169,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.5169
+            },
+            {
+              "model": "stock.request.order",
+              "cos": 0.4836,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.4836
+            },
+            {
+              "model": "res.company",
+              "cos": 0.4763,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4763
+            },
+            {
+              "model": "stock.location",
+              "cos": 0.4699,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.4699
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_request",
+            "-[PROVIDES]-",
+            "stock_request:request_internal_product_transfers"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_request",
+          "score": 0.649,
+          "sim": 0.524,
+          "sim_doc": 0.4919,
+          "sim_fun": 0.524,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6405,
+          "sim": 0.5155,
+          "sim_doc": 0.509,
+          "sim_fun": 0.5155,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6304,
+          "sim": 0.5054,
+          "sim_doc": 0.4616,
+          "sim_fun": 0.5054,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.615225,
+          "sim": 0.5319,
+          "sim_doc": 0.5319,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6071,
+          "sim": 0.4821,
+          "sim_doc": 0.4821,
+          "sim_fun": 0.4752,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.579525,
+          "sim": 0.4962,
+          "sim_doc": 0.4962,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "portal",
+          "score": 0.567325,
+          "sim": 0.484,
+          "sim_doc": 0.484,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "base_import",
+          "score": 0.5581,
+          "sim": 0.4956,
+          "sim_doc": 0.4956,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.557525,
+          "sim": 0.4742,
+          "sim_doc": 0.4742,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_edi_ubl",
+          "score": 0.545525,
+          "sim": 0.4622,
+          "sim_doc": 0.4622,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S04",
+      "query": "Với nhóm hàng thực phẩm, hàng nhập trước phải được xuất trước.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5459
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5403
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5223
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5055
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5006
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_request",
+        "stock_no_negative",
+        "stock_picking_auto_create_lot",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "sale_stock",
+        "sale_management",
+        "product",
+        "stock",
+        "account_payment",
+        "stock_picking_invoice_link",
+        "base_import",
+        "sale_edi_ubl",
+        "stock_account",
+        "account",
+        "account_add_gln",
+        "account_edi_ubl_cii",
+        "resource",
+        "stock_picking_back2draft",
+        "sale_async_emails",
+        "portal",
+        "sales_team",
+        "sale",
+        "base_setup",
+        "uom",
+        "snailmail_account",
+        "analytic",
+        "auth_totp",
+        "payment",
+        "phone_validation",
+        "digest",
+        "auth_signup",
+        "stock_sms",
+        "snailmail",
+        "sale_pdf_quote_builder",
+        "base_import_module",
+        "mail",
+        "sms",
+        "base",
+        "utm",
+        "bus",
+        "privacy_lookup",
+        "auth_totp_mail",
+        "html_editor",
+        "base_install_request",
+        "iap",
+        "barcodes",
+        "partner_autocomplete",
+        "onboarding",
+        "google_gmail",
+        "spreadsheet",
+        "web",
+        "spreadsheet_account",
+        "http_routing",
+        "auth_totp_portal",
+        "resource_mail",
+        "sale_sms",
+        "iap_mail",
+        "web_tour",
+        "mail_bot",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "res.company",
+        "stock.request.order",
+        "res.config.settings",
+        "stock.request.allocation"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "score": 0.6709,
+          "models": [
+            {
+              "model": "res.company",
+              "cos": 0.5188,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5188
+            },
+            {
+              "model": "stock.request.order",
+              "cos": 0.5153,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5153
+            },
+            {
+              "model": "res.config.settings",
+              "cos": 0.5087,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5087
+            },
+            {
+              "model": "stock.request.allocation",
+              "cos": 0.5059,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5059
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_request",
+            "-[PROVIDES]-",
+            "stock_request:request_internal_product_transfers"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_request",
+          "score": 0.6709,
+          "sim": 0.5459,
+          "sim_doc": 0.5396,
+          "sim_fun": 0.5459,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6653,
+          "sim": 0.5403,
+          "sim_doc": 0.4833,
+          "sim_fun": 0.5403,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.6473,
+          "sim": 0.5223,
+          "sim_doc": 0.5125,
+          "sim_fun": 0.5223,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6331,
+          "sim": 0.5081,
+          "sim_doc": 0.5081,
+          "sim_fun": 0.5006,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6305,
+          "sim": 0.5055,
+          "sim_doc": 0.476,
+          "sim_fun": 0.5055,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.614325,
+          "sim": 0.531,
+          "sim_doc": 0.531,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.587625,
+          "sim": 0.5043,
+          "sim_doc": 0.5043,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.574825,
+          "sim": 0.4915,
+          "sim_doc": 0.4915,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.571325,
+          "sim": 0.488,
+          "sim_doc": 0.488,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.563125,
+          "sim": 0.4798,
+          "sim_doc": 0.4798,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S05",
+      "query": "Khi tồn kho của một sản phẩm xuống dưới mức tối thiểu, hệ thống phải tự đề xuất bổ sung hàng.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5971
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5796
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.544
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5332
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5316
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "stock_request",
+        "stock_move_location",
+        "stock_no_negative",
+        "stock",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "product",
+        "stock_picking_back2draft",
+        "sale_management",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "resource",
+        "account",
+        "base_import",
+        "digest",
+        "base_setup",
+        "portal",
+        "sale",
+        "sale_async_emails",
+        "account_payment",
+        "sale_edi_ubl",
+        "payment",
+        "stock_sms",
+        "account_add_gln",
+        "auth_signup",
+        "base_install_request",
+        "sales_team",
+        "partner_autocomplete",
+        "uom",
+        "sms",
+        "bus",
+        "base",
+        "snailmail_account",
+        "account_edi_ubl_cii",
+        "base_import_module",
+        "auth_totp",
+        "sale_pdf_quote_builder",
+        "mail",
+        "onboarding",
+        "iap",
+        "phone_validation",
+        "snailmail",
+        "analytic",
+        "barcodes",
+        "auth_totp_mail",
+        "auth_totp_portal",
+        "web_unsplash",
+        "web",
+        "mail_bot",
+        "sale_sms",
+        "spreadsheet",
+        "web_tour",
+        "http_routing",
+        "google_gmail",
+        "privacy_lookup",
+        "html_editor",
+        "utm",
+        "resource_mail",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_stock_account",
+        "iap_mail",
+        "spreadsheet_dashboard",
+        "barcodes_gs1_nomenclature",
+        "web_editor",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "product.template",
+        "stock.picking.type",
+        "product.category",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7221,
+          "models": [
+            {
+              "model": "product.template",
+              "cos": 0.5404,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5404
+            },
+            {
+              "model": "stock.picking.type",
+              "cos": 0.5208,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5208
+            },
+            {
+              "model": "product.category",
+              "cos": 0.5114,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5114
+            },
+            {
+              "model": "stock.move.line",
+              "cos": 0.4483,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.4483
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[PROVIDES]-",
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7221,
+          "sim": 0.5971,
+          "sim_doc": 0.5675,
+          "sim_fun": 0.5971,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.7046,
+          "sim": 0.5796,
+          "sim_doc": 0.5319,
+          "sim_fun": 0.5796,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.669,
+          "sim": 0.544,
+          "sim_doc": 0.4784,
+          "sim_fun": 0.544,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6582,
+          "sim": 0.5332,
+          "sim_doc": 0.5053,
+          "sim_fun": 0.5332,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.621425,
+          "sim": 0.5381,
+          "sim_doc": 0.5381,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.608325,
+          "sim": 0.525,
+          "sim_doc": 0.525,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.590925,
+          "sim": 0.5076,
+          "sim_doc": 0.4955,
+          "sim_fun": 0.5076,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.581925,
+          "sim": 0.4986,
+          "sim_doc": 0.4986,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_back2draft",
+          "score": 0.574225,
+          "sim": 0.4909,
+          "sim_doc": 0.424,
+          "sim_fun": 0.4909,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.5738,
+          "sim": 0.5113,
+          "sim_doc": 0.5113,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S06",
+      "query": "Khi giao thiếu, phần hàng còn lại phải tự tạo phiếu giao sau, nhân viên không phải chọn mỗi lần.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5963
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5462
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5442
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5126
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5102
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "stock_no_negative",
+        "account",
+        "account_payment",
+        "sale_management",
+        "sale_async_emails",
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "base_import",
+        "portal",
+        "stock_account",
+        "snailmail_account",
+        "stock",
+        "digest",
+        "account_add_gln",
+        "product",
+        "sale_edi_ubl",
+        "stock_sms",
+        "account_edi_ubl_cii",
+        "sale_pdf_quote_builder",
+        "payment",
+        "partner_autocomplete",
+        "resource",
+        "sms",
+        "phone_validation",
+        "snailmail",
+        "sale",
+        "auth_totp_mail",
+        "mail",
+        "base_setup",
+        "sales_team",
+        "bus",
+        "auth_totp",
+        "auth_signup",
+        "html_editor",
+        "uom",
+        "utm",
+        "analytic",
+        "spreadsheet",
+        "base_install_request",
+        "sale_sms",
+        "resource_mail",
+        "barcodes",
+        "web",
+        "base_import_module",
+        "onboarding",
+        "base",
+        "iap_mail",
+        "http_routing",
+        "google_gmail",
+        "privacy_lookup",
+        "web_tour",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_account",
+        "mail_bot",
+        "iap",
+        "auth_totp_portal",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "web_editor",
+        "barcodes_gs1_nomenclature"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "stock.picking.type",
+        "product.template",
+        "product.category",
+        "stock.picking"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7213,
+          "models": [
+            {
+              "model": "stock.picking.type",
+              "cos": 0.5555,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5555
+            },
+            {
+              "model": "product.template",
+              "cos": 0.5382,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5382
+            },
+            {
+              "model": "product.category",
+              "cos": 0.5093,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5093
+            },
+            {
+              "model": "stock.picking",
+              "cos": 0.4881,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.4881
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[PROVIDES]-",
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7213,
+          "sim": 0.5963,
+          "sim_doc": 0.5861,
+          "sim_fun": 0.5963,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.7034,
+          "sim": 0.5784,
+          "sim_doc": 0.5784,
+          "sim_fun": 0.5462,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6692,
+          "sim": 0.5442,
+          "sim_doc": 0.5221,
+          "sim_fun": 0.5442,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.6634,
+          "sim": 0.5384,
+          "sim_doc": 0.5384,
+          "sim_fun": 0.5126,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.643225,
+          "sim": 0.5599,
+          "sim_doc": 0.5599,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6352,
+          "sim": 0.5102,
+          "sim_doc": 0.4956,
+          "sim_fun": 0.5102,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.635025,
+          "sim": 0.5517,
+          "sim_doc": 0.5517,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.629925,
+          "sim": 0.5466,
+          "sim_doc": 0.5466,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.611525,
+          "sim": 0.5282,
+          "sim_doc": 0.5282,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.590625,
+          "sim": 0.5073,
+          "sim_doc": 0.5073,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S07",
+      "query": "Chỉ xuất hoá đơn cho khách theo số lượng đã giao thực tế, không theo số lượng đặt.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.494
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4645
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.4344
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.4261
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.4258
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock_picking_invoice_link",
+        "account",
+        "account_payment",
+        "sale_stock",
+        "sale_management",
+        "stock_picking_invoice_link",
+        "snailmail_account",
+        "product",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "account_edi_ubl_cii",
+        "sale_async_emails",
+        "portal",
+        "stock_request",
+        "account_add_gln",
+        "stock_move_location",
+        "sale_edi_ubl",
+        "analytic",
+        "stock",
+        "stock_account",
+        "phone_validation",
+        "sale_pdf_quote_builder",
+        "base_import",
+        "payment",
+        "resource",
+        "uom",
+        "sale",
+        "snailmail",
+        "stock_picking_back2draft",
+        "digest",
+        "auth_totp_mail",
+        "sms",
+        "auth_totp",
+        "base_setup",
+        "spreadsheet",
+        "barcodes",
+        "web",
+        "mail",
+        "sales_team",
+        "auth_signup",
+        "bus",
+        "privacy_lookup",
+        "web_tour",
+        "utm",
+        "base_install_request",
+        "base_import_module",
+        "partner_autocomplete",
+        "http_routing",
+        "stock_sms",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_account",
+        "base",
+        "resource_mail",
+        "iap",
+        "html_editor",
+        "sale_sms",
+        "spreadsheet_dashboard_account",
+        "auth_totp_portal",
+        "google_gmail",
+        "onboarding",
+        "iap_mail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "mail_bot",
+        "web_editor"
+      ],
+      "modules": [
+        "sale_stock_picking_invoice_link"
+      ],
+      "models": [
+        "sale.order.line",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6357,
+          "models": [
+            {
+              "model": "sale.order.line",
+              "cos": 0.4954,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.4954
+            },
+            {
+              "model": "stock.move",
+              "cos": 0.3192,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.3192
+            }
+          ],
+          "depends": [
+            "sale_stock",
+            "stock_picking_invoice_link"
+          ],
+          "path": [
+            "sale_stock_picking_invoice_link",
+            "-[PROVIDES]-",
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "functions": [
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6357,
+          "sim": 0.5107,
+          "sim_doc": 0.5107,
+          "sim_fun": 0.494,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.621825,
+          "sim": 0.5385,
+          "sim_doc": 0.5385,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.620225,
+          "sim": 0.5369,
+          "sim_doc": 0.5369,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.618925,
+          "sim": 0.5356,
+          "sim_doc": 0.5356,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.603025,
+          "sim": 0.5197,
+          "sim_doc": 0.5197,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.5895,
+          "sim": 0.4645,
+          "sim_doc": 0.464,
+          "sim_fun": 0.4645,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "snailmail_account",
+          "score": 0.5661,
+          "sim": 0.5036,
+          "sim_doc": 0.5036,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "product",
+          "score": 0.562925,
+          "sim": 0.4796,
+          "sim_doc": 0.4796,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.5594,
+          "sim": 0.4344,
+          "sim_doc": 0.4297,
+          "sim_fun": 0.4344,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.5511,
+          "sim": 0.4261,
+          "sim_doc": 0.3992,
+          "sim_fun": 0.4261,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S08",
+      "query": "Đơn bán nhiều mặt hàng thì chỉ giao một lần khi đã đủ hàng, không giao lẻ từng phần.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.4932
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4921
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.4917
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.4865
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4528
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "stock_move_location",
+        "stock_no_negative",
+        "stock_picking_invoice_link",
+        "sale_async_emails",
+        "account_payment",
+        "account",
+        "sale_management",
+        "product",
+        "sale_edi_ubl",
+        "stock_picking_auto_create_lot",
+        "base_import",
+        "portal",
+        "sale",
+        "stock",
+        "snailmail_account",
+        "account_add_gln",
+        "account_edi_ubl_cii",
+        "sales_team",
+        "stock_account",
+        "auth_totp",
+        "sms",
+        "resource",
+        "stock_picking_back2draft",
+        "stock_sms",
+        "analytic",
+        "phone_validation",
+        "auth_totp_mail",
+        "snailmail",
+        "digest",
+        "payment",
+        "partner_autocomplete",
+        "uom",
+        "mail",
+        "web",
+        "bus",
+        "base_setup",
+        "sale_pdf_quote_builder",
+        "http_routing",
+        "spreadsheet",
+        "base_install_request",
+        "sale_sms",
+        "base",
+        "resource_mail",
+        "base_import_module",
+        "web_tour",
+        "auth_signup",
+        "iap",
+        "barcodes",
+        "html_editor",
+        "privacy_lookup",
+        "utm",
+        "iap_mail",
+        "onboarding",
+        "spreadsheet_dashboard_sale",
+        "google_gmail",
+        "spreadsheet_account",
+        "mail_bot",
+        "auth_totp_portal",
+        "barcodes_gs1_nomenclature",
+        "web_unsplash",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "web_editor"
+      ],
+      "modules": [
+        "sale_stock"
+      ],
+      "models": [
+        "sale.order.cancel",
+        "stock.lot",
+        "stock.picking",
+        "sale.order"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock",
+          "score": 0.646425,
+          "models": [
+            {
+              "model": "sale.order.cancel",
+              "cos": 0.5641,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5641
+            },
+            {
+              "model": "stock.lot",
+              "cos": 0.5629,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5629
+            },
+            {
+              "model": "stock.picking",
+              "cos": 0.5543,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5543
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5525,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5525
+            }
+          ],
+          "depends": [
+            "sale",
+            "stock_account"
+          ],
+          "path": [
+            "sale_stock",
+            "-[EXTENDS]-",
+            "account.move",
+            "-[INVOLVES]-",
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "functions": []
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock",
+          "score": 0.646425,
+          "sim": 0.5631,
+          "sim_doc": 0.5631,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6383,
+          "sim": 0.5133,
+          "sim_doc": 0.5133,
+          "sim_fun": 0.4921,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6235,
+          "sim": 0.4985,
+          "sim_doc": 0.4985,
+          "sim_fun": 0.4917,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6182,
+          "sim": 0.4932,
+          "sim_doc": 0.4874,
+          "sim_fun": 0.4932,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6115,
+          "sim": 0.4865,
+          "sim_doc": 0.4464,
+          "sim_fun": 0.4865,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.5986,
+          "sim": 0.4736,
+          "sim_doc": 0.4736,
+          "sim_fun": 0.4528,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.595125,
+          "sim": 0.5118,
+          "sim_doc": 0.5118,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.590225,
+          "sim": 0.5069,
+          "sim_doc": 0.5069,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.589925,
+          "sim": 0.5066,
+          "sim_doc": 0.5066,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.589225,
+          "sim": 0.5059,
+          "sim_doc": 0.5059,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S09",
+      "query": "Ngày giao hứa với khách phải sớm hơn ngày kho dự kiến vài ngày để có thời gian dự phòng.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5269
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.4953
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4816
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.4793
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.4617
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_request",
+        "stock_move_location",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "sale_management",
+        "stock_no_negative",
+        "account_payment",
+        "sale_async_emails",
+        "base_import",
+        "portal",
+        "stock_picking_invoice_link",
+        "stock_picking_back2draft",
+        "sale_edi_ubl",
+        "account",
+        "resource",
+        "stock",
+        "digest",
+        "account_add_gln",
+        "snailmail_account",
+        "stock_account",
+        "product",
+        "stock_sms",
+        "sale_pdf_quote_builder",
+        "base_setup",
+        "snailmail",
+        "auth_signup",
+        "auth_totp",
+        "partner_autocomplete",
+        "account_edi_ubl_cii",
+        "sms",
+        "auth_totp_mail",
+        "bus",
+        "phone_validation",
+        "sales_team",
+        "mail",
+        "sale",
+        "payment",
+        "base_install_request",
+        "privacy_lookup",
+        "base_import_module",
+        "resource_mail",
+        "html_editor",
+        "http_routing",
+        "sale_sms",
+        "web",
+        "web_tour",
+        "spreadsheet",
+        "onboarding",
+        "base",
+        "uom",
+        "google_gmail",
+        "iap_mail",
+        "analytic",
+        "utm",
+        "iap",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_sale",
+        "barcodes",
+        "mail_bot",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "web_unsplash",
+        "web_editor",
+        "barcodes_gs1_nomenclature"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "res.company",
+        "stock.request",
+        "res.config.settings"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "score": 0.6519,
+          "models": [
+            {
+              "model": "stock.request.order",
+              "cos": 0.5496,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5496
+            },
+            {
+              "model": "res.company",
+              "cos": 0.5204,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5204
+            },
+            {
+              "model": "stock.request",
+              "cos": 0.5178,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5178
+            },
+            {
+              "model": "res.config.settings",
+              "cos": 0.467,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.467
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_request",
+            "-[PROVIDES]-",
+            "stock_request:request_internal_product_transfers"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_request",
+          "score": 0.6519,
+          "sim": 0.5269,
+          "sim_doc": 0.4993,
+          "sim_fun": 0.5269,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6203,
+          "sim": 0.4953,
+          "sim_doc": 0.4493,
+          "sim_fun": 0.4953,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.612025,
+          "sim": 0.5287,
+          "sim_doc": 0.5287,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6066,
+          "sim": 0.4816,
+          "sim_doc": 0.4764,
+          "sim_fun": 0.4816,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.6043,
+          "sim": 0.4793,
+          "sim_doc": 0.4722,
+          "sim_fun": 0.4793,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.596725,
+          "sim": 0.5134,
+          "sim_doc": 0.5134,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.5867,
+          "sim": 0.4617,
+          "sim_doc": 0.461,
+          "sim_fun": 0.4617,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.585425,
+          "sim": 0.5021,
+          "sim_doc": 0.5021,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.581125,
+          "sim": 0.4978,
+          "sim_doc": 0.4978,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "base_import",
+          "score": 0.5559,
+          "sim": 0.4934,
+          "sim_doc": 0.4934,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S10",
+      "query": "Khách phải ký xác nhận online trên báo giá thì đơn mới được xác nhận.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5044
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4949
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.4821
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.4451
+        },
+        {
+          "key": "stock_request:cancel_stock_requests_and_related_moves",
+          "module": "stock_request",
+          "name": "Cancel stock requests and related moves",
+          "score": 0.4432
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "account_payment",
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "stock_picking_invoice_link",
+        "account",
+        "sale_management",
+        "sale_stock",
+        "stock_no_negative",
+        "portal",
+        "snailmail_account",
+        "sale_edi_ubl",
+        "account_add_gln",
+        "auth_totp",
+        "auth_totp_mail",
+        "phone_validation",
+        "product",
+        "sale_async_emails",
+        "account_edi_ubl_cii",
+        "payment",
+        "stock_picking_back2draft",
+        "stock_account",
+        "auth_signup",
+        "stock_picking_auto_create_lot",
+        "base_import",
+        "web_tour",
+        "snailmail",
+        "web",
+        "base_install_request",
+        "sms",
+        "partner_autocomplete",
+        "stock_move_location",
+        "sale_pdf_quote_builder",
+        "sale",
+        "analytic",
+        "html_editor",
+        "base_setup",
+        "base",
+        "iap",
+        "privacy_lookup",
+        "stock_sms",
+        "utm",
+        "digest",
+        "sales_team",
+        "stock",
+        "bus",
+        "barcodes",
+        "uom",
+        "resource",
+        "mail",
+        "sale_sms",
+        "onboarding",
+        "spreadsheet",
+        "auth_totp_portal",
+        "base_import_module",
+        "iap_mail",
+        "http_routing",
+        "google_gmail",
+        "spreadsheet_account",
+        "web_unsplash",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "web_editor",
+        "spreadsheet_dashboard_stock_account",
+        "resource_mail",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "account_payment"
+      ],
+      "models": [
+        "res.config.settings",
+        "account.payment.register",
+        "payment.transaction",
+        "account.payment.method.line"
+      ],
+      "answer": [
+        {
+          "module": "account_payment",
+          "score": 0.672325,
+          "models": [
+            {
+              "model": "res.config.settings",
+              "cos": 0.6149,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.6149
+            },
+            {
+              "model": "account.payment.register",
+              "cos": 0.5428,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5428
+            },
+            {
+              "model": "payment.transaction",
+              "cos": 0.5346,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5346
+            },
+            {
+              "model": "account.payment.method.line",
+              "cos": 0.527,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.527
+            }
+          ],
+          "depends": [
+            "account",
+            "payment"
+          ],
+          "path": [
+            "account_payment",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move",
+            "-[INVOLVES]-",
+            "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "functions": []
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "account_payment",
+          "score": 0.672325,
+          "sim": 0.589,
+          "sim_doc": 0.589,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6365,
+          "sim": 0.5115,
+          "sim_doc": 0.5115,
+          "sim_fun": 0.4949,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6294,
+          "sim": 0.5044,
+          "sim_doc": 0.4994,
+          "sim_fun": 0.5044,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.6217,
+          "sim": 0.4967,
+          "sim_doc": 0.4967,
+          "sim_fun": 0.4821,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.611825,
+          "sim": 0.5285,
+          "sim_doc": 0.5285,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.574225,
+          "sim": 0.4909,
+          "sim_doc": 0.4909,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.573925,
+          "sim": 0.4906,
+          "sim_doc": 0.4906,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.5701,
+          "sim": 0.4451,
+          "sim_doc": 0.4058,
+          "sim_fun": 0.4451,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "portal",
+          "score": 0.568125,
+          "sim": 0.4848,
+          "sim_doc": 0.4848,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "snailmail_account",
+          "score": 0.561,
+          "sim": 0.4985,
+          "sim_doc": 0.4985,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S11",
+      "query": "Dùng báo giá mẫu có sẵn danh sách sản phẩm và các sản phẩm tuỳ chọn cho từng loại dịch vụ.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5812
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5775
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5748
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5452
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.545
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "product",
+        "stock_picking_invoice_link",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "stock_no_negative",
+        "sale_management",
+        "account",
+        "account_payment",
+        "stock_request",
+        "sale_stock",
+        "stock_picking_auto_create_lot",
+        "stock_account",
+        "stock",
+        "base_setup",
+        "sale_pdf_quote_builder",
+        "account_edi_ubl_cii",
+        "snailmail_account",
+        "sale_edi_ubl",
+        "resource",
+        "portal",
+        "sales_team",
+        "digest",
+        "analytic",
+        "sale",
+        "payment",
+        "iap",
+        "spreadsheet",
+        "partner_autocomplete",
+        "snailmail",
+        "utm",
+        "spreadsheet_account",
+        "auth_signup",
+        "sms",
+        "phone_validation",
+        "account_add_gln",
+        "mail",
+        "sale_async_emails",
+        "spreadsheet_dashboard_sale",
+        "web_unsplash",
+        "barcodes",
+        "stock_picking_back2draft",
+        "uom",
+        "web_tour",
+        "spreadsheet_dashboard_stock_account",
+        "bus",
+        "mail_bot",
+        "base",
+        "stock_sms",
+        "base_import",
+        "spreadsheet_dashboard_account",
+        "base_install_request",
+        "auth_totp_mail",
+        "html_editor",
+        "web",
+        "resource_mail",
+        "spreadsheet_dashboard",
+        "sale_sms",
+        "onboarding",
+        "google_gmail",
+        "base_import_module",
+        "http_routing",
+        "iap_mail",
+        "privacy_lookup",
+        "auth_totp",
+        "auth_totp_portal",
+        "barcodes_gs1_nomenclature",
+        "web_editor"
+      ],
+      "modules": [
+        "product"
+      ],
+      "models": [
+        "res.partner",
+        "report.product.report_pricelist",
+        "product.combo",
+        "product.pricelist"
+      ],
+      "answer": [
+        {
+          "module": "product",
+          "score": 0.730825,
+          "models": [
+            {
+              "model": "res.partner",
+              "cos": 0.6128,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.6128
+            },
+            {
+              "model": "report.product.report_pricelist",
+              "cos": 0.6045,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "DEFINES"
+              ],
+              "rel": 0.6045
+            },
+            {
+              "model": "product.combo",
+              "cos": 0.6029,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6029
+            },
+            {
+              "model": "product.pricelist",
+              "cos": 0.5983,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5983
+            }
+          ],
+          "depends": [
+            "base",
+            "mail",
+            "uom"
+          ],
+          "path": [
+            "product",
+            "-[ADDS_FIELD|DEFINES]-",
+            "product.product",
+            "-[INVOLVES]-",
+            "stock_move_location:move_specific_stock_quants"
+          ],
+          "functions": []
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "product",
+          "score": 0.730825,
+          "sim": 0.6475,
+          "sim_doc": 0.6475,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.7062,
+          "sim": 0.5812,
+          "sim_doc": 0.564,
+          "sim_fun": 0.5812,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.7025,
+          "sim": 0.5775,
+          "sim_doc": 0.5547,
+          "sim_fun": 0.5775,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6998,
+          "sim": 0.5748,
+          "sim_doc": 0.4834,
+          "sim_fun": 0.5748,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.67,
+          "sim": 0.545,
+          "sim_doc": 0.4289,
+          "sim_fun": 0.545,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.638625,
+          "sim": 0.5553,
+          "sim_doc": 0.5553,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.632825,
+          "sim": 0.5495,
+          "sim_doc": 0.5495,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.626425,
+          "sim": 0.5431,
+          "sim_doc": 0.5431,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.621125,
+          "sim": 0.5378,
+          "sim_doc": 0.4914,
+          "sim_fun": 0.5378,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.617525,
+          "sim": 0.5342,
+          "sim_doc": 0.5342,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S12",
+      "query": "Mua từ 100 cái trở lên thì được giá bán thấp hơn.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.5243
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.5233
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5191
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_product_categories",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for product categories",
+          "score": 0.5131
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.5002
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock_picking_auto_create_lot",
+        "product",
+        "stock_request",
+        "stock_move_location",
+        "stock_picking_invoice_link",
+        "sale_stock_picking_invoice_link",
+        "sale_stock",
+        "sale_management",
+        "stock",
+        "sale",
+        "sale_pdf_quote_builder",
+        "stock_sms",
+        "account",
+        "stock_account",
+        "stock_picking_back2draft",
+        "sales_team",
+        "auth_totp",
+        "account_payment",
+        "sale_async_emails",
+        "portal",
+        "phone_validation",
+        "digest",
+        "account_add_gln",
+        "auth_signup",
+        "base_import",
+        "sms",
+        "sale_sms",
+        "auth_totp_mail",
+        "barcodes",
+        "uom",
+        "snailmail_account",
+        "sale_edi_ubl",
+        "partner_autocomplete",
+        "account_edi_ubl_cii",
+        "base_setup",
+        "mail",
+        "payment",
+        "privacy_lookup",
+        "web_unsplash",
+        "snailmail",
+        "spreadsheet",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "resource",
+        "iap",
+        "web_tour",
+        "bus",
+        "web",
+        "analytic",
+        "base",
+        "auth_totp_portal",
+        "onboarding",
+        "spreadsheet_dashboard_stock_account",
+        "base_install_request",
+        "iap_mail",
+        "spreadsheet_account",
+        "http_routing",
+        "base_import_module",
+        "utm",
+        "google_gmail",
+        "html_editor",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "barcodes_gs1_nomenclature",
+        "resource_mail",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "product.category",
+        "stock.location",
+        "product.template",
+        "stock.quant"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "score": 0.6493,
+          "models": [
+            {
+              "model": "product.category",
+              "cos": 0.5368,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5368
+            },
+            {
+              "model": "stock.location",
+              "cos": 0.5288,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5288
+            },
+            {
+              "model": "product.template",
+              "cos": 0.5188,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5188
+            },
+            {
+              "model": "stock.quant",
+              "cos": 0.3846,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.3846
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_no_negative",
+            "-[PROVIDES]-",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ],
+          "functions": [
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_no_negative",
+          "score": 0.6493,
+          "sim": 0.5243,
+          "sim_doc": 0.4865,
+          "sim_fun": 0.5243,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.6252,
+          "sim": 0.5002,
+          "sim_doc": 0.4526,
+          "sim_fun": 0.5002,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "product",
+          "score": 0.563525,
+          "sim": 0.4802,
+          "sim_doc": 0.4802,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.561025,
+          "sim": 0.4777,
+          "sim_doc": 0.4737,
+          "sim_fun": 0.4777,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.547725,
+          "sim": 0.4644,
+          "sim_doc": 0.4399,
+          "sim_fun": 0.4644,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.542325,
+          "sim": 0.459,
+          "sim_doc": 0.459,
+          "sim_fun": 0.4478,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.530425,
+          "sim": 0.4471,
+          "sim_doc": 0.4471,
+          "sim_fun": 0.4371,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.526725,
+          "sim": 0.4434,
+          "sim_doc": 0.4434,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.5164,
+          "sim": 0.4539,
+          "sim_doc": 0.4539,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "stock",
+          "score": 0.513025,
+          "sim": 0.4297,
+          "sim_doc": 0.4297,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S13",
+      "query": "Cảnh báo khi đơn bán làm khách vượt hạn mức công nợ cho phép.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.5165
+        },
+        {
+          "key": "stock_request:control_stock_request_access_permissions",
+          "module": "stock_request",
+          "name": "Control stock request access permissions",
+          "score": 0.5072
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.4909
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.4793
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.4762
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock_request",
+        "account_payment",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "sale_management",
+        "stock_picking_invoice_link",
+        "account_add_gln",
+        "account",
+        "portal",
+        "snailmail_account",
+        "stock",
+        "auth_signup",
+        "stock_move_location",
+        "product",
+        "stock_picking_back2draft",
+        "sale_async_emails",
+        "stock_sms",
+        "privacy_lookup",
+        "sale_pdf_quote_builder",
+        "base_import",
+        "digest",
+        "sale_edi_ubl",
+        "account_edi_ubl_cii",
+        "partner_autocomplete",
+        "stock_account",
+        "auth_totp_mail",
+        "payment",
+        "web_tour",
+        "spreadsheet",
+        "phone_validation",
+        "sale",
+        "sales_team",
+        "uom",
+        "snailmail",
+        "barcodes",
+        "auth_totp_portal",
+        "resource",
+        "auth_totp",
+        "analytic",
+        "base_install_request",
+        "bus",
+        "base_setup",
+        "sms",
+        "web",
+        "onboarding",
+        "iap_mail",
+        "spreadsheet_dashboard_sale",
+        "mail",
+        "sale_sms",
+        "iap",
+        "utm",
+        "base_import_module",
+        "mail_bot",
+        "base",
+        "spreadsheet_account",
+        "http_routing",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "google_gmail",
+        "html_editor",
+        "resource_mail",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "barcodes_gs1_nomenclature",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "product.template",
+        "product.category",
+        "stock.location",
+        "stock.quant"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "score": 0.6415,
+          "models": [
+            {
+              "model": "product.template",
+              "cos": 0.4918,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4918
+            },
+            {
+              "model": "product.category",
+              "cos": 0.4902,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4902
+            },
+            {
+              "model": "stock.location",
+              "cos": 0.4805,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4805
+            },
+            {
+              "model": "stock.quant",
+              "cos": 0.426,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.426
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_no_negative",
+            "-[PROVIDES]-",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ],
+          "functions": [
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_no_negative",
+          "score": 0.6415,
+          "sim": 0.5165,
+          "sim_doc": 0.4331,
+          "sim_fun": 0.5165,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6322,
+          "sim": 0.5072,
+          "sim_doc": 0.4819,
+          "sim_fun": 0.5072,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.5698,
+          "sim": 0.5073,
+          "sim_doc": 0.5073,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.556725,
+          "sim": 0.4734,
+          "sim_doc": 0.4734,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.550125,
+          "sim": 0.4668,
+          "sim_doc": 0.4668,
+          "sim_fun": 0.4595,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.546625,
+          "sim": 0.4633,
+          "sim_doc": 0.4633,
+          "sim_fun": 0.417,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.5443,
+          "sim": 0.4818,
+          "sim_doc": 0.4818,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.536125,
+          "sim": 0.4528,
+          "sim_doc": 0.4518,
+          "sim_fun": 0.4528,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_add_gln",
+          "score": 0.5345,
+          "sim": 0.472,
+          "sim_doc": 0.472,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "account",
+          "score": 0.531025,
+          "sim": 0.4477,
+          "sim_doc": 0.4477,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S14",
+      "query": "Tồn kho được định giá tự động và ghi bút toán kế toán mỗi lần nhập, xuất.",
+      "analysis": {
+        "normalized_en": "",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.6185
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.5686
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5517
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.5254
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5242
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "stock_move_location",
+        "stock_request",
+        "stock_account",
+        "sale_stock_picking_invoice_link",
+        "stock",
+        "sale_management",
+        "sale_stock",
+        "account",
+        "stock_picking_invoice_link",
+        "account_payment",
+        "stock_no_negative",
+        "stock_picking_back2draft",
+        "resource",
+        "sale",
+        "product",
+        "payment",
+        "analytic",
+        "base_setup",
+        "account_add_gln",
+        "digest",
+        "sale_edi_ubl",
+        "account_edi_ubl_cii",
+        "uom",
+        "sale_async_emails",
+        "sale_pdf_quote_builder",
+        "stock_sms",
+        "auth_signup",
+        "utm",
+        "base_import",
+        "onboarding",
+        "bus",
+        "snailmail_account",
+        "base_import_module",
+        "phone_validation",
+        "partner_autocomplete",
+        "portal",
+        "barcodes",
+        "sales_team",
+        "base",
+        "mail",
+        "spreadsheet",
+        "sms",
+        "auth_totp",
+        "snailmail",
+        "web_tour",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_stock_account",
+        "mail_bot",
+        "iap",
+        "base_install_request",
+        "html_editor",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_account",
+        "google_gmail",
+        "auth_totp_mail",
+        "privacy_lookup",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "resource_mail",
+        "web",
+        "sale_sms",
+        "iap_mail",
+        "barcodes_gs1_nomenclature",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "stock.picking.type",
+        "product.template",
+        "product.category",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7435,
+          "models": [
+            {
+              "model": "stock.picking.type",
+              "cos": 0.5274,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5274
+            },
+            {
+              "model": "product.template",
+              "cos": 0.5127,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5127
+            },
+            {
+              "model": "product.category",
+              "cos": 0.4994,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4994
+            },
+            {
+              "model": "stock.move.line",
+              "cos": 0.4578,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "EXTENDS"
+              ],
+              "rel": 0.4578
+            }
+          ],
+          "depends": [
+            "stock"
+          ],
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[PROVIDES]-",
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7435,
+          "sim": 0.6185,
+          "sim_doc": 0.5516,
+          "sim_fun": 0.6185,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6936,
+          "sim": 0.5686,
+          "sim_doc": 0.5103,
+          "sim_fun": 0.5686,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6767,
+          "sim": 0.5517,
+          "sim_doc": 0.5005,
+          "sim_fun": 0.5517,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.665925,
+          "sim": 0.5826,
+          "sim_doc": 0.5826,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6504,
+          "sim": 0.5254,
+          "sim_doc": 0.4751,
+          "sim_fun": 0.5254,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.650225,
+          "sim": 0.5669,
+          "sim_doc": 0.5669,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.642925,
+          "sim": 0.5596,
+          "sim_doc": 0.5596,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.616825,
+          "sim": 0.5335,
+          "sim_doc": 0.5335,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.611325,
+          "sim": 0.528,
+          "sim_doc": 0.528,
+          "sim_fun": null,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_invoice_link",
+          "score": 0.598925,
+          "sim": 0.5156,
+          "sim_doc": 0.4637,
+          "sim_fun": 0.5156,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    }
+  ]
+}

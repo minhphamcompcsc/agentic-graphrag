@@ -1,0 +1,4553 @@
+{
+  "config": "P-noLLM",
+  "lang": "en",
+  "date": "20261214",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "prompt_version": "map-v0.1",
+  "llm_backend": "none",
+  "llm": "none",
+  "llm_calls": 0,
+  "embedding": "see data/cache",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 120,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "snapshot:schema_20261130.json",
+  "semantic_dir": "data/semantic,data/semantic_core",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/requirements_std_v0.csv",
+  "split": "all",
+  "new_embeddings": 0,
+  "seconds": 0.2,
+  "stopped": null,
+  "items": [
+    {
+      "id": "S01",
+      "query": "We must track goods by lot or serial number, from receipt until delivery to the customer.",
+      "analysis": {
+        "normalized_en": "We must track goods by lot or serial number, from receipt until delivery to the customer.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.8063
+        },
+        {
+          "key": "stock_account:value_inventory_by_lot_or_serial_number",
+          "module": "stock_account",
+          "name": "Value inventory by lot or serial number",
+          "score": 0.7063
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6517
+        },
+        {
+          "key": "stock_account:display_lot_and_serial_numbers_on_invoices",
+          "module": "stock_account",
+          "name": "Display lot and serial numbers on invoices",
+          "score": 0.6291
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6204
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock",
+        "stock_account",
+        "sale_stock",
+        "sale",
+        "product",
+        "stock_picking_auto_create_lot",
+        "account",
+        "sale_management",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "stock_move_location",
+        "payment",
+        "sale_async_emails",
+        "account_add_gln",
+        "account_payment",
+        "stock_no_negative",
+        "sale_edi_ubl",
+        "sales_team",
+        "stock_picking_invoice_link",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "phone_validation",
+        "resource",
+        "utm",
+        "portal",
+        "uom",
+        "base_import",
+        "account_edi_ubl_cii",
+        "digest",
+        "analytic",
+        "sms",
+        "snailmail",
+        "auth_totp",
+        "mail",
+        "base_setup",
+        "base",
+        "bus",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_account",
+        "auth_totp_portal",
+        "web",
+        "privacy_lookup",
+        "web_tour",
+        "spreadsheet",
+        "stock_picking_back2draft",
+        "barcodes",
+        "onboarding",
+        "partner_autocomplete",
+        "auth_signup",
+        "auth_totp_mail",
+        "html_editor",
+        "iap",
+        "sale_sms",
+        "base_import_module",
+        "spreadsheet_dashboard_sale",
+        "http_routing",
+        "iap_mail",
+        "base_install_request",
+        "resource_mail",
+        "mail_bot",
+        "google_gmail",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "web_editor",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock"
+      ],
+      "models": [
+        "stock.lot.report",
+        "stock.lot",
+        "stock.track.confirmation",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock",
+          "score": 0.9313,
+          "models": [
+            {
+              "model": "stock.lot.report",
+              "cos": 0.6435,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6435
+            },
+            {
+              "model": "stock.lot",
+              "cos": 0.6411,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6411
+            },
+            {
+              "model": "stock.track.confirmation",
+              "cos": 0.6118,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6118
+            },
+            {
+              "model": "stock.move.line",
+              "cos": 0.5997,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5997
+            }
+          ],
+          "depends": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "path": [
+            "stock",
+            "-[PROVIDES]-",
+            "stock:allocate_received_stock_via_reception_reports"
+          ],
+          "functions": [
+            "stock:track_products_by_lots_and_serial_numbers",
+            "stock:configure_multi_step_routes_and_procurement_rules",
+            "stock:organize_storage_locations_and_putaway_rules",
+            "stock:manage_packages_and_packagings",
+            "stock:automate_stock_replenishment_with_reordering_rules",
+            "stock:conduct_inventory_adjustments_and_cyclic_counts",
+            "stock:execute_stock_transfers_and_picking_operations",
+            "stock:configure_product_removal_strategies",
+            "stock:manage_consignment_stock",
+            "stock:scrap_damaged_inventory",
+            "stock:allocate_received_stock_via_reception_reports",
+            "stock:capture_delivery_signatures_and_send_email_confirmations",
+            "stock:automate_printing_of_documents_and_barcode_labels"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock",
+          "score": 0.9313,
+          "sim": 0.8063,
+          "sim_doc": 0.5224,
+          "sim_fun": 0.8063,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.8313,
+          "sim": 0.7063,
+          "sim_doc": 0.476,
+          "sim_fun": 0.7063,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.7767,
+          "sim": 0.6517,
+          "sim_doc": 0.5558,
+          "sim_fun": 0.6517,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.701225,
+          "sim": 0.6179,
+          "sim_doc": 0.439,
+          "sim_fun": 0.6179,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.664325,
+          "sim": 0.581,
+          "sim_doc": 0.5248,
+          "sim_fun": 0.581,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.656325,
+          "sim": 0.573,
+          "sim_doc": 0.5413,
+          "sim_fun": 0.573,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.652225,
+          "sim": 0.5689,
+          "sim_doc": 0.5279,
+          "sim_fun": 0.5689,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.644925,
+          "sim": 0.5616,
+          "sim_doc": 0.5616,
+          "sim_fun": 0.5305,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.6397,
+          "sim": 0.5772,
+          "sim_doc": 0.4348,
+          "sim_fun": 0.5772,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.6366,
+          "sim": 0.5741,
+          "sim_doc": 0.5617,
+          "sim_fun": 0.5741,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S02",
+      "query": "Incoming goods must go through two steps: first into the input area, then put away on the shelves.",
+      "analysis": {
+        "normalized_en": "Incoming goods must go through two steps: first into the input area, then put away on the shelves.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:configure_multi_step_routes_and_procurement_rules",
+          "module": "stock",
+          "name": "Configure multi-step routes and procurement rules",
+          "score": 0.6471
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6416
+        },
+        {
+          "key": "stock:organize_storage_locations_and_putaway_rules",
+          "module": "stock",
+          "name": "Organize storage locations and putaway rules",
+          "score": 0.6333
+        },
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.5922
+        },
+        {
+          "key": "stock:manage_packages_and_packagings",
+          "module": "stock",
+          "name": "Manage packages and packagings",
+          "score": 0.5882
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock",
+        "sale_stock",
+        "sale",
+        "stock_account",
+        "stock_request",
+        "account",
+        "sale_management",
+        "stock_picking_auto_create_lot",
+        "stock_move_location",
+        "product",
+        "payment",
+        "stock_no_negative",
+        "account_payment",
+        "sale_stock_picking_invoice_link",
+        "sale_edi_ubl",
+        "sales_team",
+        "sale_async_emails",
+        "base_import",
+        "stock_picking_invoice_link",
+        "snailmail_account",
+        "sale_pdf_quote_builder",
+        "stock_picking_back2draft",
+        "stock_sms",
+        "base_setup",
+        "auth_totp",
+        "auth_totp_mail",
+        "mail",
+        "resource",
+        "account_edi_ubl_cii",
+        "account_add_gln",
+        "digest",
+        "portal",
+        "snailmail",
+        "auth_signup",
+        "spreadsheet_account",
+        "bus",
+        "onboarding",
+        "utm",
+        "uom",
+        "sms",
+        "phone_validation",
+        "base",
+        "iap",
+        "analytic",
+        "barcodes",
+        "base_import_module",
+        "base_install_request",
+        "iap_mail",
+        "web_tour",
+        "sale_sms",
+        "barcodes_gs1_nomenclature",
+        "partner_autocomplete",
+        "resource_mail",
+        "google_gmail",
+        "web",
+        "web_unsplash",
+        "spreadsheet_dashboard_sale",
+        "auth_totp_portal",
+        "privacy_lookup",
+        "mail_bot",
+        "http_routing",
+        "html_editor",
+        "spreadsheet_dashboard_account",
+        "spreadsheet",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock"
+      ],
+      "models": [
+        "stock.putaway.rule",
+        "product.label.layout",
+        "stock.warehouse.orderpoint",
+        "product.template"
+      ],
+      "answer": [
+        {
+          "module": "stock",
+          "score": 0.7721,
+          "models": [
+            {
+              "model": "stock.putaway.rule",
+              "cos": 0.6117,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6117
+            },
+            {
+              "model": "product.label.layout",
+              "cos": 0.5861,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5861
+            },
+            {
+              "model": "stock.warehouse.orderpoint",
+              "cos": 0.5758,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5758
+            },
+            {
+              "model": "product.template",
+              "cos": 0.5637,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5637
+            }
+          ],
+          "depends": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "path": [
+            "stock",
+            "-[PROVIDES]-",
+            "stock:allocate_received_stock_via_reception_reports"
+          ],
+          "functions": [
+            "stock:track_products_by_lots_and_serial_numbers",
+            "stock:configure_multi_step_routes_and_procurement_rules",
+            "stock:organize_storage_locations_and_putaway_rules",
+            "stock:manage_packages_and_packagings",
+            "stock:automate_stock_replenishment_with_reordering_rules",
+            "stock:conduct_inventory_adjustments_and_cyclic_counts",
+            "stock:execute_stock_transfers_and_picking_operations",
+            "stock:configure_product_removal_strategies",
+            "stock:manage_consignment_stock",
+            "stock:scrap_damaged_inventory",
+            "stock:allocate_received_stock_via_reception_reports",
+            "stock:capture_delivery_signatures_and_send_email_confirmations",
+            "stock:automate_printing_of_documents_and_barcode_labels"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock",
+          "score": 0.7721,
+          "sim": 0.6471,
+          "sim_doc": 0.5177,
+          "sim_fun": 0.6471,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.7172,
+          "sim": 0.5922,
+          "sim_doc": 0.5605,
+          "sim_fun": 0.5922,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.669125,
+          "sim": 0.5858,
+          "sim_doc": 0.4644,
+          "sim_fun": 0.5858,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.656725,
+          "sim": 0.5734,
+          "sim_doc": 0.5112,
+          "sim_fun": 0.5734,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.646825,
+          "sim": 0.5635,
+          "sim_doc": 0.5318,
+          "sim_fun": 0.5635,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.6376,
+          "sim": 0.5751,
+          "sim_doc": 0.5087,
+          "sim_fun": 0.5751,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.630225,
+          "sim": 0.5469,
+          "sim_doc": 0.5469,
+          "sim_fun": 0.4868,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.629825,
+          "sim": 0.5465,
+          "sim_doc": 0.4989,
+          "sim_fun": 0.5465,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.626225,
+          "sim": 0.5429,
+          "sim_doc": 0.521,
+          "sim_fun": 0.5429,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.6261,
+          "sim": 0.5636,
+          "sim_doc": 0.5066,
+          "sim_fun": 0.5636,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S03",
+      "query": "Goods for customers must be picked to a packing area before they leave the warehouse.",
+      "analysis": {
+        "normalized_en": "Goods for customers must be picked to a packing area before they leave the warehouse.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:configure_product_removal_strategies",
+          "module": "stock",
+          "name": "Configure product removal strategies",
+          "score": 0.6037
+        },
+        {
+          "key": "stock:organize_storage_locations_and_putaway_rules",
+          "module": "stock",
+          "name": "Organize storage locations and putaway rules",
+          "score": 0.59
+        },
+        {
+          "key": "stock:manage_packages_and_packagings",
+          "module": "stock",
+          "name": "Manage packages and packagings",
+          "score": 0.5782
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.5764
+        },
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.5635
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock",
+        "sale_stock",
+        "stock_move_location",
+        "sale",
+        "product",
+        "stock_request",
+        "stock_no_negative",
+        "stock_picking_auto_create_lot",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "account_add_gln",
+        "account_payment",
+        "stock_sms",
+        "sales_team",
+        "account",
+        "stock_picking_back2draft",
+        "portal",
+        "sale_edi_ubl",
+        "base_import",
+        "auth_signup",
+        "sale_async_emails",
+        "snailmail_account",
+        "base_setup",
+        "digest",
+        "sale_pdf_quote_builder",
+        "resource",
+        "uom",
+        "account_edi_ubl_cii",
+        "analytic",
+        "mail",
+        "auth_totp",
+        "bus",
+        "privacy_lookup",
+        "base",
+        "auth_totp_portal",
+        "snailmail",
+        "phone_validation",
+        "utm",
+        "barcodes",
+        "onboarding",
+        "auth_totp_mail",
+        "iap",
+        "sms",
+        "spreadsheet_account",
+        "base_install_request",
+        "web_tour",
+        "base_import_module",
+        "partner_autocomplete",
+        "web",
+        "resource_mail",
+        "barcodes_gs1_nomenclature",
+        "web_unsplash",
+        "google_gmail",
+        "iap_mail",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "sale_sms",
+        "html_editor",
+        "spreadsheet",
+        "spreadsheet_dashboard_stock_account",
+        "mail_bot",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "web_editor"
+      ],
+      "modules": [
+        "stock"
+      ],
+      "models": [
+        "stock.package.destination",
+        "stock.putaway.rule",
+        "res.users",
+        "res.partner"
+      ],
+      "answer": [
+        {
+          "module": "stock",
+          "score": 0.7287,
+          "models": [
+            {
+              "model": "stock.package.destination",
+              "cos": 0.544,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.544
+            },
+            {
+              "model": "stock.putaway.rule",
+              "cos": 0.5422,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5422
+            },
+            {
+              "model": "res.users",
+              "cos": 0.5388,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5388
+            },
+            {
+              "model": "res.partner",
+              "cos": 0.5371,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5371
+            }
+          ],
+          "depends": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "path": [
+            "stock",
+            "-[PROVIDES]-",
+            "stock:configure_product_removal_strategies"
+          ],
+          "functions": [
+            "stock:track_products_by_lots_and_serial_numbers",
+            "stock:configure_multi_step_routes_and_procurement_rules",
+            "stock:organize_storage_locations_and_putaway_rules",
+            "stock:manage_packages_and_packagings",
+            "stock:automate_stock_replenishment_with_reordering_rules",
+            "stock:conduct_inventory_adjustments_and_cyclic_counts",
+            "stock:execute_stock_transfers_and_picking_operations",
+            "stock:configure_product_removal_strategies",
+            "stock:manage_consignment_stock",
+            "stock:scrap_damaged_inventory",
+            "stock:allocate_received_stock_via_reception_reports",
+            "stock:capture_delivery_signatures_and_send_email_confirmations",
+            "stock:automate_printing_of_documents_and_barcode_labels"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock",
+          "score": 0.7287,
+          "sim": 0.6037,
+          "sim_doc": 0.4721,
+          "sim_fun": 0.6037,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.6885,
+          "sim": 0.5635,
+          "sim_doc": 0.5191,
+          "sim_fun": 0.5635,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.648425,
+          "sim": 0.5651,
+          "sim_doc": 0.5651,
+          "sim_fun": 0.5557,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale",
+          "score": 0.639825,
+          "sim": 0.5565,
+          "sim_doc": 0.3818,
+          "sim_fun": 0.5565,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.6242,
+          "sim": 0.5617,
+          "sim_doc": 0.4477,
+          "sim_fun": 0.5617,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.618325,
+          "sim": 0.535,
+          "sim_doc": 0.535,
+          "sim_fun": 0.5294,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.608925,
+          "sim": 0.5256,
+          "sim_doc": 0.4908,
+          "sim_fun": 0.5256,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.604225,
+          "sim": 0.5209,
+          "sim_doc": 0.5209,
+          "sim_fun": 0.5105,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.598,
+          "sim": 0.5355,
+          "sim_doc": 0.3973,
+          "sim_fun": 0.5355,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.594125,
+          "sim": 0.5108,
+          "sim_doc": 0.5016,
+          "sim_fun": 0.5108,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S04",
+      "query": "For the food product category, the goods received first must be shipped first.",
+      "analysis": {
+        "normalized_en": "For the food product category, the goods received first must be shipped first.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.6191
+        },
+        {
+          "key": "stock:manage_packages_and_packagings",
+          "module": "stock",
+          "name": "Manage packages and packagings",
+          "score": 0.5816
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.5557
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.5452
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5392
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock",
+        "stock",
+        "sale",
+        "stock_request",
+        "product",
+        "payment",
+        "stock_sms",
+        "sale_management",
+        "stock_account",
+        "sale_async_emails",
+        "account",
+        "stock_move_location",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "snailmail",
+        "snailmail_account",
+        "stock_picking_invoice_link",
+        "sale_edi_ubl",
+        "account_payment",
+        "base_import",
+        "sales_team",
+        "resource",
+        "uom",
+        "account_edi_ubl_cii",
+        "sale_pdf_quote_builder",
+        "phone_validation",
+        "mail",
+        "analytic",
+        "account_add_gln",
+        "sms",
+        "portal",
+        "iap_mail",
+        "stock_picking_back2draft",
+        "digest",
+        "iap",
+        "auth_totp",
+        "bus",
+        "barcodes_gs1_nomenclature",
+        "base",
+        "base_setup",
+        "auth_totp_mail",
+        "partner_autocomplete",
+        "base_install_request",
+        "barcodes",
+        "spreadsheet_account",
+        "web",
+        "base_import_module",
+        "utm",
+        "auth_signup",
+        "privacy_lookup",
+        "spreadsheet",
+        "resource_mail",
+        "google_gmail",
+        "onboarding",
+        "web_tour",
+        "auth_totp_portal",
+        "sale_sms",
+        "http_routing",
+        "html_editor",
+        "mail_bot",
+        "spreadsheet_dashboard_sale",
+        "web_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "sale_stock"
+      ],
+      "models": [
+        "stock.picking",
+        "sale.order.cancel",
+        "stock.route",
+        "sale.order"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock",
+          "score": 0.7441,
+          "models": [
+            {
+              "model": "stock.picking",
+              "cos": 0.5673,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5673
+            },
+            {
+              "model": "sale.order.cancel",
+              "cos": 0.5175,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5175
+            },
+            {
+              "model": "stock.route",
+              "cos": 0.5159,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5159
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5089,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5089
+            }
+          ],
+          "depends": [
+            "sale",
+            "stock_account"
+          ],
+          "path": [
+            "sale_stock",
+            "-[PROVIDES]-",
+            "sale_stock:control_shipping_policy_on_sales_orders"
+          ],
+          "functions": [
+            "sale_stock:set_security_lead_time_for_sales_orders",
+            "sale_stock:control_shipping_policy_on_sales_orders",
+            "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+            "sale_stock:specify_incoterms_on_sales_orders",
+            "sale_stock:assign_specific_inventory_routes_on_order_lines",
+            "sale_stock:compute_delivered_quantity_from_stock_moves",
+            "sale_stock:display_delivery_alerts_upon_sales_order_cancellation"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock",
+          "score": 0.7441,
+          "sim": 0.6191,
+          "sim_doc": 0.526,
+          "sim_fun": 0.6191,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.7066,
+          "sim": 0.5816,
+          "sim_doc": 0.4405,
+          "sim_fun": 0.5816,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.6702,
+          "sim": 0.5452,
+          "sim_doc": 0.3892,
+          "sim_fun": 0.5452,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.6642,
+          "sim": 0.5392,
+          "sim_doc": 0.4853,
+          "sim_fun": 0.5392,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "product",
+          "score": 0.616425,
+          "sim": 0.5331,
+          "sim_doc": 0.4812,
+          "sim_fun": 0.5331,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.605725,
+          "sim": 0.5224,
+          "sim_doc": 0.4039,
+          "sim_fun": 0.5224,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.599725,
+          "sim": 0.5164,
+          "sim_doc": 0.3858,
+          "sim_fun": 0.5164,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.584125,
+          "sim": 0.5008,
+          "sim_doc": 0.4761,
+          "sim_fun": 0.5008,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.580925,
+          "sim": 0.4976,
+          "sim_doc": 0.3983,
+          "sim_fun": 0.4976,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.576925,
+          "sim": 0.4936,
+          "sim_doc": 0.4604,
+          "sim_fun": 0.4936,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S05",
+      "query": "When the stock of a product falls below a minimum level, the system must propose a replenishment automatically.",
+      "analysis": {
+        "normalized_en": "When the stock of a product falls below a minimum level, the system must propose a replenishment automatically.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:automate_stock_replenishment_with_reordering_rules",
+          "module": "stock",
+          "name": "Automate stock replenishment with reordering rules",
+          "score": 0.7861
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6371
+        },
+        {
+          "key": "stock_account:revalue_product_stock_inventory",
+          "module": "stock_account",
+          "name": "Revalue product stock inventory",
+          "score": 0.6319
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.6061
+        },
+        {
+          "key": "stock:scrap_damaged_inventory",
+          "module": "stock",
+          "name": "Scrap damaged inventory",
+          "score": 0.6012
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock",
+        "stock_account",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "sale_stock",
+        "stock_move_location",
+        "stock_request",
+        "sale",
+        "stock_sms",
+        "product",
+        "sale_management",
+        "account",
+        "account_payment",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "sales_team",
+        "stock_picking_back2draft",
+        "stock_picking_invoice_link",
+        "auth_signup",
+        "sale_pdf_quote_builder",
+        "base_setup",
+        "digest",
+        "sale_async_emails",
+        "uom",
+        "base_import",
+        "partner_autocomplete",
+        "portal",
+        "resource",
+        "account_add_gln",
+        "analytic",
+        "sale_edi_ubl",
+        "sms",
+        "bus",
+        "account_edi_ubl_cii",
+        "auth_totp",
+        "base",
+        "snailmail",
+        "base_install_request",
+        "snailmail_account",
+        "barcodes",
+        "phone_validation",
+        "spreadsheet_account",
+        "spreadsheet",
+        "iap",
+        "mail",
+        "onboarding",
+        "base_import_module",
+        "spreadsheet_dashboard_stock_account",
+        "sale_sms",
+        "web_unsplash",
+        "auth_totp_mail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "web_tour",
+        "html_editor",
+        "privacy_lookup",
+        "web",
+        "auth_totp_portal",
+        "http_routing",
+        "utm",
+        "resource_mail",
+        "google_gmail",
+        "spreadsheet_dashboard",
+        "iap_mail",
+        "spreadsheet_dashboard_account",
+        "web_editor"
+      ],
+      "modules": [
+        "stock"
+      ],
+      "models": [
+        "stock.replenishment.option",
+        "stock.replenishment.info",
+        "stock.forecasted_product_product",
+        "stock.forecasted_product_template"
+      ],
+      "answer": [
+        {
+          "module": "stock",
+          "score": 0.9111,
+          "models": [
+            {
+              "model": "stock.replenishment.option",
+              "cos": 0.6285,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6285
+            },
+            {
+              "model": "stock.replenishment.info",
+              "cos": 0.5998,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5998
+            },
+            {
+              "model": "stock.forecasted_product_product",
+              "cos": 0.5974,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "DEFINES"
+              ],
+              "rel": 0.5974
+            },
+            {
+              "model": "stock.forecasted_product_template",
+              "cos": 0.5854,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "DEFINES"
+              ],
+              "rel": 0.5854
+            }
+          ],
+          "depends": [
+            "barcodes_gs1_nomenclature",
+            "digest",
+            "product"
+          ],
+          "path": [
+            "stock",
+            "-[PROVIDES]-",
+            "stock:automate_stock_replenishment_with_reordering_rules"
+          ],
+          "functions": [
+            "stock:track_products_by_lots_and_serial_numbers",
+            "stock:configure_multi_step_routes_and_procurement_rules",
+            "stock:organize_storage_locations_and_putaway_rules",
+            "stock:manage_packages_and_packagings",
+            "stock:automate_stock_replenishment_with_reordering_rules",
+            "stock:conduct_inventory_adjustments_and_cyclic_counts",
+            "stock:execute_stock_transfers_and_picking_operations",
+            "stock:configure_product_removal_strategies",
+            "stock:manage_consignment_stock",
+            "stock:scrap_damaged_inventory",
+            "stock:allocate_received_stock_via_reception_reports",
+            "stock:capture_delivery_signatures_and_send_email_confirmations",
+            "stock:automate_printing_of_documents_and_barcode_labels"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock",
+          "score": 0.9111,
+          "sim": 0.7861,
+          "sim_doc": 0.5191,
+          "sim_fun": 0.7861,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.7621,
+          "sim": 0.6371,
+          "sim_doc": 0.4894,
+          "sim_fun": 0.6371,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.7311,
+          "sim": 0.6061,
+          "sim_doc": 0.576,
+          "sim_fun": 0.6061,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.665325,
+          "sim": 0.582,
+          "sim_doc": 0.5676,
+          "sim_fun": 0.582,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.652325,
+          "sim": 0.569,
+          "sim_doc": 0.4539,
+          "sim_fun": 0.569,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.642925,
+          "sim": 0.5596,
+          "sim_doc": 0.4832,
+          "sim_fun": 0.5596,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.639125,
+          "sim": 0.5558,
+          "sim_doc": 0.5549,
+          "sim_fun": 0.5558,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale",
+          "score": 0.626825,
+          "sim": 0.5435,
+          "sim_doc": 0.4276,
+          "sim_fun": 0.5435,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.615425,
+          "sim": 0.5321,
+          "sim_doc": 0.4606,
+          "sim_fun": 0.5321,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.608825,
+          "sim": 0.5255,
+          "sim_doc": 0.5076,
+          "sim_fun": 0.5255,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S06",
+      "query": "When a delivery is partial, the remaining quantity must automatically go to a backorder without asking the user each time.",
+      "analysis": {
+        "normalized_en": "When a delivery is partial, the remaining quantity must automatically go to a backorder without asking the user each time.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.6483
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6349
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.5905
+        },
+        {
+          "key": "sale_stock:display_delivery_alerts_upon_sales_order_cancellation",
+          "module": "sale_stock",
+          "name": "Display delivery alerts upon sales order cancellation",
+          "score": 0.5869
+        },
+        {
+          "key": "sale_stock:compute_delivered_quantity_from_stock_moves",
+          "module": "sale_stock",
+          "name": "Compute delivered quantity from stock moves",
+          "score": 0.5867
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock",
+        "stock_account",
+        "sale",
+        "sale_management",
+        "stock",
+        "stock_sms",
+        "payment",
+        "stock_request",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "account_payment",
+        "stock_move_location",
+        "sale_async_emails",
+        "account",
+        "product",
+        "analytic",
+        "sale_edi_ubl",
+        "base_import",
+        "stock_picking_invoice_link",
+        "stock_picking_back2draft",
+        "snailmail_account",
+        "sale_pdf_quote_builder",
+        "stock_no_negative",
+        "digest",
+        "resource",
+        "account_add_gln",
+        "sales_team",
+        "uom",
+        "portal",
+        "base_install_request",
+        "snailmail",
+        "partner_autocomplete",
+        "auth_totp_mail",
+        "auth_totp",
+        "mail",
+        "bus",
+        "base",
+        "base_import_module",
+        "auth_signup",
+        "base_setup",
+        "account_edi_ubl_cii",
+        "sms",
+        "iap",
+        "privacy_lookup",
+        "barcodes",
+        "iap_mail",
+        "phone_validation",
+        "web",
+        "resource_mail",
+        "barcodes_gs1_nomenclature",
+        "utm",
+        "http_routing",
+        "web_tour",
+        "sale_sms",
+        "auth_totp_portal",
+        "onboarding",
+        "google_gmail",
+        "spreadsheet_account",
+        "mail_bot",
+        "html_editor",
+        "spreadsheet",
+        "web_unsplash",
+        "spreadsheet_dashboard_sale",
+        "web_editor",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "sale_stock"
+      ],
+      "models": [
+        "sale.order.cancel",
+        "stock.picking",
+        "sale.order",
+        "sale.order.line"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock",
+          "score": 0.7733,
+          "models": [
+            {
+              "model": "sale.order.cancel",
+              "cos": 0.5976,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5976
+            },
+            {
+              "model": "stock.picking",
+              "cos": 0.5845,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5845
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5744,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5744
+            },
+            {
+              "model": "sale.order.line",
+              "cos": 0.5536,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5536
+            }
+          ],
+          "depends": [
+            "sale",
+            "stock_account"
+          ],
+          "path": [
+            "sale_stock",
+            "-[PROVIDES]-",
+            "sale_stock:compute_delivered_quantity_from_stock_moves"
+          ],
+          "functions": [
+            "sale_stock:set_security_lead_time_for_sales_orders",
+            "sale_stock:control_shipping_policy_on_sales_orders",
+            "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+            "sale_stock:specify_incoterms_on_sales_orders",
+            "sale_stock:assign_specific_inventory_routes_on_order_lines",
+            "sale_stock:compute_delivered_quantity_from_stock_moves",
+            "sale_stock:display_delivery_alerts_upon_sales_order_cancellation"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock",
+          "score": 0.7733,
+          "sim": 0.6483,
+          "sim_doc": 0.5574,
+          "sim_fun": 0.6483,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.7599,
+          "sim": 0.6349,
+          "sim_doc": 0.4219,
+          "sim_fun": 0.6349,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.7155,
+          "sim": 0.5905,
+          "sim_doc": 0.4113,
+          "sim_fun": 0.5905,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.667925,
+          "sim": 0.5846,
+          "sim_doc": 0.5219,
+          "sim_fun": 0.5846,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.659525,
+          "sim": 0.5762,
+          "sim_doc": 0.4538,
+          "sim_fun": 0.5762,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.650325,
+          "sim": 0.567,
+          "sim_doc": 0.4087,
+          "sim_fun": 0.567,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.645925,
+          "sim": 0.5626,
+          "sim_doc": 0.4209,
+          "sim_fun": 0.5626,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.631325,
+          "sim": 0.548,
+          "sim_doc": 0.5288,
+          "sim_fun": 0.548,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.621625,
+          "sim": 0.5383,
+          "sim_doc": 0.5383,
+          "sim_fun": 0.4896,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.614725,
+          "sim": 0.5314,
+          "sim_doc": 0.5112,
+          "sim_fun": 0.5314,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S07",
+      "query": "Customers are invoiced only for the quantities actually delivered, not the ordered quantities.",
+      "analysis": {
+        "normalized_en": "Customers are invoiced only for the quantities actually delivered, not the ordered quantities.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+          "module": "sale",
+          "name": "Control invoicing policy based on ordered or delivered quantities",
+          "score": 0.7007
+        },
+        {
+          "key": "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+          "module": "sale",
+          "name": "Re-invoice expenses and purchase costs to customers",
+          "score": 0.586
+        },
+        {
+          "key": "snailmail_account:send_invoices_by_post",
+          "module": "snailmail_account",
+          "name": "Send invoices by post",
+          "score": 0.5855
+        },
+        {
+          "key": "sale:invoice_advance_down_payments_on_sales_orders",
+          "module": "sale",
+          "name": "Invoice advance down payments on sales orders",
+          "score": 0.5794
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.5758
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale",
+        "snailmail_account",
+        "stock_account",
+        "sale_stock",
+        "account",
+        "stock",
+        "account_payment",
+        "sale_stock_picking_invoice_link",
+        "payment",
+        "sale_management",
+        "product",
+        "account_edi_ubl_cii",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "stock_sms",
+        "stock_move_location",
+        "sale_async_emails",
+        "account_add_gln",
+        "stock_picking_auto_create_lot",
+        "analytic",
+        "stock_no_negative",
+        "portal",
+        "base_import",
+        "stock_picking_back2draft",
+        "snailmail",
+        "sales_team",
+        "bus",
+        "resource",
+        "sale_edi_ubl",
+        "uom",
+        "sale_pdf_quote_builder",
+        "digest",
+        "sms",
+        "phone_validation",
+        "mail",
+        "web",
+        "privacy_lookup",
+        "resource_mail",
+        "web_tour",
+        "partner_autocomplete",
+        "spreadsheet",
+        "auth_totp_mail",
+        "auth_totp",
+        "utm",
+        "auth_signup",
+        "base_install_request",
+        "spreadsheet_account",
+        "iap",
+        "barcodes",
+        "base",
+        "base_setup",
+        "base_import_module",
+        "http_routing",
+        "sale_sms",
+        "html_editor",
+        "google_gmail",
+        "spreadsheet_dashboard_sale",
+        "auth_totp_portal",
+        "iap_mail",
+        "onboarding",
+        "barcodes_gs1_nomenclature",
+        "web_unsplash",
+        "mail_bot",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "web_editor"
+      ],
+      "modules": [
+        "sale"
+      ],
+      "models": [
+        "payment.transaction",
+        "account.invoice.report",
+        "sale.order.line",
+        "crm.team"
+      ],
+      "answer": [
+        {
+          "module": "sale",
+          "score": 0.8257,
+          "models": [
+            {
+              "model": "payment.transaction",
+              "cos": 0.5689,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5689
+            },
+            {
+              "model": "account.invoice.report",
+              "cos": 0.5633,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5633
+            },
+            {
+              "model": "sale.order.line",
+              "cos": 0.5626,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5626
+            },
+            {
+              "model": "crm.team",
+              "cos": 0.5594,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5594
+            }
+          ],
+          "depends": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "path": [
+            "sale",
+            "-[PROVIDES]-",
+            "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant"
+          ],
+          "functions": [
+            "sale:confirm_sales_orders_via_online_signature",
+            "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+            "sale:manage_quotation_expiration_and_validity_periods",
+            "sale:lock_confirmed_sales_orders",
+            "sale:automatically_generate_invoices_upon_payment_confirmation",
+            "sale:apply_discounts_on_sales_orders",
+            "sale:send_pro_forma_invoices",
+            "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+            "sale:invoice_advance_down_payments_on_sales_orders",
+            "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+            "sale:share_product_documents_on_quotations_and_confirmed_orders",
+            "sale:cross_sell_with_optional_products",
+            "sale:track_sales_team_revenue_targets_and_performance",
+            "sale:trigger_warnings_on_customer_and_product_orders",
+            "sale:generate_consolidated_customer_billing_across_sales_orders"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale",
+          "score": 0.8257,
+          "sim": 0.7007,
+          "sim_doc": 0.3786,
+          "sim_fun": 0.7007,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "snailmail_account",
+          "score": 0.7105,
+          "sim": 0.5855,
+          "sim_doc": 0.5219,
+          "sim_fun": 0.5855,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.7008,
+          "sim": 0.5758,
+          "sim_doc": 0.4007,
+          "sim_fun": 0.5758,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.650925,
+          "sim": 0.5676,
+          "sim_doc": 0.5676,
+          "sim_fun": 0.5651,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.647625,
+          "sim": 0.5643,
+          "sim_doc": 0.561,
+          "sim_fun": 0.5643,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.645925,
+          "sim": 0.5626,
+          "sim_doc": 0.428,
+          "sim_fun": 0.5626,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.645425,
+          "sim": 0.5621,
+          "sim_doc": 0.5621,
+          "sim_fun": 0.538,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.632925,
+          "sim": 0.5496,
+          "sim_doc": 0.5496,
+          "sim_fun": 0.544,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.618325,
+          "sim": 0.535,
+          "sim_doc": 0.4342,
+          "sim_fun": 0.535,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.614325,
+          "sim": 0.531,
+          "sim_doc": 0.531,
+          "sim_fun": 0.467,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S08",
+      "query": "For a sales order with several products, ship once when everything is available instead of partial shipments.",
+      "analysis": {
+        "normalized_en": "For a sales order with several products, ship once when everything is available instead of partial shipments.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.7703
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6048
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.5991
+        },
+        {
+          "key": "payment:authorize_and_manually_capture_payments",
+          "module": "payment",
+          "name": "Authorize and manually capture payments",
+          "score": 0.5945
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.5863
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock",
+        "stock_account",
+        "sale",
+        "payment",
+        "stock",
+        "stock_move_location",
+        "sale_async_emails",
+        "sale_management",
+        "product",
+        "stock_request",
+        "sales_team",
+        "account_payment",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "account",
+        "stock_picking_invoice_link",
+        "stock_no_negative",
+        "stock_picking_auto_create_lot",
+        "sale_edi_ubl",
+        "snailmail_account",
+        "resource",
+        "sale_pdf_quote_builder",
+        "base_import",
+        "snailmail",
+        "stock_picking_back2draft",
+        "analytic",
+        "account_add_gln",
+        "base_install_request",
+        "digest",
+        "auth_totp",
+        "partner_autocomplete",
+        "uom",
+        "bus",
+        "portal",
+        "base",
+        "account_edi_ubl_cii",
+        "mail",
+        "barcodes_gs1_nomenclature",
+        "sms",
+        "sale_sms",
+        "iap_mail",
+        "iap",
+        "utm",
+        "web_tour",
+        "barcodes",
+        "base_import_module",
+        "auth_totp_mail",
+        "auth_signup",
+        "phone_validation",
+        "spreadsheet",
+        "http_routing",
+        "resource_mail",
+        "base_setup",
+        "web",
+        "privacy_lookup",
+        "spreadsheet_account",
+        "google_gmail",
+        "auth_totp_portal",
+        "onboarding",
+        "spreadsheet_dashboard_sale",
+        "mail_bot",
+        "web_unsplash",
+        "html_editor",
+        "spreadsheet_dashboard_stock_account",
+        "web_editor",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "sale_stock"
+      ],
+      "models": [
+        "stock.picking",
+        "sale.order.line",
+        "sale.order.cancel",
+        "sale.order"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock",
+          "score": 0.8953,
+          "models": [
+            {
+              "model": "stock.picking",
+              "cos": 0.6114,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.6114
+            },
+            {
+              "model": "sale.order.line",
+              "cos": 0.596,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.596
+            },
+            {
+              "model": "sale.order.cancel",
+              "cos": 0.5842,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5842
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5769,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5769
+            }
+          ],
+          "depends": [
+            "sale",
+            "stock_account"
+          ],
+          "path": [
+            "sale_stock",
+            "-[PROVIDES]-",
+            "sale_stock:control_shipping_policy_on_sales_orders"
+          ],
+          "functions": [
+            "sale_stock:set_security_lead_time_for_sales_orders",
+            "sale_stock:control_shipping_policy_on_sales_orders",
+            "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+            "sale_stock:specify_incoterms_on_sales_orders",
+            "sale_stock:assign_specific_inventory_routes_on_order_lines",
+            "sale_stock:compute_delivered_quantity_from_stock_moves",
+            "sale_stock:display_delivery_alerts_upon_sales_order_cancellation"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock",
+          "score": 0.8953,
+          "sim": 0.7703,
+          "sim_doc": 0.5718,
+          "sim_fun": 0.7703,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.7298,
+          "sim": 0.6048,
+          "sim_doc": 0.4165,
+          "sim_fun": 0.6048,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.7241,
+          "sim": 0.5991,
+          "sim_doc": 0.4351,
+          "sim_fun": 0.5991,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "payment",
+          "score": 0.7195,
+          "sim": 0.5945,
+          "sim_doc": 0.3741,
+          "sim_fun": 0.5945,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.7113,
+          "sim": 0.5863,
+          "sim_doc": 0.4848,
+          "sim_fun": 0.5863,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.639325,
+          "sim": 0.556,
+          "sim_doc": 0.5397,
+          "sim_fun": 0.556,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.626925,
+          "sim": 0.5436,
+          "sim_doc": 0.5436,
+          "sim_fun": 0.5358,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.618825,
+          "sim": 0.5355,
+          "sim_doc": 0.5233,
+          "sim_fun": 0.5355,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "product",
+          "score": 0.616525,
+          "sim": 0.5332,
+          "sim_doc": 0.4652,
+          "sim_fun": 0.5332,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.616125,
+          "sim": 0.5328,
+          "sim_doc": 0.5202,
+          "sim_fun": 0.5328,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S09",
+      "query": "The delivery date promised to the customer must keep a safety margin of a few days before the warehouse's planned date.",
+      "analysis": {
+        "normalized_en": "The delivery date promised to the customer must keep a safety margin of a few days before the warehouse's planned date.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock:set_security_lead_time_for_sales_orders",
+          "module": "sale_stock",
+          "name": "Set security lead time for sales orders",
+          "score": 0.7548
+        },
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.5827
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.5682
+        },
+        {
+          "key": "sale_stock:display_delivery_alerts_upon_sales_order_cancellation",
+          "module": "sale_stock",
+          "name": "Display delivery alerts upon sales order cancellation",
+          "score": 0.5389
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.5225
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_stock",
+        "sale",
+        "product",
+        "stock",
+        "stock_account",
+        "account",
+        "payment",
+        "sale_management",
+        "stock_sms",
+        "sale_async_emails",
+        "stock_request",
+        "stock_no_negative",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "account_payment",
+        "account_add_gln",
+        "stock_picking_auto_create_lot",
+        "resource",
+        "base_import",
+        "sale_edi_ubl",
+        "sales_team",
+        "snailmail",
+        "auth_signup",
+        "account_edi_ubl_cii",
+        "portal",
+        "snailmail_account",
+        "stock_picking_back2draft",
+        "stock_picking_invoice_link",
+        "privacy_lookup",
+        "digest",
+        "iap_mail",
+        "sale_pdf_quote_builder",
+        "base_install_request",
+        "sms",
+        "auth_totp",
+        "mail",
+        "partner_autocomplete",
+        "phone_validation",
+        "base_import_module",
+        "base_setup",
+        "uom",
+        "auth_totp_mail",
+        "base",
+        "barcodes_gs1_nomenclature",
+        "web",
+        "auth_totp_portal",
+        "bus",
+        "iap",
+        "sale_sms",
+        "onboarding",
+        "http_routing",
+        "utm",
+        "spreadsheet_account",
+        "barcodes",
+        "web_tour",
+        "spreadsheet_dashboard_sale",
+        "google_gmail",
+        "resource_mail",
+        "spreadsheet",
+        "spreadsheet_dashboard_stock_account",
+        "html_editor",
+        "analytic",
+        "spreadsheet_dashboard_account",
+        "web_editor",
+        "spreadsheet_dashboard",
+        "mail_bot",
+        "web_unsplash"
+      ],
+      "modules": [
+        "sale_stock"
+      ],
+      "models": [
+        "sale.order.line",
+        "res.company",
+        "sale.order",
+        "sale.report"
+      ],
+      "answer": [
+        {
+          "module": "sale_stock",
+          "score": 0.8798,
+          "models": [
+            {
+              "model": "sale.order.line",
+              "cos": 0.555,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.555
+            },
+            {
+              "model": "res.company",
+              "cos": 0.5315,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5315
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5151,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5151
+            },
+            {
+              "model": "sale.report",
+              "cos": 0.4971,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.4971
+            }
+          ],
+          "depends": [
+            "sale",
+            "stock_account"
+          ],
+          "path": [
+            "sale_stock",
+            "-[PROVIDES]-",
+            "sale_stock:control_shipping_policy_on_sales_orders"
+          ],
+          "functions": [
+            "sale_stock:set_security_lead_time_for_sales_orders",
+            "sale_stock:control_shipping_policy_on_sales_orders",
+            "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+            "sale_stock:specify_incoterms_on_sales_orders",
+            "sale_stock:assign_specific_inventory_routes_on_order_lines",
+            "sale_stock:compute_delivered_quantity_from_stock_moves",
+            "sale_stock:display_delivery_alerts_upon_sales_order_cancellation"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_stock",
+          "score": 0.8798,
+          "sim": 0.7548,
+          "sim_doc": 0.5108,
+          "sim_fun": 0.7548,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.6475,
+          "sim": 0.5225,
+          "sim_doc": 0.3718,
+          "sim_fun": 0.5225,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "product",
+          "score": 0.588425,
+          "sim": 0.5051,
+          "sim_doc": 0.3911,
+          "sim_fun": 0.5051,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.587825,
+          "sim": 0.5045,
+          "sim_doc": 0.4424,
+          "sim_fun": 0.5045,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.587125,
+          "sim": 0.5038,
+          "sim_doc": 0.4265,
+          "sim_fun": 0.5038,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account",
+          "score": 0.585925,
+          "sim": 0.5026,
+          "sim_doc": 0.389,
+          "sim_fun": 0.5026,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.574925,
+          "sim": 0.4916,
+          "sim_doc": 0.3607,
+          "sim_fun": 0.4916,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.570025,
+          "sim": 0.4867,
+          "sim_doc": 0.4867,
+          "sim_fun": 0.4809,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.564525,
+          "sim": 0.4812,
+          "sim_doc": 0.3698,
+          "sim_fun": 0.4812,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_async_emails",
+          "score": 0.561925,
+          "sim": 0.4786,
+          "sim_doc": 0.4535,
+          "sim_fun": 0.4786,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S10",
+      "query": "The customer must sign the quotation online before the order is confirmed.",
+      "analysis": {
+        "normalized_en": "The customer must sign the quotation online before the order is confirmed.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_management:confirm_quotations_with_online_signature",
+          "module": "sale_management",
+          "name": "Confirm quotations with online signature",
+          "score": 0.7905
+        },
+        {
+          "key": "sale_management:confirm_quotations_with_online_payment",
+          "module": "sale_management",
+          "name": "Confirm quotations with online payment",
+          "score": 0.7745
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.7597
+        },
+        {
+          "key": "sale:confirm_sales_orders_via_online_signature",
+          "module": "sale",
+          "name": "Confirm sales orders via online signature",
+          "score": 0.7073
+        },
+        {
+          "key": "stock:capture_delivery_signatures_and_send_email_confirmations",
+          "module": "stock",
+          "name": "Capture delivery signatures and send email confirmations",
+          "score": 0.6236
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_management",
+        "sale",
+        "stock",
+        "payment",
+        "account_payment",
+        "sale_pdf_quote_builder",
+        "sale_stock",
+        "stock_request",
+        "stock_sms",
+        "account_edi_ubl_cii",
+        "stock_account",
+        "sale_edi_ubl",
+        "product",
+        "snailmail_account",
+        "sale_async_emails",
+        "auth_totp",
+        "account",
+        "stock_picking_invoice_link",
+        "base_install_request",
+        "sales_team",
+        "portal",
+        "auth_totp_mail",
+        "stock_no_negative",
+        "phone_validation",
+        "iap",
+        "stock_move_location",
+        "stock_picking_auto_create_lot",
+        "sale_stock_picking_invoice_link",
+        "snailmail",
+        "account_add_gln",
+        "web",
+        "base_import",
+        "auth_signup",
+        "stock_picking_back2draft",
+        "base",
+        "web_tour",
+        "privacy_lookup",
+        "partner_autocomplete",
+        "iap_mail",
+        "auth_totp_portal",
+        "sms",
+        "mail",
+        "base_import_module",
+        "bus",
+        "base_setup",
+        "utm",
+        "resource",
+        "analytic",
+        "barcodes",
+        "uom",
+        "digest",
+        "web_editor",
+        "google_gmail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_account",
+        "mail_bot",
+        "onboarding",
+        "html_editor",
+        "sale_sms",
+        "http_routing",
+        "resource_mail",
+        "web_unsplash",
+        "spreadsheet",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "sale_management"
+      ],
+      "models": [
+        "sale.order.template",
+        "sale.order",
+        "sale.order.line",
+        "sale.order.option"
+      ],
+      "answer": [
+        {
+          "module": "sale_management",
+          "score": 0.9155,
+          "models": [
+            {
+              "model": "sale.order.template",
+              "cos": 0.5877,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5877
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5418,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5418
+            },
+            {
+              "model": "sale.order.line",
+              "cos": 0.5103,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5103
+            },
+            {
+              "model": "sale.order.option",
+              "cos": 0.5099,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5099
+            }
+          ],
+          "depends": [
+            "digest",
+            "sale"
+          ],
+          "path": [
+            "sale_management",
+            "-[PROVIDES]-",
+            "sale_management:confirm_quotations_with_online_payment"
+          ],
+          "functions": [
+            "sale_management:manage_quotation_templates",
+            "sale_management:offer_optional_products_on_quotations",
+            "sale_management:confirm_quotations_with_online_signature",
+            "sale_management:confirm_quotations_with_online_payment"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_management",
+          "score": 0.9155,
+          "sim": 0.7905,
+          "sim_doc": 0.5195,
+          "sim_fun": 0.7905,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.8847,
+          "sim": 0.7597,
+          "sim_doc": 0.388,
+          "sim_fun": 0.7597,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.7486,
+          "sim": 0.6236,
+          "sim_doc": 0.3933,
+          "sim_fun": 0.6236,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "payment",
+          "score": 0.642325,
+          "sim": 0.559,
+          "sim_doc": 0.3824,
+          "sim_fun": 0.559,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.6253,
+          "sim": 0.5628,
+          "sim_doc": 0.5253,
+          "sim_fun": 0.5628,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "sale_pdf_quote_builder",
+          "score": 0.610325,
+          "sim": 0.527,
+          "sim_doc": 0.497,
+          "sim_fun": 0.527,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.609425,
+          "sim": 0.5261,
+          "sim_doc": 0.5261,
+          "sim_fun": 0.5183,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.602725,
+          "sim": 0.5194,
+          "sim_doc": 0.514,
+          "sim_fun": 0.5194,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.602125,
+          "sim": 0.5188,
+          "sim_doc": 0.3929,
+          "sim_fun": 0.5188,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_edi_ubl_cii",
+          "score": 0.5924,
+          "sim": 0.5299,
+          "sim_doc": 0.4281,
+          "sim_fun": 0.5299,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S11",
+      "query": "Use quotation templates with a predefined product list and optional products for each kind of service.",
+      "analysis": {
+        "normalized_en": "Use quotation templates with a predefined product list and optional products for each kind of service.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_management:offer_optional_products_on_quotations",
+          "module": "sale_management",
+          "name": "Offer optional products on quotations",
+          "score": 0.8206
+        },
+        {
+          "key": "sale_management:manage_quotation_templates",
+          "module": "sale_management",
+          "name": "Manage quotation templates",
+          "score": 0.769
+        },
+        {
+          "key": "sale_pdf_quote_builder:include_product_documents_inside_quotation_pdfs",
+          "module": "sale_pdf_quote_builder",
+          "name": "Include product documents inside quotation PDFs",
+          "score": 0.6652
+        },
+        {
+          "key": "product:manage_product_templates_and_types",
+          "module": "product",
+          "name": "Manage product templates and types",
+          "score": 0.6586
+        },
+        {
+          "key": "sale_pdf_quote_builder:dynamically_populate_pdf_form_fields_in_quotation_documents",
+          "module": "sale_pdf_quote_builder",
+          "name": "Dynamically populate PDF form fields in quotation documents",
+          "score": 0.6429
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale_management",
+        "sale_pdf_quote_builder",
+        "product",
+        "sale",
+        "sale_stock",
+        "account_payment",
+        "account",
+        "stock_account",
+        "stock",
+        "stock_move_location",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "portal",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "stock_request",
+        "spreadsheet_account",
+        "sales_team",
+        "stock_picking_invoice_link",
+        "mail",
+        "analytic",
+        "sale_async_emails",
+        "base_setup",
+        "account_edi_ubl_cii",
+        "utm",
+        "sms",
+        "sale_edi_ubl",
+        "snailmail_account",
+        "digest",
+        "auth_signup",
+        "resource",
+        "partner_autocomplete",
+        "web_tour",
+        "spreadsheet",
+        "iap",
+        "stock_sms",
+        "mail_bot",
+        "snailmail",
+        "uom",
+        "phone_validation",
+        "stock_picking_back2draft",
+        "account_add_gln",
+        "base_import",
+        "bus",
+        "auth_totp_mail",
+        "spreadsheet_dashboard_sale",
+        "web_unsplash",
+        "auth_totp_portal",
+        "html_editor",
+        "barcodes",
+        "base",
+        "google_gmail",
+        "auth_totp",
+        "sale_sms",
+        "resource_mail",
+        "privacy_lookup",
+        "spreadsheet_dashboard_stock_account",
+        "web",
+        "http_routing",
+        "spreadsheet_dashboard",
+        "base_install_request",
+        "base_import_module",
+        "spreadsheet_dashboard_account",
+        "onboarding",
+        "barcodes_gs1_nomenclature",
+        "iap_mail",
+        "web_editor"
+      ],
+      "modules": [
+        "sale_management"
+      ],
+      "models": [
+        "sale.order",
+        "sale.order.template.option",
+        "sale.order.template",
+        "sale.order.template.line"
+      ],
+      "answer": [
+        {
+          "module": "sale_management",
+          "score": 0.9456,
+          "models": [
+            {
+              "model": "sale.order",
+              "cos": 0.7169,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.7169
+            },
+            {
+              "model": "sale.order.template.option",
+              "cos": 0.6937,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6937
+            },
+            {
+              "model": "sale.order.template",
+              "cos": 0.6732,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6732
+            },
+            {
+              "model": "sale.order.template.line",
+              "cos": 0.6442,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.6442
+            }
+          ],
+          "depends": [
+            "digest",
+            "sale"
+          ],
+          "path": [
+            "sale_management",
+            "-[PROVIDES]-",
+            "sale_management:manage_quotation_templates"
+          ],
+          "functions": [
+            "sale_management:manage_quotation_templates",
+            "sale_management:offer_optional_products_on_quotations",
+            "sale_management:confirm_quotations_with_online_signature",
+            "sale_management:confirm_quotations_with_online_payment"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale_management",
+          "score": 0.9456,
+          "sim": 0.8206,
+          "sim_doc": 0.5896,
+          "sim_fun": 0.8206,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_pdf_quote_builder",
+          "score": 0.7902,
+          "sim": 0.6652,
+          "sim_doc": 0.6326,
+          "sim_fun": 0.6652,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "product",
+          "score": 0.7836,
+          "sim": 0.6586,
+          "sim_doc": 0.5949,
+          "sim_fun": 0.6586,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.725925,
+          "sim": 0.6426,
+          "sim_doc": 0.4967,
+          "sim_fun": 0.6426,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.666325,
+          "sim": 0.583,
+          "sim_doc": 0.583,
+          "sim_fun": 0.58,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.6607,
+          "sim": 0.5982,
+          "sim_doc": 0.5102,
+          "sim_fun": 0.5982,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "account",
+          "score": 0.656725,
+          "sim": 0.5734,
+          "sim_doc": 0.4851,
+          "sim_fun": 0.5734,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.656725,
+          "sim": 0.5734,
+          "sim_doc": 0.5107,
+          "sim_fun": 0.5734,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.645325,
+          "sim": 0.562,
+          "sim_doc": 0.5459,
+          "sim_fun": 0.562,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_move_location",
+          "score": 0.6421,
+          "sim": 0.5796,
+          "sim_doc": 0.4784,
+          "sim_fun": 0.5796,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S12",
+      "query": "Customers buying 100 units or more get a lower unit price.",
+      "analysis": {
+        "normalized_en": "Customers buying 100 units or more get a lower unit price.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "product:configure_product_combos_and_combo_pricing",
+          "module": "product",
+          "name": "Configure product combos and combo pricing",
+          "score": 0.5606
+        },
+        {
+          "key": "sale:apply_discounts_on_sales_orders",
+          "module": "sale",
+          "name": "Apply discounts on sales orders",
+          "score": 0.5533
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.5474
+        },
+        {
+          "key": "sales_team:allow_multiple_sales_team_memberships",
+          "module": "sales_team",
+          "name": "Allow multiple sales team memberships",
+          "score": 0.5456
+        },
+        {
+          "key": "stock_account:value_inventory_by_lot_or_serial_number",
+          "module": "stock_account",
+          "name": "Value inventory by lot or serial number",
+          "score": 0.5232
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "product",
+        "sale",
+        "stock_account",
+        "sales_team",
+        "account",
+        "sale_management",
+        "payment",
+        "stock_no_negative",
+        "stock",
+        "sale_stock",
+        "stock_request",
+        "stock_move_location",
+        "stock_picking_auto_create_lot",
+        "account_payment",
+        "stock_sms",
+        "portal",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_invoice_link",
+        "uom",
+        "account_add_gln",
+        "base_install_request",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "auth_signup",
+        "base_import",
+        "account_edi_ubl_cii",
+        "iap",
+        "partner_autocomplete",
+        "sale_async_emails",
+        "stock_picking_back2draft",
+        "phone_validation",
+        "base_setup",
+        "sale_edi_ubl",
+        "barcodes",
+        "sale_sms",
+        "auth_totp",
+        "analytic",
+        "snailmail",
+        "resource",
+        "base_import_module",
+        "digest",
+        "barcodes_gs1_nomenclature",
+        "sms",
+        "bus",
+        "privacy_lookup",
+        "web",
+        "auth_totp_mail",
+        "mail",
+        "spreadsheet_account",
+        "spreadsheet",
+        "web_tour",
+        "iap_mail",
+        "base",
+        "spreadsheet_dashboard_sale",
+        "auth_totp_portal",
+        "http_routing",
+        "web_unsplash",
+        "onboarding",
+        "mail_bot",
+        "utm",
+        "html_editor",
+        "spreadsheet_dashboard_stock_account",
+        "resource_mail",
+        "web_editor",
+        "google_gmail",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "product"
+      ],
+      "models": [
+        "product.combo",
+        "res.config.settings",
+        "product.supplierinfo",
+        "product.combo.item"
+      ],
+      "answer": [
+        {
+          "module": "product",
+          "score": 0.6856,
+          "models": [
+            {
+              "model": "product.combo",
+              "cos": 0.5368,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5368
+            },
+            {
+              "model": "res.config.settings",
+              "cos": 0.5212,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5212
+            },
+            {
+              "model": "product.supplierinfo",
+              "cos": 0.5106,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5106
+            },
+            {
+              "model": "product.combo.item",
+              "cos": 0.5,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5
+            }
+          ],
+          "depends": [
+            "base",
+            "mail",
+            "uom"
+          ],
+          "path": [
+            "product",
+            "-[PROVIDES]-",
+            "product:configure_product_combos_and_combo_pricing"
+          ],
+          "functions": [
+            "product:manage_product_templates_and_types",
+            "product:configure_product_attributes_and_variants",
+            "product:configure_product_combos_and_combo_pricing",
+            "product:manage_product_packaging",
+            "product:maintain_supplier_pricelists_and_vendor_information",
+            "product:manage_customer_pricelists_and_pricing_rules",
+            "product:print_product_barcode_labels",
+            "product:manage_product_units_of_measure"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "product",
+          "score": 0.6856,
+          "sim": 0.5606,
+          "sim_doc": 0.4991,
+          "sim_fun": 0.5606,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale",
+          "score": 0.6783,
+          "sim": 0.5533,
+          "sim_doc": 0.4592,
+          "sim_fun": 0.5533,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.6724,
+          "sim": 0.5474,
+          "sim_doc": 0.4147,
+          "sim_fun": 0.5474,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sales_team",
+          "score": 0.6706,
+          "sim": 0.5456,
+          "sim_doc": 0.44,
+          "sim_fun": 0.5456,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.605925,
+          "sim": 0.5226,
+          "sim_doc": 0.4289,
+          "sim_fun": 0.5226,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.592925,
+          "sim": 0.5096,
+          "sim_doc": 0.4623,
+          "sim_fun": 0.5096,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.590925,
+          "sim": 0.5076,
+          "sim_doc": 0.4255,
+          "sim_fun": 0.5076,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.578925,
+          "sim": 0.4956,
+          "sim_doc": 0.4521,
+          "sim_fun": 0.4956,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock",
+          "score": 0.578625,
+          "sim": 0.4953,
+          "sim_doc": 0.4159,
+          "sim_fun": 0.4953,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.577125,
+          "sim": 0.4938,
+          "sim_doc": 0.4674,
+          "sim_fun": 0.4938,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S13",
+      "query": "Warn when a sales order makes the customer exceed the allowed credit limit.",
+      "analysis": {
+        "normalized_en": "Warn when a sales order makes the customer exceed the allowed credit limit.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale:trigger_warnings_on_customer_and_product_orders",
+          "module": "sale",
+          "name": "Trigger warnings on customer and product orders",
+          "score": 0.6679
+        },
+        {
+          "key": "account:monitor_customer_credit_limits_and_debtor_risk",
+          "module": "account",
+          "name": "Monitor customer credit limits and debtor risk",
+          "score": 0.658
+        },
+        {
+          "key": "sale_stock:display_delivery_alerts_upon_sales_order_cancellation",
+          "module": "sale_stock",
+          "name": "Display delivery alerts upon sales order cancellation",
+          "score": 0.6086
+        },
+        {
+          "key": "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+          "module": "sale",
+          "name": "Require online payment and prepayments for order confirmation",
+          "score": 0.6025
+        },
+        {
+          "key": "sale:lock_confirmed_sales_orders",
+          "module": "sale",
+          "name": "Lock confirmed sales orders",
+          "score": 0.6017
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "sale",
+        "account",
+        "sale_stock",
+        "stock_account",
+        "sales_team",
+        "stock",
+        "payment",
+        "sale_management",
+        "stock_request",
+        "stock_no_negative",
+        "stock_sms",
+        "account_edi_ubl_cii",
+        "product",
+        "sale_async_emails",
+        "account_payment",
+        "stock_picking_auto_create_lot",
+        "auth_signup",
+        "snailmail_account",
+        "digest",
+        "account_add_gln",
+        "sale_edi_ubl",
+        "sale_stock_picking_invoice_link",
+        "portal",
+        "sale_pdf_quote_builder",
+        "stock_move_location",
+        "privacy_lookup",
+        "base_install_request",
+        "analytic",
+        "stock_picking_invoice_link",
+        "barcodes",
+        "snailmail",
+        "base_import",
+        "phone_validation",
+        "resource",
+        "auth_totp_mail",
+        "utm",
+        "uom",
+        "stock_picking_back2draft",
+        "auth_totp",
+        "partner_autocomplete",
+        "spreadsheet_account",
+        "iap",
+        "bus",
+        "iap_mail",
+        "mail",
+        "base_import_module",
+        "base_setup",
+        "web_tour",
+        "auth_totp_portal",
+        "sms",
+        "barcodes_gs1_nomenclature",
+        "sale_sms",
+        "web",
+        "onboarding",
+        "mail_bot",
+        "spreadsheet_dashboard_sale",
+        "base",
+        "web_editor",
+        "spreadsheet",
+        "web_unsplash",
+        "http_routing",
+        "resource_mail",
+        "spreadsheet_dashboard_stock_account",
+        "html_editor",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "google_gmail"
+      ],
+      "modules": [
+        "sale"
+      ],
+      "models": [
+        "res.partner",
+        "account.analytic.line",
+        "sale.order",
+        "sale.advance.payment.inv"
+      ],
+      "answer": [
+        {
+          "module": "sale",
+          "score": 0.7929,
+          "models": [
+            {
+              "model": "res.partner",
+              "cos": 0.6459,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.6459
+            },
+            {
+              "model": "account.analytic.line",
+              "cos": 0.5939,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5939
+            },
+            {
+              "model": "sale.order",
+              "cos": 0.5779,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5779
+            },
+            {
+              "model": "sale.advance.payment.inv",
+              "cos": 0.5533,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5533
+            }
+          ],
+          "depends": [
+            "account_payment",
+            "sales_team",
+            "utm"
+          ],
+          "path": [
+            "sale",
+            "-[PROVIDES]-",
+            "sale:lock_confirmed_sales_orders"
+          ],
+          "functions": [
+            "sale:confirm_sales_orders_via_online_signature",
+            "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+            "sale:manage_quotation_expiration_and_validity_periods",
+            "sale:lock_confirmed_sales_orders",
+            "sale:automatically_generate_invoices_upon_payment_confirmation",
+            "sale:apply_discounts_on_sales_orders",
+            "sale:send_pro_forma_invoices",
+            "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+            "sale:invoice_advance_down_payments_on_sales_orders",
+            "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+            "sale:share_product_documents_on_quotations_and_confirmed_orders",
+            "sale:cross_sell_with_optional_products",
+            "sale:track_sales_team_revenue_targets_and_performance",
+            "sale:trigger_warnings_on_customer_and_product_orders",
+            "sale:generate_consolidated_customer_billing_across_sales_orders"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "sale",
+          "score": 0.7929,
+          "sim": 0.6679,
+          "sim_doc": 0.393,
+          "sim_fun": 0.6679,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.783,
+          "sim": 0.658,
+          "sim_doc": 0.4403,
+          "sim_fun": 0.658,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.7336,
+          "sim": 0.6086,
+          "sim_doc": 0.4975,
+          "sim_fun": 0.6086,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock_account",
+          "score": 0.662425,
+          "sim": 0.5791,
+          "sim_doc": 0.4005,
+          "sim_fun": 0.5791,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sales_team",
+          "score": 0.652,
+          "sim": 0.5895,
+          "sim_doc": 0.4172,
+          "sim_fun": 0.5895,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "stock",
+          "score": 0.645625,
+          "sim": 0.5623,
+          "sim_doc": 0.4347,
+          "sim_fun": 0.5623,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.641725,
+          "sim": 0.5584,
+          "sim_doc": 0.3976,
+          "sim_fun": 0.5584,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_management",
+          "score": 0.631125,
+          "sim": 0.5478,
+          "sim_doc": 0.5067,
+          "sim_fun": 0.5478,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_request",
+          "score": 0.613225,
+          "sim": 0.5299,
+          "sim_doc": 0.4862,
+          "sim_fun": 0.5299,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_no_negative",
+          "score": 0.6103,
+          "sim": 0.5478,
+          "sim_doc": 0.4582,
+          "sim_fun": 0.5478,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    },
+    {
+      "id": "S14",
+      "query": "Inventory is valued automatically and journal entries are posted at every receipt and delivery.",
+      "analysis": {
+        "normalized_en": "Inventory is valued automatically and journal entries are posted at every receipt and delivery.",
+        "low_level_keywords": [],
+        "high_level_keywords": [],
+        "objects": []
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_account:automatically_post_stock_movement_accounting_entries",
+          "module": "stock_account",
+          "name": "Automatically post stock movement accounting entries",
+          "score": 0.71
+        },
+        {
+          "key": "account:automate_posting_of_recurring_moves_and_bills",
+          "module": "account",
+          "name": "Automate posting of recurring moves and bills",
+          "score": 0.7077
+        },
+        {
+          "key": "account:manage_customer_invoices_and_vendor_bills",
+          "module": "account",
+          "name": "Manage customer invoices and vendor bills",
+          "score": 0.6808
+        },
+        {
+          "key": "stock_account:value_inventory_by_lot_or_serial_number",
+          "module": "stock_account",
+          "name": "Value inventory by lot or serial number",
+          "score": 0.6365
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6355
+        }
+      ],
+      "entry_models": [],
+      "module_ranking": [
+        "stock_account",
+        "account",
+        "stock",
+        "sale_stock",
+        "sale",
+        "stock_picking_auto_create_lot",
+        "stock_sms",
+        "account_payment",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "stock_picking_invoice_link",
+        "product",
+        "stock_request",
+        "snailmail_account",
+        "stock_move_location",
+        "sale_pdf_quote_builder",
+        "sale_async_emails",
+        "analytic",
+        "digest",
+        "account_add_gln",
+        "account_edi_ubl_cii",
+        "snailmail",
+        "sales_team",
+        "stock_picking_back2draft",
+        "sale_edi_ubl",
+        "resource",
+        "mail",
+        "stock_no_negative",
+        "spreadsheet_account",
+        "bus",
+        "base_import",
+        "uom",
+        "partner_autocomplete",
+        "phone_validation",
+        "auth_signup",
+        "portal",
+        "utm",
+        "base_setup",
+        "spreadsheet",
+        "base",
+        "privacy_lookup",
+        "onboarding",
+        "barcodes",
+        "sms",
+        "html_editor",
+        "resource_mail",
+        "mail_bot",
+        "google_gmail",
+        "web_tour",
+        "web_unsplash",
+        "auth_totp_mail",
+        "iap",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_stock_account",
+        "auth_totp",
+        "base_import_module",
+        "sale_sms",
+        "iap_mail",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "web",
+        "base_install_request",
+        "barcodes_gs1_nomenclature",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_account"
+      ],
+      "models": [
+        "account.move",
+        "stock.location",
+        "stock.valuation.layer",
+        "product.category"
+      ],
+      "answer": [
+        {
+          "module": "stock_account",
+          "score": 0.835,
+          "models": [
+            {
+              "model": "account.move",
+              "cos": 0.6125,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.6125
+            },
+            {
+              "model": "stock.location",
+              "cos": 0.5961,
+              "entry": false,
+              "function": false,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5961
+            },
+            {
+              "model": "stock.valuation.layer",
+              "cos": 0.5945,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "rel": 0.5945
+            },
+            {
+              "model": "product.category",
+              "cos": 0.5878,
+              "entry": false,
+              "function": true,
+              "code": true,
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "rel": 0.5878
+            }
+          ],
+          "depends": [
+            "account",
+            "stock"
+          ],
+          "path": [
+            "stock_account",
+            "-[PROVIDES]-",
+            "stock_account:automatically_post_stock_movement_accounting_entries"
+          ],
+          "functions": [
+            "stock_account:automatically_post_stock_movement_accounting_entries",
+            "stock_account:configure_inventory_costing_methods",
+            "stock_account:revalue_product_stock_inventory",
+            "stock_account:value_inventory_by_lot_or_serial_number",
+            "stock_account:set_location_specific_valuation_accounts",
+            "stock_account:specify_accounting_date_for_inventory_valuation",
+            "stock_account:update_order_quantities_on_stock_returns",
+            "stock_account:display_lot_and_serial_numbers_on_invoices",
+            "stock_account:report_stock_inventory_value_at_given_date"
+          ]
+        }
+      ],
+      "top_modules": [
+        {
+          "module": "stock_account",
+          "score": 0.835,
+          "sim": 0.71,
+          "sim_doc": 0.5781,
+          "sim_fun": 0.71,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "account",
+          "score": 0.8327,
+          "sim": 0.7077,
+          "sim_doc": 0.5569,
+          "sim_fun": 0.7077,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "stock",
+          "score": 0.7605,
+          "sim": 0.6355,
+          "sim_doc": 0.5784,
+          "sim_fun": 0.6355,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.5,
+          "d": 1.0
+        },
+        {
+          "module": "sale_stock",
+          "score": 0.713625,
+          "sim": 0.6303,
+          "sim_doc": 0.5675,
+          "sim_fun": 0.6303,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale",
+          "score": 0.712125,
+          "sim": 0.6288,
+          "sim_doc": 0.4869,
+          "sim_fun": 0.6288,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_picking_auto_create_lot",
+          "score": 0.675325,
+          "sim": 0.592,
+          "sim_doc": 0.5086,
+          "sim_fun": 0.592,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "stock_sms",
+          "score": 0.6562,
+          "sim": 0.5937,
+          "sim_doc": 0.4292,
+          "sim_fun": 0.5937,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        },
+        {
+          "module": "account_payment",
+          "score": 0.655425,
+          "sim": 0.5721,
+          "sim_doc": 0.5625,
+          "sim_fun": 0.5721,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "payment",
+          "score": 0.643125,
+          "sim": 0.5598,
+          "sim_doc": 0.4474,
+          "sim_fun": 0.5598,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.3333,
+          "d": 2.0
+        },
+        {
+          "module": "sale_stock_picking_invoice_link",
+          "score": 0.641,
+          "sim": 0.5785,
+          "sim_doc": 0.5575,
+          "sim_fun": 0.5785,
+          "cov_ratio": 0.0,
+          "cov_ochiai": 0.0,
+          "cov_models": [],
+          "prox": 0.25,
+          "d": 3.0
+        }
+      ],
+      "low_confidence": true
+    }
+  ]
+}
