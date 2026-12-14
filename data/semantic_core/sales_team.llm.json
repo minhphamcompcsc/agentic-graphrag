@@ -1,0 +1,99 @@
+{
+  "module": "sales_team",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T02:24:02+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sales_team",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "6448f57c9d4013fb",
+  "input_text": "# Sales Teams\n\n## SUMMARY\nSales Teams\n\n## DESCRIPTION (manifest)\nUsing this application you can manage Sales Teams with CRM and/or Sales\n\n## CONTEXT\nBusiness objects defined by this module:\n- Sales Team Member (crm.team.member)\n- Sales Team (crm.team)\n- CRM Tag (crm.tag)\n\nOptions and rules this module adds (object > field: help):\n- Sales Team > Multiple Memberships Allowed: If True, users may belong to several sales teams. Otherwise membership is limited to a single sales team.\n- Sales Team > Salespersons: Users assigned to this team.\n- Sales Team > Member company ids: UX: Limit to team company or all if no company\n- Sales Team > Sales Team Members: Add members to automatically assign their documents to this sales team.\n- Sales Team > Show on dashboard: Favorite teams to display them in the dashboard and access them easily.\n- Sales Team Member > User in teams ids: UX: Give users not to add in the currently chosen team to avoid duplicates\n- Sales Team Member > User company ids: UX: Limit to team company or all if no company\n- Sales Team Member > Multiple Memberships Allowed: If True, users may belong to several sales teams. Otherwise membership is limited to a single sales team.\n- User > User Sales Team: Main user sales team. Used notably for pipeline, or to set sales team in invoicing or subscription.",
+  "output": {
+    "functions": [
+      {
+        "name": "Manage sales teams and member assignments",
+        "description": "Organize salespersons into sales teams to automatically link their sales and CRM documents to the appropriate team.",
+        "evidence": "Sales Team > Sales Team Members: Add members to automatically assign their documents to this sales team.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Team",
+            "odoo_model": "crm.team"
+          },
+          {
+            "mention": "Sales Team Member",
+            "odoo_model": "crm.team.member"
+          },
+          {
+            "mention": "User",
+            "odoo_model": "res.users"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Sales Team Members",
+            "odoo_model": "crm.team",
+            "odoo_field": "crm_team_member_ids"
+          },
+          {
+            "mention": "Salespersons",
+            "odoo_model": "crm.team",
+            "odoo_field": "member_ids"
+          },
+          {
+            "mention": "User Sales Team",
+            "odoo_model": "res.users",
+            "odoo_field": "sale_team_id"
+          }
+        ]
+      },
+      {
+        "name": "Allow multiple sales team memberships",
+        "description": "Control whether salespersons can be members of multiple sales teams or are restricted to a single team.",
+        "evidence": "Sales Team > Multiple Memberships Allowed: If True, users may belong to several sales teams. Otherwise membership is limited to a single sales team.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Team",
+            "odoo_model": "crm.team"
+          },
+          {
+            "mention": "Sales Team Member",
+            "odoo_model": "crm.team.member"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Multiple Memberships Allowed",
+            "odoo_model": "crm.team",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Display sales teams on dashboard",
+        "description": "Mark favorite sales teams to feature them on the dashboard for quick and easy monitoring.",
+        "evidence": "Sales Team > Show on dashboard: Favorite teams to display them in the dashboard and access them easily.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Team",
+            "odoo_model": "crm.team"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Show on dashboard",
+            "odoo_model": "crm.team",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

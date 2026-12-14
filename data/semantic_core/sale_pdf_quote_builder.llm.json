@@ -1,0 +1,105 @@
+{
+  "module": "sale_pdf_quote_builder",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T02:20:25+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_pdf_quote_builder",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "f71a669cb7045597",
+  "input_text": "# Sales PDF Quotation Builder\n\n## DESCRIPTION (manifest)\nBuild nice quotations\n\n## CONTEXT\nBusiness objects defined by this module:\n- Quotation's Headers & Footers (quotation.document)\n- Form fields of inside quotation documents. (sale.pdf.form.field)\n\nOptions and rules this module adds (object > field: help):\n- Product Document > Attached on sale: Allows you to share the document with your customers within a sale. Leave it empty if you don't want to share this document with sales customer. On quote: the document will be sent to and accessible by customers at any time. e.g. this option can be useful to share Product description files. On order confirmation: the document will be sent to and accessible by customers. e.g. this option can be useful to share User Manual or digital content bought on ecommerce. Inside quote: The document will be included in the pdf of the quotation and sale order between the header pages and the quote table. Options: Inside quote pdf.\n- Quotation's Headers & Footers > Document Type Options: Header; Footer.\n- Sales Order > Is pdf quote builder available\n- Sales Order Line > Product Documents: The product documents for this order line that will be merged in the PDF quote.\n- Form fields of inside quotation documents. > Form Field Name: The form field name as written in the PDF.\n- Form fields of inside quotation documents. > Document Type Options: Header/Footer; Product Document.\n- Form fields of inside quotation documents. > Path: The path to follow to dynamically fill the form field. Leave empty to be able to customized it in the quotation form.\n\n## USAGE\nMenus of this module:\n- Headers/Footers",
+  "output": {
+    "functions": [
+      {
+        "name": "Add custom headers and footers to quotation PDFs",
+        "description": "Configure header and footer documents to be merged into quotation and sales order PDFs.",
+        "evidence": "Quotation's Headers & Footers > Document Type Options: Header; Footer.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Quotation's Headers & Footers",
+            "odoo_model": "quotation.document"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Document Type",
+            "odoo_model": "quotation.document",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Include product documents inside quotation PDFs",
+        "description": "Automatically merge product-specific documents directly into quotation PDFs for sales order lines.",
+        "evidence": "Sales Order Line > Product Documents: The product documents for this order line that will be merged in the PDF quote.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Product Document",
+            "odoo_model": "product.document"
+          },
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          },
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Attached on sale",
+            "odoo_model": "product.document",
+            "odoo_field": null
+          },
+          {
+            "mention": "Product Documents",
+            "odoo_model": "sale.order.line",
+            "odoo_field": null
+          },
+          {
+            "mention": "Is pdf quote builder available",
+            "odoo_model": "sale.order",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Dynamically populate PDF form fields in quotation documents",
+        "description": "Map dynamic data paths or customize form fields inside quotation documents and product PDFs.",
+        "evidence": "Form fields of inside quotation documents. > Path: The path to follow to dynamically fill the form field. Leave empty to be able to customized it in the quotation form.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Form fields of inside quotation documents.",
+            "odoo_model": "sale.pdf.form.field"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Form Field Name",
+            "odoo_model": "sale.pdf.form.field",
+            "odoo_field": null
+          },
+          {
+            "mention": "Document Type",
+            "odoo_model": "sale.pdf.form.field",
+            "odoo_field": null
+          },
+          {
+            "mention": "Path",
+            "odoo_model": "sale.pdf.form.field",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

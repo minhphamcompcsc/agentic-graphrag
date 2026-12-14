@@ -1,0 +1,43 @@
+{
+  "module": "snailmail_account",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T02:24:51+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/snailmail_account",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "82a184d4f2221118",
+  "input_text": "# Snail Mail - Account\n\n## DESCRIPTION (manifest)\nAllows users to send invoices by post\n\n## CONTEXT\nOptions and rules this module adds (object > field: help):\n- Contact > Invoice sending method Options: by Post.",
+  "output": {
+    "functions": [
+      {
+        "name": "Send invoices by post",
+        "description": "Allows users to send customer invoices via physical mail and configure post as an invoice delivery option for contacts.",
+        "evidence": "Allows users to send invoices by post",
+        "section": "DESCRIPTION",
+        "objects": [
+          {
+            "mention": "invoices",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "Contact",
+            "odoo_model": "res.partner"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Invoice sending method",
+            "odoo_model": "res.partner",
+            "odoo_field": "invoice_sending_method"
+          }
+        ]
+      }
+    ]
+  }
+}

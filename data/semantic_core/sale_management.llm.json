@@ -1,0 +1,134 @@
+{
+  "module": "sale_management",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T02:18:33+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_management",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "7869206e7f3485d9",
+  "input_text": "# Sales\n\n## SUMMARY\nFrom quotations to invoices\n\n## DESCRIPTION (manifest)\nManage sales quotations and orders\n\nThis application allows you to manage your sales goals in an effective and efficient manner by keeping track of all sales orders and history.\n\nIt handles the full sales workflow:\n\n* **Quotation** -> **Sales order** -> **Invoice**\n\nPreferences (only with Warehouse Management installed)\n\nIf you also installed the Warehouse Management, you can deal with the following preferences:\n\n* Shipping: Choice of delivery at once or partial delivery\n* Invoicing: choose how invoices will be paid\n* Incoterms: International Commercial terms\n\nWith this module you can personnalize the sales order and invoice report with\ncategories, subtotals or page-breaks.\n\nThe Dashboard for the Sales Manager will include\n\n* My Quotations\n* Monthly Turnover (Graph)\n\n## CONTEXT\nBusiness objects defined by this module:\n- Sale Options (sale.order.option)\n- Quotation Template (sale.order.template)\n- Quotation Template Line (sale.order.template.line)\n- Quotation Template Option (sale.order.template.option)\n\nOptions and rules this module adds (object > field: help):\n- Digest > All Sales\n- Sale Options > Present on Quotation: This field will be checked if the option line's product is already present in the quotation.\n- Quotation Template > Confirmation Mail: This e-mail template will be sent on confirmation. Leave empty to send nothing.\n- Quotation Template > Quotation Duration: Number of days for the validity date computation of the quotation\n- Quotation Template > Online Signature: Request a online signature to the customer in order to confirm orders automatically.\n- Quotation Template > Online Payment: Request an online payment to the customer in order to confirm orders automatically.\n- Quotation Template > Prepayment percentage: The percentage of the amount needed to be paid to confirm quotations.\n- Quotation Template > Invoicing Journal: If set, SO with this template will invoice in this journal; otherwise the sales journal with the lowest sequence is used.\n- Quotation Template Line > Display type Options: Section; Note.\n\n## USAGE\nMenus of this module:\n- Quotation Templates\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Quotation Templates: Create standardized offers with default products\n- Default Template",
+  "output": {
+    "functions": [
+      {
+        "name": "Manage quotation templates",
+        "description": "Create reusable quotation templates with pre-configured products, sections, notes, validity duration, and confirmation settings to standardize and expedite quote creation.",
+        "evidence": "Quotation Templates: Create standardized offers with default products",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Quotation Template",
+            "odoo_model": "sale.order.template"
+          },
+          {
+            "mention": "Quotation Template Line",
+            "odoo_model": "sale.order.template.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Quotation Templates",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Default Template",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Quotation Duration",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Confirmation Mail",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Invoicing Journal",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Display type Options",
+            "odoo_model": "sale.order.template.line",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Offer optional products on quotations",
+        "description": "Provide complementary or optional product choices on quotation templates and sales orders that customers can review and add to their quotation.",
+        "evidence": "This field will be checked if the option line's product is already present in the quotation.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sale Options",
+            "odoo_model": "sale.order.option"
+          },
+          {
+            "mention": "Quotation Template Option",
+            "odoo_model": "sale.order.template.option"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Present on Quotation",
+            "odoo_model": "sale.order.option",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Confirm quotations with online signature",
+        "description": "Require customers to provide an electronic signature online to automatically confirm quotations into sales orders.",
+        "evidence": "Request a online signature to the customer in order to confirm orders automatically.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Quotation Template",
+            "odoo_model": "sale.order.template"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Online Signature",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Confirm quotations with online payment",
+        "description": "Require customers to make an online payment or a partial prepayment to automatically confirm their quotation.",
+        "evidence": "Request an online payment to the customer in order to confirm orders automatically.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Quotation Template",
+            "odoo_model": "sale.order.template"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Online Payment",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          },
+          {
+            "mention": "Prepayment percentage",
+            "odoo_model": "sale.order.template",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}

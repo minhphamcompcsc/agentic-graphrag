@@ -1,0 +1,192 @@
+{
+  "module": "sale_stock",
+  "extractor_version": "sem-v0.4",
+  "llm": "gemini-3.7-flash",
+  "temperature": 0,
+  "itext2kg_version": "1.1.0",
+  "extracted_at": "2026-12-14T02:22:06+00:00",
+  "source": {
+    "kind": "odoo_core_source",
+    "path": "/home/minhpham/odoo_src/addons/sale_stock",
+    "repo": "odoo/odoo"
+  },
+  "prompt": "core-v0.1",
+  "input_sha256": "7be37aee10bf31e0",
+  "input_text": "# Sales and Warehouse Management\n\n## SUMMARY\nQuotation, Sales Orders, Delivery & Invoicing Control\n\n## DESCRIPTION (manifest)\nManage sales quotations and orders\n\nThis module makes the link between the sales and warehouses management applications.\n\nPreferences\n\n* Shipping: Choice of delivery at once or partial delivery\n* Invoicing: choose how invoices will be paid\n* Incoterms: International Commercial terms\n\n## CONTEXT\nOptions and rules this module adds (object > field: help):\n- Companies > Sales Safety Days: Margin of error for dates promised to customers. Products will be scheduled for procurement and delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Sales Order > Incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.\n- Sales Order > Shipping Policy: If you deliver all products at once, the delivery order will be scheduled based on the greatest product lead time. Otherwise, it will be based on the shortest. Options: As soon as possible; When all products are ready.\n- Sales Order > Delivery Status: Blue: Not Delivered/Started Orange: Partially Delivered Green: Fully Delivered Options: Not Delivered; Started; Partially Delivered; Fully Delivered.\n- Sales Order > Effective Date: Completion date of the first delivery order.\n- Sales Order > Expected date: Delivery date you can promise to the customer, computed from the minimum lead time of the order lines in case of Service products. In case of shipping, the shipping policy of the order will be taken into account to either use the minimum or maximum lead time of the order lines.\n- Sales Order > Has late picking\n- Sales Order Cancel > Delivery Alert\n- Sales Order Line > Qty delivered method Options: Stock Moves.\n- Sales Order Line > Is mto\n- Sales Order Line > Display qty widget\n- Sales Order Line > Is storable\n- Inventory Routes > Selectable on Sales Order Line\n- Stock Rules report > Apply specific routes: Choose to apply SO lines specific routes.\n\n## CONFIGURE\nSettings an administrator can turn on:\n- Security Lead Time: Margin of error for dates promised to customers. Products will be scheduled for procurement and delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Security Lead Time for Sales: Margin of error for dates promised to customers. Products will be scheduled for delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.\n- Picking Policy: When to start shipping",
+  "output": {
+    "functions": [
+      {
+        "name": "Set security lead time for sales orders",
+        "description": "Define a safety margin of error for dates promised to customers so that procurements and deliveries are scheduled earlier to handle unexpected supply chain delays.",
+        "evidence": "Security Lead Time for Sales: Margin of error for dates promised to customers. Products will be scheduled for delivery that many days earlier than the actual promised date, to cope with unexpected delays in the supply chain.",
+        "section": "CONFIGURE",
+        "objects": [
+          {
+            "mention": "Companies",
+            "odoo_model": "res.company"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Security Lead Time for Sales",
+            "odoo_model": null,
+            "odoo_field": null
+          },
+          {
+            "mention": "Sales Safety Days",
+            "odoo_model": "res.company",
+            "odoo_field": null
+          },
+          {
+            "mention": "Security Lead Time",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Control shipping policy on sales orders",
+        "description": "Choose whether to deliver products as soon as possible via partial shipments or wait until all products are ready to ship all at once.",
+        "evidence": "Sales Order > Shipping Policy: If you deliver all products at once, the delivery order will be scheduled based on the greatest product lead time. Otherwise, it will be based on the shortest. Options: As soon as possible; When all products are ready.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Shipping Policy",
+            "odoo_model": "sale.order",
+            "odoo_field": "picking_policy"
+          },
+          {
+            "mention": "Picking Policy",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Track delivery status and schedules on sales orders",
+        "description": "Monitor delivery progress directly on sales orders, including completion dates, expected delivery dates, and late picking indicators.",
+        "evidence": "Sales Order > Delivery Status: Blue: Not Delivered/Started Orange: Partially Delivered Green: Fully Delivered Options: Not Delivered; Started; Partially Delivered; Fully Delivered.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Delivery Status",
+            "odoo_model": "sale.order",
+            "odoo_field": "delivery_status"
+          },
+          {
+            "mention": "Effective Date",
+            "odoo_model": "sale.order",
+            "odoo_field": "effective_date"
+          },
+          {
+            "mention": "Expected date",
+            "odoo_model": "sale.order",
+            "odoo_field": "expected_date"
+          },
+          {
+            "mention": "Has late picking",
+            "odoo_model": "sale.order",
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Specify Incoterms on sales orders",
+        "description": "Apply standard Incoterms to sales orders to define international commercial terms and shipping responsibilities with customers.",
+        "evidence": "Sales Order > Incoterm: International Commercial Terms are a series of predefined commercial terms used in international transactions.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Order",
+            "odoo_model": "sale.order"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Incoterm",
+            "odoo_model": "sale.order",
+            "odoo_field": "incoterm"
+          }
+        ]
+      },
+      {
+        "name": "Assign specific inventory routes on order lines",
+        "description": "Allow selection of specific inventory routes directly on sales order lines and reflect them in stock rule evaluation.",
+        "evidence": "Stock Rules report > Apply specific routes: Choose to apply SO lines specific routes.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Inventory Routes",
+            "odoo_model": "stock.route"
+          },
+          {
+            "mention": "Stock Rules report",
+            "odoo_model": null
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Selectable on Sales Order Line",
+            "odoo_model": "stock.route",
+            "odoo_field": null
+          },
+          {
+            "mention": "Apply specific routes",
+            "odoo_model": null,
+            "odoo_field": null
+          }
+        ]
+      },
+      {
+        "name": "Compute delivered quantity from stock moves",
+        "description": "Update the delivered quantity on sales order lines automatically according to processed stock moves.",
+        "evidence": "Sales Order Line > Qty delivered method Options: Stock Moves.",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Order Line",
+            "odoo_model": "sale.order.line"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Qty delivered method",
+            "odoo_model": "sale.order.line",
+            "odoo_field": "qty_delivered_method"
+          }
+        ]
+      },
+      {
+        "name": "Display delivery alerts upon sales order cancellation",
+        "description": "Warn users about associated warehouse deliveries when cancelling a sales order.",
+        "evidence": "Sales Order Cancel > Delivery Alert",
+        "section": "CONTEXT",
+        "objects": [
+          {
+            "mention": "Sales Order Cancel",
+            "odoo_model": "sale.order.cancel"
+          }
+        ],
+        "fields": [
+          {
+            "mention": "Delivery Alert",
+            "odoo_model": "sale.order.cancel",
+            "odoo_field": null
+          }
+        ]
+      }
+    ]
+  }
+}
