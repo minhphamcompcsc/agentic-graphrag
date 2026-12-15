@@ -1,0 +1,5820 @@
+{
+  "config": "P",
+  "lang": "en",
+  "date": "20261215",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "mapping_prompt": "map-v0.1",
+  "llm": "gemini-3.6-flash",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 120,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "snapshot:schema_20261130.json",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/requirements_v0.csv",
+  "split": "all",
+  "new_embeddings": 0,
+  "stopped": null,
+  "pipeline_version": "pipe-v0.2",
+  "verifier_version": "ver-v0.2",
+  "verifier_prompt": "ver-v0.2",
+  "verifier_backend": "none",
+  "candidates": 3,
+  "pools": "split",
+  "k_oca": 2,
+  "k_core": 2,
+  "max_rounds": 2,
+  "semantic_dir": "data/semantic,data/semantic_core",
+  "source": "snapshot",
+  "snapshot": "data/snapshots/schema_20261130.json",
+  "feedback_file": null,
+  "project": "",
+  "feedback_items_visible": 0,
+  "fb_inject_threshold": null,
+  "llm_calls_mapping": 0,
+  "llm_calls_verifier": 0,
+  "llm_calls_collector": 0,
+  "seconds": 0.7,
+  "items": [
+    {
+      "id": "Q01",
+      "query": "Block outgoing shipments when there is not enough stock on hand",
+      "analysis": {
+        "normalized_en": "Prevent the processing or validation of outgoing shipments when the physical stock on hand is insufficient to fulfill the required quantity.",
+        "low_level_keywords": [
+          "outgoing shipment",
+          "stock on hand",
+          "insufficient stock",
+          "delivery order",
+          "validate transfer"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "delivery management",
+          "stock validation"
+        ],
+        "objects": [
+          {
+            "mention": "outgoing shipment",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "stock on hand",
+            "odoo_model": "stock.quant"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.6888
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.675
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6492
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6341
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6218
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "outgoing shipment",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock on hand",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock_account",
+        "stock_sms",
+        "stock_picking_back2draft",
+        "stock",
+        "sale_stock",
+        "stock_move_location",
+        "stock_picking_auto_create_lot",
+        "stock_request",
+        "stock_picking_invoice_link",
+        "sale",
+        "sale_management",
+        "product",
+        "payment",
+        "account",
+        "sale_stock_picking_invoice_link",
+        "sale_async_emails",
+        "account_payment",
+        "snailmail_account",
+        "sales_team",
+        "account_edi_ubl_cii",
+        "phone_validation",
+        "account_add_gln",
+        "uom",
+        "sale_edi_ubl",
+        "utm",
+        "base_import",
+        "sale_pdf_quote_builder",
+        "analytic",
+        "resource",
+        "mail",
+        "barcodes_gs1_nomenclature",
+        "portal",
+        "auth_signup",
+        "digest",
+        "privacy_lookup",
+        "base_setup",
+        "snailmail",
+        "barcodes",
+        "partner_autocomplete",
+        "sms",
+        "bus",
+        "onboarding",
+        "spreadsheet_account",
+        "auth_totp",
+        "base",
+        "spreadsheet",
+        "html_editor",
+        "google_gmail",
+        "base_import_module",
+        "spreadsheet_dashboard_stock_account",
+        "web_tour",
+        "sale_sms",
+        "auth_totp_portal",
+        "auth_totp_mail",
+        "base_install_request",
+        "spreadsheet_dashboard_sale",
+        "web",
+        "http_routing",
+        "iap",
+        "resource_mail",
+        "iap_mail",
+        "mail_bot",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account",
+        "web_unsplash",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "stock.location",
+        "product.template",
+        "product.category",
+        "stock.quant"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "models": [
+            {
+              "model": "stock.location",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.quant",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.location",
+              "product.template",
+              "product.category",
+              "stock.quant"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_no_negative",
+            "-[EXTENDS]-",
+            "stock.quant"
+          ],
+          "functions": [
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_no_negative",
+              "stock_account",
+              "stock_sms",
+              "stock_picking_back2draft"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 15399,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_no_negative",
+              "stock_picking_back2draft"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_sms",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_picking_back2draft",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 1
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_no_negative"
+        ],
+        "models": [
+          "stock.location",
+          "product.template",
+          "product.category",
+          "stock.quant"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q02",
+      "query": "From a delivery order, users should be able to see the related invoices",
+      "analysis": {
+        "normalized_en": "Users must be able to view and access all invoices related to a specific delivery order directly from that delivery order.",
+        "low_level_keywords": [
+          "delivery order",
+          "invoice",
+          "related invoice",
+          "stock picking",
+          "customer invoice"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "sales invoicing",
+          "document traceability"
+        ],
+        "objects": [
+          {
+            "mention": "delivery order",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7268
+        },
+        {
+          "key": "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+          "module": "sale",
+          "name": "Control invoicing policy based on ordered or delivered quantities",
+          "score": 0.69
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6745
+        },
+        {
+          "key": "snailmail_account:send_invoices_by_post",
+          "module": "snailmail_account",
+          "name": "Send invoices by post",
+          "score": 0.6612
+        },
+        {
+          "key": "account:register_and_reconcile_customer_and_vendor_payments",
+          "module": "account",
+          "name": "Register and reconcile customer and vendor payments",
+          "score": 0.6609
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "delivery order",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "stock_account",
+        "account_payment",
+        "sale",
+        "stock_picking_back2draft",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "account",
+        "stock_request",
+        "stock",
+        "snailmail_account",
+        "stock_picking_auto_create_lot",
+        "account_edi_ubl_cii",
+        "sale_management",
+        "payment",
+        "utm",
+        "account_add_gln",
+        "product",
+        "sale_edi_ubl",
+        "sale_async_emails",
+        "analytic",
+        "portal",
+        "sale_pdf_quote_builder",
+        "snailmail",
+        "base_import",
+        "sales_team",
+        "resource",
+        "digest",
+        "google_gmail",
+        "bus",
+        "mail",
+        "spreadsheet_account",
+        "base_install_request",
+        "auth_totp_mail",
+        "stock_no_negative",
+        "iap",
+        "html_editor",
+        "base",
+        "spreadsheet",
+        "auth_signup",
+        "web",
+        "barcodes_gs1_nomenclature",
+        "base_setup",
+        "web_tour",
+        "phone_validation",
+        "resource_mail",
+        "base_import_module",
+        "uom",
+        "privacy_lookup",
+        "sms",
+        "barcodes",
+        "iap_mail",
+        "partner_autocomplete",
+        "spreadsheet_dashboard_sale",
+        "auth_totp",
+        "web_unsplash",
+        "auth_totp_portal",
+        "web_editor",
+        "sale_sms",
+        "onboarding",
+        "spreadsheet_dashboard_account",
+        "mail_bot",
+        "spreadsheet_dashboard_stock_account",
+        "http_routing",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move",
+        "account.move",
+        "account.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move",
+              "account.move",
+              "account.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock",
+              "stock_account",
+              "stock_picking_back2draft"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 13199,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q03",
+      "query": "Lot numbers should be generated automatically when receiving goods",
+      "analysis": {
+        "normalized_en": "When receiving goods, lot numbers should be generated automatically for tracked items during the receipt process.",
+        "low_level_keywords": [
+          "lot number",
+          "automatic lot generation",
+          "goods receipt",
+          "incoming shipment",
+          "receipt picking"
+        ],
+        "high_level_keywords": [
+          "inventory traceability",
+          "receipt management",
+          "lot management"
+        ],
+        "objects": [
+          {
+            "mention": "lot number",
+            "odoo_model": "stock.lot"
+          },
+          {
+            "mention": "goods receipt",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.7767
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.7098
+        },
+        {
+          "key": "sale_stock:compute_delivered_quantity_from_stock_moves",
+          "module": "sale_stock",
+          "name": "Compute delivered quantity from stock moves",
+          "score": 0.6785
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6452
+        },
+        {
+          "key": "sale:automatically_generate_invoices_upon_payment_confirmation",
+          "module": "sale",
+          "name": "Automatically generate invoices upon payment confirmation",
+          "score": 0.6443
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "lot number",
+          "model": "stock.lot",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "goods receipt",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "sale_stock",
+        "stock_sms",
+        "stock",
+        "stock_account",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "stock_request",
+        "stock_picking_invoice_link",
+        "sale",
+        "payment",
+        "product",
+        "account",
+        "sale_async_emails",
+        "sale_management",
+        "sale_stock_picking_invoice_link",
+        "account_add_gln",
+        "account_payment",
+        "sale_pdf_quote_builder",
+        "uom",
+        "utm",
+        "sales_team",
+        "analytic",
+        "stock_no_negative",
+        "phone_validation",
+        "digest",
+        "sale_edi_ubl",
+        "account_edi_ubl_cii",
+        "snailmail_account",
+        "mail",
+        "barcodes_gs1_nomenclature",
+        "resource",
+        "partner_autocomplete",
+        "bus",
+        "sms",
+        "barcodes",
+        "snailmail",
+        "base_import",
+        "spreadsheet_account",
+        "auth_signup",
+        "auth_totp",
+        "privacy_lookup",
+        "base_setup",
+        "portal",
+        "spreadsheet",
+        "onboarding",
+        "base",
+        "auth_totp_portal",
+        "web_tour",
+        "base_import_module",
+        "sale_sms",
+        "mail_bot",
+        "html_editor",
+        "iap",
+        "auth_totp_mail",
+        "web",
+        "resource_mail",
+        "spreadsheet_dashboard_sale",
+        "base_install_request",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "iap_mail",
+        "google_gmail",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "http_routing",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "product.template",
+        "stock.picking.type",
+        "product.category",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "models": [
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move.line",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "product.template",
+              "stock.picking.type",
+              "product.category",
+              "stock.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_auto_create_lot",
+              "sale_stock",
+              "stock_sms",
+              "stock_move_location"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 12562,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_auto_create_lot"
+        ],
+        "models": [
+          "product.template",
+          "stock.picking.type",
+          "product.category",
+          "stock.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q04",
+      "query": "Move all products from shelf A to shelf B in one operation",
+      "analysis": {
+        "normalized_en": "Relocate all products currently stored in a specific source location (shelf A) to a destination location (shelf B) within a single internal transfer operation.",
+        "low_level_keywords": [
+          "internal transfer",
+          "source location",
+          "destination location",
+          "stock move",
+          "inventory relocation",
+          "bulk move"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "warehouse operations",
+          "transfer management"
+        ],
+        "objects": [
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "shelf",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "operation",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.7163
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.7102
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.6848
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6522
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6432
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "shelf",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "operation",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_request",
+        "stock_account",
+        "stock",
+        "stock_move_location",
+        "stock_no_negative",
+        "stock_picking_back2draft",
+        "sale_stock",
+        "stock_picking_auto_create_lot",
+        "stock_sms",
+        "stock_picking_invoice_link",
+        "product",
+        "sale",
+        "account",
+        "sale_management",
+        "sale_stock_picking_invoice_link",
+        "account_add_gln",
+        "sms",
+        "payment",
+        "resource",
+        "sale_pdf_quote_builder",
+        "analytic",
+        "sales_team",
+        "base_import",
+        "base_install_request",
+        "account_edi_ubl_cii",
+        "account_payment",
+        "portal",
+        "sale_async_emails",
+        "sale_edi_ubl",
+        "snailmail_account",
+        "bus",
+        "utm",
+        "base_setup",
+        "uom",
+        "snailmail",
+        "iap",
+        "spreadsheet_account",
+        "auth_signup",
+        "auth_totp_mail",
+        "base_import_module",
+        "resource_mail",
+        "digest",
+        "mail",
+        "base",
+        "barcodes_gs1_nomenclature",
+        "google_gmail",
+        "onboarding",
+        "web_tour",
+        "spreadsheet",
+        "auth_totp",
+        "auth_totp_portal",
+        "iap_mail",
+        "barcodes",
+        "privacy_lookup",
+        "partner_autocomplete",
+        "sale_sms",
+        "phone_validation",
+        "web",
+        "mail_bot",
+        "web_unsplash",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "html_editor",
+        "web_editor",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.location",
+        "stock.picking",
+        "stock.request.order",
+        "stock.request"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "models": [
+            {
+              "model": "stock.location",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.order",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.location",
+              "stock.picking",
+              "stock.request.order",
+              "stock.request"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_request",
+            "-[EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock_account",
+              "stock",
+              "stock_move_location"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 26169,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_request",
+              "stock_move_location"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_move_location",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.location",
+          "stock.picking",
+          "stock.request.order",
+          "stock.request"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q05",
+      "query": "Reopen a cancelled transfer so it can be edited and processed again",
+      "analysis": {
+        "normalized_en": "Allow users to reopen a cancelled inventory transfer back to an editable state so that its details can be updated and it can be processed again.",
+        "low_level_keywords": [
+          "cancelled transfer",
+          "reopen transfer",
+          "draft state",
+          "inventory transfer",
+          "reset to draft"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "transfer management",
+          "workflow control"
+        ],
+        "objects": [
+          {
+            "mention": "cancelled transfer",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.8222
+        },
+        {
+          "key": "stock_account:revalue_product_stock_inventory",
+          "module": "stock_account",
+          "name": "Revalue product stock inventory",
+          "score": 0.6852
+        },
+        {
+          "key": "stock:scrap_damaged_inventory",
+          "module": "stock",
+          "name": "Scrap damaged inventory",
+          "score": 0.6646
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6564
+        },
+        {
+          "key": "stock_account:report_stock_inventory_value_at_given_date",
+          "module": "stock_account",
+          "name": "Report stock inventory value at given date",
+          "score": 0.6541
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "cancelled transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "stock_request",
+        "stock_sms",
+        "sale_stock",
+        "stock",
+        "stock_picking_auto_create_lot",
+        "auth_signup",
+        "sale",
+        "sale_management",
+        "account",
+        "account_payment",
+        "product",
+        "payment",
+        "stock_no_negative",
+        "sale_stock_picking_invoice_link",
+        "sale_async_emails",
+        "sale_edi_ubl",
+        "snailmail_account",
+        "sale_pdf_quote_builder",
+        "utm",
+        "snailmail",
+        "sales_team",
+        "account_add_gln",
+        "base_import",
+        "resource",
+        "base_setup",
+        "portal",
+        "html_editor",
+        "account_edi_ubl_cii",
+        "analytic",
+        "digest",
+        "spreadsheet_account",
+        "bus",
+        "base_import_module",
+        "onboarding",
+        "mail",
+        "privacy_lookup",
+        "auth_totp_mail",
+        "base_install_request",
+        "uom",
+        "phone_validation",
+        "spreadsheet",
+        "base",
+        "partner_autocomplete",
+        "sms",
+        "mail_bot",
+        "sale_sms",
+        "auth_totp",
+        "auth_totp_portal",
+        "resource_mail",
+        "web_tour",
+        "spreadsheet_dashboard_sale",
+        "barcodes",
+        "iap",
+        "web_unsplash",
+        "spreadsheet_dashboard_stock_account",
+        "web_editor",
+        "web",
+        "http_routing",
+        "iap_mail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "google_gmail"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_move_location",
+              "stock_account",
+              "stock_sms"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 12017,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q06",
+      "query": "When invoicing a sales order based on delivered quantities, each invoice must be traceable to the delivery it covers",
+      "analysis": {
+        "normalized_en": "When creating invoices for sales orders using the delivered quantities invoicing policy, each invoice must maintain explicit traceability to the corresponding delivery order it covers.",
+        "low_level_keywords": [
+          "delivered quantities",
+          "invoicing policy",
+          "customer invoice",
+          "delivery order",
+          "traceability",
+          "sales order"
+        ],
+        "high_level_keywords": [
+          "sales invoicing",
+          "delivery tracking",
+          "order to cash"
+        ],
+        "objects": [
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+          "module": "sale",
+          "name": "Control invoicing policy based on ordered or delivered quantities",
+          "score": 0.7598
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7001
+        },
+        {
+          "key": "sale:invoice_advance_down_payments_on_sales_orders",
+          "module": "sale",
+          "name": "Invoice advance down payments on sales orders",
+          "score": 0.6661
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6599
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.6469
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "sale",
+        "stock_picking_invoice_link",
+        "sale_async_emails",
+        "sale_stock",
+        "sale_management",
+        "stock_account",
+        "sale_edi_ubl",
+        "sale_stock_picking_invoice_link",
+        "account_payment",
+        "stock",
+        "account",
+        "stock_sms",
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_request",
+        "account_edi_ubl_cii",
+        "stock_picking_auto_create_lot",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "product",
+        "payment",
+        "account_add_gln",
+        "utm",
+        "sales_team",
+        "analytic",
+        "spreadsheet_account",
+        "iap",
+        "base_import",
+        "mail",
+        "uom",
+        "resource",
+        "phone_validation",
+        "digest",
+        "portal",
+        "barcodes_gs1_nomenclature",
+        "sms",
+        "privacy_lookup",
+        "stock_no_negative",
+        "snailmail",
+        "base_setup",
+        "bus",
+        "spreadsheet",
+        "base_install_request",
+        "barcodes",
+        "google_gmail",
+        "auth_totp_mail",
+        "auth_totp",
+        "base_import_module",
+        "sale_sms",
+        "spreadsheet_dashboard_sale",
+        "partner_autocomplete",
+        "base",
+        "web_tour",
+        "resource_mail",
+        "auth_totp_portal",
+        "auth_signup",
+        "mail_bot",
+        "onboarding",
+        "web",
+        "html_editor",
+        "iap_mail",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "sale"
+      ],
+      "models": [
+        "product.product",
+        "product.template",
+        "sale.order.line",
+        "sale.advance.payment.inv"
+      ],
+      "answer": [
+        {
+          "module": "sale",
+          "models": [
+            {
+              "model": "product.product",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "sale.order.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "sale.advance.payment.inv",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "product.product",
+              "product.template",
+              "sale.order.line",
+              "sale.advance.payment.inv"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "account_payment",
+              "sales_team",
+              "utm"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "sale",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "sale:confirm_sales_orders_via_online_signature",
+            "sale:require_online_payment_and_prepayments_for_order_confirmatio",
+            "sale:manage_quotation_expiration_and_validity_periods",
+            "sale:lock_confirmed_sales_orders",
+            "sale:automatically_generate_invoices_upon_payment_confirmation",
+            "sale:apply_discounts_on_sales_orders",
+            "sale:send_pro_forma_invoices",
+            "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+            "sale:invoice_advance_down_payments_on_sales_orders",
+            "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+            "sale:share_product_documents_on_quotations_and_confirmed_orders",
+            "sale:cross_sell_with_optional_products",
+            "sale:track_sales_team_revenue_targets_and_performance",
+            "sale:trigger_warnings_on_customer_and_product_orders",
+            "sale:generate_consolidated_customer_billing_across_sales_orders"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "sale",
+              "stock_picking_invoice_link",
+              "sale_async_emails",
+              "sale_stock_picking_invoice_link"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 16976,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_picking_invoice_link",
+              "sale_stock_picking_invoice_link"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "sale",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_picking_invoice_link",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "sale_async_emails",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "sale_stock_picking_invoice_link",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 3
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "sale"
+        ],
+        "models": [
+          "product.product",
+          "product.template",
+          "sale.order.line",
+          "sale.advance.payment.inv"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q07",
+      "query": "The main warehouse must never ship more than it has on hand, but one consignment location should still allow outgoing moves even when its quantities are not yet reconciled.",
+      "analysis": {
+        "normalized_en": "The main warehouse must strictly prevent outgoing stock shipments from exceeding available on-hand quantities, whereas a specific consignment location must be allowed to process outgoing stock moves even when its stock quantities are not yet reconciled.",
+        "low_level_keywords": [
+          "main warehouse",
+          "consignment location",
+          "outgoing move",
+          "on-hand quantity",
+          "negative stock",
+          "reconciled quantity"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "warehouse management",
+          "stock movement"
+        ],
+        "objects": [
+          {
+            "mention": "main warehouse",
+            "odoo_model": "stock.warehouse"
+          },
+          {
+            "mention": "consignment location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "outgoing move",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:manage_consignment_stock",
+          "module": "stock",
+          "name": "Manage consignment stock",
+          "score": 0.6438
+        },
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.641
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6272
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6204
+        },
+        {
+          "key": "stock:organize_storage_locations_and_putaway_rules",
+          "module": "stock",
+          "name": "Organize storage locations and putaway rules",
+          "score": 0.6003
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "main warehouse",
+          "model": "stock.warehouse",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "consignment location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "outgoing move",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_request",
+        "stock",
+        "stock_no_negative",
+        "stock_account",
+        "sale_stock",
+        "sale_stock_picking_invoice_link",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "stock_picking_auto_create_lot",
+        "stock_picking_invoice_link",
+        "sale_management",
+        "product",
+        "sale",
+        "account",
+        "payment",
+        "account_add_gln",
+        "sales_team",
+        "resource",
+        "base_import",
+        "account_payment",
+        "sale_async_emails",
+        "stock_sms",
+        "utm",
+        "analytic",
+        "uom",
+        "sale_edi_ubl",
+        "google_gmail",
+        "digest",
+        "barcodes_gs1_nomenclature",
+        "account_edi_ubl_cii",
+        "portal",
+        "base_setup",
+        "auth_signup",
+        "barcodes",
+        "base_import_module",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "onboarding",
+        "mail",
+        "privacy_lookup",
+        "iap_mail",
+        "auth_totp_portal",
+        "auth_totp",
+        "spreadsheet_dashboard_stock_account",
+        "resource_mail",
+        "spreadsheet",
+        "phone_validation",
+        "bus",
+        "sms",
+        "base_install_request",
+        "base",
+        "snailmail",
+        "partner_autocomplete",
+        "iap",
+        "http_routing",
+        "spreadsheet_account",
+        "spreadsheet_dashboard_sale",
+        "web_tour",
+        "mail_bot",
+        "auth_totp_mail",
+        "html_editor",
+        "sale_sms",
+        "web",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "stock.request",
+        "res.company",
+        "stock.request.allocation"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "models": [
+            {
+              "model": "stock.request.order",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "res.company",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.allocation",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.request.order",
+              "stock.request",
+              "res.company",
+              "stock.request.allocation"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_request",
+            "-[EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock",
+              "stock_no_negative",
+              "stock_account"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 26676,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_request",
+              "stock_no_negative"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_no_negative",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.request.order",
+          "stock.request",
+          "res.company",
+          "stock.request.allocation"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q08",
+      "query": "After rushed deliveries, accounting keeps finding items with on-hand quantity below zero; the system should refuse to validate such transfers, except for the spare-parts product category that is only counted at month end.",
+      "analysis": {
+        "normalized_en": "The system must prevent the validation of stock transfers that involve products with a negative on-hand quantity. An exception is made for products belonging to the spare-parts product category, which are counted at month end and can be processed despite negative inventory.",
+        "low_level_keywords": [
+          "on-hand quantity",
+          "validate transfer",
+          "negative inventory",
+          "product category",
+          "spare parts"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "transfer management",
+          "stock validation"
+        ],
+        "objects": [
+          {
+            "mention": "transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "product category",
+            "odoo_model": "product.category"
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+          "module": "stock_no_negative",
+          "name": "Block stock operations resulting in negative stock",
+          "score": 0.7104
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_product_categories",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for product categories",
+          "score": 0.6803
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_specific_products",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for specific products",
+          "score": 0.6629
+        },
+        {
+          "key": "stock_no_negative:allow_negative_stock_for_individual_locations",
+          "module": "stock_no_negative",
+          "name": "Allow negative stock for individual locations",
+          "score": 0.6355
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6162
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "product category",
+          "model": "product.category",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_no_negative",
+        "stock_picking_auto_create_lot",
+        "stock_account",
+        "stock",
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "sale_stock",
+        "product",
+        "stock_request",
+        "stock_sms",
+        "account",
+        "sale",
+        "stock_picking_invoice_link",
+        "portal",
+        "sale_management",
+        "sms",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "sales_team",
+        "account_payment",
+        "analytic",
+        "utm",
+        "uom",
+        "sale_pdf_quote_builder",
+        "base_import",
+        "phone_validation",
+        "account_edi_ubl_cii",
+        "base_setup",
+        "sale_async_emails",
+        "sale_edi_ubl",
+        "base_import_module",
+        "account_add_gln",
+        "resource",
+        "iap",
+        "spreadsheet_account",
+        "barcodes_gs1_nomenclature",
+        "auth_signup",
+        "snailmail_account",
+        "digest",
+        "barcodes",
+        "auth_totp",
+        "base_install_request",
+        "onboarding",
+        "mail",
+        "iap_mail",
+        "privacy_lookup",
+        "partner_autocomplete",
+        "snailmail",
+        "google_gmail",
+        "auth_totp_mail",
+        "spreadsheet",
+        "bus",
+        "auth_totp_portal",
+        "resource_mail",
+        "web_tour",
+        "base",
+        "spreadsheet_dashboard_stock_account",
+        "mail_bot",
+        "sale_sms",
+        "spreadsheet_dashboard_sale",
+        "html_editor",
+        "http_routing",
+        "web",
+        "spreadsheet_dashboard_account",
+        "web_unsplash",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_no_negative"
+      ],
+      "models": [
+        "product.category",
+        "stock.location",
+        "product.template",
+        "stock.quant"
+      ],
+      "answer": [
+        {
+          "module": "stock_no_negative",
+          "models": [
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.location",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.quant",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "product.category",
+              "stock.location",
+              "product.template",
+              "stock.quant"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_no_negative",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "product.category"
+          ],
+          "functions": [
+            "stock_no_negative:block_stock_operations_resulting_in_negative_stock",
+            "stock_no_negative:allow_negative_stock_for_specific_products",
+            "stock_no_negative:allow_negative_stock_for_product_categories",
+            "stock_no_negative:allow_negative_stock_for_individual_locations"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_no_negative",
+              "stock_picking_auto_create_lot",
+              "stock_account",
+              "stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 20101,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_no_negative"
+        ],
+        "models": [
+          "product.category",
+          "stock.location",
+          "product.template",
+          "stock.quant"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q09",
+      "query": "When opening an invoice, accounting needs to see which stock transfers it covers and which stock moves each invoice line corresponds to.",
+      "analysis": {
+        "normalized_en": "When viewing an invoice, accountants need to see the related stock transfers linked to the overall document as well as the specific stock moves corresponding to each individual invoice line.",
+        "low_level_keywords": [
+          "invoice line",
+          "stock transfer",
+          "stock move",
+          "invoice",
+          "picking"
+        ],
+        "high_level_keywords": [
+          "invoicing",
+          "stock management",
+          "inventory traceability"
+        ],
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "invoice line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "stock transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "stock move",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7055
+        },
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7039
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6685
+        },
+        {
+          "key": "account:manage_taxes_and_cash_basis_accounting",
+          "module": "account",
+          "name": "Manage taxes and cash basis accounting",
+          "score": 0.6358
+        },
+        {
+          "key": "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+          "module": "sale",
+          "name": "Re-invoice expenses and purchase costs to customers",
+          "score": 0.6337
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock move",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock_picking_invoice_link",
+        "stock_picking_back2draft",
+        "stock_account",
+        "stock_move_location",
+        "sale_stock",
+        "stock_request",
+        "stock",
+        "sale",
+        "stock_picking_auto_create_lot",
+        "account",
+        "account_payment",
+        "stock_sms",
+        "account_edi_ubl_cii",
+        "analytic",
+        "sale_management",
+        "product",
+        "spreadsheet_account",
+        "snailmail_account",
+        "payment",
+        "utm",
+        "account_add_gln",
+        "stock_no_negative",
+        "sales_team",
+        "sale_pdf_quote_builder",
+        "base_setup",
+        "resource",
+        "sale_edi_ubl",
+        "base_import",
+        "digest",
+        "uom",
+        "sale_async_emails",
+        "iap_mail",
+        "mail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet",
+        "privacy_lookup",
+        "iap",
+        "portal",
+        "google_gmail",
+        "partner_autocomplete",
+        "phone_validation",
+        "base_import_module",
+        "snailmail",
+        "auth_totp_mail",
+        "barcodes",
+        "onboarding",
+        "auth_signup",
+        "auth_totp",
+        "bus",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "sms",
+        "base",
+        "web_tour",
+        "base_install_request",
+        "resource_mail",
+        "mail_bot",
+        "html_editor",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_sale",
+        "sale_sms",
+        "spreadsheet_dashboard",
+        "web",
+        "web_unsplash",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.move",
+        "stock.picking",
+        "account.move.line",
+        "account.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.move",
+              "stock.picking",
+              "account.move.line",
+              "account.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock_picking_invoice_link",
+              "stock_account",
+              "sale_stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 14179,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "stock.picking",
+          "account.move.line",
+          "account.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q10",
+      "query": "When emptying a shelf for maintenance, the storekeeper wants to create an internal transfer without typing each product: pick the source shelf and the system fills the transfer with everything currently stored there.",
+      "analysis": {
+        "normalized_en": "When creating an internal transfer to empty a shelf for maintenance, selecting the source location should automatically populate the transfer with all products and quantities currently stored at that location.",
+        "low_level_keywords": [
+          "internal transfer",
+          "source location",
+          "shelf location",
+          "stock on hand",
+          "auto populate transfer lines"
+        ],
+        "high_level_keywords": [
+          "warehouse management",
+          "transfer management",
+          "inventory control"
+        ],
+        "objects": [
+          {
+            "mention": "internal transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "source shelf",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "transfer line",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6811
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.6748
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6606
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6541
+        },
+        {
+          "key": "sale_stock:compute_delivered_quantity_from_stock_moves",
+          "module": "sale_stock",
+          "name": "Compute delivered quantity from stock moves",
+          "score": 0.6328
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "internal transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "source shelf",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "transfer line",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_request",
+        "stock_picking_auto_create_lot",
+        "stock",
+        "sale_stock_picking_invoice_link",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "stock_sms",
+        "stock_no_negative",
+        "sale_management",
+        "account",
+        "product",
+        "payment",
+        "sale",
+        "account_payment",
+        "resource",
+        "account_add_gln",
+        "base_import",
+        "analytic",
+        "sale_pdf_quote_builder",
+        "sales_team",
+        "sale_async_emails",
+        "base_setup",
+        "utm",
+        "digest",
+        "base_install_request",
+        "snailmail_account",
+        "portal",
+        "auth_signup",
+        "account_edi_ubl_cii",
+        "sms",
+        "base_import_module",
+        "sale_edi_ubl",
+        "resource_mail",
+        "iap",
+        "mail",
+        "bus",
+        "snailmail",
+        "uom",
+        "auth_totp",
+        "spreadsheet_account",
+        "auth_totp_mail",
+        "partner_autocomplete",
+        "google_gmail",
+        "base",
+        "onboarding",
+        "phone_validation",
+        "iap_mail",
+        "barcodes_gs1_nomenclature",
+        "web_unsplash",
+        "spreadsheet",
+        "web_tour",
+        "barcodes",
+        "privacy_lookup",
+        "auth_totp_portal",
+        "html_editor",
+        "sale_sms",
+        "web",
+        "mail_bot",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "web_editor",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.move"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_move_location",
+              "stock",
+              "stock_account"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 18615,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q11",
+      "query": "All products in the fresh-food category must get lot numbers generated automatically at receipt, without enabling it product by product, and only for the vendor receipt operation type.",
+      "analysis": {
+        "normalized_en": "Products belonging to the fresh-food product category must automatically generate lot numbers upon receiving goods, specifically restricted to the vendor receipt operation type, without requiring lot tracking to be enabled individually on each product.",
+        "low_level_keywords": [
+          "vendor receipt",
+          "lot number",
+          "product category",
+          "automatic lot generation",
+          "operation type"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "traceability",
+          "reception process"
+        ],
+        "objects": [
+          {
+            "mention": "product category",
+            "odoo_model": "product.category"
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "lot number",
+            "odoo_model": "stock.lot"
+          },
+          {
+            "mention": "vendor receipt",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "operation type",
+            "odoo_model": "stock.picking.type"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.7007
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.6467
+        },
+        {
+          "key": "sale_stock:compute_delivered_quantity_from_stock_moves",
+          "module": "sale_stock",
+          "name": "Compute delivered quantity from stock moves",
+          "score": 0.6191
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6134
+        },
+        {
+          "key": "stock_account:value_inventory_by_lot_or_serial_number",
+          "module": "stock_account",
+          "name": "Value inventory by lot or serial number",
+          "score": 0.5995
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "product category",
+          "model": "product.category",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "lot number",
+          "model": "stock.lot",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "vendor receipt",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "operation type",
+          "model": "stock.picking.type",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_auto_create_lot",
+        "stock_account",
+        "stock",
+        "stock_no_negative",
+        "stock_move_location",
+        "sale_stock",
+        "stock_sms",
+        "sale",
+        "account",
+        "product",
+        "stock_picking_back2draft",
+        "stock_request",
+        "stock_picking_invoice_link",
+        "sale_management",
+        "payment",
+        "portal",
+        "analytic",
+        "sale_stock_picking_invoice_link",
+        "utm",
+        "sale_async_emails",
+        "sms",
+        "account_add_gln",
+        "sale_pdf_quote_builder",
+        "sales_team",
+        "account_payment",
+        "account_edi_ubl_cii",
+        "sale_edi_ubl",
+        "base_import",
+        "resource",
+        "snailmail_account",
+        "privacy_lookup",
+        "phone_validation",
+        "uom",
+        "base_setup",
+        "digest",
+        "barcodes_gs1_nomenclature",
+        "base_import_module",
+        "mail",
+        "onboarding",
+        "auth_totp",
+        "auth_signup",
+        "partner_autocomplete",
+        "spreadsheet_account",
+        "base_install_request",
+        "auth_totp_portal",
+        "spreadsheet",
+        "bus",
+        "iap",
+        "resource_mail",
+        "snailmail",
+        "base",
+        "barcodes",
+        "google_gmail",
+        "iap_mail",
+        "auth_totp_mail",
+        "web_tour",
+        "html_editor",
+        "spreadsheet_dashboard_sale",
+        "sale_sms",
+        "web",
+        "spreadsheet_dashboard_stock_account",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "mail_bot",
+        "spreadsheet_dashboard",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "models": [
+        "product.category",
+        "product.template",
+        "stock.picking.type",
+        "stock.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_auto_create_lot",
+          "models": [
+            {
+              "model": "product.category",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "product.template",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move.line",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "product.category",
+              "product.template",
+              "stock.picking.type",
+              "stock.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_auto_create_lot",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "product.category"
+          ],
+          "functions": [
+            "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_auto_create_lot",
+              "stock_account",
+              "stock",
+              "stock_no_negative"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 20180,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_auto_create_lot"
+        ],
+        "models": [
+          "product.category",
+          "product.template",
+          "stock.picking.type",
+          "stock.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q12",
+      "query": "From the on-hand stock list, the storekeeper wants to select a few stock lines and move only those quantities to another location right away.",
+      "analysis": {
+        "normalized_en": "The storekeeper needs to select specific stock quants directly from the on-hand stock list view and immediately move those selected quantities to another target location.",
+        "low_level_keywords": [
+          "on-hand stock list",
+          "stock line",
+          "stock quant",
+          "target location",
+          "relocate stock",
+          "immediate transfer"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "internal transfer",
+          "stock location management"
+        ],
+        "objects": [
+          {
+            "mention": "on-hand stock line",
+            "odoo_model": "stock.quant"
+          },
+          {
+            "mention": "location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "stock transfer",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.7645
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6636
+        },
+        {
+          "key": "stock_move_location:move_stock_between_locations_via_wizard",
+          "module": "stock_move_location",
+          "name": "Move stock between locations via wizard",
+          "score": 0.6566
+        },
+        {
+          "key": "sale_stock:assign_specific_inventory_routes_on_order_lines",
+          "module": "sale_stock",
+          "name": "Assign specific inventory routes on order lines",
+          "score": 0.6384
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6324
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "on-hand stock line",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "stock transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_move_location",
+        "stock_no_negative",
+        "stock_request",
+        "stock_account",
+        "stock",
+        "stock_picking_back2draft",
+        "stock_sms",
+        "sale_stock",
+        "stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "sale_management",
+        "product",
+        "sale_stock_picking_invoice_link",
+        "sale",
+        "sales_team",
+        "account",
+        "payment",
+        "account_add_gln",
+        "sale_pdf_quote_builder",
+        "analytic",
+        "utm",
+        "resource",
+        "account_payment",
+        "sale_edi_ubl",
+        "base_setup",
+        "sale_async_emails",
+        "snailmail_account",
+        "base_install_request",
+        "base_import",
+        "bus",
+        "digest",
+        "auth_signup",
+        "portal",
+        "mail",
+        "spreadsheet_account",
+        "account_edi_ubl_cii",
+        "uom",
+        "base_import_module",
+        "iap",
+        "sms",
+        "resource_mail",
+        "auth_totp",
+        "onboarding",
+        "privacy_lookup",
+        "barcodes",
+        "auth_totp_mail",
+        "google_gmail",
+        "snailmail",
+        "phone_validation",
+        "barcodes_gs1_nomenclature",
+        "iap_mail",
+        "partner_autocomplete",
+        "auth_totp_portal",
+        "spreadsheet",
+        "base",
+        "sale_sms",
+        "mail_bot",
+        "spreadsheet_dashboard_stock_account",
+        "web_tour",
+        "spreadsheet_dashboard_sale",
+        "web_unsplash",
+        "html_editor",
+        "web_editor",
+        "web",
+        "spreadsheet_dashboard_account",
+        "http_routing",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_move_location"
+      ],
+      "models": [
+        "stock.picking.type",
+        "wiz.stock.move.location.line",
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_move_location",
+          "models": [
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "wiz.stock.move.location.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking.type",
+              "wiz.stock.move.location.line",
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_move_location",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_move_location:move_stock_between_locations_via_wizard",
+            "stock_move_location:move_specific_stock_quants",
+            "stock_move_location:fill_draft_picking_with_products_from_source_location"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_move_location",
+              "stock_no_negative",
+              "stock_account",
+              "stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 20395,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_move_location"
+        ],
+        "models": [
+          "stock.picking.type",
+          "wiz.stock.move.location.line",
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q13",
+      "query": "On the inventory overview, each internal transfer type should have a button to move on-hand stock from one location to another, and the warehouse manager decides per operation type whether the button is shown.",
+      "analysis": {
+        "normalized_en": "The inventory overview should display a button on internal transfer operation types to quickly move on-hand stock between locations, with its visibility configurable per operation type by the warehouse manager.",
+        "low_level_keywords": [
+          "inventory overview",
+          "operation type",
+          "internal transfer",
+          "on-hand stock",
+          "location",
+          "button visibility"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "stock transfers",
+          "warehouse configuration"
+        ],
+        "objects": [
+          {
+            "mention": "operation type",
+            "odoo_model": "stock.picking.type"
+          },
+          {
+            "mention": "internal transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "on-hand stock",
+            "odoo_model": "stock.quant"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6894
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.6783
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6749
+        },
+        {
+          "key": "stock_account:report_stock_inventory_value_at_given_date",
+          "module": "stock_account",
+          "name": "Report stock inventory value at given date",
+          "score": 0.6614
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.646
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "operation type",
+          "model": "stock.picking.type",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "internal transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "on-hand stock",
+          "model": "stock.quant",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_move_location",
+        "stock_account",
+        "stock",
+        "stock_request",
+        "stock_picking_back2draft",
+        "stock_no_negative",
+        "stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "sale_stock",
+        "stock_sms",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "product",
+        "payment",
+        "sales_team",
+        "account",
+        "sale",
+        "account_payment",
+        "account_add_gln",
+        "sale_async_emails",
+        "snailmail_account",
+        "analytic",
+        "base_setup",
+        "resource",
+        "utm",
+        "base_import",
+        "onboarding",
+        "sale_edi_ubl",
+        "account_edi_ubl_cii",
+        "sale_pdf_quote_builder",
+        "iap",
+        "digest",
+        "spreadsheet_account",
+        "portal",
+        "mail",
+        "uom",
+        "sms",
+        "barcodes_gs1_nomenclature",
+        "auth_totp_mail",
+        "iap_mail",
+        "base_install_request",
+        "bus",
+        "auth_signup",
+        "snailmail",
+        "base",
+        "base_import_module",
+        "resource_mail",
+        "auth_totp",
+        "spreadsheet_dashboard_stock_account",
+        "web_tour",
+        "spreadsheet_dashboard_sale",
+        "spreadsheet",
+        "mail_bot",
+        "privacy_lookup",
+        "barcodes",
+        "google_gmail",
+        "phone_validation",
+        "web_editor",
+        "auth_totp_portal",
+        "partner_autocomplete",
+        "web_unsplash",
+        "html_editor",
+        "sale_sms",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_move_location"
+      ],
+      "models": [
+        "stock.picking.type",
+        "stock.picking",
+        "wiz.stock.move.location.line",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_move_location",
+          "models": [
+            {
+              "model": "stock.picking.type",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "wiz.stock.move.location.line",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking.type",
+              "stock.picking",
+              "wiz.stock.move.location.line",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_move_location",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_move_location:move_stock_between_locations_via_wizard",
+            "stock_move_location:move_specific_stock_quants",
+            "stock_move_location:fill_draft_picking_with_products_from_source_location"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_move_location",
+              "stock_account",
+              "stock",
+              "stock_request"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 21352,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_move_location"
+        ],
+        "models": [
+          "stock.picking.type",
+          "stock.picking",
+          "wiz.stock.move.location.line",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q14",
+      "query": "A user cancelled a customer delivery by mistake; we need to bring that same delivery back and process it instead of creating a new one with a different reference.",
+      "analysis": {
+        "normalized_en": "The system must allow a user to restore an accidentally cancelled customer delivery order back to an operational state so it can be processed directly under its original document reference without creating a new transfer.",
+        "low_level_keywords": [
+          "cancelled delivery",
+          "delivery order",
+          "document reference",
+          "reopen picking",
+          "reset to draft"
+        ],
+        "high_level_keywords": [
+          "delivery management",
+          "inventory control",
+          "warehouse operations"
+        ],
+        "objects": [
+          {
+            "mention": "customer delivery order",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_picking_back2draft:reopen_canceled_transfers",
+          "module": "stock_picking_back2draft",
+          "name": "Reopen canceled transfers",
+          "score": 0.7177
+        },
+        {
+          "key": "sale_stock:display_delivery_alerts_upon_sales_order_cancellation",
+          "module": "sale_stock",
+          "name": "Display delivery alerts upon sales order cancellation",
+          "score": 0.6616
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6556
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.638
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6337
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "customer delivery order",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_sms",
+        "stock_move_location",
+        "sale_stock",
+        "stock_request",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "stock_picking_auto_create_lot",
+        "stock",
+        "account_payment",
+        "sale_management",
+        "sale",
+        "payment",
+        "account",
+        "sale_stock_picking_invoice_link",
+        "sale_async_emails",
+        "auth_signup",
+        "base_import",
+        "snailmail_account",
+        "stock_no_negative",
+        "product",
+        "portal",
+        "sale_edi_ubl",
+        "snailmail",
+        "sales_team",
+        "sale_pdf_quote_builder",
+        "analytic",
+        "account_add_gln",
+        "base_setup",
+        "bus",
+        "resource",
+        "base",
+        "mail",
+        "web",
+        "auth_totp_mail",
+        "utm",
+        "sms",
+        "digest",
+        "account_edi_ubl_cii",
+        "partner_autocomplete",
+        "html_editor",
+        "auth_totp",
+        "uom",
+        "phone_validation",
+        "resource_mail",
+        "http_routing",
+        "base_import_module",
+        "onboarding",
+        "privacy_lookup",
+        "base_install_request",
+        "web_tour",
+        "spreadsheet_account",
+        "google_gmail",
+        "iap",
+        "sale_sms",
+        "spreadsheet",
+        "iap_mail",
+        "barcodes",
+        "spreadsheet_dashboard_sale",
+        "barcodes_gs1_nomenclature",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_stock_account",
+        "mail_bot",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_sms",
+              "stock_move_location",
+              "sale_stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 10958,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q15",
+      "query": "When an invoice is created from a partially delivered sales order, each invoice line should automatically record the deliveries it bills, without accounting picking them by hand.",
+      "analysis": {
+        "normalized_en": "When generating an invoice from a sales order that has been partially delivered, each invoice line must automatically link to the specific delivery records it is billing, removing the need for manual selection by accounting staff.",
+        "low_level_keywords": [
+          "partially delivered sales order",
+          "invoice line",
+          "delivery order",
+          "invoice creation",
+          "billed quantity"
+        ],
+        "high_level_keywords": [
+          "sales invoicing",
+          "delivery traceability",
+          "order to cash"
+        ],
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "invoice line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7155
+        },
+        {
+          "key": "sale:control_invoicing_policy_based_on_ordered_or_delivered_quant",
+          "module": "sale",
+          "name": "Control invoicing policy based on ordered or delivered quantities",
+          "score": 0.6726
+        },
+        {
+          "key": "sale:invoice_advance_down_payments_on_sales_orders",
+          "module": "sale",
+          "name": "Invoice advance down payments on sales orders",
+          "score": 0.6679
+        },
+        {
+          "key": "sale:automatically_generate_invoices_upon_payment_confirmation",
+          "module": "sale",
+          "name": "Automatically generate invoices upon payment confirmation",
+          "score": 0.6652
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6612
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "sale",
+        "sale_async_emails",
+        "sale_stock_picking_invoice_link",
+        "stock_account",
+        "sale_management",
+        "stock_picking_auto_create_lot",
+        "account",
+        "sale_edi_ubl",
+        "stock",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "account_payment",
+        "stock_sms",
+        "sale_pdf_quote_builder",
+        "stock_request",
+        "payment",
+        "account_edi_ubl_cii",
+        "analytic",
+        "snailmail_account",
+        "sales_team",
+        "product",
+        "account_add_gln",
+        "utm",
+        "base_import",
+        "uom",
+        "digest",
+        "partner_autocomplete",
+        "portal",
+        "spreadsheet_account",
+        "base_setup",
+        "resource",
+        "stock_no_negative",
+        "iap",
+        "mail",
+        "phone_validation",
+        "snailmail",
+        "base_import_module",
+        "privacy_lookup",
+        "sms",
+        "google_gmail",
+        "bus",
+        "iap_mail",
+        "base_install_request",
+        "resource_mail",
+        "base",
+        "barcodes_gs1_nomenclature",
+        "auth_totp_mail",
+        "html_editor",
+        "spreadsheet",
+        "auth_totp",
+        "sale_sms",
+        "barcodes",
+        "auth_totp_portal",
+        "web",
+        "auth_signup",
+        "spreadsheet_dashboard_sale",
+        "web_tour",
+        "onboarding",
+        "mail_bot",
+        "http_routing",
+        "web_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.move",
+        "stock.picking",
+        "account.move",
+        "account.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.move",
+              "stock.picking",
+              "account.move",
+              "account.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock",
+              "sale",
+              "sale_stock_picking_invoice_link"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 15765,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "stock.picking",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q16",
+      "query": "When a customer returns goods and accounting creates a credit note from the original invoice, the credit note lines must be linked to the corresponding return stock moves.",
+      "analysis": {
+        "normalized_en": "When a customer returns goods and accounting creates a credit note from the original invoice, each credit note line must be linked to its corresponding return stock move.",
+        "low_level_keywords": [
+          "customer return",
+          "credit note",
+          "credit note line",
+          "original invoice",
+          "return stock move"
+        ],
+        "high_level_keywords": [
+          "sales returns",
+          "customer invoicing",
+          "inventory accounting"
+        ],
+        "objects": [
+          {
+            "mention": "credit note",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "credit note line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "original invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "return stock move",
+            "odoo_model": "stock.move"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6897
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6272
+        },
+        {
+          "key": "sale:re_invoice_expenses_and_purchase_costs_to_customers",
+          "module": "sale",
+          "name": "Re-invoice expenses and purchase costs to customers",
+          "score": 0.6218
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6017
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6005
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "credit note",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "credit note line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "original invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "return stock move",
+          "model": "stock.move",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock_picking_invoice_link",
+        "sale_stock",
+        "stock_account",
+        "stock_picking_back2draft",
+        "sale",
+        "stock_move_location",
+        "stock_request",
+        "account",
+        "stock_picking_auto_create_lot",
+        "account_payment",
+        "stock",
+        "account_edi_ubl_cii",
+        "sale_management",
+        "payment",
+        "analytic",
+        "account_add_gln",
+        "snailmail_account",
+        "product",
+        "stock_sms",
+        "sale_edi_ubl",
+        "stock_no_negative",
+        "spreadsheet_account",
+        "sale_pdf_quote_builder",
+        "base_setup",
+        "resource",
+        "sales_team",
+        "base_import",
+        "sale_async_emails",
+        "auth_signup",
+        "portal",
+        "uom",
+        "utm",
+        "digest",
+        "base_import_module",
+        "iap",
+        "mail",
+        "partner_autocomplete",
+        "auth_totp_mail",
+        "phone_validation",
+        "snailmail",
+        "spreadsheet",
+        "iap_mail",
+        "auth_totp",
+        "privacy_lookup",
+        "barcodes",
+        "base_install_request",
+        "spreadsheet_dashboard_sale",
+        "resource_mail",
+        "google_gmail",
+        "barcodes_gs1_nomenclature",
+        "spreadsheet_dashboard_account",
+        "sale_sms",
+        "web_tour",
+        "onboarding",
+        "base",
+        "sms",
+        "web",
+        "html_editor",
+        "mail_bot",
+        "bus",
+        "auth_totp_portal",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "http_routing",
+        "web_editor",
+        "web_unsplash"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.move",
+        "account.move.line",
+        "stock.picking",
+        "account.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.move",
+              "account.move.line",
+              "stock.picking",
+              "account.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock_picking_invoice_link",
+              "sale_stock",
+              "stock_account"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 14194,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "account.move.line",
+          "stock.picking",
+          "account.move"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q17",
+      "query": "The production department needs to send the warehouse a request for materials stating product, quantity and delivery location, and then follow the transfers created for that request.",
+      "analysis": {
+        "normalized_en": "The production department requires the ability to submit material requests to the warehouse specifying products, quantities, and delivery locations, and subsequently track the inventory transfers generated for those requests.",
+        "low_level_keywords": [
+          "material request",
+          "delivery location",
+          "inventory transfer",
+          "product quantity",
+          "transfer tracking"
+        ],
+        "high_level_keywords": [
+          "material management",
+          "inventory transfer",
+          "production supply"
+        ],
+        "objects": [
+          {
+            "mention": "material request",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "delivery location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "transfer",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.7188
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.7027
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6875
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.6784
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6749
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "material request",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_request",
+        "stock_account",
+        "stock",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "sale_stock",
+        "stock_sms",
+        "sale",
+        "product",
+        "stock_picking_invoice_link",
+        "account",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "payment",
+        "portal",
+        "account_payment",
+        "sms",
+        "account_add_gln",
+        "snailmail_account",
+        "sale_async_emails",
+        "resource",
+        "sales_team",
+        "snailmail",
+        "analytic",
+        "account_edi_ubl_cii",
+        "base_setup",
+        "base_import",
+        "sale_edi_ubl",
+        "digest",
+        "sale_pdf_quote_builder",
+        "base_install_request",
+        "mail",
+        "auth_totp_mail",
+        "uom",
+        "utm",
+        "iap_mail",
+        "spreadsheet_account",
+        "base",
+        "phone_validation",
+        "onboarding",
+        "base_import_module",
+        "resource_mail",
+        "iap",
+        "auth_signup",
+        "barcodes_gs1_nomenclature",
+        "bus",
+        "web",
+        "auth_totp",
+        "google_gmail",
+        "spreadsheet",
+        "html_editor",
+        "web_tour",
+        "barcodes",
+        "auth_totp_portal",
+        "partner_autocomplete",
+        "privacy_lookup",
+        "sale_sms",
+        "mail_bot",
+        "web_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_sale",
+        "http_routing",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "stock.request",
+        "stock.request.abstract",
+        "stock.picking"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "models": [
+            {
+              "model": "stock.request.order",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.abstract",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.request.order",
+              "stock.request",
+              "stock.request.abstract",
+              "stock.picking"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_request",
+            "-[EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock_account",
+              "stock",
+              "stock_picking_auto_create_lot"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 26172,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_request",
+              "stock_picking_auto_create_lot"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_picking_auto_create_lot",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.request.order",
+          "stock.request",
+          "stock.request.abstract",
+          "stock.picking"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q18",
+      "query": "A shift leader wants to submit one request covering several products at once, sharing the same warehouse, destination location and needed date, and follow the overall status of the whole request.",
+      "analysis": {
+        "normalized_en": "A user can submit a single request for multiple products sharing the same warehouse, destination location, and required date, and track the overall status of the entire request.",
+        "low_level_keywords": [
+          "stock request",
+          "destination location",
+          "needed date",
+          "multi-product request",
+          "request status",
+          "warehouse"
+        ],
+        "high_level_keywords": [
+          "inventory control",
+          "stock transfers",
+          "material request management"
+        ],
+        "objects": [
+          {
+            "mention": "stock request",
+            "odoo_model": null
+          },
+          {
+            "mention": "product",
+            "odoo_model": "product.product"
+          },
+          {
+            "mention": "warehouse",
+            "odoo_model": "stock.warehouse"
+          },
+          {
+            "mention": "destination location",
+            "odoo_model": "stock.location"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.7215
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.6962
+        },
+        {
+          "key": "stock:track_products_by_lots_and_serial_numbers",
+          "module": "stock",
+          "name": "Track products by lots and serial numbers",
+          "score": 0.687
+        },
+        {
+          "key": "sale:share_product_documents_on_quotations_and_confirmed_orders",
+          "module": "sale",
+          "name": "Share product documents on quotations and confirmed orders",
+          "score": 0.6768
+        },
+        {
+          "key": "sale_stock:control_shipping_policy_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Control shipping policy on sales orders",
+          "score": 0.6642
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "stock request",
+          "model": "stock.request",
+          "method": "exact_label",
+          "score": 1.0
+        },
+        {
+          "mention": "product",
+          "model": "product.product",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "warehouse",
+          "model": "stock.warehouse",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "destination location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_request",
+        "stock",
+        "sale_stock",
+        "stock_account",
+        "stock_no_negative",
+        "sale",
+        "stock_picking_auto_create_lot",
+        "account",
+        "product",
+        "sale_async_emails",
+        "payment",
+        "sale_stock_picking_invoice_link",
+        "sale_management",
+        "stock_move_location",
+        "portal",
+        "sms",
+        "account_payment",
+        "stock_sms",
+        "account_add_gln",
+        "snailmail_account",
+        "base_install_request",
+        "sales_team",
+        "snailmail",
+        "resource",
+        "stock_picking_invoice_link",
+        "analytic",
+        "stock_picking_back2draft",
+        "sale_edi_ubl",
+        "base_import",
+        "utm",
+        "base_setup",
+        "sale_pdf_quote_builder",
+        "partner_autocomplete",
+        "auth_signup",
+        "digest",
+        "auth_totp_mail",
+        "mail",
+        "iap",
+        "base_import_module",
+        "bus",
+        "auth_totp",
+        "resource_mail",
+        "uom",
+        "spreadsheet_account",
+        "account_edi_ubl_cii",
+        "onboarding",
+        "google_gmail",
+        "web_tour",
+        "spreadsheet",
+        "base",
+        "phone_validation",
+        "barcodes",
+        "web",
+        "barcodes_gs1_nomenclature",
+        "html_editor",
+        "iap_mail",
+        "privacy_lookup",
+        "sale_sms",
+        "http_routing",
+        "spreadsheet_dashboard_sale",
+        "web_unsplash",
+        "mail_bot",
+        "web_editor",
+        "auth_totp_portal",
+        "spreadsheet_dashboard",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "stock.request",
+        "stock.request.abstract",
+        "stock.request.allocation"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "models": [
+            {
+              "model": "stock.request.order",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.abstract",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.allocation",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.request.order",
+              "stock.request",
+              "stock.request.abstract",
+              "stock.request.allocation"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_request",
+            "-[EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock",
+              "sale_stock",
+              "stock_no_negative"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 20024,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.request.order",
+          "stock.request",
+          "stock.request.abstract",
+          "stock.request.allocation"
+        ],
+        "low_confidence": false
+      }
+    },
+    {
+      "id": "Q19",
+      "query": "When a department requests goods and enough unreserved quantity is already available at the destination location, that stock should be used directly without triggering replenishment from the central warehouse; this rule applies company-wide.",
+      "analysis": {
+        "normalized_en": "When goods are requested by a department, available unreserved stock at the destination location must be used directly instead of creating a replenishment request from the central warehouse across the entire company.",
+        "low_level_keywords": [
+          "unreserved quantity",
+          "destination location",
+          "central warehouse",
+          "replenishment rule",
+          "goods request",
+          "internal transfer"
+        ],
+        "high_level_keywords": [
+          "inventory management",
+          "stock replenishment",
+          "warehouse routing"
+        ],
+        "objects": [
+          {
+            "mention": "destination location",
+            "odoo_model": "stock.location"
+          },
+          {
+            "mention": "goods request",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "central warehouse",
+            "odoo_model": "stock.warehouse"
+          },
+          {
+            "mention": "replenishment rule",
+            "odoo_model": "stock.warehouse.orderpoint"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.6669
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.6401
+        },
+        {
+          "key": "stock:scrap_damaged_inventory",
+          "module": "stock",
+          "name": "Scrap damaged inventory",
+          "score": 0.6354
+        },
+        {
+          "key": "stock:manage_consignment_stock",
+          "module": "stock",
+          "name": "Manage consignment stock",
+          "score": 0.6269
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6224
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "destination location",
+          "model": "stock.location",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "goods request",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "central warehouse",
+          "model": "stock.warehouse",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "replenishment rule",
+          "model": "stock.warehouse.orderpoint",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_request",
+        "stock",
+        "stock_account",
+        "sale_stock",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "stock_picking_auto_create_lot",
+        "stock_no_negative",
+        "stock_sms",
+        "stock_picking_invoice_link",
+        "sale",
+        "sale_management",
+        "product",
+        "sale_stock_picking_invoice_link",
+        "payment",
+        "resource",
+        "base_import",
+        "account",
+        "account_add_gln",
+        "resource_mail",
+        "sales_team",
+        "account_payment",
+        "snailmail_account",
+        "account_edi_ubl_cii",
+        "base_install_request",
+        "uom",
+        "sale_async_emails",
+        "sale_edi_ubl",
+        "analytic",
+        "portal",
+        "auth_signup",
+        "sale_pdf_quote_builder",
+        "utm",
+        "base_setup",
+        "digest",
+        "snailmail",
+        "barcodes_gs1_nomenclature",
+        "bus",
+        "mail",
+        "spreadsheet_account",
+        "base_import_module",
+        "auth_totp_mail",
+        "http_routing",
+        "partner_autocomplete",
+        "iap",
+        "barcodes",
+        "auth_totp",
+        "phone_validation",
+        "base",
+        "iap_mail",
+        "spreadsheet",
+        "auth_totp_portal",
+        "sms",
+        "google_gmail",
+        "web_unsplash",
+        "spreadsheet_dashboard_stock_account",
+        "privacy_lookup",
+        "spreadsheet_dashboard_sale",
+        "html_editor",
+        "web",
+        "onboarding",
+        "web_tour",
+        "mail_bot",
+        "sale_sms",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_request"
+      ],
+      "models": [
+        "stock.request.order",
+        "res.company",
+        "stock.request",
+        "stock.request.allocation"
+      ],
+      "answer": [
+        {
+          "module": "stock_request",
+          "models": [
+            {
+              "model": "stock.request.order",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "res.company",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.request.allocation",
+              "relations": [
+                "ADDS_FIELD",
+                "DEFINES"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.request.order",
+              "res.company",
+              "stock.request",
+              "stock.request.allocation"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_request",
+            "-[EXTENDS]-",
+            "stock.location"
+          ],
+          "functions": [
+            "stock_request:request_internal_product_transfers",
+            "stock_request:cancel_stock_requests_and_related_moves",
+            "stock_request:control_stock_request_access_permissions"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_request",
+              "stock",
+              "stock_account",
+              "stock_move_location"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 26294,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_request",
+              "stock_move_location"
+            ],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_request",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_account",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "stock_move_location",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_request"
+        ],
+        "models": [
+          "stock.request.order",
+          "res.company",
+          "stock.request",
+          "stock.request.allocation"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q20",
+      "query": "One transfer may carry goods for several material requests; the manager needs to know, for each request, how much has been delivered, how much is still in progress and how much was cancelled.",
+      "analysis": {
+        "normalized_en": "A single transfer can carry goods for multiple material requests, requiring managers to view the breakdown of delivered, in-progress, and cancelled quantities for each material request.",
+        "low_level_keywords": [
+          "material request",
+          "stock transfer",
+          "delivered quantity",
+          "in progress quantity",
+          "cancelled quantity",
+          "fulfillment tracking"
+        ],
+        "high_level_keywords": [
+          "material request management",
+          "transfer tracking",
+          "inventory fulfillment"
+        ],
+        "objects": [
+          {
+            "mention": "transfer",
+            "odoo_model": "stock.picking"
+          },
+          {
+            "mention": "material request",
+            "odoo_model": null
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.7091
+        },
+        {
+          "key": "sale_stock:track_delivery_status_and_schedules_on_sales_orders",
+          "module": "sale_stock",
+          "name": "Track delivery status and schedules on sales orders",
+          "score": 0.7006
+        },
+        {
+          "key": "stock_account:update_order_quantities_on_stock_returns",
+          "module": "stock_account",
+          "name": "Update order quantities on stock returns",
+          "score": 0.6986
+        },
+        {
+          "key": "stock:allocate_received_stock_via_reception_reports",
+          "module": "stock",
+          "name": "Allocate received stock via reception reports",
+          "score": 0.679
+        },
+        {
+          "key": "stock:execute_stock_transfers_and_picking_operations",
+          "module": "stock",
+          "name": "Execute stock transfers and picking operations",
+          "score": 0.6737
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "transfer",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "material request",
+          "model": null,
+          "method": "unlinked",
+          "score": 0.6172,
+          "nearest": "stock.request"
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_back2draft",
+        "stock_sms",
+        "stock_move_location",
+        "stock_request",
+        "sale_stock",
+        "stock_account",
+        "stock_picking_invoice_link",
+        "stock",
+        "stock_picking_auto_create_lot",
+        "sale",
+        "product",
+        "account",
+        "payment",
+        "sale_management",
+        "account_payment",
+        "sale_stock_picking_invoice_link",
+        "sale_async_emails",
+        "resource",
+        "sales_team",
+        "snailmail_account",
+        "base_import",
+        "utm",
+        "account_add_gln",
+        "stock_no_negative",
+        "snailmail",
+        "sale_edi_ubl",
+        "analytic",
+        "onboarding",
+        "sale_pdf_quote_builder",
+        "account_edi_ubl_cii",
+        "digest",
+        "sms",
+        "uom",
+        "mail",
+        "bus",
+        "portal",
+        "base_setup",
+        "phone_validation",
+        "spreadsheet",
+        "spreadsheet_account",
+        "auth_signup",
+        "partner_autocomplete",
+        "base",
+        "auth_totp_mail",
+        "base_install_request",
+        "iap_mail",
+        "web_tour",
+        "base_import_module",
+        "web",
+        "html_editor",
+        "barcodes",
+        "privacy_lookup",
+        "auth_totp",
+        "iap",
+        "resource_mail",
+        "google_gmail",
+        "barcodes_gs1_nomenclature",
+        "sale_sms",
+        "spreadsheet_dashboard_sale",
+        "auth_totp_portal",
+        "http_routing",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "mail_bot",
+        "web_editor"
+      ],
+      "modules": [
+        "stock_picking_back2draft"
+      ],
+      "models": [
+        "stock.picking",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_back2draft",
+          "models": [
+            {
+              "model": "stock.picking",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.picking",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock"
+            ],
+            "transitive_depends": 18
+          },
+          "path": [
+            "stock_picking_back2draft",
+            "-[EXTENDS]-",
+            "stock.picking"
+          ],
+          "functions": [
+            "stock_picking_back2draft:reopen_canceled_transfers"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_back2draft",
+              "stock_sms",
+              "stock_move_location",
+              "sale_stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 10951,
+            "prompt_version": "ver-v0.2",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_back2draft"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move"
+        ],
+        "low_confidence": false
+      }
+    }
+  ]
+}

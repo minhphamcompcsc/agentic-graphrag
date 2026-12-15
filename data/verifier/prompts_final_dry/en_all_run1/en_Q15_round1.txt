@@ -1,0 +1,207 @@
+You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+When an invoice is created from a partially delivered sales order, each invoice line should automatically record the deliveries it bills, without accounting picking them by hand.
+>>>
+English restatement by the search agent: When generating an invoice from a sales order that has been partially delivered, each invoice line must automatically link to the specific delivery records it is billing, removing the need for manual selection by accounting staff.
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation.
+
+### Candidate 1: stock_picking_invoice_link (OCA module, "Stock Picking Invoice Link")
+Direct dependencies: stock_account
+Documentation:
+# Stock Picking Invoice Link
+
+## SUMMARY
+Adds link between pickings and invoices
+
+## DESCRIPTION
+The base module used by sale_stock_picking_invoice_link and purchase_stock_picking_invoice_link 
+to adds a link between pickings and invoices as well as on the lines.
+
+## USAGE
+- Create a Sales Order and confirm.
+- Deliver its pickings totally or partially.
+- Create an invoice of the goods delivered.
+- If you open invoice form, you must see a new Pickings tab with
+  information about them.
+Business functions (knowledge graph):
+- Link stock pickings and invoices: Establishes a link between stock pickings and invoices at both the header and line levels, providing visibility of related pickings in a dedicated tab on the invoice.
+Models (relation of the module to the model; fields the module adds):
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds invoice_line_ids
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds invoice_count, invoice_ids
+- account.move (Journal Entry) [ADDS_FIELD, EXTENDS]; adds picking_count, picking_ids
+- account.move.line (Journal Item) [ADDS_FIELD, EXTENDS]; adds move_line_ids
+- account.move.reversal (Account Move Reversal) [EXTENDS]
+- account.bank.statement.line (Bank Statement Line) [ADDS_FIELD, delegated: no code here]; adds picking_count, picking_ids
+
+### Candidate 2: sale_stock (Odoo module, "Sales and Warehouse Management")
+Direct dependencies: sale, stock_account
+Documentation:
+# Sales and Warehouse Management
+
+## SUMMARY
+Quotation, Sales Orders, Delivery & Invoicing Control
+
+## DESCRIPTION
+Manage sales quotations and orders
+
+This module makes the link between the sales and warehouses management applications.
+
+Preferences
+
+* Shipping: Choice of delivery at once or partial delivery
+* Invoicing: choose how invoices will be paid
+* Incoterms: International Commercial terms
+Business functions (knowledge graph):
+- Set security lead time for sales orders: Define a safety margin of error for dates promised to customers so that procurements and deliveries are scheduled earlier to handle unexpected supply chain delays.
+- Control shipping policy on sales orders: Choose whether to deliver products as soon as possible via partial shipments or wait until all products are ready to ship all at once.
+- Track delivery status and schedules on sales orders: Monitor delivery progress directly on sales orders, including completion dates, expected delivery dates, and late picking indicators.
+- Specify Incoterms on sales orders: Apply standard Incoterms to sales orders to define international commercial terms and shipping responsibilities with customers.
+- Assign specific inventory routes on order lines: Allow selection of specific inventory routes directly on sales order lines and reflect them in stock rule evaluation.
+- Compute delivered quantity from stock moves: Update the delivered quantity on sales order lines automatically according to processed stock moves.
+- Display delivery alerts upon sales order cancellation: Warn users about associated warehouse deliveries when cancelling a sales order.
+Models (relation of the module to the model; fields the module adds):
+- sale.order.line (Sales Order Line) [ADDS_FIELD, EXTENDS]; adds display_qty_widget, forecast_expected_date, free_qty_today, is_mto, is_storable, move_ids, qty_available_today, qty_to_deliver ...
+- stock.route (Inventory Routes) [ADDS_FIELD, EXTENDS]; adds sale_selectable
+- sale.order (Sales Order) [ADDS_FIELD, EXTENDS]; adds delivery_count, delivery_status, effective_date, incoterm, incoterm_location, json_popover, picking_ids, picking_policy ...
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds sale_id
+- sale.order.cancel (Sales Order Cancel) [ADDS_FIELD, EXTENDS]; adds display_delivery_alert
+- stock.lot (Lot/Serial) [ADDS_FIELD, EXTENDS]; adds sale_order_count, sale_order_ids
+- procurement.group (Procurement Group) [ADDS_FIELD, EXTENDS]; adds sale_id
+- sale.report (Sales Analysis Report) [ADDS_FIELD, EXTENDS]; adds warehouse_id
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds sale_line_id
+- stock.rules.report (Stock Rules report) [ADDS_FIELD, EXTENDS]; adds so_route_ids
+- stock.return.picking (Return Picking) [EXTENDS]
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- account.move.line (Journal Item) [EXTENDS]
+- stock.forecasted_product_product (Stock Replenishment Report) [EXTENDS]
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds default_picking_policy, security_lead, use_security_lead
+- account.move (Journal Entry) [EXTENDS]
+- stock.warehouse (Warehouse) [EXTENDS]
+- report.stock.report_stock_rule (Stock rule report) [EXTENDS]
+- res.users (User) [ADDS_FIELD, EXTENDS]; adds property_warehouse_id
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds security_lead
+- stock.valuation.layer (Stock Valuation Layer) [EXTENDS]
+- stock.rule (Stock Rule) [EXTENDS]
+- product.template (Product) [EXTENDS]
+
+### Candidate 3: sale (Odoo module, "Sales")
+Direct dependencies: account_payment, sales_team, utm
+Documentation:
+# Sales
+
+## SUMMARY
+Sales internal machinery
+
+## DESCRIPTION
+This module contains all the common features of Sales Management and eCommerce.
+Business functions (knowledge graph):
+- Confirm sales orders via online signature: Allow customers to confirm sales orders electronically using an online signature.
+- Require online payment and prepayments for order confirmation: Require customers to make full or partial prepayments online to confirm quotations.
+- Manage quotation expiration and validity periods: Define a standard validity duration for quotations and prevent signing or paying after the expiration date.
+- Lock confirmed sales orders: Prevent further modifications to sales orders once they have been confirmed.
+- Automatically generate invoices upon payment confirmation: Automatically generate and mark invoices as paid upon successful transaction confirmation through payment providers.
+- Apply discounts on sales orders: Apply discounts across all lines, globally, or as a fixed amount on sales quotations and orders.
+- Send pro-forma invoices: Enable generation and transmission of pro-forma invoices to customers prior to official billing.
+- Control invoicing policy based on ordered or delivered quantities: Configure whether products are invoiced based on quantities ordered by the customer or actual delivered quantities.
+- Invoice advance down payments on sales orders: Create down payment invoices for a fixed amount or percentage of the order and deduct confirmed down payments on final invoices.
+- Re-invoice expenses and purchase costs to customers: Pass through vendor bills, expenses, or stock pickings to the customer at cost or at sales price.
+- Share product documents on quotations and confirmed orders: Share attachments and documentation with customers at quotation stage or upon order confirmation.
+- Cross-sell with optional products: Suggest related optional accessories or warranties to customers during product selection to boost cross-selling.
+- Track sales team revenue targets and performance: Set monthly invoicing targets for sales channels and monitor monthly invoiced progress against targets on dashboards.
+- Trigger warnings on customer and product orders: Configure alert warnings on products or customer records that pop up when preparing sales orders.
+- Generate consolidated customer billing across sales orders: Group multiple sales orders for the same customer and invoice address into a single consolidated invoice.
+Models (relation of the module to the model; fields the module adds), 25 most relevant of 34:
+- sale.order.line (Sales Order Line) [ADDS_FIELD, DEFINES]; adds amount_invoiced, amount_to_invoice, analytic_distribution, analytic_line_ids, analytic_precision, combo_item_id, company_id, company_price_include ...
+- sale.advance.payment.inv (Sales Advance Payment Invoice) [ADDS_FIELD, DEFINES]; adds advance_payment_method, amount, amount_invoiced, amount_to_invoice, company_id, consolidated_billing, count, currency_id ...
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds expense_policy, invoice_policy, optional_product_ids, product_catalog_product_is_in_sale_order, sale_line_warn, sale_line_warn_msg, sales_count, service_type ...
+- account.analytic.line (Analytic Line) [ADDS_FIELD, EXTENDS]; adds so_line
+- account.invoice.report (Invoices Statistics) [ADDS_FIELD, EXTENDS]; adds team_id
+- crm.team (Sales Team) [ADDS_FIELD, EXTENDS]; adds invoiced, invoiced_target, quotations_amount, quotations_count, sale_order_count, sales_to_invoice_count
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds expense_policy, invoice_policy, optional_product_ids, sale_line_warn, sale_line_warn_msg, sales_count, service_type, visible_expense_policy
+- sale.order (Sales Order) [ADDS_FIELD, DEFINES]; adds access_token, access_url, access_warning, amount_invoiced, amount_paid, amount_tax, amount_to_invoice, amount_total ...
+- product.attribute.custom.value (Product Attribute Custom Value) [ADDS_FIELD, EXTENDS]; adds sale_order_line_id
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds automatic_invoice, default_invoice_policy, group_auto_done_setting, group_discount_per_so_line, group_proforma_sales, group_warning_sale, invoice_mail_template_id, module_product_email_template ...
+- sale.report (Sales Analysis Report) [ADDS_FIELD, DEFINES]; adds campaign_id, categ_id, commercial_partner_id, company_id, country_id, currency_id, date, discount ...
+- payment.transaction (Payment Transaction) [ADDS_FIELD, EXTENDS]; adds sale_order_ids, sale_order_ids_nbr
+- payment.link.wizard (Generate Sales Payment Link) [ADDS_FIELD, EXTENDS]; adds amount_paid, confirmation_message
+- account.move.line (Journal Item) [ADDS_FIELD, EXTENDS]; adds is_downpayment, sale_line_ids
+- sale.payment.provider.onboarding.wizard (Sale Payment provider onboarding wizard) [ADDS_FIELD, DEFINES]; adds _data_fetched, acc_number, journal_name, manual_name, manual_post_msg, payment_method, paypal_email_account
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds portal_confirmation_pay, portal_confirmation_sign, prepayment_percent, quotation_validity_days, sale_discount_product_id, sale_onboarding_payment_method
+- sale.mass.cancel.orders (Cancel multiple quotations) [ADDS_FIELD, DEFINES]; adds has_confirmed_order, sale_order_ids, sale_orders_count
+- sale.order.cancel (Sales Order Cancel) [ADDS_FIELD, DEFINES]; adds author_id, body, body_has_template_value, can_edit_body, display_invoice_alert, is_mail_template_editor, lang, order_id ...
+- res.partner (Contact) [ADDS_FIELD, EXTENDS]; adds sale_order_count, sale_order_ids, sale_warn, sale_warn_msg
+- sale.order.discount (Discount Wizard) [ADDS_FIELD, DEFINES]; adds company_id, currency_id, discount_amount, discount_percentage, discount_type, sale_order_id, tax_ids
+- product.packaging (Product Packaging) [ADDS_FIELD, EXTENDS]; adds sales
+- account.move (Journal Entry) [ADDS_FIELD, EXTENDS]; adds campaign_id, medium_id, sale_order_count, source_id, team_id
+- product.document (Product Document) [ADDS_FIELD, EXTENDS]; adds attached_on_sale
+- mail.scheduled.message (Scheduled Message) [EXTENDS]
+- payment.provider (Payment Provider) [ADDS_FIELD, EXTENDS]; adds so_reference_type
+
+### Candidate 4: sale_stock_picking_invoice_link (OCA module, "Stock Picking Invoice Link")
+Direct dependencies: sale_stock, stock_picking_invoice_link
+Documentation:
+# Stock Picking Invoice Link
+
+## SUMMARY
+Adds link between pickings and invoices
+
+## DESCRIPTION
+This module adds a link between pickings and invoices as well as on the lines.
+Invoices are generated from sales orders. With this module, you can find back
+which deliveries an invoice relates to.
+
+In standard, if you make a partial delivery and invoice it, then make remaining
+delivery and invoice it, it is impossible to known to what delivery the
+invoices relate to. You only have the quantity.
+
+This module is also useful if you want to present data on the invoice report
+grouped by deliveries.
+
+Note that the links are only for products with an invoicing policy set on
+delivery.
+
+## USAGE
+* Create a Sales Order and confirm.
+* Deliver its pickings totally or partially.
+* Create an invoice of the goods delivered.
+* If you open invoice form, you must see a new Pickings tab with information
+  about them.
+Business functions (knowledge graph):
+- Link stock pickings and invoices: Establishes links between stock pickings and invoices as well as invoice lines, allowing users to track which deliveries correspond to specific invoices when invoicing sales order items with a delivery invoicing policy.
+Models (relation of the module to the model; fields the module adds):
+- sale.order.line (Sales Order Line) [EXTENDS]
+- stock.move (Stock Move) [EXTENDS]
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.

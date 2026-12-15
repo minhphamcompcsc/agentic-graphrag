@@ -1,0 +1,182 @@
+You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+Reopen a cancelled transfer so it can be edited and processed again
+>>>
+English restatement by the search agent: Allow users to reopen a cancelled inventory transfer back to an editable state so that its details can be updated and it can be processed again.
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation.
+
+### Candidate 1: stock_picking_back2draft (OCA module, "Pickings back to draft")
+Direct dependencies: stock
+Documentation:
+# Pickings back to draft
+
+## SUMMARY
+Reopen canceled transfers
+
+## DESCRIPTION
+This module allows to bring canceled transfers back to draft
+
+## USAGE
+Just open a canceled transfer and click on the 'back to draft' button
+Business functions (knowledge graph):
+- Reopen canceled transfers: Allows users to reset canceled inventory transfers back to the draft state by clicking a button on the canceled picking.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- stock.move (Stock Move) [EXTENDS]
+
+### Candidate 2: stock_move_location (OCA module, "Move Stock Location")
+Direct dependencies: stock
+Documentation:
+# Move Stock Location
+
+## SUMMARY
+This module allows to move all stock in a stock location to an other one.
+
+## DESCRIPTION
+This module allows to move entire location of products from one place to
+another and move only selected quantities.
+
+## USAGE
+- A new menu item Operations \> Move from location... opens a wizard where 2 locations
+  can be specified.
+- Select origin and destination locations and press "IMMEDIATE TRANSFER" or "PLANNED
+  TRANSFER"
+- Those lines can be edited. Move quantity can't be more than a max available quantity
+- Move doesn't care about the reservations and will move stuff anyway
+- If during your operation with the wizard the real quantity will change it will move
+  only the available quantity at the button press
+- Products will be moved and a form view of picking that did that will show up
+- If "PLANNED TRANSFER" is used - the picking won't be validated automatically
+
+If you want to transfer a full quant:
+
+- Go to Inventory \> Products \> Products and click "On hand" smart button or Inventory
+  \> Reporting \> Inventory, the quants view will be opened.
+- Select the quantities which you want move to another location
+
+If you go to the Inventory Dashboard you can see the button "Move from location" in each
+of the picking types (only applicable to internal and outgoing transfers). Press it and
+you will be directed to the wizard.
+
+To enable this option, check "Show Move On Hand Stock" in the Picking Type
+configuration.
+
+If you want transfer everything from [...]
+Business functions (knowledge graph):
+- Move stock between locations via wizard: Transfers entire stock or selected product quantities from an origin location to a destination location using a specialized wizard, supporting both immediate and planned transfers.
+- Move specific stock quants: Enables users to select specific quants from the product on-hand or inventory reporting views and transfer them to a designated location.
+- Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- stock.picking.type (Picking Type) [ADDS_FIELD, EXTENDS]; adds show_move_onhand
+- wiz.stock.move.location (Wizard move location) [ADDS_FIELD, DEFINES]; adds apply_putaway_strategy, company_id, destination_location_disable, destination_location_id, edit_locations, exclude_reserved_qty, origin_location_disable, origin_location_id ...
+- wiz.stock.move.location.line (Wizard move location line) [ADDS_FIELD, DEFINES]; adds custom, destination_location_id, lot_id, max_quantity, move_location_wizard_id, move_quantity, origin_location_id, owner_id ...
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds location_move
+
+### Candidate 3: stock_account (Odoo module, "WMS Accounting")
+Direct dependencies: account, stock
+Documentation:
+# WMS Accounting
+
+## SUMMARY
+Inventory, Logistic, Valuation, Accounting
+
+## DESCRIPTION
+WMS Accounting module
+
+This module makes the link between the 'stock' and 'account' modules and allows you to create accounting entries to value your stock movements
+
+Key Features
+
+* Stock Valuation (periodical or automatic)
+* Invoice from Picking
+
+Dashboard / Reports for Warehouse Management includes:
+
+* Stock Inventory Value at given date (support dates in the past)
+Business functions (knowledge graph):
+- Automatically post stock movement accounting entries: Automatically generate journal entries to record valuation when products enter or leave the company based on configured valuation settings and accounts.
+- Configure inventory costing methods: Calculate the cost of inventory items using Standard Price, Average Cost (AVCO), or First In First Out (FIFO) costing methods on product categories.
+- Revalue product stock inventory: Adjust and revalue the inventory valuation layers of a product with a specified adjustment reason.
+- Value inventory by lot or serial number: Maintain distinct inventory valuation and cost tracking at the individual lot or serial number level.
+- Set location-specific valuation accounts: Define specific counterpart incoming and outgoing valuation accounts on non-internal locations to override generic product category accounts.
+- Specify accounting date for inventory valuation: Assign a custom accounting date for journal entries created during automated inventory valuation of stock quants.
+- Update order quantities on stock returns: Trigger a reduction of delivered or received quantities on sales or purchase orders when returning or moving stock.
+- Display lot and serial numbers on invoices: Include lot and serial numbers on customer invoice documents.
+- Report stock inventory value at given date: Review stock inventory value at current or past historical dates.
+Models (relation of the module to the model; fields the module adds):
+- stock.return.picking.line (Return Picking Line) [ADDS_FIELD, EXTENDS]; adds to_refund
+- stock.valuation.layer.revaluation (Wizard model to reavaluate a stock inventory for a product) [ADDS_FIELD, DEFINES]; adds account_id, account_journal_id, added_value, adjusted_layer_ids, company_id, currency_id, current_quantity_svl, current_value_svl ...
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds group_lot_on_invoice, group_stock_accounting_automatic, module_stock_landed_costs
+- stock.request.count (Stock Request an Inventory Count) [ADDS_FIELD, EXTENDS]; adds accounting_date
+- stock.valuation.layer (Stock Valuation Layer) [ADDS_FIELD, DEFINES]; adds account_move_id, account_move_line_id, categ_id, company_id, currency_id, description, lot_id, price_diff_value ...
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds account_move_ids, analytic_account_line_ids, stock_valuation_layer_ids, to_refund
+- account.move (Journal Entry) [ADDS_FIELD, EXTENDS]; adds stock_move_id, stock_valuation_layer_ids
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds country_code
+- stock.location (Inventory Locations) [ADDS_FIELD, EXTENDS]; adds valuation_in_account_id, valuation_out_account_id
+- stock.forecasted_product_product (Stock Replenishment Report) [EXTENDS]
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds property_cost_method, property_stock_account_input_categ_id, property_stock_account_output_categ_id, property_stock_journal, property_stock_valuation_account_id, property_valuation
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds cost_method, lot_valuated, valuation
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, cost_method, lot_valuated, quantity_svl, stock_valuation_layer_ids, total_value, valuation ...
+- stock.quantity.history (Stock Quantity History) [EXTENDS]
+- account.analytic.plan (Analytic Plans) [EXTENDS]
+- account.chart.template (Account Chart Template) [EXTENDS]
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds account_production_wip_account_id, account_production_wip_overhead_account_id
+- account.move.line (Journal Item) [ADDS_FIELD, EXTENDS]; adds cogs_origin_id, stock_valuation_layer_ids
+- stock.quant (Quants) [ADDS_FIELD, EXTENDS]; adds accounting_date, cost_method, currency_id, value
+- account.analytic.account (Analytic Account) [EXTENDS]
+- stock.lot (Lot/Serial) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, quantity_svl, standard_price, stock_valuation_layer_ids, total_value, value_svl
+- account.bank.statement.line (Bank Statement Line) [ADDS_FIELD, delegated: no code here]; adds stock_move_id, stock_valuation_layer_ids
+
+### Candidate 4: stock_sms (Odoo module, "Stock - SMS")
+Direct dependencies: sms, stock
+Documentation:
+# Stock - SMS
+
+## SUMMARY
+Send text messages when final stock move
+
+## DESCRIPTION
+Send text messages when final stock move
+Business functions (knowledge graph):
+- Send SMS confirmation upon delivery: Automatically send text message notifications to customers when their order is delivered or upon final stock move validation.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds stock_move_sms_validation, stock_sms_confirmation_template_id
+- confirm.stock.sms (Confirm Stock SMS) [ADDS_FIELD, DEFINES]; adds pick_ids
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds has_received_warning_stock_sms, stock_move_sms_validation, stock_sms_confirmation_template_id
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.

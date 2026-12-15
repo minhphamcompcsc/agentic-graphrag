@@ -1,0 +1,249 @@
+You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+After rushed deliveries, accounting keeps finding items with on-hand quantity below zero; the system should refuse to validate such transfers, except for the spare-parts product category that is only counted at month end.
+>>>
+English restatement by the search agent: The system must prevent the validation of stock transfers that involve products with a negative on-hand quantity. An exception is made for products belonging to the spare-parts product category, which are counted at month end and can be processed despite negative inventory.
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation.
+
+### Candidate 1: stock_no_negative (OCA module, "Stock Disallow Negative")
+Direct dependencies: stock
+Documentation:
+# Stock Disallow Negative
+
+## SUMMARY
+Disallow negative stock levels by default
+
+## DESCRIPTION
+By default, Odoo allows negative stock. The advantage of negative stock
+is that, if some stock levels are wrong in the ERP, you will not be
+blocked when validating the picking for a customer... so you will still
+be able to ship the products on time (it's an example !). The problem is
+that, after you forced the stock level to negative, you are supposed to
+fix the stock level later via an inventory ; but this action is often
+forgotten by users, so you end up with negative stock levels in your ERP
+and it can stay like this forever (or at least until the next full
+inventory).
+
+If you disallow negative stock in Odoo with this module, you will be
+blocked when trying to validate a stock operation that will set the
+stock level of a product and/or location as negative. So you will have
+to fix the wrong stock level of that product without delay, in order to
+validate the stock operation in Odoo...you can't forget it anymore !
+
+## USAGE
+When you validate a stock operation (a stock move, a picking, a
+manufacturing order, etc.) that will set the stock level of a stockable
+product as negative, you will be blocked by an error message. The
+consumable products can still have a negative stock level.
+
+## CONFIGURE
+By default, the stockable products will not be allowed to have a
+negative stock. If you want to make some exceptions for some products,
+product categories or locations, you can activate the  [...]
+Business functions (knowledge graph):
+- Block stock operations resulting in negative stock: Prevents stock operations such as stock moves, pickings, or manufacturing orders from being validated if they would result in a negative stock level for stockable products or locations.
+- Allow negative stock for specific products: Allows negative stock levels for specific products by enabling the Allow Negative Stock option on the product form.
+- Allow negative stock for product categories: Permits negative stock levels for all products within a specific category by enabling the Allow Negative Stock setting on the product category.
+- Allow negative stock for individual locations: Enables negative stock levels for individual inventory locations by setting the Allow Negative Stock flag on the selected locations.
+Models (relation of the module to the model; fields the module adds):
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds allow_negative_stock
+- stock.location (Inventory Locations) [ADDS_FIELD, EXTENDS]; adds allow_negative_stock
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds allow_negative_stock
+- stock.quant (Quants) [EXTENDS]
+- product.product (Product Variant) [ADDS_FIELD, delegated: no code here]; adds allow_negative_stock
+
+### Candidate 2: stock_picking_auto_create_lot (OCA module, "Stock Picking Auto Create Lot")
+Direct dependencies: stock
+Documentation:
+# Stock Picking Auto Create Lot
+
+## SUMMARY
+Auto create lots for incoming pickings
+
+## DESCRIPTION
+This module extends the functionality of stock module to allow auto
+create lots for incoming pickings.
+
+## USAGE
+To use this module you need to:
+
+1.  Go to a *Product \> General Information tab*.
+2.  Set a tracking option for this product.
+3.  Set auto create lot.
+4.  Go to *Inventory \> Incoming* and create one.
+5.  Validate picking without lot.
+
+## CONFIGURE
+To configure this module, you need to:
+
+1.  Go to a *Inventory \> Configuration \> Operation Types*.
+2.  Set 'auto create lot' option for this operation type.
+3.  Go to a *Inventory \> Master Data \> Products*.
+4.  Set 'auto create lot' option for the products you need.
+
+It's possible to configure by code a way to force the setting of the auto lot when
+printing the detailed operation labels. To do so, pass the context key `force_auto_lot`
+to the report. This is a simple example with a server action, but it can be done with
+overriding methods as well:
+
+```xml
+     <record id="action_print_detailed_operation" model="ir.actions.server">
+          <field name="name">Print detailed operations</field>
+          <field name="model_id" ref="stock.model_stock_move_line" />
+          <field
+                name="binding_model_id"
+                ref="stock.model_stock_move_line"
+          />
+          <field name="binding_view_types">list</field>
+          <field name="state">code</field>
+          <field name="code">
+     if record [...]
+Business functions (knowledge graph):
+- Auto create lots for incoming stock pickings: Automatically generates lot numbers when validating incoming stock pickings for tracked products configured with auto lot creation, removing the need for manual lot entry.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- stock.picking.type (Picking Type) [ADDS_FIELD, EXTENDS]; adds auto_create_lot
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds auto_create_lot
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds auto_create_lot
+- stock.move (Stock Move) [EXTENDS]
+- ir.actions.report (Report Action) [EXTENDS]
+- product.product (Product Variant) [ADDS_FIELD, delegated: no code here]; adds auto_create_lot
+
+### Candidate 3: stock_account (Odoo module, "WMS Accounting")
+Direct dependencies: account, stock
+Documentation:
+# WMS Accounting
+
+## SUMMARY
+Inventory, Logistic, Valuation, Accounting
+
+## DESCRIPTION
+WMS Accounting module
+
+This module makes the link between the 'stock' and 'account' modules and allows you to create accounting entries to value your stock movements
+
+Key Features
+
+* Stock Valuation (periodical or automatic)
+* Invoice from Picking
+
+Dashboard / Reports for Warehouse Management includes:
+
+* Stock Inventory Value at given date (support dates in the past)
+Business functions (knowledge graph):
+- Automatically post stock movement accounting entries: Automatically generate journal entries to record valuation when products enter or leave the company based on configured valuation settings and accounts.
+- Configure inventory costing methods: Calculate the cost of inventory items using Standard Price, Average Cost (AVCO), or First In First Out (FIFO) costing methods on product categories.
+- Revalue product stock inventory: Adjust and revalue the inventory valuation layers of a product with a specified adjustment reason.
+- Value inventory by lot or serial number: Maintain distinct inventory valuation and cost tracking at the individual lot or serial number level.
+- Set location-specific valuation accounts: Define specific counterpart incoming and outgoing valuation accounts on non-internal locations to override generic product category accounts.
+- Specify accounting date for inventory valuation: Assign a custom accounting date for journal entries created during automated inventory valuation of stock quants.
+- Update order quantities on stock returns: Trigger a reduction of delivered or received quantities on sales or purchase orders when returning or moving stock.
+- Display lot and serial numbers on invoices: Include lot and serial numbers on customer invoice documents.
+- Report stock inventory value at given date: Review stock inventory value at current or past historical dates.
+Models (relation of the module to the model; fields the module adds):
+- stock.valuation.layer (Stock Valuation Layer) [ADDS_FIELD, DEFINES]; adds account_move_id, account_move_line_id, categ_id, company_id, currency_id, description, lot_id, price_diff_value ...
+- stock.request.count (Stock Request an Inventory Count) [ADDS_FIELD, EXTENDS]; adds accounting_date
+- stock.valuation.layer.revaluation (Wizard model to reavaluate a stock inventory for a product) [ADDS_FIELD, DEFINES]; adds account_id, account_journal_id, added_value, adjusted_layer_ids, company_id, currency_id, current_quantity_svl, current_value_svl ...
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds property_cost_method, property_stock_account_input_categ_id, property_stock_account_output_categ_id, property_stock_journal, property_stock_valuation_account_id, property_valuation
+- stock.return.picking.line (Return Picking Line) [ADDS_FIELD, EXTENDS]; adds to_refund
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, cost_method, lot_valuated, quantity_svl, stock_valuation_layer_ids, total_value, valuation ...
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds cost_method, lot_valuated, valuation
+- stock.location (Inventory Locations) [ADDS_FIELD, EXTENDS]; adds valuation_in_account_id, valuation_out_account_id
+- stock.forecasted_product_product (Stock Replenishment Report) [EXTENDS]
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds group_lot_on_invoice, group_stock_accounting_automatic, module_stock_landed_costs
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds account_move_ids, analytic_account_line_ids, stock_valuation_layer_ids, to_refund
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds country_code
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds account_production_wip_account_id, account_production_wip_overhead_account_id
+- account.move (Journal Entry) [ADDS_FIELD, EXTENDS]; adds stock_move_id, stock_valuation_layer_ids
+- stock.lot (Lot/Serial) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, quantity_svl, standard_price, stock_valuation_layer_ids, total_value, value_svl
+- stock.quant (Quants) [ADDS_FIELD, EXTENDS]; adds accounting_date, cost_method, currency_id, value
+- stock.quantity.history (Stock Quantity History) [EXTENDS]
+- account.chart.template (Account Chart Template) [EXTENDS]
+- account.analytic.account (Analytic Account) [EXTENDS]
+- account.move.line (Journal Item) [ADDS_FIELD, EXTENDS]; adds cogs_origin_id, stock_valuation_layer_ids
+- account.analytic.plan (Analytic Plans) [EXTENDS]
+- account.bank.statement.line (Bank Statement Line) [ADDS_FIELD, delegated: no code here]; adds stock_move_id, stock_valuation_layer_ids
+
+### Candidate 4: stock (Odoo module, "Inventory")
+Direct dependencies: barcodes_gs1_nomenclature, digest, product
+Documentation:
+# Inventory
+
+## SUMMARY
+Manage your stock and logistics activities
+Business functions (knowledge graph):
+- Track products by lots and serial numbers: Track inventory items by unique serial numbers or lot numbers to maintain full end-to-end traceability across receipts, stock movements, and deliveries.
+- Configure multi-step routes and procurement rules: Configure multi-step supply chain routes and push/pull procurement rules to process incoming, internal, and outgoing warehouse flows.
+- Organize storage locations and putaway rules: Structure physical and virtual warehouse locations and establish putaway rules and storage categories to route products to optimal bins or shelves.
+- Manage packages and packagings: Group products into physical packages or reusable boxes, define package types and weight limits, and manage handling of entire packages.
+- Automate stock replenishment with reordering rules: Define minimum and maximum stock rules to trigger automatic or manual replenishment orders when forecasted stock levels drop below thresholds.
+- Conduct inventory adjustments and cyclic counts: Perform periodic inventory counts and reconcile physical stock levels with theoretical quantities on hand, utilizing cyclic count schedules.
+- Execute stock transfers and picking operations: Process warehouse receipts, internal movements, and customer shipments with configurable reservation and backorder policies.
+- Configure product removal strategies: Enforce picking strategies such as FIFO, LIFO, Closest Location, or FEFO on product categories or warehouse locations.
+- Manage consignment stock: Track ownership of goods stored in the warehouse on behalf of third-party partners without taking inventory ownership.
+- Scrap damaged inventory: Record and dispose of damaged or unusable inventory into designated scrap locations and optionally trigger replenishment.
+- Allocate received stock via reception reports: Display and allocate incoming inventory directly to waiting customer transfers or manufacturing orders upon receiving goods.
+- Capture delivery signatures and send email confirmations: Require digital customer signatures on deliveries and dispatch automated confirmation emails once transfers are completed.
+- Automate printing of documents and barcode labels: Configure operation types to automatically print delivery slips, return slips, packaging contents, or barcode labels upon validation.
+Models (relation of the module to the model; fields the module adds), 25 most relevant of 66:
+- stock.inventory.warning (Inventory Adjustment Warning) [ADDS_FIELD, DEFINES]; adds quant_ids
+- stock.warehouse.orderpoint (Minimum Inventory Rule) [ADDS_FIELD, DEFINES]; adds active, allowed_location_ids, company_id, days_to_order, group_id, lead_days_date, location_id, name ...
+- stock.lot (Lot/Serial) [ADDS_FIELD, DEFINES]; adds company_id, delivery_count, delivery_ids, display_complete, has_message, last_delivery_partner_id, location_id, lot_properties ...
+- stock.backorder.confirmation (Backorder Confirmation) [ADDS_FIELD, DEFINES]; adds backorder_confirmation_line_ids, pick_ids, show_transfers
+- stock.change.product.qty (Change Product Quantity) [ADDS_FIELD, DEFINES]; adds new_quantity, product_id, product_tmpl_id, product_uom_id, product_variant_count
+- stock.storage.category (Storage Category) [ADDS_FIELD, DEFINES]; adds allow_new_product, capacity_ids, company_id, location_ids, max_weight, name, package_capacity_ids, product_capacity_ids ...
+- stock.picking (Transfer) [ADDS_FIELD, DEFINES]; adds backorder_id, backorder_ids, company_id, date, date_deadline, date_done, delay_alert_date, group_id ...
+- stock.putaway.rule (Putaway Rule) [ADDS_FIELD, DEFINES]; adds active, category_id, company_id, location_in_id, location_out_id, package_type_ids, product_id, sequence ...
+- stock.backorder.confirmation.line (Backorder Confirmation Line) [ADDS_FIELD, DEFINES]; adds backorder_confirmation_id, picking_id, to_backorder
+- stock.move (Stock Move) [ADDS_FIELD, DEFINES]; adds additional, availability, company_id, date, date_deadline, delay_alert_date, description_picking, display_assign_serial ...
+- stock.move.line (Product Moves (Stock Move Line)) [ADDS_FIELD, DEFINES]; adds company_id, consume_line_ids, date, description_picking, is_inventory, is_locked, location_dest_id, location_dest_usage ...
+- stock.scrap (Scrap) [ADDS_FIELD, DEFINES]; adds company_id, date_done, has_message, location_id, lot_id, move_ids, name, origin ...
+- stock.track.confirmation (Stock Track Confirmation) [ADDS_FIELD, DEFINES]; adds product_ids, quant_ids, tracking_line_ids
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds description_picking, description_pickingin, description_pickingout, free_qty, has_available_route_ids, incoming_qty, is_storable, location_id ...
+- stock.inventory.adjustment.name (Inventory Adjustment Reference / Reason) [ADDS_FIELD, DEFINES]; adds inventory_adjustment_name, quant_ids
+- stock.storage.category.capacity (Storage Category Capacity) [ADDS_FIELD, DEFINES]; adds company_id, package_type_id, product_id, product_uom_id, quantity, storage_category_id
+- stock.quant (Quants) [ADDS_FIELD, DEFINES]; adds available_quantity, company_id, cyclic_inventory_frequency, in_date, inventory_date, inventory_diff_quantity, inventory_quantity, inventory_quantity_auto_apply ...
+- stock.rules.report (Stock Rules report) [ADDS_FIELD, DEFINES]; adds product_has_variants, product_id, product_tmpl_id, warehouse_ids
+- stock.warn.insufficient.qty.scrap (Warn Insufficient Scrap Quantity) [ADDS_FIELD, DEFINES]; adds location_id, product_id, product_uom_name, quant_ids, quantity, scrap_id
+- stock.picking.type (Picking Type) [ADDS_FIELD, DEFINES]; adds active, auto_print_delivery_slip, auto_print_lot_labels, auto_print_package_label, auto_print_packages, auto_print_product_labels, auto_print_reception_report, auto_print_reception_report_labels ...
+- stock.route (Inventory Routes) [ADDS_FIELD, DEFINES]; adds active, categ_ids, company_id, name, packaging_ids, packaging_selectable, product_categ_selectable, product_ids ...
+- stock.replenishment.option (Stock warehouse replenishment option) [ADDS_FIELD, DEFINES]; adds free_qty, lead_time, location_id, product_id, qty_to_order, replenishment_info_id, route_id, uom ...
+- stock.inventory.conflict (Conflict in Inventory) [ADDS_FIELD, DEFINES]; adds quant_ids, quant_to_fix_ids
+- product.replenish (Product Replenish) [ADDS_FIELD, DEFINES]; adds allowed_route_ids, company_id, date_planned, forecast_uom_id, forecasted_quantity, product_has_variants, product_id, product_tmpl_id ...
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds filter_for_stock_putaway_rule, packaging_reserve_method, parent_route_ids, putaway_rule_ids, removal_strategy_id, route_ids, total_route_ids
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.

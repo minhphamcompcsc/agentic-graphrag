@@ -1,0 +1,177 @@
+You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+One transfer may carry goods for several material requests; the manager needs to know, for each request, how much has been delivered, how much is still in progress and how much was cancelled.
+>>>
+English restatement by the search agent: A single transfer can carry goods for multiple material requests, requiring managers to view the breakdown of delivered, in-progress, and cancelled quantities for each material request.
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation.
+
+### Candidate 1: stock_picking_back2draft (OCA module, "Pickings back to draft")
+Direct dependencies: stock
+Documentation:
+# Pickings back to draft
+
+## SUMMARY
+Reopen canceled transfers
+
+## DESCRIPTION
+This module allows to bring canceled transfers back to draft
+
+## USAGE
+Just open a canceled transfer and click on the 'back to draft' button
+Business functions (knowledge graph):
+- Reopen canceled transfers: Allows users to reset canceled inventory transfers back to the draft state by clicking a button on the canceled picking.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- stock.move (Stock Move) [EXTENDS]
+
+### Candidate 2: stock_sms (Odoo module, "Stock - SMS")
+Direct dependencies: sms, stock
+Documentation:
+# Stock - SMS
+
+## SUMMARY
+Send text messages when final stock move
+
+## DESCRIPTION
+Send text messages when final stock move
+Business functions (knowledge graph):
+- Send SMS confirmation upon delivery: Automatically send text message notifications to customers when their order is delivered or upon final stock move validation.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds has_received_warning_stock_sms, stock_move_sms_validation, stock_sms_confirmation_template_id
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds stock_move_sms_validation, stock_sms_confirmation_template_id
+- confirm.stock.sms (Confirm Stock SMS) [ADDS_FIELD, DEFINES]; adds pick_ids
+
+### Candidate 3: stock_move_location (OCA module, "Move Stock Location")
+Direct dependencies: stock
+Documentation:
+# Move Stock Location
+
+## SUMMARY
+This module allows to move all stock in a stock location to an other one.
+
+## DESCRIPTION
+This module allows to move entire location of products from one place to
+another and move only selected quantities.
+
+## USAGE
+- A new menu item Operations \> Move from location... opens a wizard where 2 locations
+  can be specified.
+- Select origin and destination locations and press "IMMEDIATE TRANSFER" or "PLANNED
+  TRANSFER"
+- Those lines can be edited. Move quantity can't be more than a max available quantity
+- Move doesn't care about the reservations and will move stuff anyway
+- If during your operation with the wizard the real quantity will change it will move
+  only the available quantity at the button press
+- Products will be moved and a form view of picking that did that will show up
+- If "PLANNED TRANSFER" is used - the picking won't be validated automatically
+
+If you want to transfer a full quant:
+
+- Go to Inventory \> Products \> Products and click "On hand" smart button or Inventory
+  \> Reporting \> Inventory, the quants view will be opened.
+- Select the quantities which you want move to another location
+
+If you go to the Inventory Dashboard you can see the button "Move from location" in each
+of the picking types (only applicable to internal and outgoing transfers). Press it and
+you will be directed to the wizard.
+
+To enable this option, check "Show Move On Hand Stock" in the Picking Type
+configuration.
+
+If you want transfer everything from [...]
+Business functions (knowledge graph):
+- Move stock between locations via wizard: Transfers entire stock or selected product quantities from an origin location to a destination location using a specialized wizard, supporting both immediate and planned transfers.
+- Move specific stock quants: Enables users to select specific quants from the product on-hand or inventory reporting views and transfer them to a designated location.
+- Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location.
+Models (relation of the module to the model; fields the module adds):
+- wiz.stock.move.location.line (Wizard move location line) [ADDS_FIELD, DEFINES]; adds custom, destination_location_id, lot_id, max_quantity, move_location_wizard_id, move_quantity, origin_location_id, owner_id ...
+- stock.picking (Transfer) [EXTENDS]
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds location_move
+- stock.picking.type (Picking Type) [ADDS_FIELD, EXTENDS]; adds show_move_onhand
+- wiz.stock.move.location (Wizard move location) [ADDS_FIELD, DEFINES]; adds apply_putaway_strategy, company_id, destination_location_disable, destination_location_id, edit_locations, exclude_reserved_qty, origin_location_disable, origin_location_id ...
+
+### Candidate 4: sale_stock (Odoo module, "Sales and Warehouse Management")
+Direct dependencies: sale, stock_account
+Documentation:
+# Sales and Warehouse Management
+
+## SUMMARY
+Quotation, Sales Orders, Delivery & Invoicing Control
+
+## DESCRIPTION
+Manage sales quotations and orders
+
+This module makes the link between the sales and warehouses management applications.
+
+Preferences
+
+* Shipping: Choice of delivery at once or partial delivery
+* Invoicing: choose how invoices will be paid
+* Incoterms: International Commercial terms
+Business functions (knowledge graph):
+- Set security lead time for sales orders: Define a safety margin of error for dates promised to customers so that procurements and deliveries are scheduled earlier to handle unexpected supply chain delays.
+- Control shipping policy on sales orders: Choose whether to deliver products as soon as possible via partial shipments or wait until all products are ready to ship all at once.
+- Track delivery status and schedules on sales orders: Monitor delivery progress directly on sales orders, including completion dates, expected delivery dates, and late picking indicators.
+- Specify Incoterms on sales orders: Apply standard Incoterms to sales orders to define international commercial terms and shipping responsibilities with customers.
+- Assign specific inventory routes on order lines: Allow selection of specific inventory routes directly on sales order lines and reflect them in stock rule evaluation.
+- Compute delivered quantity from stock moves: Update the delivered quantity on sales order lines automatically according to processed stock moves.
+- Display delivery alerts upon sales order cancellation: Warn users about associated warehouse deliveries when cancelling a sales order.
+Models (relation of the module to the model; fields the module adds):
+- sale.order (Sales Order) [ADDS_FIELD, EXTENDS]; adds delivery_count, delivery_status, effective_date, incoterm, incoterm_location, json_popover, picking_ids, picking_policy ...
+- sale.order.line (Sales Order Line) [ADDS_FIELD, EXTENDS]; adds display_qty_widget, forecast_expected_date, free_qty_today, is_mto, is_storable, move_ids, qty_available_today, qty_to_deliver ...
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds sale_id
+- sale.order.cancel (Sales Order Cancel) [ADDS_FIELD, EXTENDS]; adds display_delivery_alert
+- stock.lot (Lot/Serial) [ADDS_FIELD, EXTENDS]; adds sale_order_count, sale_order_ids
+- stock.route (Inventory Routes) [ADDS_FIELD, EXTENDS]; adds sale_selectable
+- sale.report (Sales Analysis Report) [ADDS_FIELD, EXTENDS]; adds warehouse_id
+- procurement.group (Procurement Group) [ADDS_FIELD, EXTENDS]; adds sale_id
+- stock.forecasted_product_product (Stock Replenishment Report) [EXTENDS]
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- account.move.line (Journal Item) [EXTENDS]
+- account.move (Journal Entry) [EXTENDS]
+- stock.rules.report (Stock Rules report) [ADDS_FIELD, EXTENDS]; adds so_route_ids
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds default_picking_policy, security_lead, use_security_lead
+- stock.return.picking (Return Picking) [EXTENDS]
+- stock.warehouse (Warehouse) [EXTENDS]
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds sale_line_id
+- res.users (User) [ADDS_FIELD, EXTENDS]; adds property_warehouse_id
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds security_lead
+- stock.valuation.layer (Stock Valuation Layer) [EXTENDS]
+- report.stock.report_stock_rule (Stock rule report) [EXTENDS]
+- product.template (Product) [EXTENDS]
+- stock.rule (Stock Rule) [EXTENDS]
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.

@@ -1,0 +1,273 @@
+You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+Move all products from shelf A to shelf B in one operation
+>>>
+English restatement by the search agent: Relocate all products currently stored in a specific source location (shelf A) to a destination location (shelf B) within a single internal transfer operation.
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation and from GitHub issues selected by a collector agent.
+
+### Candidate 1: stock_request (OCA module, "Stock Request")
+Direct dependencies: stock
+Documentation:
+# Stock Request
+
+## SUMMARY
+Internal request for stock
+
+## DESCRIPTION
+This module was written to allow users to request products that are
+frequently stocked by the company, to be transferred to their chosen
+location.
+
+## USAGE
+\## Creation
+
+- Go to 'Stock Requests / Stock Requests' and create a new Request.
+- Indicate a product, quantity and location.
+- Press 'Confirm'.
+
+Upon confirmation the request will be evaluated using the procurement
+rules for the selected location.
+
+In case that transfers are created, the user will be able to access to
+them from the button 'Transfers' available in the Stock Request.
+
+\## Cancel
+
+When the user cancels a Stock Request, the related pending stock moves
+will be also cancelled.
+
+## CONFIGURE
+To configure this module:
+
+- Go to Stock Requests \> Settings
+
+Users should be assigned to the groups 'Stock Request / User' or 'Stock
+Request / Manager'.
+
+\## Group Stock Request / User
+
+- Can see her/his own Stock Requests, and others that she/he's been
+  granted permission to follow.
+- Can create/update only her/his Stock Requests.
+
+\## Group Stock Request / Manager
+
+- Can fully manage all Stock Requests
+Business functions (knowledge graph):
+- Request internal product transfers: Allows users to create and confirm requests for products frequently stocked by the company to be transferred to a specific location, triggering procurement rules and linking any generated stock transfers.
+- Cancel stock requests and related moves: Cancels any related pending stock moves automatically when a stock request is cancelled by the user.
+- Control stock request access permissions: Controls access levels to stock requests using user and manager security groups.
+Models (relation of the module to the model; fields the module adds):
+- stock.location (Inventory Locations) [EXTENDS]
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds stock_request_count, stock_request_ids
+- stock.request.order (Stock Request Order) [ADDS_FIELD, DEFINES]; adds allow_virtual_location, company_id, expected_date, has_message, location_id, move_ids, my_activity_date_deadline, name ...
+- stock.request (Stock Request) [ADDS_FIELD, DEFINES]; adds allocation_ids, allow_virtual_location, allowed_uom_categ_id, company_id, expected_date, has_message, location_id, move_ids ...
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds allocation_ids, stock_request_ids
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- stock.request.allocation (Stock Request Allocation) [ADDS_FIELD, DEFINES]; adds allocated_product_qty, company_id, open_product_qty, product_id, product_uom_id, requested_product_qty, requested_product_uom_qty, stock_move_id ...
+- stock.warehouse (Warehouse) [EXTENDS]
+- stock.route (Inventory Routes) [EXTENDS]
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds group_stock_request_order, module_stock_request_analytic, module_stock_request_kanban, module_stock_request_mrp, module_stock_request_purchase, module_stock_request_submit, stock_request_allow_virtual_loc, stock_request_check_available_first
+- stock.request.abstract (Stock Request Template) [ADDS_FIELD, DEFINES]; adds allow_virtual_location, allowed_uom_categ_id, company_id, has_message, location_id, my_activity_date_deadline, name, procurement_group_id ...
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds stock_request_allow_virtual_loc, stock_request_check_available_first
+- procurement.group (Procurement Group) [EXTENDS]
+- stock.rule (Stock Rule) [EXTENDS]
+GitHub issues selected by the Collector agent (may describe older or newer versions):
+- #119 [18.0][FIX] stock_request: count allocations after push steps (pr, closed, 2026): With a two step route that uses a push rule , the stock request is linked to the first move. So: - When the first step is done, the request is done, although the goods have not arrived yet. - The push copies the first move, link included, so the second step counts the quantity again. With this fix only the move that reaches the requested location counts. The push moves the link to the second move instead of copying it.
+- #117 [18.0][FIX] stock_request: set done when partially delivered (pr, closed, 2026): When a transfer is validated partially without a backorder, or the backorder is cancelled later, the request ends up Cancelled even if part of it was delivered. If all lines of an order end up like that, the order is Cancelled too. This was changed in 6260722 to cancel requests whose moves get cancelled, which makes sense when nothing was delivered. Now a request is only Cancelled when nothing was delivered, otherwise it goes to Done. The cancelled quantity still shows what was missing.
+- #116 [18.0][FIX] stock_request: split allocations with the move (pr, closed, 2026): When a transfer is validated partially and a backorder is created, Qty In Progress keeps the full requested quantity instead of what's left. A request for 10 with 8 done still shows 10 in progress. Now, when a move is split, the original move's allocations keep what stays on it and the new move gets the rest. This also covers the Split action on transfers. With exact quantities, a request is only closed when nothing is left in progress.
+- #126 [18.0][FIX] stock_request: count returns and pushed moves once (pr, open, 2026): Backport of the stock_request fixes of 20.0 (#108, #124, #125), already backported to 19.0 in #123, so the three versions share the same code. - **Count returns and pushed moves once**: a return subtracts the quantity of the move it returns, also for internal transfers. When a push rule continues a move of the request, only the last move of the chain counts, so the request is not done before the goods reach its location. A copied allocation takes the quantity of the new move. A post-migration sc ...
+- #86 [18.0][IMP] stock_request: add default route in stock requests from order (pr, closed, 2025): This was something that was in older versions but was removed (I believe it was accidentally when migrating to v16). See v15 [code](https://github.com/OCA/stock-logistics-warehouse/blob/15.0/stock_request/views/stock_request_order_views.xml#L123) with this implementation.
+
+### Candidate 2: stock_account (Odoo module, "WMS Accounting")
+Direct dependencies: account, stock
+Documentation:
+# WMS Accounting
+
+## SUMMARY
+Inventory, Logistic, Valuation, Accounting
+
+## DESCRIPTION
+WMS Accounting module
+
+This module makes the link between the 'stock' and 'account' modules and allows you to create accounting entries to value your stock movements
+
+Key Features
+
+* Stock Valuation (periodical or automatic)
+* Invoice from Picking
+
+Dashboard / Reports for Warehouse Management includes:
+
+* Stock Inventory Value at given date (support dates in the past)
+Business functions (knowledge graph):
+- Automatically post stock movement accounting entries: Automatically generate journal entries to record valuation when products enter or leave the company based on configured valuation settings and accounts.
+- Configure inventory costing methods: Calculate the cost of inventory items using Standard Price, Average Cost (AVCO), or First In First Out (FIFO) costing methods on product categories.
+- Revalue product stock inventory: Adjust and revalue the inventory valuation layers of a product with a specified adjustment reason.
+- Value inventory by lot or serial number: Maintain distinct inventory valuation and cost tracking at the individual lot or serial number level.
+- Set location-specific valuation accounts: Define specific counterpart incoming and outgoing valuation accounts on non-internal locations to override generic product category accounts.
+- Specify accounting date for inventory valuation: Assign a custom accounting date for journal entries created during automated inventory valuation of stock quants.
+- Update order quantities on stock returns: Trigger a reduction of delivered or received quantities on sales or purchase orders when returning or moving stock.
+- Display lot and serial numbers on invoices: Include lot and serial numbers on customer invoice documents.
+- Report stock inventory value at given date: Review stock inventory value at current or past historical dates.
+Models (relation of the module to the model; fields the module adds):
+- stock.location (Inventory Locations) [ADDS_FIELD, EXTENDS]; adds valuation_in_account_id, valuation_out_account_id
+- stock.move.line (Product Moves (Stock Move Line)) [EXTENDS]
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds account_move_ids, analytic_account_line_ids, stock_valuation_layer_ids, to_refund
+- stock.return.picking.line (Return Picking Line) [ADDS_FIELD, EXTENDS]; adds to_refund
+- account.move (Journal Entry) [ADDS_FIELD, EXTENDS]; adds stock_move_id, stock_valuation_layer_ids
+- stock.request.count (Stock Request an Inventory Count) [ADDS_FIELD, EXTENDS]; adds accounting_date
+- stock.valuation.layer (Stock Valuation Layer) [ADDS_FIELD, DEFINES]; adds account_move_id, account_move_line_id, categ_id, company_id, currency_id, description, lot_id, price_diff_value ...
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds property_cost_method, property_stock_account_input_categ_id, property_stock_account_output_categ_id, property_stock_journal, property_stock_valuation_account_id, property_valuation
+- stock.picking (Transfer) [ADDS_FIELD, EXTENDS]; adds country_code
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, cost_method, lot_valuated, quantity_svl, stock_valuation_layer_ids, total_value, valuation ...
+- account.move.line (Journal Item) [ADDS_FIELD, EXTENDS]; adds cogs_origin_id, stock_valuation_layer_ids
+- stock.valuation.layer.revaluation (Wizard model to reavaluate a stock inventory for a product) [ADDS_FIELD, DEFINES]; adds account_id, account_journal_id, added_value, adjusted_layer_ids, company_id, currency_id, current_quantity_svl, current_value_svl ...
+- res.config.settings (Config Settings) [ADDS_FIELD, EXTENDS]; adds group_lot_on_invoice, group_stock_accounting_automatic, module_stock_landed_costs
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds account_production_wip_account_id, account_production_wip_overhead_account_id
+- stock.forecasted_product_product (Stock Replenishment Report) [EXTENDS]
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds cost_method, lot_valuated, valuation
+- stock.lot (Lot/Serial) [ADDS_FIELD, EXTENDS]; adds avg_cost, company_currency_id, quantity_svl, standard_price, stock_valuation_layer_ids, total_value, value_svl
+- account.analytic.plan (Analytic Plans) [EXTENDS]
+- account.analytic.account (Analytic Account) [EXTENDS]
+- account.chart.template (Account Chart Template) [EXTENDS]
+- stock.quantity.history (Stock Quantity History) [EXTENDS]
+- stock.quant (Quants) [ADDS_FIELD, EXTENDS]; adds accounting_date, cost_method, currency_id, value
+- account.bank.statement.line (Bank Statement Line) [ADDS_FIELD, delegated: no code here]; adds stock_move_id, stock_valuation_layer_ids
+
+### Candidate 3: stock (Odoo module, "Inventory")
+Direct dependencies: barcodes_gs1_nomenclature, digest, product
+Documentation:
+# Inventory
+
+## SUMMARY
+Manage your stock and logistics activities
+Business functions (knowledge graph):
+- Track products by lots and serial numbers: Track inventory items by unique serial numbers or lot numbers to maintain full end-to-end traceability across receipts, stock movements, and deliveries.
+- Configure multi-step routes and procurement rules: Configure multi-step supply chain routes and push/pull procurement rules to process incoming, internal, and outgoing warehouse flows.
+- Organize storage locations and putaway rules: Structure physical and virtual warehouse locations and establish putaway rules and storage categories to route products to optimal bins or shelves.
+- Manage packages and packagings: Group products into physical packages or reusable boxes, define package types and weight limits, and manage handling of entire packages.
+- Automate stock replenishment with reordering rules: Define minimum and maximum stock rules to trigger automatic or manual replenishment orders when forecasted stock levels drop below thresholds.
+- Conduct inventory adjustments and cyclic counts: Perform periodic inventory counts and reconcile physical stock levels with theoretical quantities on hand, utilizing cyclic count schedules.
+- Execute stock transfers and picking operations: Process warehouse receipts, internal movements, and customer shipments with configurable reservation and backorder policies.
+- Configure product removal strategies: Enforce picking strategies such as FIFO, LIFO, Closest Location, or FEFO on product categories or warehouse locations.
+- Manage consignment stock: Track ownership of goods stored in the warehouse on behalf of third-party partners without taking inventory ownership.
+- Scrap damaged inventory: Record and dispose of damaged or unusable inventory into designated scrap locations and optionally trigger replenishment.
+- Allocate received stock via reception reports: Display and allocate incoming inventory directly to waiting customer transfers or manufacturing orders upon receiving goods.
+- Capture delivery signatures and send email confirmations: Require digital customer signatures on deliveries and dispatch automated confirmation emails once transfers are completed.
+- Automate printing of documents and barcode labels: Configure operation types to automatically print delivery slips, return slips, packaging contents, or barcode labels upon validation.
+Models (relation of the module to the model; fields the module adds), 25 most relevant of 66:
+- stock.backorder.confirmation.line (Backorder Confirmation Line) [ADDS_FIELD, DEFINES]; adds backorder_confirmation_id, picking_id, to_backorder
+- stock.move.line (Product Moves (Stock Move Line)) [ADDS_FIELD, DEFINES]; adds company_id, consume_line_ids, date, description_picking, is_inventory, is_locked, location_dest_id, location_dest_usage ...
+- stock.location (Inventory Locations) [ADDS_FIELD, DEFINES]; adds active, barcode, child_ids, child_internal_location_ids, comment, company_id, complete_name, cyclic_inventory_frequency ...
+- stock.scrap (Scrap) [ADDS_FIELD, DEFINES]; adds company_id, date_done, has_message, location_id, lot_id, move_ids, name, origin ...
+- stock.backorder.confirmation (Backorder Confirmation) [ADDS_FIELD, DEFINES]; adds backorder_confirmation_line_ids, pick_ids, show_transfers
+- stock.putaway.rule (Putaway Rule) [ADDS_FIELD, DEFINES]; adds active, category_id, company_id, location_in_id, location_out_id, package_type_ids, product_id, sequence ...
+- product.template (Product) [ADDS_FIELD, EXTENDS]; adds description_picking, description_pickingin, description_pickingout, has_available_route_ids, incoming_qty, is_storable, location_id, nbr_moves_in ...
+- stock.storage.category (Storage Category) [ADDS_FIELD, DEFINES]; adds allow_new_product, capacity_ids, company_id, location_ids, max_weight, name, package_capacity_ids, product_capacity_ids ...
+- stock.package.destination (Stock Package Destination) [ADDS_FIELD, DEFINES]; adds filtered_location, location_dest_id, move_line_ids, picking_id
+- stock.picking (Transfer) [ADDS_FIELD, DEFINES]; adds backorder_id, backorder_ids, company_id, date, date_deadline, date_done, delay_alert_date, group_id ...
+- stock.warehouse (Warehouse) [ADDS_FIELD, DEFINES]; adds active, code, company_id, crossdock_route_id, delivery_route_id, delivery_steps, in_type_id, int_type_id ...
+- stock.quant.relocate (Stock Quantity Relocation) [ADDS_FIELD, DEFINES]; adds company_id, dest_location_id, dest_package_id, dest_package_id_domain, is_multi_location, is_partial_package, message, partial_package_names ...
+- stock.route (Inventory Routes) [ADDS_FIELD, DEFINES]; adds active, categ_ids, company_id, name, packaging_ids, packaging_selectable, product_categ_selectable, product_ids ...
+- stock.return.picking (Return Picking) [ADDS_FIELD, DEFINES]; adds company_id, picking_id, picking_type_code, product_return_moves
+- stock.replenishment.option (Stock warehouse replenishment option) [ADDS_FIELD, DEFINES]; adds free_qty, lead_time, location_id, product_id, qty_to_order, replenishment_info_id, route_id, uom ...
+- stock.lot (Lot/Serial) [ADDS_FIELD, DEFINES]; adds company_id, delivery_count, delivery_ids, display_complete, has_message, last_delivery_partner_id, location_id, lot_properties ...
+- product.category (Product Category) [ADDS_FIELD, EXTENDS]; adds filter_for_stock_putaway_rule, packaging_reserve_method, parent_route_ids, putaway_rule_ids, removal_strategy_id, route_ids, total_route_ids
+- res.company (Companies) [ADDS_FIELD, EXTENDS]; adds annual_inventory_day, annual_inventory_month, internal_transit_location_id, stock_mail_confirmation_template_id, stock_move_email_validation
+- stock.picking.type (Picking Type) [ADDS_FIELD, DEFINES]; adds active, auto_print_delivery_slip, auto_print_lot_labels, auto_print_package_label, auto_print_packages, auto_print_product_labels, auto_print_reception_report, auto_print_reception_report_labels ...
+- product.product (Product Variant) [ADDS_FIELD, EXTENDS]; adds description_picking, description_pickingin, description_pickingout, free_qty, has_available_route_ids, incoming_qty, is_storable, location_id ...
+- product.label.layout (Choose the sheet layout to print the labels) [ADDS_FIELD, EXTENDS]; adds move_ids, move_quantity
+- stock.change.product.qty (Change Product Quantity) [ADDS_FIELD, DEFINES]; adds new_quantity, product_id, product_tmpl_id, product_uom_id, product_variant_count
+- product.removal (Removal Strategy) [ADDS_FIELD, DEFINES]; adds method, name
+- product.packaging (Product Packaging) [ADDS_FIELD, EXTENDS]; adds package_type_id, route_ids
+- stock.move (Stock Move) [ADDS_FIELD, DEFINES]; adds additional, availability, company_id, date, date_deadline, delay_alert_date, description_picking, display_assign_serial ...
+
+### Candidate 4: stock_move_location (OCA module, "Move Stock Location")
+Direct dependencies: stock
+Documentation:
+# Move Stock Location
+
+## SUMMARY
+This module allows to move all stock in a stock location to an other one.
+
+## DESCRIPTION
+This module allows to move entire location of products from one place to
+another and move only selected quantities.
+
+## USAGE
+- A new menu item Operations \> Move from location... opens a wizard where 2 locations
+  can be specified.
+- Select origin and destination locations and press "IMMEDIATE TRANSFER" or "PLANNED
+  TRANSFER"
+- Those lines can be edited. Move quantity can't be more than a max available quantity
+- Move doesn't care about the reservations and will move stuff anyway
+- If during your operation with the wizard the real quantity will change it will move
+  only the available quantity at the button press
+- Products will be moved and a form view of picking that did that will show up
+- If "PLANNED TRANSFER" is used - the picking won't be validated automatically
+
+If you want to transfer a full quant:
+
+- Go to Inventory \> Products \> Products and click "On hand" smart button or Inventory
+  \> Reporting \> Inventory, the quants view will be opened.
+- Select the quantities which you want move to another location
+
+If you go to the Inventory Dashboard you can see the button "Move from location" in each
+of the picking types (only applicable to internal and outgoing transfers). Press it and
+you will be directed to the wizard.
+
+To enable this option, check "Show Move On Hand Stock" in the Picking Type
+configuration.
+
+If you want transfer everything from [...]
+Business functions (knowledge graph):
+- Move stock between locations via wizard: Transfers entire stock or selected product quantities from an origin location to a destination location using a specialized wizard, supporting both immediate and planned transfers.
+- Move specific stock quants: Enables users to select specific quants from the product on-hand or inventory reporting views and transfer them to a designated location.
+- Fill draft picking with products from source location: Populates a draft picking with stock move lines for all available products in the specified source location.
+Models (relation of the module to the model; fields the module adds):
+- stock.picking (Transfer) [EXTENDS]
+- stock.move (Stock Move) [ADDS_FIELD, EXTENDS]; adds location_move
+- wiz.stock.move.location.line (Wizard move location line) [ADDS_FIELD, DEFINES]; adds custom, destination_location_id, lot_id, max_quantity, move_location_wizard_id, move_quantity, origin_location_id, owner_id ...
+- wiz.stock.move.location (Wizard move location) [ADDS_FIELD, DEFINES]; adds apply_putaway_strategy, company_id, destination_location_disable, destination_location_id, edit_locations, exclude_reserved_qty, origin_location_disable, origin_location_id ...
+- stock.picking.type (Picking Type) [ADDS_FIELD, EXTENDS]; adds show_move_onhand
+GitHub issues selected by the Collector agent (may describe older or newer versions):
+- #2653 [19.0][IMP] stock_move_location: restrict immediate transfer (pr, open, 2026): The "Immediate Transfer" button of the Move from location wizard validates the picking right away. Some companies want every relocation to go through a planned transfer instead, so that the picking can be checked before it is validated. ### Changes - Add a company setting, "Restrict Immediate Transfer in Move Location Wizard", in Inventory > Configuration > Settings (Operations section). It is disabled by default, so the current behavior is unchanged. - When it is enabled, the "Immediate Transfe ...
+- #1281 [14.0] stock_move_location - consignment stock (issue, closed, 2021): If you use consignment to setup the owner of a product when you receive it you cannot transfer a quant directly to another location using "immediate" transfer The owner_id is missing somewhere so when you try to move directly a quant that is assigned with a partner (owner_id) the quant is not found and it makes a negative stock
+- #1420 [13] stock_move_location: wrong evaluation company_id (issue, closed, 2022): ## Module stock_move_location In multicompany enviroment, if default user company is different as selected company, the location selection menu in wizard offers wrong values. **Affected versions**: 13 In my opinion problem is the evaluation of company_id in wizard/stock_move_location.py, line 15: `company_id = self.env.context.get("company_id") or self.env.user.company_id.id` and line 122: `("company_id", "=", self.env.user.company_id.id),` I think it should be: `self.env.company.id`
+- #2338 [15.0][FIX] stock_move_location: reserved_quantity unfilled in _prepare_wizard_move_lines (pr, closed, 2025): In addition to the lack of information in the wizard, this results in detailed delivery note transactions disappearing and not being recreated. https://github.com/OCA/stock-logistics-warehouse/blob/dd0bfe2c2f13e39e6fc9c9c59b65dd1fe358eb7f/stock_move_location/wizard/stock_move_location.py#L238-L244 TT56320
+- #1016 [11.0] stock_move_location : no picking_type_id given on stock.move (issue, closed, 2020): Version : 11.0 Detailed issue: − When move products from a location to another location, if the product tracking method is not none but there is no tracking checkboxes on picking_type selected, there is an error message saying that we need to define which lots are moved.
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.
