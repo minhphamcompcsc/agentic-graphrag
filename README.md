@@ -50,6 +50,8 @@ KG layers:
 | `src/mapping/graph_view.py`, `src/mapping/analyze.py`, `src/mapping/tune.py` | In-memory KG view (Cypher loaders), LLM requirement analysis with cache, parameter search on the dev split |
 | `src/verifier/verifier.py` | Verifier Agent: KG checks, candidate dossiers, 1 LLM judgement per round (validated against the KG) |
 | `src/verifier/run_pipeline.py` | Full pipeline P (Mapping + Verifier, at most 2 rounds, back to Mapping, Collector in the loop) and P-V in one run |
+| `src/feedback/feedback_store.py` | BA feedback store (G2): confirm or reject a module for a requirement, project or shared scope, human promotion, simulated BA for evaluation, sync to Neo4j |
+| `src/evaluation/g2_feedback_eval.py` | Effect of BA feedback: isolation check, scores without and with shared feedback, fixed and broken requirements; no LLM |
 | `src/demo/demo.py` | BA demo of the prototype: one requirement (Vietnamese or English, or `--id`) through pipeline P with the frozen parameters, readable answer (text, Markdown, JSON) |
 | `src/evaluation/metrics.py`, `src/evaluation/evaluate.py` | Scoring rules (Hit@k, MRR, P/R/F1 at module and model level, lenient and strict) and scoring script |
 | `src/evaluation/report_tables.py` | Report tables (LaTeX, Vietnamese and English) and bar chart (vector PDF) generated from `data/runs` in one command; output in `reports/tt1/` |
@@ -70,6 +72,7 @@ KG layers:
 | `data/experiments/` | Side experiment results |
 | `data/mapping/` | Mapping Agent LLM cache (`llm/<model>/run<r>/`), tuned parameters (`params_dev_en.json`) and frozen parameters for the test runs (`params_final_en.json`) |
 | `data/baselines/` | Parameters of the baselines chosen on dev (`params_b1_dev.json`) |
+| `data/feedback/` | BA feedback stores (JSONL, source of truth; Neo4j copies are rebuilt from them) |
 | `data/verifier/` | Verifier LLM cache (`llm/<model>/run<r>/`, prompt included) and prompts of dry runs |
 | `data/runs/` | Predictions and scores of each configuration (B1, P, ...) |
 | `data/quality/` | KG correctness checks (`kg_source_<date>/`: summary, metrics, mismatches, reasons, parse warnings); KG probes (`kg_probes/`: probe set, known issues, runs) |
@@ -537,6 +540,46 @@ python src/pipeline/update_kg.py                      # run the chain
 # data/quality/kg_probes/probes_v<N+1>_changes.csv and, if the changes are expected, accepts them:
 python src/pipeline/update_kg.py --gate-only --accept-probe-changes     # writes probes_v<N+1>.jsonl and runs it
 # */30 * * * * cd ~/agentic-graphrag && .venv/bin/python src/pipeline/update_kg.py >> logs/autoupdate_cron.txt 2>&1
+```
+
+### Two candidate pools, fit-gap prompt and BA feedback (D43, G2)
+
+`src/verifier/run_pipeline.py` pipe-v0.2 and `src/verifier/verifier.py` ver-v0.2 add three options. The defaults
+give exactly the Internship 1 pipeline (same prompts, same cache files).
+
+- `--pools split --k-oca 2 --k-core 2`: a Verifier round judges the best 2 OCA and the best 2 standard modules of
+  the Mapping ranking. With the standard-module functions (G3) a single top 3 lost the OCA answer for 3 (en) and
+  6 (vi) of the 20 requirements; two pools keep it for 19 of 20 (R-53).
+- `--verifier-prompt v0.2`: the Verifier decides like a BA doing a fit-gap analysis (standard Odoo first, an
+  extension module only for behaviour that standard Odoo does not list; the number of functions of a large
+  module is not evidence).
+- `--feedback FILE --project NAME`: BA feedback (`src/feedback/feedback_store.py`, fb-v0.1). A feedback item is one
+  BA decision (confirm or reject a module for a requirement, right and wrong models). Scope rule: an item is
+  visible to its own project (pending or approved); it is visible to every project only after a reviewer approves
+  it and promotes it to `shared`; a refused item is never visible. The Verifier sees the feedback about each
+  candidate in its dossier (most similar earlier requirement first, with the similarity); models confirmed by a
+  BA are listed; a confirmed module whose earlier requirement has cosine >= 0.75 with the current one is added
+  as a candidate. Feedback nodes in Neo4j (`sync-neo4j`) are outside the structural fingerprint; the JSONL file is
+  the source of truth.
+
+Evaluation of G2 (simulated BA, 0 LLM calls apart from the runs): the BA reviews the answers on the dev split
+(gold labels used as the BA's judgement), the items are first private to project `dev-sim`, then promoted to
+shared; the test split runs as project `test-sim`.
+
+```bash
+python tests/test_g2_feedback_offline.py
+F="--lang en --source snapshot --snapshot data/snapshots/schema_20261130.json --semantic-dir data/semantic,data/semantic_core --params data/mapping/params_final_en.json --pools split --verifier-prompt v0.2"
+python src/verifier/run_pipeline.py $F --split all --out-tag final                               # C0, about 20 calls
+python src/feedback/feedback_store.py simulate --predictions data/runs/pfull_en_<date>_all_run1_final/predictions.json \
+    --split dev --project dev-sim --out data/feedback/fb_dev_private_<date>.jsonl
+python src/verifier/run_pipeline.py $F --split test --feedback data/feedback/fb_dev_private_<date>.jsonl \
+    --project test-sim --max-llm-calls 0 --out-tag final_fbprivate                              # C1, must need 0 calls
+cp data/feedback/fb_dev_private_<date>.jsonl data/feedback/fb_dev_shared_<date>.jsonl
+python src/feedback/feedback_store.py promote --file data/feedback/fb_dev_shared_<date>.jsonl --ids all --reviewer <name>
+python src/verifier/run_pipeline.py $F --split test --feedback data/feedback/fb_dev_shared_<date>.jsonl \
+    --project test-sim --out-tag final_fbshared                                                 # C2, about 16 calls
+python src/evaluation/g2_feedback_eval.py --c0 ... --c1 ... --c2 ...
+python src/feedback/feedback_store.py sync-neo4j --file data/feedback/fb_dev_shared_<date>.jsonl
 ```
 
 ## Language

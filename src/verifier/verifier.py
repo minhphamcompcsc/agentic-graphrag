@@ -21,6 +21,16 @@ Two kinds of checks:
 
 The agentic loop that uses this class (back to the Mapping Agent, call to the Collector) is in
 src/verifier/run_pipeline.py.
+
+ver-v0.2 (14 Dec 2026, advisor comments 1 and 2 of 29 Nov 2026) adds, without changing the ver-v0.1 prompt:
+  - prompt ver-v0.2: the candidates come from two pools (standard Odoo and OCA) and the LLM applies the fit-gap
+    rule of a BA (standard first; an extension module only for behaviour that standard Odoo does not list; the
+    number of functions of a large standard module is not evidence);
+  - BA feedback (src/feedback/feedback_store.py) in the dossier of a candidate: earlier BA decisions about that
+    module, with the similarity of the earlier requirement; models confirmed by the BA are added to the model
+    list of the dossier when they are in the footprint. The prompt version gets the suffix "+fb-v0.1".
+  - cache: ver-v0.1 prompts keep their file names (the Internship 1 caches stay valid); other prompt versions
+    add 8 characters of the prompt hash to the file name, so variants of one question never overwrite each other.
 """
 import hashlib
 import json
@@ -37,8 +47,11 @@ from pydantic import BaseModel, Field
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mapping"))
 from analyze import NO_OUTPUT_WAIT, NoStructuredOutput, save_failures, unwrap  # noqa: E402  (shared with Mapping)
 
-VERIFIER_VERSION = "ver-v0.1"
-PROMPT_VERSION = "ver-v0.1"
+VERIFIER_VERSION = "ver-v0.2"
+PROMPT_VERSION = "ver-v0.1"          # prompt of Internship 1 (default)
+PROMPT_VERSIONS = ("v0.1", "v0.2")
+FEEDBACK_SUFFIX = "+fb-v0.1"
+FEEDBACK_ITEMS = 3                # feedback items shown per candidate (most similar first)
 LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "300"))
 LLM_PAUSE = int(os.getenv("LLM_PAUSE", "13"))        # 5 calls/minute on the free tier
 VERDICTS = ("supported", "partial", "not_supported", "insufficient_evidence")
@@ -105,6 +118,79 @@ invent features that the information above does not support.
 """
 
 
+PROMPT_V2 = """You are a senior Odoo 18 functional consultant. A search agent mapped the business requirement below
+to candidate Odoo modules. Check its answer.
+
+Requirement (written by a business analyst, may be in Vietnamese or English):
+<<<
+{requirement}
+>>>
+English restatement by the search agent: {normalized}
+
+Candidate modules, best first. They come from two groups: standard Odoo modules (shipped with Odoo) and OCA
+modules (community extensions that add behaviour to standard Odoo). Everything below comes from a knowledge graph
+built from the installed Odoo 18 database (models, fields, dependencies) and from the module
+documentation{issue_note}{feedback_note}.
+
+{dossiers}
+
+Decide like a business analyst doing a fit-gap analysis:
+- Fit: standard Odoo covers the main need with its own settings and functions. Then choose the standard module.
+  A large standard module lists many functions; only the functions that match this requirement count, not
+  their number.
+- Gap: the main need is a behaviour that the standard modules do not list. Then choose the OCA module that adds
+  this behaviour. A standard module that the OCA module builds on is not the answer when the requirement asks
+  for the behaviour the OCA module adds.
+{feedback_rule}
+Answer:
+1. candidates: for each candidate, does its functionality fit the requirement? "yes", "partly" or "no",
+   with one short reason based on the information above.
+2. chosen_module: the candidate that best fulfils the requirement (copy its name), or null if none fits.
+3. verdict:
+   - "supported": the chosen module covers the requirement;
+   - "partial": it covers the main need, but some parts need other settings or customization;
+   - "not_supported": no candidate covers the requirement;
+   - "insufficient_evidence": a candidate might fit, but the information above is too thin to decide.
+4. models: 1 to 4 models of the chosen module, copied exactly from its "Models" list, where this requirement
+   is configured or where the module's logic for it lives; most important first. Prefer models where the
+   module has code (DEFINES or EXTENDS) or adds the setting fields; avoid models that only receive fields
+   through delegation.
+5. missing: parts of the requirement that no candidate covers (empty list if none).
+6. evidence: 1 to 3 short quotes copied word for word from the information above.
+7. reason: 1 to 3 sentences.
+Only judge the listed candidates. You may use general Odoo knowledge to interpret them, but do not
+invent features that the information above does not support.
+"""
+FEEDBACK_RULE = ("- BA feedback lists decisions that business analysts made earlier about a module, each for an "
+                 "earlier requirement.\n  Use it as evidence only when the earlier requirement asks for the same "
+                 "thing as this one; a\n  decision about a different requirement does not decide this one.\n")
+
+
+def prompt_version_of(version="v0.1", with_feedback=False):
+    if version not in PROMPT_VERSIONS:
+        raise ValueError(f"prompt version {version} not in {PROMPT_VERSIONS}")
+    return f"ver-{version}" + (FEEDBACK_SUFFIX if with_feedback else "")
+
+
+def feedback_lines(feedback):
+    """Dossier lines of the BA feedback about one candidate (most similar earlier requirement first)."""
+    if not feedback:
+        return []
+    out = ["BA feedback on this module (earlier BA decisions; similarity of the earlier requirement to this one, "
+           "0 to 1):"]
+    for f in feedback[:FEEDBACK_ITEMS]:
+        verb = "confirmed" if f["decision"] == "confirm" else "rejected"
+        where = f"shared, approved by {f.get('reviewed_by') or 'reviewer'}" if f["scope"] == "shared" else \
+            f"project {f['project']}, {f['status']}"
+        line = f"- {verb} for \"{f['requirement']}\" (similarity {f['sim']:.2f}; {where})"
+        if f.get("models_ok"):
+            line += f"; right models: {', '.join(f['models_ok'])}"
+        if f.get("models_wrong"):
+            line += f"; wrong models: {', '.join(f['models_wrong'])}"
+        out.append(line)
+    return out
+
+
 class DailyQuotaExceeded(RuntimeError):
     pass
 
@@ -151,12 +237,14 @@ def kg_checks(g, module, models):
 
 
 # ============ 2. dossier of one candidate ============
-def dossier(res, feat, p, rank_models, module, rank, issues=None):
-    """Text the LLM reads about one candidate + the list of models it may return for it."""
+def dossier(res, feat, p, rank_models, module, rank, issues=None, feedback=None, origin=""):
+    """Text the LLM reads about one candidate + the list of models it may return for it.
+    feedback: BA feedback items about this module (with 'sim'); origin: e.g. "added from BA feedback"."""
     g = res.g
     info = g.modules.get(module, {})
     src = "OCA" if info.get("source") == "oca" else "Odoo"
-    lines = [f"### Candidate {rank}: {module} ({src} module, \"{info.get('label', '')}\")",
+    extra = f"; {origin}" if origin else ""
+    lines = [f"### Candidate {rank}: {module} ({src} module, \"{info.get('label', '')}\"{extra})",
              f"Direct dependencies: {', '.join(sorted(g.deps.get(module, ()))) or 'none'}"]
     doc = (res.docs.get(module) or "").strip()
     if doc:
@@ -168,6 +256,8 @@ def dossier(res, feat, p, rank_models, module, rank, issues=None):
         lines += [f"- {g.functions[k]['name']}: {g.functions[k]['description']}" for k in funs]
     rows = rank_models(feat, module, p)
     shown = rows[:DOSSIER_MODELS]
+    told = {x for f in (feedback or [])[:FEEDBACK_ITEMS] for x in f.get("models_ok", [])}
+    shown += [r for r in rows[DOSSIER_MODELS:] if r["model"] in told]      # models a BA confirmed: always listed
     lines.append(f"Models (relation of the module to the model; fields the module adds){'' if len(rows) <= len(shown) else f', {len(shown)} most relevant of {len(rows)}'}:")
     for r in shown:
         x = r["model"]
@@ -177,6 +267,7 @@ def dossier(res, feat, p, rank_models, module, rank, issues=None):
         note = "" if r["code"] else ", delegated: no code here"
         tail = f"; adds {', '.join(adds[:DOSSIER_FIELDS])}{' ...' if len(adds) > DOSSIER_FIELDS else ''}" if adds else ""
         lines.append(f"- {x} ({g.models.get(x, {}).get('label', '')}) [{rel}{note}]{tail}")
+    lines += feedback_lines(feedback)
     if issues:
         lines.append("GitHub issues selected by the Collector agent (may describe older or newer versions):")
         for it in issues:
@@ -249,16 +340,22 @@ class Verifier:
                     raise TransientLLMError(msg[:ERROR_CHARS])
                 raise
 
-    def judge(self, qid: str, lang: str, rnd: int, prompt: str):
+    def cache_path(self, qid, lang, rnd, prompt, prompt_version):
+        name = f"{lang}_{qid}_round{rnd}"
+        if prompt_version != PROMPT_VERSION:          # new prompt versions: one file per prompt
+            name += f"_{sha(prompt)[:8]}"
+        return self.dir / f"{name}.json"
+
+    def judge(self, qid: str, lang: str, rnd: int, prompt: str, prompt_version: str = PROMPT_VERSION):
         if self.prompt_dir:
             self.prompt_dir.mkdir(parents=True, exist_ok=True)
             (self.prompt_dir / f"{lang}_{qid}_round{rnd}.txt").write_text(prompt, encoding="utf-8")
         if self.backend == "none":
             return None, True
-        path = self.dir / f"{lang}_{qid}_round{rnd}.json"
+        path = self.cache_path(qid, lang, rnd, prompt, prompt_version)
         if path.exists():
             c = json.loads(path.read_text(encoding="utf-8"))
-            if c["prompt_sha256"] == sha(prompt) and c["prompt_version"] == PROMPT_VERSION:
+            if c["prompt_sha256"] == sha(prompt) and c["prompt_version"] == prompt_version:
                 return c["output"], True
         if self.budget() <= 0:
             raise DailyQuotaExceeded("--max-llm-calls reached")
@@ -276,7 +373,7 @@ class Verifier:
         self.dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({
             "id": qid, "lang": lang, "round": rnd, "backend": self.backend, "llm": self.model, "temperature": 0,
-            "prompt_version": PROMPT_VERSION, "verifier_version": VERIFIER_VERSION,
+            "prompt_version": prompt_version, "verifier_version": VERIFIER_VERSION,
             "called_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "seconds": round(time.time() - t, 1), "prompt_sha256": sha(prompt), "prompt": prompt,
             "output": out}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -285,10 +382,21 @@ class Verifier:
         return out, False
 
 
-def build_prompt(requirement, normalized, dossiers, with_issues):
+def build_prompt(requirement, normalized, dossiers, with_issues, version="v0.1", with_feedback=False):
+    """ver-v0.1 without feedback gives exactly the Internship 1 prompt."""
     note = " and from GitHub issues selected by a collector agent" if with_issues else ""
-    return PROMPT.format(requirement=requirement, normalized=normalized or "(none)", issue_note=note,
-                         dossiers="\n\n".join(dossiers))
+    if version == "v0.1" and not with_feedback:
+        return PROMPT.format(requirement=requirement, normalized=normalized or "(none)", issue_note=note,
+                             dossiers="\n\n".join(dossiers))
+    fb_note = ", and from BA feedback recorded on earlier requirements" if with_feedback else ""
+    if version == "v0.1":                          # v0.1 + feedback: same prompt, feedback note and rule added
+        base = PROMPT.replace("documentation{issue_note}.", "documentation{issue_note}{feedback_note}.")
+        base = base.replace("\nAnswer:\n", "\n{feedback_rule}Answer:\n", 1)
+    else:
+        base = PROMPT_V2
+    return base.format(requirement=requirement, normalized=normalized or "(none)", issue_note=note,
+                       feedback_note=fb_note, feedback_rule=FEEDBACK_RULE if with_feedback else "",
+                       dossiers="\n\n".join(dossiers))
 
 
 def validate(raw: dict, candidates: list, valid_models: dict, prompt: str) -> dict:

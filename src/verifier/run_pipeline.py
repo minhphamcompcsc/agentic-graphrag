@@ -28,6 +28,20 @@ Outputs (same format as the Mapping Agent, scored by src/evaluation/evaluate.py)
 Each P item keeps the Verifier rounds: candidates, verdict, chosen module, models, invalid outputs,
 evidence check, Collector calls, LLM cache use.
 
+pipe-v0.2 (14 Dec 2026; defaults give exactly pipe-v0.1, so the Internship 1 caches and runs stay valid):
+  --pools split          candidates of a Verifier round = the best --k-oca OCA modules + the best --k-core standard
+                         modules of the Mapping ranking (decision D43; with the standard-module functions of G3 the
+                         large standard modules push the OCA answers out of a single top 3, R-53)
+  --verifier-prompt v0.2 fit-gap prompt (src/verifier/verifier.py)
+  --feedback FILE        BA feedback store (src/feedback/feedback_store.py); only the items visible to
+  --project NAME         this project are used (approved shared items + items of the same project):
+                         - the dossier of each candidate lists the feedback about that module (most similar earlier
+                           requirement first);
+                         - if the earlier requirement of a confirmed item is very similar to this one (cosine >=
+                           --fb-inject, fixed at 0.75 = link_threshold of the Mapping, before any test) and its module
+                           is not a candidate, that module is added as one more candidate ("added from BA feedback").
+  --out-tag TAG          suffix of the run folders, so that variants of one day do not overwrite each other
+
 Usage (in ~/agentic-graphrag, venv activated, Docker services and Ollama running):
   python src/verifier/run_pipeline.py --lang en --split dev --params data/mapping/params_dev_en.json --dry-verifier
         # 0 LLM calls: Mapping from cache, Verifier prompts saved to data/verifier/prompts/ for inspection
@@ -37,6 +51,8 @@ Usage (in ~/agentic-graphrag, venv activated, Docker services and Ollama running
 import argparse
 import json
 import sys
+
+import numpy as np
 import time
 from dataclasses import asdict
 from datetime import date, datetime, timezone
@@ -48,10 +64,62 @@ for sub in ("src/verifier", "src/mapping", "src/baselines", "src/extractor", "sr
 import mapping_agent as ma  # noqa: E402
 from analyze import PROMPT_VERSION as MAP_PROMPT, Analyzer, DailyQuotaExceeded as MapQuota  # noqa: E402
 from analyze import TransientLLMError as MapTransient  # noqa: E402
-from verifier import (ACCEPT, PROMPT_VERSION as VER_PROMPT, VERIFIER_VERSION, DailyQuotaExceeded as VerQuota,  # noqa: E402
-                      TransientLLMError, Verifier, build_prompt, dossier, kg_checks, validate)
+from verifier import (ACCEPT, VERIFIER_VERSION, DailyQuotaExceeded as VerQuota,  # noqa: E402
+                      TransientLLMError, Verifier, build_prompt, dossier, kg_checks, prompt_version_of, validate)
 
-PIPELINE_VERSION = "pipe-v0.1"
+sys.path.insert(0, str(ROOT / "src" / "feedback"))
+import feedback_store as fbs  # noqa: E402
+
+PIPELINE_VERSION = "pipe-v0.2"
+
+
+# ============ candidates of a Verifier round ============
+def pick_candidates(ranking, rejected, g, args):
+    """single: top C of the Mapping ranking (pipe-v0.1). split: best k_oca OCA + best k_core standard modules,
+    in ranking order."""
+    rest = [m for m in ranking if m not in rejected]
+    if args.pools == "single":
+        return rest[:args.candidates]
+    oca = [m for m in rest if g.modules.get(m, {}).get("source") == "oca"][:args.k_oca]
+    core = [m for m in rest if g.modules.get(m, {}).get("source") != "oca"][:args.k_core]
+    keep = set(oca) | set(core)
+    return [m for m in rest if m in keep]
+
+
+# ============ BA feedback for one requirement ============
+class FeedbackLink:
+    """Feedback items visible to the project, with the similarity of their requirement to the current one."""
+
+    def __init__(self, path, project, embed, inject_threshold):
+        self.items = fbs.visible(fbs.load(path), project) if path else []
+        self.all = len(fbs.load(path)) if path else 0
+        self.embed, self.th = embed, inject_threshold
+        self.vecs = np.stack(embed([f["requirement"] for f in self.items])) if self.items else None
+
+    def for_requirement(self, text):
+        if not self.items:
+            return []
+        q = np.asarray(self.embed([text])[0])
+        sims = self.vecs @ q
+        out = [{**f, "sim": round(float(x), 4)} for f, x in zip(self.items, sims)]
+        out.sort(key=lambda f: (-f["sim"], f["id"]))
+        return out
+
+    @staticmethod
+    def by_module(scored):
+        d = {}
+        for f in scored:
+            d.setdefault(f["module"], []).append(f)
+        return d
+
+    def injected(self, scored, cands, rejected):
+        """Module of the most similar confirmed item, if similar enough and not already judged."""
+        for f in scored:
+            if f["sim"] < self.th:
+                return None
+            if f["decision"] == "confirm" and f["module"] not in cands and f["module"] not in rejected:
+                return f["module"]
+        return None
 
 
 # ============ Collector in the loop ============
@@ -91,9 +159,12 @@ class CollectorLink:
 
 
 # ============ the agentic loop for one requirement ============
-def verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args):
+def verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args, fb=None):
     g = res.g
     rounds, rejected, evidence = [], set(), {}
+    scored = fb.for_requirement(text) if fb else []
+    fb_mod = FeedbackLink.by_module(scored)
+    fb_log = {"visible": len(scored), "shown": [], "injected": []}
     dec = dec0
     collector_calls = []
 
@@ -105,21 +176,32 @@ def verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args):
                 collector_calls.append({"module": m, "why": why, "status": e["status"], "issues": len(e["issues"])})
 
     if dec0["low_confidence"]:
-        collect([m for m in dec0["module_ranking"] if m not in rejected][:args.candidates], "low_confidence")
+        collect(pick_candidates(dec0["module_ranking"], rejected, g, args), "low_confidence")
     accepted, weak = None, False
     for rnd in range(1, args.max_rounds + 1):
-        cands = [m for m in dec["module_ranking"] if m not in rejected][:args.candidates]
+        cands = pick_candidates(dec["module_ranking"], rejected, g, args)
+        inj = fb.injected(scored, cands, rejected) if fb else None
+        if inj and inj in feat["modules"]:
+            cands = cands + [inj]
+            fb_log["injected"].append({"round": rnd, "module": inj})
         doss, valid = [], {}
         for i, m in enumerate(cands, 1):
             iss = evidence.get(m, {}).get("issues") if m in evidence else None
-            text_m, models_m = dossier(res, feat, p, ma.rank_models, m, i, iss)
+            fbm = fb_mod.get(m, [])
+            text_m, models_m = dossier(res, feat, p, ma.rank_models, m, i, iss, fbm,
+                                       "added from BA feedback" if m == inj else "")
             doss.append(text_m)
             valid[m] = models_m
+            fb_log["shown"] += [{"round": rnd, "module": m, "id": f["id"], "decision": f["decision"],
+                                 "sim": f["sim"]} for f in fbm[:3]]
+        with_fb = any(fb_mod.get(m) for m in cands)
+        pver = prompt_version_of(args.verifier_prompt, with_fb)
         prompt = build_prompt(text, analysis.get("normalized_en", ""), doss,
-                              any(evidence.get(m, {}).get("issues") for m in cands))
-        raw, cached = ver.judge(r["id"], args.lang, rnd, prompt)
+                              any(evidence.get(m, {}).get("issues") for m in cands), args.verifier_prompt, with_fb)
+        raw, cached = ver.judge(r["id"], args.lang, rnd, prompt, pver)
         v = validate(raw, cands, valid, prompt)
         rounds.append({"round": rnd, "candidates": cands, "llm_cached": cached, "prompt_chars": len(prompt),
+                       "prompt_version": pver, "feedback_injected": inj,
                        "with_issues": [m for m in cands if evidence.get(m, {}).get("issues")], **v})
         if raw is None:                          # no LLM (--dry-verifier): pass the Mapping answer through
             break
@@ -139,7 +221,7 @@ def verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args):
         rejected |= set(cands)                    # back to the Mapping Agent without these modules
         dec = ma.decide(feat, p, g, exclude=rejected)
         if dec["low_confidence"]:
-            collect([m for m in dec["module_ranking"] if m not in rejected][:args.candidates], "low_confidence")
+            collect(pick_candidates(dec["module_ranking"], rejected, g, args), "low_confidence")
 
     if accepted:
         m = accepted["chosen_module"]
@@ -158,6 +240,7 @@ def verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args):
                "evidence": accepted["evidence"] if accepted else [],
                "reason": accepted["reason"] if accepted else ""}]
     return {"module_ranking": ranking, "modules": [m], "models": models, "answer": answer,
+            "feedback": fb_log,
             "verification": {"verified": verified, "weak": weak,
                              "changed_module": m != dec0["modules"][0],
                              "changed_models": models != dec0["models"],
@@ -185,6 +268,10 @@ def run(args, embed_fn=None, llm_fn=None, ver_llm_fn=None, pg=None):
     prompt_dir = Path(args.prompt_dir) / f"{args.lang}_{args.split}_run{args.run}" if vb == "none" else None
     ver = Verifier(vb, args.llm_model, args.run, args.verifier_cache, budget, ver_llm_fn, prompt_dir)
     col = CollectorLink(res.g, args.collected_dir, args.oca_dir, budget, allow_new=not args.no_new_collect)
+    fb = FeedbackLink(args.feedback, args.project, embed, args.fb_inject) if args.feedback else None
+    if fb:
+        print(f"BA feedback: {fb.all} item(s) in {args.feedback}, {len(fb.items)} visible to project "
+              f"'{args.project}'")
     reqs = load_requirements(args.requirements, args.split)
     items_p, items_pv, stopped = [], [], None
     for r in reqs:
@@ -197,7 +284,7 @@ def run(args, embed_fn=None, llm_fn=None, ver_llm_fn=None, pg=None):
             dec0 = ma.decide(feat, p, res.g)
             base = {"id": r["id"], "query": text, "analysis": analysis, "llm_cached": cached,
                     "entry_functions": feat["entry_functions"], "entry_models": feat["entry_models"]}
-            out = verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args)
+            out = verify_one(r, text, analysis, feat, dec0, res, p, ver, col, args, fb)
         except (MapQuota, VerQuota, TransientLLMError, MapTransient) as e:
             stopped = f"{type(e).__name__}: {str(e)[:2000]}"
             break
@@ -218,13 +305,20 @@ def run(args, embed_fn=None, llm_fn=None, ver_llm_fn=None, pg=None):
               "params": asdict(p), "params_file": args.params, "requirements_file": args.requirements,
               "split": args.split, "new_embeddings": embed.new, "stopped": stopped}
     tag = "nollm" if args.dry_llm else ""
-    out_pv = Path(args.out_root) / f"pv{tag}_{args.lang}_{today}_{args.split}_run{args.run}"
-    out_p = Path(args.out_root) / f"pfull{tag}_{args.lang}_{today}_{args.split}_run{args.run}"
+    suffix = f"_{args.out_tag}" if args.out_tag else ""
+    out_pv = Path(args.out_root) / f"pv{tag}_{args.lang}_{today}_{args.split}_run{args.run}{suffix}"
+    out_p = Path(args.out_root) / f"pfull{tag}_{args.lang}_{today}_{args.split}_run{args.run}{suffix}"
     for d, cfg, items, extra in (
             (out_pv, "P-V", items_pv, {"llm_calls_mapping": an.calls}),
             (out_p, "P", items_p, {"pipeline_version": PIPELINE_VERSION, "verifier_version": VERIFIER_VERSION,
-                                   "verifier_prompt": VER_PROMPT, "verifier_backend": vb,
-                                   "candidates": args.candidates, "max_rounds": args.max_rounds,
+                                   "verifier_prompt": prompt_version_of(args.verifier_prompt),
+                                   "verifier_backend": vb, "candidates": args.candidates,
+                                   "pools": args.pools, "k_oca": args.k_oca, "k_core": args.k_core,
+                                   "max_rounds": args.max_rounds, "semantic_dir": args.semantic_dir,
+                                   "source": args.source, "snapshot": args.snapshot if args.source == "snapshot" else None,
+                                   "feedback_file": args.feedback, "project": args.project,
+                                   "feedback_items_visible": len(fb.items) if fb else 0,
+                                   "fb_inject_threshold": args.fb_inject if fb else None,
                                    "llm_calls_mapping": an.calls, "llm_calls_verifier": ver.calls,
                                    "llm_calls_collector": col.state["llm_calls"]})):
         d.mkdir(parents=True, exist_ok=True)
@@ -233,6 +327,10 @@ def run(args, embed_fn=None, llm_fn=None, ver_llm_fn=None, pg=None):
     n = len(items_p)
     changed = sum(it["verification"]["changed_module"] for it in items_p)
     unver = sum(not it["verification"]["verified"] for it in items_p)
+    if fb:
+        shown = sum(1 for it in items_p if it.get("feedback", {}).get("shown"))
+        inj = sum(1 for it in items_p if it.get("feedback", {}).get("injected"))
+        print(f"BA feedback: shown for {shown} requirement(s), candidate added from feedback for {inj}")
     print(f"New LLM calls: Mapping {an.calls}, Verifier {ver.calls}, Collector {col.state['llm_calls']}; "
           f"{n} requirements; module changed by the Verifier {changed}; unverified {unver}; "
           f"{round(time.time() - t0, 1)} s")
@@ -259,6 +357,15 @@ def build_parser():
     ap.add_argument("--prompt-dir", default="data/verifier/prompts")
     ap.add_argument("--oca-dir", default="oca")
     ap.add_argument("--no-new-collect", action="store_true", help="Collector: cached outputs only")
+    ap.add_argument("--pools", choices=["single", "split"], default="single",
+                    help="single: top --candidates; split: best --k-oca OCA + best --k-core standard modules")
+    ap.add_argument("--k-oca", type=int, default=2)
+    ap.add_argument("--k-core", type=int, default=2)
+    ap.add_argument("--verifier-prompt", choices=["v0.1", "v0.2"], default="v0.1")
+    ap.add_argument("--feedback", default=None, help="BA feedback store (JSONL)")
+    ap.add_argument("--project", default="", help="project of this run (feedback scope)")
+    ap.add_argument("--fb-inject", type=float, default=0.75,
+                    help="cosine above which a confirmed feedback module is added as a candidate")
     return ap
 
 
