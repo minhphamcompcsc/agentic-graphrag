@@ -1,0 +1,351 @@
+{
+  "config": "P",
+  "lang": "en",
+  "date": "20261216",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "mapping_prompt": "map-v0.1",
+  "llm": "gemini-3.6-flash",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 14,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "snapshot:schema_20261130.json",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/k/req_Q15.csv",
+  "split": "test",
+  "new_embeddings": 0,
+  "stopped": null,
+  "pipeline_version": "pipe-v0.2",
+  "verifier_version": "ver-v0.2",
+  "verifier_prompt": "ver-v0.1",
+  "verifier_backend": "none",
+  "candidates": 3,
+  "pools": "single",
+  "k_oca": 2,
+  "k_core": 2,
+  "max_rounds": 2,
+  "semantic_dir": "data/semantic",
+  "source": "snapshot",
+  "snapshot": "data/snapshots/schema_20261130.json",
+  "feedback_file": "data/feedback/k_ba_Q06_20261216.jsonl",
+  "project": "test-sim",
+  "feedback_items_visible": 1,
+  "fb_inject_threshold": 0.75,
+  "llm_calls_mapping": 0,
+  "llm_calls_verifier": 0,
+  "llm_calls_collector": 0,
+  "seconds": 0.3,
+  "items": [
+    {
+      "id": "Q15",
+      "query": "When an invoice is created from a partially delivered sales order, each invoice line should automatically record the deliveries it bills, without accounting picking them by hand.",
+      "analysis": {
+        "normalized_en": "When generating an invoice from a sales order that has been partially delivered, each invoice line must automatically link to the specific delivery records it is billing, removing the need for manual selection by accounting staff.",
+        "low_level_keywords": [
+          "partially delivered sales order",
+          "invoice line",
+          "delivery order",
+          "invoice creation",
+          "billed quantity"
+        ],
+        "high_level_keywords": [
+          "sales invoicing",
+          "delivery traceability",
+          "order to cash"
+        ],
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "invoice line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7155
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6612
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.6182
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5591
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5487
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "sale_async_emails",
+        "sale_stock_picking_invoice_link",
+        "stock_account",
+        "sale_management",
+        "stock_picking_auto_create_lot",
+        "account",
+        "sale_edi_ubl",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "account_payment",
+        "stock_request",
+        "sale",
+        "account_edi_ubl_cii",
+        "sale_pdf_quote_builder",
+        "stock",
+        "stock_sms",
+        "snailmail_account",
+        "product",
+        "account_add_gln",
+        "analytic",
+        "utm",
+        "base_import",
+        "digest",
+        "sales_team",
+        "partner_autocomplete",
+        "portal",
+        "base_setup",
+        "resource",
+        "stock_no_negative",
+        "payment",
+        "iap",
+        "mail",
+        "phone_validation",
+        "snailmail",
+        "base_import_module",
+        "uom",
+        "privacy_lookup",
+        "sms",
+        "google_gmail",
+        "bus",
+        "iap_mail",
+        "base_install_request",
+        "resource_mail",
+        "base",
+        "auth_totp_mail",
+        "html_editor",
+        "spreadsheet",
+        "auth_totp",
+        "spreadsheet_account",
+        "sale_sms",
+        "barcodes",
+        "auth_totp_portal",
+        "web",
+        "auth_signup",
+        "spreadsheet_dashboard_sale",
+        "web_tour",
+        "barcodes_gs1_nomenclature",
+        "onboarding",
+        "mail_bot",
+        "http_routing",
+        "web_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "stock.move",
+        "stock.picking",
+        "account.move",
+        "account.move.line"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "stock.move",
+              "stock.picking",
+              "account.move",
+              "account.move.line"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": null,
+          "missing": [],
+          "evidence": [],
+          "reason": ""
+        }
+      ],
+      "feedback": {
+        "visible": 1,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": false,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": false,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock",
+              "sale_async_emails"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 6317,
+            "prompt_version": "ver-v0.1",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": null,
+            "chosen_module": null,
+            "models": [],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [],
+            "missing": [],
+            "evidence": [],
+            "evidence_found": 0,
+            "reason": ""
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "stock.picking",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": false
+      }
+    }
+  ]
+}
