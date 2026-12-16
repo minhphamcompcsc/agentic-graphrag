@@ -582,6 +582,15 @@ python src/evaluation/g2_feedback_eval.py --c0 ... --c1 ... --c2 ...
 python src/feedback/feedback_store.py sync-neo4j --file data/feedback/fb_dev_shared_<date>.jsonl
 ```
 
+### Removed experiments (T3b, T3c)
+
+Two experiments of 2026-11-30 to 2026-12-01 were stopped and are not part of the reported results.
+
+- T3b (the LLM chooses the model link of each semantic mention among KG candidates, `src/extractor/choose_linking.py`): only the 0-call dry run was made (`data/quality/kg_choice_linking_20261201_dry`).
+- T3c (other Verifier candidate sets, `src/evaluation/candidate_sets.py`): the runs `*_c3dep` and `*_c5` stopped after at most 1 of 20 requirements because `gemini-3.6-flash` was overloaded. The two candidate pools (D43) replaced this experiment.
+
+The code, tests, partial runs and their logs were removed on 2026-12-16. They remain in the git history: code and tests in commit `2f220f7`, runs, dry-run outputs and logs in commit `7c7328b`. The complete 0-call run `data/runs/p*_en_20261130_all_run1_c3` (20 requirements) is kept.
+
 ## Language
 
 Code, comments, commit messages and documentation are in English. Exceptions:
