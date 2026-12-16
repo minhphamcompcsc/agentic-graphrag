@@ -1,0 +1,27 @@
+{
+  "name": "en_Q14_round1",
+  "recovered": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "LLM returned no structured output (finish_reason STOP, 0 tool call(s), 1345 text chars, parsing error None)",
+      "finish_reason": "STOP",
+      "safety_ratings": [],
+      "content": "```json\n{\n  \"candidates\": [\n    {\n      \"fit\": \"yes\",\n      \"module\": \"stock_picking_back2draft\",\n      \"reason\": \"Allows users to reset canceled inventory transfers back to draft state so they can be processed again under their original document reference.\"\n    },\n    {\n      \"fit\": \"no\",\n      \"module\": \"stock_sms\",\n      \"reason\": \"Sends SMS notifications upon stock move validation.\"\n    },\n    {\n      \"fit\": \"no\",\n      \"module\": \"stock_move_location\",\n      \"reason\": \"Provides a wizard for moving stock between locations.\"\n    },\n    {\n      \"fit\": \"no\",\n      \"module\": \"sale_stock\",\n      \"reason\": \"Integrates sales orders with inventory management but does not provide functionality to reopen canceled transfers.\"\n    }\n  ],\n  \"chosen_module\": \"stock_picking_back2draft\",\n  \"evidence\": [\n    \"This module allows to bring canceled transfers back to draft\",\n    \"Allows users to reset canceled inventory transfers back to the draft state by clicking a button on the canceled picking.\"\n  ],\n  \"missing\": [],\n  \"models\": [\n    \"stock.picking\",\n    \"stock.move\"\n  ],\n  \"reason\": \"The module stock_picking_back2draft provides the exact functionality required to reopen canceled delivery transfers back to draft state. This allows the user to process the original document without creating a new transfer.\",\n  \"verdict\": \"supported\"\n}\n```",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage": {
+        "input_tokens": 3068,
+        "output_tokens": 804,
+        "total_tokens": 3872,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 458
+        }
+      },
+      "parsing_error": "None"
+    }
+  ]
+}
