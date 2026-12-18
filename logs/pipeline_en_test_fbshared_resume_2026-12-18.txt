@@ -1,0 +1,22 @@
+Pipeline pipe-v0.2 = Mapping map-v0.1 + Verifier ver-v0.2 (en, split test, run 1, tau 1.0): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 120, 'module_model_pairs': 827, 'links_non_technical': 1728}
+BA feedback: 4 item(s) in data/feedback/fb_dev_shared_20261216.jsonl, 4 visible to project 'test-sim'
+  Q01: stock_no_negative | models: stock.quant, product.template, stock.location, product.category | supported, 1 round(s), 0 new call(s)
+  Q02: stock_picking_invoice_link | models: stock.picking, account.move | supported, 1 round(s), 0 new call(s)
+  Q03: stock_picking_auto_create_lot | models: stock.picking.type, product.template, stock.picking, stock.move.line | supported, 1 round(s), 0 new call(s)
+  Q04: stock_move_location | models: wiz.stock.move.location, wiz.stock.move.location.line, stock.picking | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q05: stock_picking_back2draft | models: stock.picking, stock.move | supported, 1 round(s), 0 new call(s)
+  Q06: sale_stock_picking_invoice_link | models: sale.order.line, stock.move | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q07: stock_no_negative | models: stock.location, stock.quant | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q09: stock_picking_invoice_link | models: stock.move, stock.picking, account.move.line, account.move | supported, 1 round(s), 0 new call(s)
+  Q10: stock_move_location | models: wiz.stock.move.location, stock.picking, wiz.stock.move.location.line, stock.move | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q12: stock | models: stock.quant.relocate, stock.quant | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q14: stock_picking_back2draft | models: stock.picking, stock.move | supported, 1 round(s), 0 new call(s)
+  Q15: sale_stock_picking_invoice_link | models: sale.order.line, stock.move | supported, 1 round(s), 0 new call(s) | CHANGED from Mapping
+  Q17: stock_request | models: stock.request, stock.request.order, stock.picking | supported, 1 round(s), 0 new call(s)
+  Q18: stock_request | models: stock.request.order, stock.request | supported, 1 round(s), 1 new call(s)
+  Q19: stock_request | models: res.company, res.config.settings, stock.request, stock.request.order | supported, 1 round(s), 1 new call(s)
+  Q20: stock_request | models: stock.request, stock.request.allocation, stock.picking, stock.move | supported, 2 round(s), 2 new call(s) | CHANGED from Mapping
+BA feedback: shown for 16 requirement(s), candidate added from feedback for 0
+New LLM calls: Mapping 0, Verifier 4, Collector 0; 16 requirements; module changed by the Verifier 7; unverified 0; 694.0 s
+Saved: data/runs/pfull_en_20261218_test_run1_final_fbshared/predictions.json (P), data/runs/pv_en_20261218_test_run1_final_fbshared/predictions.json (P-V)
+Next: python src/evaluation/evaluate.py data/runs/pfull_en_20261218_test_run1_final_fbshared/predictions.json --split test

@@ -1,0 +1,432 @@
+{
+  "version": "g2eval-v0.2",
+  "date": "2026-12-18",
+  "llm_calls": 0,
+  "split": "test",
+  "runs": {
+    "C0": "data/runs/pfull_en_20261216_all_run1_final/predictions.json",
+    "C1": "data/runs/pfull_en_20261216_test_run1_final_fbprivate/predictions.json",
+    "C2": "data/runs/pfull_en_20261218_test_run1_final_fbshared/predictions.json"
+  },
+  "missing": {
+    "C0": [],
+    "C1": [],
+    "C2": []
+  },
+  "options_c0": {
+    "pools": "split",
+    "k_oca": 2,
+    "k_core": 2,
+    "verifier_prompt": "ver-v0.2",
+    "semantic_dir": "data/semantic,data/semantic_core",
+    "snapshot": "data/snapshots/schema_20261130.json",
+    "llm": "gemini-3.6-flash"
+  },
+  "feedback_file": "data/feedback/fb_dev_shared_20261216.jsonl",
+  "project": "test-sim",
+  "visible_items_c2": 4,
+  "isolation": {
+    "same_answers": 16,
+    "n": 16,
+    "c1_new_verifier_calls": 0,
+    "c1_requirements_with_feedback_shown": 0,
+    "c1_visible_items": 0,
+    "pass": true
+  },
+  "scores": {
+    "C0": {
+      "hit@1": 1.0,
+      "mrr": 1.0,
+      "module_f1_strict": 1.0,
+      "model_p": 0.9844,
+      "model_r": 1.0,
+      "model_f1": 0.9911,
+      "model_f1_strict": 0.7583
+    },
+    "C2": {
+      "hit@1": 1.0,
+      "mrr": 1.0,
+      "module_f1_strict": 0.9375,
+      "model_p": 0.9844,
+      "model_r": 0.9375,
+      "model_f1": 0.9286,
+      "model_f1_strict": 0.7104
+    }
+  },
+  "model_f1_wins_ties_losses": [
+    0,
+    15,
+    1
+  ],
+  "wilcoxon_model_f1": {
+    "n_nonzero": 1,
+    "w_plus": 0,
+    "w_minus": 1.0,
+    "p_value": 1.0,
+    "method": "exact (2^1 sign assignments)",
+    "rank_biserial": -1.0
+  },
+  "model_f1_strict_wins_ties_losses": [
+    0,
+    14,
+    2
+  ],
+  "wilcoxon_model_f1_strict": {
+    "n_nonzero": 2,
+    "w_plus": 0,
+    "w_minus": 3.0,
+    "p_value": 0.5,
+    "method": "exact (2^2 sign assignments)",
+    "rank_biserial": -1.0
+  },
+  "partial": false,
+  "groups": {
+    "covered": {
+      "n": 8,
+      "c0_module_ok": 8,
+      "c2_module_ok": 8,
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 0.875,
+      "model_f1_strict_c0": 0.7875,
+      "model_f1_strict_c2": 0.6917
+    },
+    "not_covered": {
+      "n": 8,
+      "c0_module_ok": 8,
+      "c2_module_ok": 8,
+      "model_f1_c0": 0.9821,
+      "model_f1_c2": 0.9821,
+      "model_f1_strict_c0": 0.7292,
+      "model_f1_strict_c2": 0.7292
+    }
+  },
+  "fixed": [],
+  "broken": [],
+  "injected": {},
+  "c2_new_verifier_calls": 4,
+  "per_requirement": [
+    {
+      "id": "Q01",
+      "gold": "stock_no_negative",
+      "c0": "stock_no_negative",
+      "c2": "stock_no_negative",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 1.0,
+      "model_f1_strict_c2": 1.0,
+      "covered": true,
+      "feedback_modules": [
+        "stock_no_negative"
+      ],
+      "max_sim": 0.5347,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q02",
+      "gold": "stock_picking_invoice_link",
+      "c0": "stock_picking_invoice_link",
+      "c2": "stock_picking_invoice_link",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 1.0,
+      "model_f1_strict_c2": 1.0,
+      "covered": true,
+      "feedback_modules": [
+        "stock_picking_invoice_link"
+      ],
+      "max_sim": 0.6279,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q03",
+      "gold": "stock_picking_auto_create_lot",
+      "c0": "stock_picking_auto_create_lot",
+      "c2": "stock_picking_auto_create_lot",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": true,
+      "feedback_modules": [
+        "stock_move_location",
+        "stock_picking_auto_create_lot"
+      ],
+      "max_sim": 0.6948,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q04",
+      "gold": "stock_move_location",
+      "c0": "stock_move_location",
+      "c2": "stock_move_location",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.8,
+      "model_f1_strict_c2": 0.8,
+      "covered": true,
+      "feedback_modules": [
+        "stock_move_location"
+      ],
+      "max_sim": 0.5262,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q05",
+      "gold": "stock_picking_back2draft",
+      "c0": "stock_picking_back2draft",
+      "c2": "stock_picking_back2draft",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": false,
+      "feedback_modules": [
+        "stock_move_location"
+      ],
+      "max_sim": 0.4753,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q06",
+      "gold": "sale_stock_picking_invoice_link",
+      "c0": "sale_stock_picking_invoice_link",
+      "c2": "sale_stock_picking_invoice_link",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 1.0,
+      "model_f1_strict_c2": 1.0,
+      "covered": false,
+      "feedback_modules": [
+        "stock_picking_invoice_link"
+      ],
+      "max_sim": 0.6429,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q07",
+      "gold": "stock_no_negative",
+      "c0": "stock_no_negative",
+      "c2": "stock_no_negative",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 1.0,
+      "model_f1_strict_c2": 1.0,
+      "covered": true,
+      "feedback_modules": [
+        "stock_no_negative"
+      ],
+      "max_sim": 0.5451,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q09",
+      "gold": "stock_picking_invoice_link",
+      "c0": "stock_picking_invoice_link",
+      "c2": "stock_picking_invoice_link",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": true,
+      "feedback_modules": [
+        "stock_picking_invoice_link"
+      ],
+      "max_sim": 0.7151,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q10",
+      "gold": "stock_move_location",
+      "c0": "stock_move_location",
+      "c2": "stock_move_location",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.5,
+      "model_f1_strict_c2": 0.4,
+      "covered": true,
+      "feedback_modules": [
+        "stock_move_location"
+      ],
+      "max_sim": 0.6472,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q12",
+      "gold": "stock_move_location",
+      "c0": "stock_move_location",
+      "c2": "stock",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 0.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.0,
+      "covered": true,
+      "feedback_modules": [
+        "stock_move_location",
+        "stock_no_negative"
+      ],
+      "max_sim": 0.6365,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q14",
+      "gold": "stock_picking_back2draft",
+      "c0": "stock_picking_back2draft",
+      "c2": "stock_picking_back2draft",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": false,
+      "feedback_modules": [
+        "stock_move_location"
+      ],
+      "max_sim": 0.4774,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q15",
+      "gold": "sale_stock_picking_invoice_link",
+      "c0": "sale_stock_picking_invoice_link",
+      "c2": "sale_stock_picking_invoice_link",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 1.0,
+      "model_f1_strict_c2": 1.0,
+      "covered": false,
+      "feedback_modules": [
+        "stock_picking_invoice_link"
+      ],
+      "max_sim": 0.6275,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q17",
+      "gold": "stock_request",
+      "c0": "stock_request",
+      "c2": "stock_request",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.5,
+      "model_f1_strict_c2": 0.5,
+      "covered": false,
+      "feedback_modules": [
+        "stock_picking_auto_create_lot"
+      ],
+      "max_sim": 0.5573,
+      "injected": [],
+      "new_calls": 0
+    },
+    {
+      "id": "Q18",
+      "gold": "stock_request",
+      "c0": "stock_request",
+      "c2": "stock_request",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": false,
+      "feedback_modules": [
+        "stock_no_negative"
+      ],
+      "max_sim": 0.4956,
+      "injected": [],
+      "new_calls": 1
+    },
+    {
+      "id": "Q19",
+      "gold": "stock_request",
+      "c0": "stock_request",
+      "c2": "stock_request",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 0.8571,
+      "model_f1_c2": 0.8571,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": false,
+      "feedback_modules": [
+        "stock_move_location"
+      ],
+      "max_sim": 0.5713,
+      "injected": [],
+      "new_calls": 1
+    },
+    {
+      "id": "Q20",
+      "gold": "stock_request",
+      "c0": "stock_request",
+      "c2": "stock_request",
+      "c0_ok": true,
+      "c2_ok": true,
+      "change": "same",
+      "model_f1_c0": 1.0,
+      "model_f1_c2": 1.0,
+      "model_f1_strict_c0": 0.6667,
+      "model_f1_strict_c2": 0.6667,
+      "covered": false,
+      "feedback_modules": [
+        "stock_move_location",
+        "stock_picking_invoice_link"
+      ],
+      "max_sim": 0.6678,
+      "injected": [],
+      "new_calls": 2
+    }
+  ]
+}
