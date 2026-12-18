@@ -1,0 +1,712 @@
+{
+  "config": "P",
+  "lang": "en",
+  "date": "20261218",
+  "run": 1,
+  "mapping_version": "map-v0.1",
+  "mapping_prompt": "map-v0.1",
+  "llm": "gemini-3.6-flash",
+  "graph": {
+    "modules": 67,
+    "models": 443,
+    "functions": 14,
+    "module_model_pairs": 827,
+    "links_non_technical": 1728
+  },
+  "graph_source": "snapshot:schema_20261130.json",
+  "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.25,
+    "cov": "ochiai",
+    "k_modules": 1,
+    "m_models": 4,
+    "lam_entry": 0.0,
+    "lam_function": 0.0,
+    "delegated_penalty": 0.3,
+    "tau": 1.0,
+    "n_functions": 5,
+    "max_distance": 3,
+    "context_weight": 2.0,
+    "link_threshold": 0.75
+  },
+  "params_file": "data/mapping/params_final_en.json",
+  "requirements_file": "data/eval/k/req_Q06_Q15.csv",
+  "split": "test",
+  "new_embeddings": 0,
+  "stopped": null,
+  "pipeline_version": "pipe-v0.2",
+  "verifier_version": "ver-v0.2",
+  "verifier_prompt": "ver-v0.1",
+  "verifier_backend": "gemini",
+  "candidates": 3,
+  "pools": "single",
+  "k_oca": 2,
+  "k_core": 2,
+  "max_rounds": 2,
+  "semantic_dir": "data/semantic",
+  "source": "snapshot",
+  "snapshot": "data/snapshots/schema_20261130.json",
+  "feedback_file": null,
+  "project": "",
+  "feedback_items_visible": 0,
+  "fb_inject_threshold": null,
+  "llm_calls_mapping": 0,
+  "llm_calls_verifier": 0,
+  "llm_calls_collector": 0,
+  "seconds": 4.0,
+  "items": [
+    {
+      "id": "Q06",
+      "query": "When invoicing a sales order based on delivered quantities, each invoice must be traceable to the delivery it covers",
+      "analysis": {
+        "normalized_en": "When creating invoices for sales orders using the delivered quantities invoicing policy, each invoice must maintain explicit traceability to the corresponding delivery order it covers.",
+        "low_level_keywords": [
+          "delivered quantities",
+          "invoicing policy",
+          "customer invoice",
+          "delivery order",
+          "traceability",
+          "sales order"
+        ],
+        "high_level_keywords": [
+          "sales invoicing",
+          "delivery tracking",
+          "order to cash"
+        ],
+        "objects": [
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7001
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6088
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.561
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.521
+        },
+        {
+          "key": "stock_move_location:move_specific_stock_quants",
+          "module": "stock_move_location",
+          "name": "Move specific stock quants",
+          "score": 0.4989
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_async_emails",
+        "sale_stock",
+        "sale_management",
+        "sale_edi_ubl",
+        "sale_stock_picking_invoice_link",
+        "account_payment",
+        "account",
+        "stock_account",
+        "stock_picking_back2draft",
+        "stock_move_location",
+        "stock_request",
+        "stock_picking_auto_create_lot",
+        "account_edi_ubl_cii",
+        "sale",
+        "stock_sms",
+        "stock",
+        "sale_pdf_quote_builder",
+        "snailmail_account",
+        "product",
+        "account_add_gln",
+        "utm",
+        "iap",
+        "base_import",
+        "mail",
+        "sales_team",
+        "resource",
+        "phone_validation",
+        "digest",
+        "portal",
+        "payment",
+        "sms",
+        "privacy_lookup",
+        "stock_no_negative",
+        "snailmail",
+        "spreadsheet_account",
+        "base_setup",
+        "bus",
+        "spreadsheet",
+        "uom",
+        "analytic",
+        "base_install_request",
+        "barcodes",
+        "google_gmail",
+        "auth_totp_mail",
+        "auth_totp",
+        "base_import_module",
+        "sale_sms",
+        "spreadsheet_dashboard_sale",
+        "partner_autocomplete",
+        "base",
+        "web_tour",
+        "resource_mail",
+        "auth_totp_portal",
+        "auth_signup",
+        "mail_bot",
+        "barcodes_gs1_nomenclature",
+        "onboarding",
+        "web",
+        "html_editor",
+        "iap_mail",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard",
+        "web_unsplash",
+        "web_editor",
+        "http_routing"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "account.move",
+        "stock.picking",
+        "account.move.line",
+        "stock.move"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "account.move",
+              "stock.picking",
+              "account.move.line",
+              "stock.move"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Adds link between pickings and invoices",
+            "adds a link between pickings and invoices as well as on the lines.",
+            "If you open invoice form, you must see a new Pickings tab with information about them."
+          ],
+          "reason": "The module `stock_picking_invoice_link` directly addresses the requirement by linking stock pickings to invoices and invoice lines. When an invoice is created from delivered quantities, a dedicated Pickings tab on the invoice displays the associated delivery orders."
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_async_emails",
+              "sale_stock"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 8540,
+            "prompt_version": "ver-v0.1",
+            "feedback_injected": null,
+            "with_issues": [
+              "stock_picking_invoice_link"
+            ],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_invoice_link",
+            "models": [
+              "account.move",
+              "stock.picking",
+              "account.move.line",
+              "stock.move"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "yes",
+                "reason": "It links stock pickings (deliveries) directly to invoices and invoice lines, adding a dedicated Pickings tab on the invoice for full traceability."
+              },
+              {
+                "module": "sale_async_emails",
+                "fit": "no",
+                "reason": "It sends order status emails asynchronously and is unrelated to picking or invoice traceability."
+              },
+              {
+                "module": "sale_stock",
+                "fit": "partly",
+                "reason": "It links sales orders to deliveries and invoices via sales order lines, but does not provide direct explicit traceability between individual deliveries and invoices."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Adds link between pickings and invoices",
+              "adds a link between pickings and invoices as well as on the lines.",
+              "If you open invoice form, you must see a new Pickings tab with information about them."
+            ],
+            "evidence_found": 3,
+            "reason": "The module `stock_picking_invoice_link` directly addresses the requirement by linking stock pickings to invoices and invoice lines. When an invoice is created from delivered quantities, a dedicated Pickings tab on the invoice displays the associated delivery orders."
+          }
+        ],
+        "rejected": [],
+        "collector": [
+          {
+            "module": "stock_picking_invoice_link",
+            "why": "low_confidence",
+            "status": "cache",
+            "issues": 5
+          },
+          {
+            "module": "sale_async_emails",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          },
+          {
+            "module": "sale_stock",
+            "why": "low_confidence",
+            "status": "no_source",
+            "issues": 0
+          }
+        ],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.picking",
+          "stock.move",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": true
+      }
+    },
+    {
+      "id": "Q15",
+      "query": "When an invoice is created from a partially delivered sales order, each invoice line should automatically record the deliveries it bills, without accounting picking them by hand.",
+      "analysis": {
+        "normalized_en": "When generating an invoice from a sales order that has been partially delivered, each invoice line must automatically link to the specific delivery records it is billing, removing the need for manual selection by accounting staff.",
+        "low_level_keywords": [
+          "partially delivered sales order",
+          "invoice line",
+          "delivery order",
+          "invoice creation",
+          "billed quantity"
+        ],
+        "high_level_keywords": [
+          "sales invoicing",
+          "delivery traceability",
+          "order to cash"
+        ],
+        "objects": [
+          {
+            "mention": "invoice",
+            "odoo_model": "account.move"
+          },
+          {
+            "mention": "invoice line",
+            "odoo_model": "account.move.line"
+          },
+          {
+            "mention": "sales order",
+            "odoo_model": "sale.order"
+          },
+          {
+            "mention": "delivery",
+            "odoo_model": "stock.picking"
+          }
+        ]
+      },
+      "llm_cached": true,
+      "entry_functions": [
+        {
+          "key": "sale_stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "sale_stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.7155
+        },
+        {
+          "key": "stock_picking_invoice_link:link_stock_pickings_and_invoices",
+          "module": "stock_picking_invoice_link",
+          "name": "Link stock pickings and invoices",
+          "score": 0.6612
+        },
+        {
+          "key": "stock_picking_auto_create_lot:auto_create_lots_for_incoming_stock_pickings",
+          "module": "stock_picking_auto_create_lot",
+          "name": "Auto create lots for incoming stock pickings",
+          "score": 0.6182
+        },
+        {
+          "key": "stock_move_location:fill_draft_picking_with_products_from_source_location",
+          "module": "stock_move_location",
+          "name": "Fill draft picking with products from source location",
+          "score": 0.5591
+        },
+        {
+          "key": "stock_request:request_internal_product_transfers",
+          "module": "stock_request",
+          "name": "Request internal product transfers",
+          "score": 0.5487
+        }
+      ],
+      "entry_models": [
+        {
+          "mention": "invoice",
+          "model": "account.move",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "invoice line",
+          "model": "account.move.line",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "sales order",
+          "model": "sale.order",
+          "method": "exact_name",
+          "score": 1.0
+        },
+        {
+          "mention": "delivery",
+          "model": "stock.picking",
+          "method": "exact_name",
+          "score": 1.0
+        }
+      ],
+      "module_ranking": [
+        "stock_picking_invoice_link",
+        "sale_stock",
+        "sale_async_emails",
+        "sale_stock_picking_invoice_link",
+        "stock_account",
+        "sale_management",
+        "stock_picking_auto_create_lot",
+        "account",
+        "sale_edi_ubl",
+        "stock_move_location",
+        "stock_picking_back2draft",
+        "account_payment",
+        "stock_request",
+        "sale",
+        "account_edi_ubl_cii",
+        "sale_pdf_quote_builder",
+        "stock",
+        "stock_sms",
+        "snailmail_account",
+        "product",
+        "account_add_gln",
+        "analytic",
+        "utm",
+        "base_import",
+        "digest",
+        "sales_team",
+        "partner_autocomplete",
+        "portal",
+        "base_setup",
+        "resource",
+        "stock_no_negative",
+        "payment",
+        "iap",
+        "mail",
+        "phone_validation",
+        "snailmail",
+        "base_import_module",
+        "uom",
+        "privacy_lookup",
+        "sms",
+        "google_gmail",
+        "bus",
+        "iap_mail",
+        "base_install_request",
+        "resource_mail",
+        "base",
+        "auth_totp_mail",
+        "html_editor",
+        "spreadsheet",
+        "auth_totp",
+        "spreadsheet_account",
+        "sale_sms",
+        "barcodes",
+        "auth_totp_portal",
+        "web",
+        "auth_signup",
+        "spreadsheet_dashboard_sale",
+        "web_tour",
+        "barcodes_gs1_nomenclature",
+        "onboarding",
+        "mail_bot",
+        "http_routing",
+        "web_editor",
+        "web_unsplash",
+        "spreadsheet_dashboard_account",
+        "spreadsheet_dashboard_stock_account",
+        "spreadsheet_dashboard"
+      ],
+      "modules": [
+        "stock_picking_invoice_link"
+      ],
+      "models": [
+        "account.move.line",
+        "account.move",
+        "stock.move",
+        "stock.picking"
+      ],
+      "answer": [
+        {
+          "module": "stock_picking_invoice_link",
+          "models": [
+            {
+              "model": "account.move.line",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "account.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.move",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            },
+            {
+              "model": "stock.picking",
+              "relations": [
+                "ADDS_FIELD",
+                "EXTENDS"
+              ],
+              "code": true
+            }
+          ],
+          "kg_checks": {
+            "module_in_kg": true,
+            "models_in_footprint": [
+              "account.move.line",
+              "account.move",
+              "stock.move",
+              "stock.picking"
+            ],
+            "models_not_in_footprint": [],
+            "models_without_code": [],
+            "direct_depends": [
+              "stock_account"
+            ],
+            "transitive_depends": 22
+          },
+          "path": [
+            "stock_picking_invoice_link",
+            "-[ADDS_FIELD|EXTENDS]-",
+            "account.move"
+          ],
+          "functions": [
+            "stock_picking_invoice_link:link_stock_pickings_and_invoices"
+          ],
+          "verdict": "supported",
+          "missing": [],
+          "evidence": [
+            "Adds link between pickings and invoices",
+            "Establishes a link between stock pickings and invoices at both the header and line levels, providing visibility of related pickings in a dedicated tab on the invoice.",
+            "Deliver its pickings totally or partially. Create an invoice of the goods delivered."
+          ],
+          "reason": "The stock_picking_invoice_link module automatically links stock pickings and stock moves directly to the resulting invoice and invoice lines. This allows accounting to automatically see which specific deliveries are billed per invoice line when invoicing a partially or fully delivered sales order."
+        }
+      ],
+      "feedback": {
+        "visible": 0,
+        "shown": [],
+        "injected": []
+      },
+      "verification": {
+        "verified": true,
+        "weak": false,
+        "changed_module": false,
+        "changed_models": true,
+        "rounds": [
+          {
+            "round": 1,
+            "candidates": [
+              "stock_picking_invoice_link",
+              "sale_stock",
+              "sale_async_emails"
+            ],
+            "llm_cached": true,
+            "prompt_chars": 6317,
+            "prompt_version": "ver-v0.1",
+            "feedback_injected": null,
+            "with_issues": [],
+            "verdict": "supported",
+            "chosen_module": "stock_picking_invoice_link",
+            "models": [
+              "account.move.line",
+              "account.move",
+              "stock.move",
+              "stock.picking"
+            ],
+            "invalid_module": null,
+            "invalid_models": [],
+            "candidate_checks": [
+              {
+                "module": "stock_picking_invoice_link",
+                "fit": "yes",
+                "reason": "Automatically links stock pickings and moves to invoices and invoice lines when invoicing delivered sales orders."
+              },
+              {
+                "module": "sale_stock",
+                "fit": "partly",
+                "reason": "Integrates sales with delivery and invoicing control, but does not provide line-level linking between invoice lines and delivery pickings."
+              },
+              {
+                "module": "sale_async_emails",
+                "fit": "no",
+                "reason": "Sends sales order emails asynchronously and has no functionality related to invoicing or stock deliveries."
+              }
+            ],
+            "missing": [],
+            "evidence": [
+              "Adds link between pickings and invoices",
+              "Establishes a link between stock pickings and invoices at both the header and line levels, providing visibility of related pickings in a dedicated tab on the invoice.",
+              "Deliver its pickings totally or partially. Create an invoice of the goods delivered."
+            ],
+            "evidence_found": 2,
+            "reason": "The stock_picking_invoice_link module automatically links stock pickings and stock moves directly to the resulting invoice and invoice lines. This allows accounting to automatically see which specific deliveries are billed per invoice line when invoicing a partially or fully delivered sales order."
+          }
+        ],
+        "rejected": [],
+        "collector": [],
+        "llm_calls": 0
+      },
+      "mapping": {
+        "modules": [
+          "stock_picking_invoice_link"
+        ],
+        "models": [
+          "stock.move",
+          "stock.picking",
+          "account.move",
+          "account.move.line"
+        ],
+        "low_confidence": false
+      }
+    }
+  ]
+}

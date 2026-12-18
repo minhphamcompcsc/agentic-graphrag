@@ -1,0 +1,7 @@
+Pipeline pipe-v0.2 = Mapping map-v0.1 + Verifier ver-v0.2 (en, split test, run 1, tau 1.0): graph from snapshot:schema_20261130.json {'modules': 67, 'models': 443, 'functions': 14, 'module_model_pairs': 827, 'links_non_technical': 1728}
+BA feedback: 1 item(s) in data/feedback/k_ba_Q15_20261216.jsonl, 1 visible to project 'test-sim'
+  Q06: stock_picking_invoice_link | models: account.move, stock.picking, account.move.line, stock.move | supported, 1 round(s), 0 new call(s)
+BA feedback: shown for 0 requirement(s), candidate added from feedback for 0
+New LLM calls: Mapping 0, Verifier 0, Collector 0; 1 requirements; module changed by the Verifier 0; unverified 0; 0.8 s
+Saved: data/runs/pfull_en_20261218_test_run1_k1_q06/predictions.json (P), data/runs/pv_en_20261218_test_run1_k1_q06/predictions.json (P-V)
+Next: python src/evaluation/evaluate.py data/runs/pfull_en_20261218_test_run1_k1_q06/predictions.json --split test
